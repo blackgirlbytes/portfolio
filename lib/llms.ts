@@ -5,12 +5,11 @@ export const SITE_URL = "https://blackgirlbytes.github.io/portfolio/";
 const HIGHLIGHTS_PER_SECTION = 5;
 
 export const profile = {
-  name: "Rizel Scarlett",
-  tagline:
-    "Head of Developer Relations at Entire. Writer, speaker, and open source contributor focused on AI coding agents, MCP, and agentic engineering.",
-  summary:
-    "Rizel Scarlett is Head of Developer Relations at Entire. She writes, speaks, streams, and ships open source about AI coding agents, the Model Context Protocol (MCP), and agentic engineering. Before Entire she worked in developer advocacy at Block (on the goose open source AI agent and TBD) and at GitHub (GitHub Copilot, GitHub Actions, and open source). She founded BlackRel, a community for Black Developer Relations professionals.",
+  name: "Rizèl Scarlett",
+  tagline: "Developer relations leader and Staff Developer Advocate at Deepgram, specializing in voice AI, agentic engineering, and MCP.",
+  summary: "Rizèl Scarlett is a Staff Developer Advocate at Deepgram. She previously led Developer Relations at Entire and Open Source Developer Relations at Block, and worked on developer advocacy at GitHub. She founded BlackRel, a community for Black Developer Relations professionals.",
   topics: [
+    "Voice AI and conversational agents",
     "Developer Relations and developer advocacy",
     "AI coding agents and agentic engineering",
     "Model Context Protocol (MCP) and MCP Apps",
@@ -22,7 +21,12 @@ export const profile = {
   ],
   profiles: [
     ["Portfolio", SITE_URL],
+    ["About", SITE_URL + "about/"],
+    ["Interactive résumé", SITE_URL + "about/#resume"],
     ["GitHub", contact.githubHref],
+    ["LinkedIn", contact.linkedin],
+    ["Threads", contact.threads],
+    ["Bluesky", contact.bluesky],
     ["X", "https://x.com/blackgirlbytes"],
     ["Instagram", "https://instagram.com/blackgirlbytes"],
     ["dev.to", "https://dev.to/blackgirlbytes"],
@@ -40,7 +44,10 @@ function entries(tab: WorkTab): Entry[] {
 function line(entry: Entry): string {
   const details = [entry.source, entry.meta, entry.year].filter(Boolean).join(", ");
   const description = entry.description ? ` ${entry.description}` : "";
-  return `- [${entry.title}](${entry.href}): ${details}.${description}`;
+  const markdown = entry.href.startsWith("./writing/") && entry.href.endsWith("/index.html")
+    ? ` ([Markdown](${new URL(entry.href, SITE_URL).href.replace(/index\.html$/, "index.md")}))`
+    : "";
+  return `- [${entry.title}](${new URL(entry.href,SITE_URL).href})${markdown}: ${details}.${description}`;
 }
 
 function header(): string[] {
@@ -53,6 +60,8 @@ function header(): string[] {
     profile.summary,
     "",
     `Body of work listed here: ${counts}.`,
+    "",
+    `[Articles and essays RSS feed](${SITE_URL}feed.xml)`,
     "",
     "## Topics",
     "",

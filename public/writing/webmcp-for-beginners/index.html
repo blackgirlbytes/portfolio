@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebMCP for Beginners · Rizel Scarlett</title>
+<meta name="description" content="Raise your hand if you thought WebMCP was just an MCP server. Guilty as charged. I did too. It turns out it&#x27;s a W3C standard that uses similar concepts to…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/webmcp-for-beginners/index.html">
+<meta property="og:title" content="WebMCP for Beginners">
+<meta property="og:description" content="Raise your hand if you thought WebMCP was just an MCP server. Guilty as charged. I did too. It turns out it&#x27;s a W3C standard that uses similar concepts to…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-03-17">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/webmcp-for-beginners/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/webmcp-for-beginners/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#e3e5ff;--ink:#242456;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#b8c5fd;--fg:#ffffff}
+.mast{background:#484aca;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.picker{padding:7%;background:white;color:var(--ink);border-radius:18px;box-shadow:0 16px 48px #0002}.picker label{display:flex;justify-content:space-between;align-items:center;margin:18px 0}.picker input{width:44%;height:54px;border:0;padding:0;background:none;cursor:pointer}.picker pre{font-size:.74em}.copy h2{color:#484aca}
+</style>
+<style id="special">
+
+.mast{background:#484aca}
+.scene .browser{overflow:hidden;border-radius:18px;box-shadow:0 18px 55px #0606464d,0 0 0 1px #ffffff75;background:#f8f8ff;color:#232342;font:15px/1.5 Sans}
+.scene .chrome{display:flex;align-items:center;gap:6px;padding:13px}
+.chrome i{flex:none;width:10px;height:10px;background:#fa7368;border-radius:50%}
+.chrome i:nth-child(2){background:#ffbf53}.chrome i:nth-child(3){background:#49bc88}
+.chrome span{background:#e8e9f3;padding:4px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px;flex:1;border-radius:8px}
+.paint{background:#6366f1;display:grid;place-items:center;padding:34px 12px}
+.scene .picker{padding:20px 24px;border-radius:11px;width:min(100%,310px);font-size:17px;text-align:center}
+.scene .picker label{justify-content:center;gap:12px;margin:10px 0 0;font-size:14px}
+.scene .picker input{width:38px;height:34px}
+.scene .console{background:#12142b;color:#f8f8fc;padding:4% 5%}
+.console .caption,.console .controls{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.console .caption{border-bottom:1px solid #383855;padding-bottom:10px}
+.console button.reset{border:0;padding:5px;line-height:1.2;color:#c0c4fa}
+.console button.reset:hover{background:#38395f}
+.console .log{min-height:94px;padding:15px 0}
+.console .trace{font-size:14px;color:#9af5db}
+.console p{margin:4px 0;color:#d9dcfd;font:14px/1.5 Sans}
+.console button.run{margin-left:auto;background:#dbdcff;color:#222043;border:0;font-weight:700;padding:10px 16px}
+.console button.run:hover{background:#fff}
+.console button:focus-visible{outline-color:white}
+.console .colors button{border-radius:50%;width:26px;height:26px;padding:0;margin:4px;border:2px solid #12142b}
+.console button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+@media(prefers-reduced-motion:no-preference){.paint{transition:background-color .28s ease}}
+
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="23"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>WebMCP for Beginners</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2026/03/17/webmcp-for-beginners/">Block · goose blog</a> · <time datetime="2026-03-17">March 17, 2026</time></p>
+</div>
+<div class="scene"><div class="browser">
+<div class="chrome"><i></i><i></i><i></i><span>blackgirlbytes.github.io/webmcp-color-picker/</span></div>
+<div class="paint"><div class="picker"><b>WebMCP Color Picker</b><label>Current color <output>#6366f1</output><input type="color" value="#6366f1"></label></div></div>
+<div class="console"><div class="caption"><b>Agent simulator</b><button class="reset">Reset ↺</button></div>
+<div class="log" aria-live="polite"><pre class="trace">› listTools()</pre><p>Find the tools this page exposes.</p></div>
+<div class="controls"><div class="colors" hidden><button data-color="#ff7f50" aria-label="Coral" aria-pressed="true"></button><button data-color="#99f6e4" aria-label="Mint" aria-pressed="false"></button><button data-color="#ffcf4a" aria-label="Gold" aria-pressed="false"></button></div><button class="run">Discover tools →</button></div>
+</div></div></div></div>
+</header>
+<script>(()=>{const stage=document.querySelector(".mast .scene"),find=s=>stage.querySelector(s);
+
+const color=find("input"),run=find(".run"),trace=find(".trace"),note=find(".log p"),choices=stage.querySelectorAll("[data-color]");
+let selected="#ff7f50", discovered=false;
+function preview(c){
+  color.value=c;
+  find("output").textContent=c;
+  find(".paint").style.backgroundColor=c;
+  const luminance=c.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+  const mast=stage.closest("header");
+  mast.style.backgroundColor=c;
+  mast.style.color=.2126*luminance[0]+.7152*luminance[1]+.0722*luminance[2]>.179?"black":"white";
+}
+function choose(c){
+  selected=c;
+  choices.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.color===c)));
+  trace.textContent='› set_background_color({ color: "'+(selected==="#ff7f50"?"coral":selected)+'" })';
+  note.textContent="1 tool found · Change the background color of the page";
+}
+choices.forEach(btn=>{btn.style.backgroundColor=btn.dataset.color;btn.onclick=()=>choose(btn.dataset.color)});
+color.oninput=()=>{preview(color.value);if(discovered)note.textContent="Color set manually. Run the tool to change it again."};
+run.onclick=()=>{
+ if(!discovered){
+  discovered=true;find(".colors").hidden=false;run.textContent="Run tool →";choose(selected);
+ }else{preview(selected);note.textContent="✓ Tool ran · Background set to "+selected;}
+};
+find(".reset").onclick=()=>{
+  preview("#6366f1");stage.closest("header").style.removeProperty("background-color");
+  discovered=false;selected="#ff7f50";find(".colors").hidden=true;run.textContent="Discover tools →";trace.textContent="› listTools()";note.textContent="Find the tools this page exposes.";
+};
+
+})();</script>
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/ce9cd7d33cdcab688fac.png" width="1206"/></p>
+<p>Raise your hand if you thought WebMCP was just an MCP server. Guilty as charged. I did too. It turns out it's a W3C standard that uses similar concepts to MCP. Here's what it actually is.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-webmcp">What is WebMCP?</h2>
+<p>WebMCP is a way for websites to define actions that AI agents can call directly.</p>
+<p>Normally, when an agent interacts with a website, it has to interpret the interface. It looks at the page, tries to find inputs, clicks buttons, and hopes it is interacting with the right elements. That process works, but it is indirect and often fragile.</p>
+<p>With WebMCP, the website removes that layer of guesswork. Instead of forcing the agent to figure out the UI, the site exposes functions that represent the actions it supports.</p>
+<p>So instead of simulating a user flow like typing into an input and clicking a button, the agent can call something like:</p>
+<div class="language-javascript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-javascript">set_background_color({ color: "coral" })</code></pre></div></div>
+<p>In this case, the agent is not trying to understand the layout of the page or navigate through it step by step. It is calling a function that the website explicitly defined, which makes the interaction more direct and more reliable.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="webmcp-is-not-mcp">WebMCP is not MCP</h2>
+<p>This is the part that matters most. MCP and WebMCP solve a similar problem, but they do it in completely different places.</p>
+<p>With MCP, you run a server that exposes tools. Your agent connects to that server and calls those tools. You are responsible for building it, hosting it, handling authentication, and maintaining it over time. With WebMCP, everything happens in the browser. The website itself defines the tools, and the agent discovers them by visiting the page. There is no separate server to deploy for that interaction.</p>
+<p>Another way to think about it is that MCP is something you build around systems you want to access, while WebMCP is something a website builds into itself.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-webmcp-exists">Why WebMCP exists</h2>
+<p>The reasoning behind WebMCP makes more sense when you look at the limitations people ran into with MCP at scale. When teams tried to build large MCP servers, they often ended up with too many tools for the model to reason about effectively. On top of that, authentication became complicated because every service had its own requirements, and managing all of that in one place was difficult.</p>
+<p>The browser already solves a lot of those problems. When you are logged into a website, your session, cookies, and authentication state are already in place. That system has existed for years and works reliably. WebMCP builds on that idea by letting websites expose their own actions within that authenticated context, instead of requiring a separate server to manage everything.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="webmcp-is-not-the-playwright-mcp-server">WebMCP is not the Playwright MCP Server</h2>
+<p>I livestreamed myself exploring WebMCP for the first time, and a common question I got was: "Is this the same thing as Chrome DevTools MCP server or Playwright MCP Server?" They're not the same.</p>
+<p>These MCP servers enable browser automation. Browser automation allows an agent to control a browser by interacting with the interface. The agent can take screenshots, read the DOM, click elements, type into inputs, and navigate pages. This works on any website, but the agent has to interpret what it sees and decide how to act.</p>
+<p>WebMCP takes a different approach. It only works on websites that implement it, but when they do, the agent does not need to interpret the UI at all. The website provides structured actions, and the agent calls them directly.</p>
+<p>In practice, that difference changes the interaction model. With browser automation, the agent follows a sequence of steps that approximate what a user would do. With WebMCP, the agent skips that process and directly invokes the underlying action.</p>
+<p>If you are using goose, Chrome DevTools MCP is still useful because it connects goose to the browser. It acts as the bridge. The improvement in how the agent interacts with the site comes from WebMCP itself.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="webmcp-in-practice">WebMCP in Practice</h2>
+<p>To make this more concrete, think about ordering food from a restaurant website. Without WebMCP, you would need to build something that understands how that site works. That includes mapping out the ordering flow, handling login, parsing the menu, and submitting orders. You would also need to maintain that logic whenever the site changes. If you wanted to support multiple restaurants, you would repeat that process for each one.</p>
+<p>With WebMCP, the restaurant defines a tool like <code>place_order</code>. The site already knows its menu structure, its modification options, and its checkout flow. It also already handles authentication. Instead of rebuilding all of that externally, the agent simply calls the tool that the site provides.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-it-matters">Why it matters</h2>
+<p>There are a few reasons this approach stands out. Websites already understand their own structure and logic better than any external system. WebMCP allows them to encode that knowledge once and make it available to any agent. Authentication is already handled within the browser, which removes a large amount of complexity that MCP servers would otherwise need to manage. Maintenance also shifts to the right place. When a website changes, the people who own it update their tools. You are no longer responsible for maintaining integrations for systems you do not control.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="building-a-webmcp-site">Building a WebMCP site</h2>
+<p>To understand this better, I built a simple color picker demo that exposes one action: changing the background color of the page.</p>
+<p>The structure looks like this:</p>
+<div class="language-plaintext codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-plaintext">my-webmcp-site/
+├── index.html
+├── style.css
+└── webmcp.js</code></pre></div></div>
+<p>The HTML is a basic page:</p>
+<div class="language-html codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;WebMCP Color Picker&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;🎨 Color Picker&lt;/h1&gt;
+    &lt;p&gt;Ask an AI to change my background!&lt;/p&gt;
+    &lt;p&gt;Current color: &lt;span id="colorName"&gt;#6366f1&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;script src="webmcp.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+<p>The WebMCP functionality comes from registering a tool:</p>
+<div class="language-javascript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-javascript">if (window.navigator.modelContext) {
+  window.navigator.modelContext.registerTool({
+    name: "set_background_color",
+    description: "Change the background color of the page",
+    inputSchema: {
+      type: "object",
+      properties: {
+        color: { type: "string" }
+      },
+      required: ["color"]
+    },
+    execute: ({ color }) =&gt; {
+      document.body.style.backgroundColor = color;
+      document.getElementById("colorName").textContent = color;
+
+      return {
+        content: [{
+          type: "text",
+          text: `Background color changed to ${color}`
+        }]
+      };
+    }
+  });
+}</code></pre></div></div>
+<p>Once this is registered, an agent can discover and call the tool when it visits the page. One detail that stood out to me is how important the description is. The model uses that description to decide when to call the tool and what inputs to provide, so being specific makes a difference.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-ways-to-define-tools">Two ways to define tools</h2>
+<p>You can define tools in JavaScript, which works well for dynamic behavior and applications that need more control. There is also a simpler option where you define tools directly in HTML using form attributes:</p>
+<div class="language-html codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-html">&lt;form 
+  toolname="subscribe_newsletter"
+  tooldescription="Subscribe an email address"
+&gt;
+  &lt;input 
+    type="email" 
+    name="email" 
+    required
+  /&gt;
+  &lt;button type="submit"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre></div></div>
+<p>In this case, the browser turns the form into a tool automatically. This approach works well for simple use cases where you do not need custom logic.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="connecting-goose-to-webmcp">Connecting goose to WebMCP</h2>
+<p>Because WebMCP runs in the browser, you need a way for goose to interact with it. That is where Chrome DevTools MCP comes in. It acts as a bridge between goose and the browser, allowing the agent to access WebMCP tools.</p>
+<p>One thing I noticed while testing this is that the prompt alone was not always enough to get the agent to use WebMCP. I had to provide hints that explained how to discover and execute tools:</p>
+<div class="language-markdown codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-markdown">const tools = await navigator.modelContextTesting.listTools();
+const result = await navigator.modelContextTesting.executeTool("toolName", JSON.stringify({}));</code></pre></div></div>
+<p>Without that guidance, the agent defaulted to browser automation because that is what current models are more familiar with. As WebMCP becomes more common, this will likely become less necessary, but for now it helps guide the behavior.</p>
+<p>Right now, WebMCP only works on sites that choose to implement it, which limits how widely it can be used. At the same time, the direction is important. Instead of agents trying to interpret interfaces, websites can define their capabilities directly and let agents interact with them in a structured way. That shift reduces guesswork, simplifies integration, and moves responsibility to the systems that already understand themselves best. It is still early, but this model makes more sense than trying to automate every interface on the web.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="resources">Resources</h2>
+<ul>
+<li class=""><a class="" href="https://blackgirlbytes.github.io/webmcp-color-picker/" rel="noopener noreferrer" target="_blank">WebMCP Color Picker Demo</a></li>
+<li class=""><a class="" href="https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/" rel="noopener noreferrer" target="_blank">WebMCP Flight Demo</a></li>
+<li class=""><a class="" href="http://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/" rel="noopener noreferrer" target="_blank">WebMCP Pizza Demo</a></li>
+<li class=""><a class="" href="https://blackgirlbytes.github.io/webmcp-color-picker/tutorial.html" rel="noopener noreferrer" target="_blank">Step-by-step Tutorial</a></li>
+<li class=""><a class="" href="https://docs.google.com/document/d/1rtU1fRPS0bMqd9abMG_hc6K9OAI6soUy3Kh00toAgyk/edit" rel="noopener noreferrer" target="_blank">WebMCP Early Preview Docs</a></li>
+<li class=""><a class="" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" rel="noopener noreferrer" target="_blank">Chrome DevTools MCP</a></li>
+<li class=""><a class="" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" rel="noopener noreferrer" target="_blank">WebMCP GitHub</a></li>
+</ul>
+<button class="watch-original" data-clip="4LfBsSWEitE" data-start="0" aria-label="Play Exploring WebMCP | Vibe Code with goose"><img alt="" loading="lazy" src="../_assets/video-covers/4LfBsSWEitE.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=4LfBsSWEitE" aria-label="YouTube · Exploring WebMCP | Vibe Code with goose ↗"></a>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

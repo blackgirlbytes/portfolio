@@ -1,0 +1,22 @@
+@font-face{font-family:Young;src:url(youngserif.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:400 600;font-display:swap}
+.supper{--face:Young;--weight:400;--spacing:-.01em;--ink:#2a1e23;--paper:#f9f2e6;--bg:#e6d8c3;font-family:Figtree,system-ui,sans-serif;color:var(--ink)}
+.supper .mast{--ink:#f4eadb;background:radial-gradient(ellipse 130% 95% at 50% -12%,#3b2b35,#2b1f27 48%,#1c1318);color:var(--ink)}
+.supper nav{font-family:inherit;border-bottom:1px solid #ffffff28}
+.supper .spread{gap:7%}
+.supper .spread h1{line-height:1.12}
+.origin{color:#e0cfd8}
+.dinner{width:100%;max-width:440px;text-align:left}
+.wordmark{font:400 20px Young,Georgia,serif;border-bottom:3px solid #f4eadb;padding-bottom:14px}
+.dinner h2{font:400 clamp(22px,2.4vw,34px) Young,Georgia,serif;margin:24px 0}
+.dinner fieldset{padding:0;border:0;min-width:0;margin:20px 0}
+.dinner legend{font-weight:600;margin-bottom:10px}
+.count-row{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.dinner button{font:500 16px Figtree,sans-serif;cursor:pointer;background:#f4eadb14;color:inherit;border:0;border-radius:999px;padding:0}
+.dinner button:hover{background:#f4eadb32}
+.count-row button{aspect-ratio:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:10px 16px}
+.dinner button[aria-pressed=true]{background:#f4eadb;color:#2a1e23}
+.supper .copy pre{background:#2b1f27;white-space:pre-wrap}
+@media(max-width:760px){.supper .spread{gap:34px;padding-bottom:28px}.dinner{margin:auto}}

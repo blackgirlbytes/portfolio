@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Your First Website without Leaving Your IDE · Rizèl Scarlett</title>
+<meta name="description" content="Why I built It I built a VS Code Extension that deploys code to GitHub Pages. I’ve always wanted to build a VS code extension, but I never had a reason or…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/deploy-your-first-website-without-leaving-your-ide/index.html">
+<meta property="og:title" content="Deploy Your First Website without Leaving Your IDE">
+<meta property="og:description" content="Why I built It I built a VS Code Extension that deploys code to GitHub Pages. I’ve always wanted to build a VS code extension, but I never had a reason or…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-04-26">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/deploy-your-first-website-without-leaving-your-ide/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/deploy-your-first-website-without-leaving-your-ide/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="104"></script>
+</head>
+<body class="extension">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Deploy Your First Website without Leaving Your IDE</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/deploy-your-first-website-without-leaving-your-ide-2mpp">dev.to</a> · <time datetime="2022-04-26">April 26, 2022</time></p>
+</div><div class="palette"><code>&gt; Deploy</code><div><img alt="" src="my_icon.png">Deploy to GitHub Pages</div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/7cd2df81e1f5c50954a2.png" alt="Deploy Your First Website without Leaving Your IDE">
+
+<h2>
+<a href="#why-i-built-it" name="why-i-built-it">
+</a>
+  Why I built It
+</h2>
+<p>I built a VS Code Extension that deploys code to GitHub Pages.</p>
+<p>I’ve always wanted to build a VS code extension, but I never had a reason or enough time. Now that I work in DevRel at GitHub, I finally got the opportunity to do so! The Microsoft VS Code team runs a <a href="https://github.com/ornelladotcom/resume-website-workshop" rel="noopener noreferrer" target="_blank">resume website workshop</a> where participants deploy a resume built with HTML and CSS to GitHub Pages.</p>
+<p>I collaborated with the VS Code team to create a VS Code Extension that enables you to quickly deploy your static web page (Jekyll or HTML) to GitHub Pages without leaving your IDE.</p>
+<p>My two favorite things are making a positive impact and experimenting with technologies I haven’t used!</p>
+<h2>
+<a href="#how-it-works" name="how-it-works">
+</a>
+  How it works
+</h2>
+<p>There’s still room for improvement with the user experience and the workflow. Still, for my initial iteration to deploy your code to GitHub Pages using the extension I built, you can take the following steps:</p>
+<ul>
+<li>
+<strong>Create a repository.</strong> In the screenshot below, I created a repository called <a href="https://github.com/blackgirlbytes/ghpages-into-the-spiderverse" rel="noopener noreferrer" target="_blank">ghpages-into-the-spiderverse</a>
+</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhqtkzowf2ufouqaqpe6w.png"><img data-capture="" alt=" " height="487" loading="lazy" src="../_assets/03ab3ef1fdf521cef019.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>Create an index.html file</strong> at the very least. You can add CSS and JavaScript, too. For this blog post, I will create an HTML file. I created a file called index.html with an h1 element that includes a quote from the movie Spiderman: Intro to Spiderverse and an image from the movie as well. </li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F31q6abkuuvf86b5v4fd5.png"><img data-capture="" alt=" " height="320" loading="lazy" src="../_assets/df051857fea8446d5b78.png" width="800"/></a> </p>
+<ul>
+<li>
+<strong>Don’t forget to commit your file.</strong> The screenshot below indicates that I clicked the “Commit new file” button to commit my newly created index.html file.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqyad8q20vdxpubr5dpu9.png"><img data-capture="" alt=" " height="273" loading="lazy" src="../_assets/b2ec97d6bfcd1a74e730.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>Install the VS Code extension</strong> called “Deploy to GitHub Pages.” To find the extension, I clicked the extensions icon in Visual Studio Code and searched for “Deploy to GitHub Pages.” I pressed install for that particular extension.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Feifp9uif7r4xbx1rhaif.png"><img data-capture="" alt=" " height="423" loading="lazy" src="../_assets/64321b6fe7b045956424.png" width="799"/></a></p>
+<ul>
+<li>
+<strong>Open the search bar</strong> to search for new files. You can do this through the following methods: 
+
+<ul>
+<li>Using Go to File, which is under the Go menu </li>
+<li>Using this keyboard shortcut on Windows Ctrl+p or Ctrl+e</li>
+<li>Using this keyboard shortcut on macOS Cmd ⌘+p</li>
+<li>Using this keyboard shortcut on Linux Ctrl+p or Ctrl+e</li>
+</ul>
+</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fh6u37fvtoxi78m4ivv87.png"><img data-capture="" alt=" " height="427" loading="lazy" src="../_assets/18ce00104b063492fd53.png" width="799"/></a></p>
+<ul>
+<li>
+<strong>Trigger the extension by typing “&gt;”</strong> in the search bar. If it works correctly, you should see the words “Deploy to GitHub Pages” as shown in the image below.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Felpupywxoyu8hkxlq4x5.png"><img data-capture="" alt=" " height="331" loading="lazy" src="../_assets/7a645e25fae8b95055b9.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>Once you choose the “Deploy to GitHub Pages”</strong>, you will receive a prompt to sign into GitHub. </li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F3r41p7tykot3ih0heliz.png"><img data-capture="" alt=" " height="241" loading="lazy" src="../_assets/47e9fcf503083cf472ed.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>After you complete the authentication process, your IDE will reveal a dropdown with your ten most recently created repositories.</strong> In the screenshot, my “ghpages-into-the-spiderverse” repository is at the top of the list.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fw0nx9aam6boo7orm7m6h.png"><img data-capture="" alt=" " height="327" loading="lazy" src="../_assets/158499ab4f7155711ada.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>After choosing the repository, “ghpages-into-the-spiderverse”,</strong> a toast message appears, prompting me to publish the repository to GitHub Pages. Click the “Publish” button to confirm that you want to deploy the repository to GitHub Pages.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frclkujv6qx9ft722bely.png"><img data-capture="" alt=" " height="206" loading="lazy" src="../_assets/7b4d3a397a050a7d727e.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>The toast will update with a message</strong> that your site will go live in a few minutes.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fy7yc00epn94q2geyuke1.png"><img data-capture="" alt=" " height="226" loading="lazy" src="../_assets/2d52af5eaa62b717a914.png" width="800"/></a></p>
+<ul>
+<li>
+<strong>Check the Actions logs for progress.</strong> GitHub Pages uses an action to build and deploy the site. If you see all green checkmarks, like the image below, your site is live!</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fubct4at47v1avebqfo5g.png"><img data-capture="" alt=" " height="289" loading="lazy" src="../_assets/8addc006bb6a03d11e97.png" width="799"/></a></p>
+<ul>
+<li>
+<strong>Click the URL for your website</strong> and check out your new static site hosted on GitHub Pages. You can find my website at this link: <a href="https://blackgirlbytes.github.io/ghpages-into-the-spiderverse/" rel="noopener noreferrer" target="_blank">https://blackgirlbytes.github.io/ghpages-into-the-spiderverse/</a> </li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxvjyovd9pogyrytrtl5w.png"><img alt=" " height="858" loading="lazy" src="../_assets/cfe2c141ee54454a7a2a.png" width="800"/></a></p>
+<h2>
+<a href="#how-i-built-it" name="how-i-built-it">
+</a>
+  How I Built It
+</h2>
+<p>I wrote about the anatomy of my VS Code extension <a href="https://dev.to/github/how-i-built-it-the-anatomy-of-a-vs-code-extension-3p55">here</a>.</p>
+<h2>
+<a href="#open-to-contributions" name="open-to-contributions">
+</a>
+  Open to Contributions
+</h2>
+<p>Honestly, I didn’t invest as much time as I wanted into creating this extension. There’s room for improvement. I’m open to contributions in helping me improve my README, improving the workflow, and more. Feel free to open up an issue and a pull request in this repository: <a href="https://github.com/blackgirlbytes/vscodeextension-deploy-to-gh-pages" rel="noopener noreferrer" target="_blank">https://github.com/blackgirlbytes/vscodeextension-deploy-to-gh-pages</a></p>
+<p><em>Tell me about your favorite VS Code extension in the comments below!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

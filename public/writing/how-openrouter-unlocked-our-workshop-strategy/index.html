@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How OpenRouter Unlocked Our Workshop Strategy · Rizel Scarlett</title>
+<meta name="description" content="When my team launched Goose in early January 2025, we knew we had something special. We built a free, open source AI agent that leverages the Model…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-openrouter-unlocked-our-workshop-strategy/index.html">
+<meta property="og:title" content="How OpenRouter Unlocked Our Workshop Strategy">
+<meta property="og:description" content="When my team launched Goose in early January 2025, we knew we had something special. We built a free, open source AI agent that leverages the Model…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-07-29">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-openrouter-unlocked-our-workshop-strategy/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-openrouter-unlocked-our-workshop-strategy/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#e6f2ff;--ink:#132b50;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#b8dcff;--fg:#122950}
+.mast{background:#e6f2ff;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.ticket{background:white;padding:8%;border-inline:6px dotted #6494d0;font-family:monospace}.ticket input{display:block;width:100%;margin:25px 0}.ticket output,.ticket strong{float:right}.ticket div{border-top:2px dashed #8499b2;padding-top:20px}.ticket strong{font-size:1.6em}.copy h2{color:#124992}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="34"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>How OpenRouter Unlocked Our Workshop Strategy</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/07/29/openrouter-unlocks-workshops/">Block · goose blog</a> · <time datetime="2025-07-29">July 29, 2025</time></p>
+</div>
+<div class="scene"><div class="ticket"><label>Participants <output>20</output><input type="range" min="1" max="100" value="20"></label><div>$5 per key <strong>$100</strong></div></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);q("input").oninput=ev=>{q("output").value=ev.target.value;q("strong").textContent="$"+ev.target.value*5}})();</script>
+<article id="article" class="copy">
+<p><img alt="Scaling AI Workshops" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/4ea7af89afb70c97d9cb.png" width="1206"/></p>
+<p>When my team launched <a class="" href="https://goose-docs.ai/">Goose</a> in early January 2025, we knew we had something special. We built a free, open source AI agent that leverages the Model Context Protocol. It was inventive in its approach, offering developers a local solution with the flexibility to bring their LLM of choice.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-llm-cost-problem">The LLM Cost Problem</h2>
+<p>After using the product internally for a few months, my teammates were eager to share Goose with the developer community through workshops and hackathons. We wanted to provide hands-on experiences where people could actually build with Goose, because that's how developers fall in love with a product.</p>
+<p>But we hit a thorny challenge: while Goose is free, high-performing LLMs are not.</p>
+<p>Free, local open source models exist, but the experience is variable and often requires high-end hardware. Many local models struggle with tool calling or have small context windows. It would be unfair to ask people to pay out of pocket just to try the tool.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="existing-solutions-we-considered">Existing Solutions We Considered</h2>
+<p>Our team initially looked into covering LLM usage costs. After talking to other organizations, here's what we found. People either:</p>
+<ul>
+<li class="">Manually distributed API keys</li>
+<li class="">Used one shared API key</li>
+<li class="">Relied on a partnership with a provider for credits</li>
+</ul>
+<p>For our small but scrappy team, these options felt insecure, inflexible, and unscalable. We were concerned that people would steal and misuse shared API keys, or that credits might not get distributed evenly. Manually sharing API keys would be tedious and time-consuming, taking away from the depth of the meetup.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="discovering-openrouter">Discovering OpenRouter</h2>
+<p>When I came back from parental leave, I was ready to jump back in and tackle this problem head-on. I started by teaming up with Alex Hancock, an MCP steering committee member and Goose OSS engineer, on planning our first-ever meetup in Boston. My boss, Angie Jones, suggested the meetup would be the perfect moment to get people's hands on Goose.</p>
+<p>This gave me the motivation I needed to find a quick solution. I figured I could create a web app that would generate API keys for attendees. They could grab their key, which would already have a preset amount of credits.</p>
+<p>The only problem was that popular providers like OpenAI and Anthropic didn't allow me to set specific credit amounts per API key.</p>
+<p>Then I discovered <a class="" href="https://openrouter.ai/" rel="noopener noreferrer" target="_blank">OpenRouter</a>: "a unified API platform that provides access to a wide range of large language models with intelligent routing and automatic fallbacks." You can use whatever model you want with the same API key. But the feature I really needed was its provisionary API key system, which allowed me to generate one master key and programmatically:</p>
+<ul>
+<li class="">Create individual API keys on demand</li>
+<li class="">Set specific credit limits per key ($5 per participant)</li>
+<li class="">Manage and disable keys as needed</li>
+<li class="">Support any model available through their platform</li>
+<li class="">Avoid the chaos of shared or static keys</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="building-the-web-app">Building the Web App</h2>
+<p>I built a simple web app around OpenRouter's API. Attendees could visit a link, click a button, and instantly get their own temporary API key. They could plug that into Goose and start building without having to set up an account on OpenRouter.</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-shell">curl -X POST https://openrouter.ai/api/v1/keys \
+     -H "Authorization: Bearer &lt;PROVISIONARY API KEY&gt;" \
+     -H "Content-Type: application/json" \
+     -d '{
+  "name": "string"
+}'</code></pre></div></div>
+<p>And it worked. People <em>actually</em> used Goose and loved the entire experience, from the meetup to the talks to Goose itself.</p>
+<p>We've now hosted meetups in Sydney, Berlin, Boston, Atlanta, San Francisco, Texas, and New York. You can read about our past experiences in our <a class="" href="https://goose-docs.ai/blog/2025/03/21/goose-boston-meetup">Boston</a> and <a class="" href="https://goose-docs.ai/blog/2025/04/17/goose-goes-to-NY">New York</a> blog posts.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="upcoming-denver-workshop">Upcoming Denver Workshop</h2>
+<p>We're bringing this hands-on Goose workshop to Denver on August 5.</p>
+<p>Join us for an evening in collaboration with Temporal and Dagger, where you'll get free API credits, build something tangible with Goose, and learn in-depth about MCP.</p>
+<p><strong>RSVP here:</strong> <a class="" href="https://lu.ma/tylz1e9o" rel="noopener noreferrer" target="_blank">https://lu.ma/tylz1e9o</a></p>
+<p><img alt="denver" class="img_ev3q" decoding="async" height="800" loading="lazy" src="../_assets/60bc8fe658bffbf7d271.png" width="800"/></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="future-improvements">Future Improvements</h2>
+<p>This system isn't perfect. Right now, it's still a separate experience outside the Goose interface, and it doesn't scale well for events with different credit amounts or more complex needs.</p>
+<p>We're working on it. Goose engineer, Mic Neale recently opened a <a class="" href="https://github.com/aaif-goose/goose/pull/3507" rel="noopener noreferrer" target="_blank">pull request</a> to automate Goose's first-time setup. It simplifies the onboarding flow so new users can log into OpenRouter through their browser, securely authenticate, and get a pre-configured Goose setup without touching config files or copying API keys. It's a huge leap in user experience and lays the groundwork for future improvements.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-approach-matters">Why This Approach Matters</h2>
+<p>As more developers experiment with local agents and bring-your-own-model setups, we need infrastructure that matches that flexibility without compromising control. The combination of flexible API providers and programmatic key management might just be the missing piece in your event strategy.</p>
+<p>Want us to run a Goose workshop or hackathon? We’ll bring the API credits. You bring the builders.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Managing Conversational Memory in My Voice-Powered Game · Byte Sized Voice AI
+    </title>
+    <meta
+      name="description"
+      content="How I used Pipecat’s LLMContext to give my diner game conversational memory, explained with two cheeseburgers."
+    />
+    <link rel="icon" href="burger.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="post.js"></script>
+    <link rel="stylesheet" href="counter.css" />
+    <script defer src="counter.js"></script>
+  <meta property="og:title" content="Managing Conversational Memory in My Voice-Powered Game · Byte Sized Voice AI"><meta property="og:type" content="article"><meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/conversational-memory/cover.png"><link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/conversational-memory/index.html"><link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="progress" data-post="1"></script>
+</head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="burger.svg" alt="" />Byte Sized Voice AI
+        </div>
+        <a href="../../writing/">← Portfolio</a>
+      </div>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div class="wrap">
+            <div>
+              <div class="label">Bite Blitz</div>
+              <h1>Managing Conversational Memory in My <em>Voice-Powered Game</em></h1>
+              <div class="byline">
+                By Rizèl Scarlett <span>✦</span> 4 min read<br><small>Originally published on <a href="https://www.linkedin.com/pulse/managing-conversational-memory-my-voice-powered-game-rizel-scarlett-e7jrc">LinkedIn</a> · <time datetime="2026-12-16">December 16, 2026</time></small>
+              </div>
+            </div>
+            <div class="drawing" aria-hidden="true">
+              <div class="sun"></div>
+              <img src="server.svg" alt="" /><strong>Two of what?</strong
+              ><i>✦</i><i>✦</i><i>✦</i>
+            </div>
+          </div>
+        </div>
+        <div class="copy"><p>When I was a kid, I used to play this game called Diner Dash. In the game, you had to seat customers, take their orders, and serve their food before they got impatient and left.</p>
+<p>I’m building my own knockoff version of it called <strong>Bite Blitz</strong>, where you travel around the world serving different cuisines. One minute you’re serving pepperpot in Guyana, and the next you’re serving poutine in Montréal.</p>
+<p>(Thanks for the inspiration, @nicktaylor! During a livestream, he encouraged me to add poutine, which made me realize I could incorporate cuisines from all over the world.)</p>
+<p>The other thing that makes my game unique is that you run the diner with your voice.</p>
+<figure>
+            <img
+              class="shift"
+              loading="lazy"
+              src="shift.jpg"
+              alt="The girl in purple waits at the diner entrance. Table two is on the upper right and table four is directly below it."
+            />
+            <figcaption>
+              The start of a shift at Rizel’s New York Deli in Bite Blitz.
+            </figcaption>
+          </figure>
+<p>It’s actually extremely difficult to play because of latency, so I’m not sure it’s a good game yet lol. I wanted to see if I could get things done faster by giving multiple instructions at once.</p>
+<p>I’d say something like, “Go seat the girl in purple, then the guy with glasses, then the guy in the green hat. Now go get the order from the guy with glasses.”</p>
+<p>Other times, I’d try changing my mind after giving an instruction.</p>
+<p>I’d say, “Seat the guy with glasses at table two.”</p>
+<p>Then I’d pause and say, “Actually, put him at table four.”</p>
+<p>The results were inconsistent, which made me wonder how my game was interpreting my instructions. I assumed the LLM I was using was responsible for interpreting everything I said, so why was it struggling? Did I need to use specific words in a specific order, or could my game actually understand what I meant by “the guy with glasses”?</p>
+<h2>How my game interprets voice commands</h2>
+<p>I asked Codex whether my game was listening for specific keywords or processing everything I said. Codex explained that my game was actually doing both, depending on the situation.</p>
+<h3>Keyword-based commands</h3>
+<p>Deepgram transcribes everything I say. From there, a function called <code>quick()</code> looks for simple commands like “Seat table two,” which the game can execute immediately without making a call to an LLM. This is particularly useful when I have four impatient customers waiting to be seated.</p>
+<h3>LLM-based commands</h3>
+<p>For more complex requests, my app uses Pipecat to pass the transcript to the LLM along with the current state of the game. The model has information about who’s waiting in line, what they look like, and which tables are available.</p>
+<h2>My voice agent had no conversational memory</h2>
+<p>When I looked at what my app was passing to the LLM, I noticed that it was receiving the current state of the game and my latest instruction, but none of my previous instructions.</p>
+<p>It was like starting a new chat every time I gave my server an instruction.</p>
+<p>So when I said, “Actually, put him at table four,” the model didn’t have the previous conversation to help it determine who “him” referred to.</p>
+<p>Although my voice agent could interpret multiple instructions within a single request, it wasn’t retaining conversational context across requests.</p>
+<figure>
+            <video
+              muted
+              playsinline
+              controls
+              preload="metadata"
+              poster="before.jpg"
+              src="before.mp4"
+              aria-label="A customer orders a cheeseburger. The server says of course. When the customer says actually, make that two, the server asks two of what?"
+            ></video>
+            <figcaption>
+              “Two of what?” Girl, we just talked about this.
+            </figcaption>
+          </figure><p>Try adding the previous turn below to see what changes.</p>
+          <section
+            class="ticket"
+            aria-label="Interactive example of the messages sent to the model"
+          >
+            <div class="label">What the model sees</div>
+            <div class="tabs">
+              <button aria-pressed="true">Latest message</button
+              ><button aria-pressed="false">Include previous turn</button>
+            </div>
+            <div class="exchange" aria-live="polite">
+              <div id="history" hidden>
+                <div><b>user</b>Can I have a <mark>cheeseburger</mark>?</div>
+                <div><b>assistant</b>Of course!</div>
+              </div>
+              <div><b>user</b>Actually, make that <mark>two</mark>.</div>
+              <div class="answer"><b>reply →</b><span>Two of what?</span></div>
+            </div>
+          </section>
+<p>I got curious about how well humans would perform without access to conversational context, and apparently, we struggle with this too.</p>
+<p>In <a href="https://aclanthology.org/Q19-1016.pdf#page=11">a study of 300 short written questions</a>, researchers compared how people answered with and without conversation history. Just seeing the previous question and answer was enough to roughly quadruple their scores.</p>
+<h2>Managing conversational context with Pipecat</h2>
+<p>I initially wondered if I needed another tool to help my voice agent remember what I’d said. I looked into something called the <a href="https://docs.pipecat.ai/api-reference/standards/real-time-context-standard">Real-time Context Standard (RCS)</a>.</p>
+<p>Turns out RCS lets the models in a voice agent share information about how something was said. So if I sounded frustrated when I said “Actually, put him at table four,” RCS could pass that along. It still wouldn’t tell my agent who “him” was lol.</p>
+<p>When I asked Codex about it, I got some good news and some bad news.</p>
+<p>The good news: I was already using something in Pipecat called <a href="https://docs.pipecat.ai/pipecat/learn/context-management"><code>LLMContext</code></a>. It holds a list of messages, kind of like a chat history. Each message includes who said it and what they said.</p>
+<p>The bad news: I wasn’t using it right. I kept starting a new list with every request.</p>
+<figure>
+            <video
+              muted
+              playsinline
+              controls
+              preload="metadata"
+              poster="diagram.jpg"
+              src="diagram.mp4"
+              aria-label="Deepgram transcribes the order and follow-up. Pipecat’s LLMContext holds both messages so the LLM can interpret two as two cheeseburgers."
+            ></video>
+          </figure>
+<p>For example, if I ordered a cheeseburger and then said, “Actually, make that two,” I could call <code>run_inference()</code> with my original order, the server’s response, and my latest request.</p>
+<div class="terminal">
+            <div><span>Python</span><button id="copy">Copy code</button></div>
+            <pre
+              tabindex="0"
+            ><code><span>from</span> pipecat.processors.aggregators.llm_context <span>import</span> LLMContext
+
+ctx = LLMContext()
+
+ctx.add_message({
+    "role": "user",
+    "content": <em>"Can I have a cheeseburger?"</em>
+})
+ctx.add_message({
+    "role": "assistant",
+    "content": <em>"Of course!"</em>
+})
+
+ctx.add_message({
+    "role": "user",
+    "content": <em>"Actually, make that two."</em>
+})
+reply = <span>await</span> llm.run_inference(ctx)</code></pre></div>
+<p>This gives the model enough context to determine that I’m asking for two cheeseburgers without explicitly saying so.</p>
+<figure>
+            <video
+              muted
+              playsinline
+              controls
+              preload="metadata"
+              poster="after.jpg"
+              src="after.mp4"
+              aria-label="The customer changes her order from one cheeseburger to two. The server replies two cheeseburgers coming right up and delivers both."
+            ></video>
+            <figcaption>Two cheeseburgers coming right up!</figcaption>
+          </figure>
+<h2>Implementing conversational memory in Bite Blitz</h2>
+<p>For Bite Blitz, I decided to retain the last six conversational turns, including the commands that bypass the LLM.</p>
+<p>Since my game uses two different approaches to processing voice commands, I needed to make sure that both contributed to the conversation history. Otherwise, I could seat a customer using a keyword-based command and run into the same problem when asking a follow-up question about that customer.</p>
+<p>Before each model call, I use <code>self.context.set_messages()</code> to provide the recent conversation history, my latest request, and the current state of the game.</p>
+<p>I also assigned each customer a unique ID. The guy with glasses might be second in line when I start speaking and first in line by the time I finish, so I needed a consistent way to identify him as the game state changed.</p>
+<p>Of course, I also had to update the game logic to allow my server to change direction while she’s walking a customer to a table. Giving my voice agent conversational memory wouldn’t be particularly useful if the game couldn’t act on that information.</p>
+<p>I'm still figuring out whether Bite Blitz is actually fun to play, but building it has been a pretty fun way to learn about the challenges of developing voice agents.</p>
+<p>I've also discovered two things:</p>
+<ol>
+<li>I'm definitely not a game developer lol.</li>
+<li>We're a lot more forgiving of text-based agents than we are of voice agents.</li>
+</ol>
+<p>When we're chatting with an AI agent, we don't necessarily mind waiting a few seconds for a response or repeating ourselves. But when we're speaking to one, we expect the conversation to flow as naturally as it would with another person.</p>
+<p>It's interesting how much engineering goes into making something that comes so naturally to us.</p><video controls playsinline preload="metadata" style="width:100%;height:auto" aria-label="LinkedIn animation" src="original.mp4"></video></div></article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span
+          >Made with <img src="heart.svg" alt="love" /> by @blackgirlbytes</span
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

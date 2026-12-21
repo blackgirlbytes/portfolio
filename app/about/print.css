@@ -1,0 +1,36 @@
+@media print {
+  .cv .screenOnly,.topbar,.story,.portfolioShow,.career,.resources,.cv footer,.cvTitle a[href^="#"] {display:none!important}
+  @page {size:letter;margin:.4in .49in}
+  body:has(.cv) {background:white}
+  .cv.wrap {width:100%;font:10.5pt/1.3 DM,Arial,sans-serif}
+  .cv header,.cv footer,.career,.cv .role:before {display:none}
+  .cvTitle,.cvEnd {padding:0;border:0}
+  .cvTitle .role {font-size:9pt}
+  
+  .cvTitle p {font-size:10pt}
+  .printExperience {display:block}
+  .cv h2 {font-size:15pt;border-bottom:1px solid #bbb;margin:10pt 0 5pt;padding-bottom:3pt}
+  .cv h3 {display:block;letter-spacing:0;font-size:11pt;font-weight:bold;margin-top:9pt}
+  .cv h3 span {float:right;font-size:9pt;font-weight:500}
+  .cv ul {list-style:disc;margin:2pt 0 0 14pt;line-height:1.24;color:#272432}
+  .cv li+li {margin-top:1pt}
+  .cv .cvTitle h2 {font-size:28pt;margin:4pt 0;padding:0;border:none}
+  .cv .cvTitle,.cv .printOnly {display:block}
+  .cv .storyLinks {display:none}
+  .cv section#resume {padding:0;border:0}
+  .cv .printExperience section {break-inside:avoid}
+}
+@media print {
+ .cv .printExperience {font-size:9.8pt}
+ .cv .printExperience section.pageTwo {break-before:page}
+ .cv .printExperience h3 {font-size:13pt;margin:7pt 0 2pt;color:#532a9c}
+ .cv .printExperience h4 {font-size:10pt;margin:3pt 0 1pt;font-weight:700}
+ .cv .printExperience p {margin:2pt 0}
+ .cv .cvEnd {margin-top:0;display:grid;grid-template-columns:40% 1fr;gap:4%}
+ .cv .printExperience > p {font-size:9pt;line-height:1.2}
+ .cv .printExperience b {font-weight:700}
+ .cv .cvEnd p {font-size:9.5pt;line-height:1.32}
+}
+@media print {
+ .printWork a {font-size:9pt;color:#532a9c;text-decoration:underline;margin-right:14pt}
+}

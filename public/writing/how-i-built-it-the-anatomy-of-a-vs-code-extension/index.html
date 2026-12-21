@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built It: The Anatomy of a VS Code Extension · Rizèl Scarlett</title>
+<meta name="description" content="Why I Built It I built a VS Code Extension that deploys code to GitHub Pages. I’ve always wanted to build a VS code extension, but I never had a reason or…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-built-it-the-anatomy-of-a-vs-code-extension/index.html">
+<meta property="og:title" content="How I Built It: The Anatomy of a VS Code Extension">
+<meta property="og:description" content="Why I Built It I built a VS Code Extension that deploys code to GitHub Pages. I’ve always wanted to build a VS code extension, but I never had a reason or…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-04-26">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-built-it-the-anatomy-of-a-vs-code-extension/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-built-it-the-anatomy-of-a-vs-code-extension/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="103"></script>
+</head>
+<body class="extension">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How I Built It: The Anatomy of a VS Code Extension</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-i-built-it-the-anatomy-of-a-vs-code-extension-3p55">dev.to</a> · <time datetime="2022-04-26">April 26, 2022</time></p>
+</div><div class="palette" style="min-width:0"><div><img alt="" src="my_icon.png">package.json</div><pre style="font:clamp(13px,1.25vw,18px)/1.8 monospace;padding:4%;white-space:pre-wrap;overflow-wrap:anywhere;color:#ce9178"><span style="color:#9cdcfe">"name"</span>: "deploy-to-github-pages",
+<span style="color:#9cdcfe">"version"</span>: "0.0.1",
+<span style="color:#9cdcfe">"publisher"</span>: "blackgirlbytes",
+<span style="color:#9cdcfe">"main"</span>: "./out/extension.js"</pre></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/f330c218b97f9063e1b8.png" alt="How I Built It: The Anatomy of a VS Code Extension">
+
+<h2>
+<a href="#why-i-built-it" name="why-i-built-it">
+</a>
+  Why I Built It
+</h2>
+<p>I built a VS Code Extension that deploys code to GitHub Pages. I’ve always wanted to build a VS code extension, but I never had a reason or enough time. Now that I work in DevRel at GitHub, I finally got the opportunity to do so! The Microsoft VS Code team runs a <a href="https://github.com/ornelladotcom/resume-website-workshop" rel="noopener noreferrer" target="_blank">resume website workshop</a> where participants deploy a resume built with HTML and CSS to GitHub Pages.</p>
+<p>I collaborated with the VS Code team to create a VS Code Extension that enables you to quickly deploy your static web page (Jekyll or HTML) to GitHub Pages without leaving your IDE.</p>
+<p>My two favorite things are making a positive impact and experimenting with technologies I haven’t used!</p>
+<h2>
+<a href="#how-its-built" name="how-its-built">
+</a>
+  How it’s Built
+</h2>
+<h3>
+<a href="#initial-setup" name="initial-setup">
+</a>
+  Initial Set-Up
+</h3>
+<h4>
+<a href="#vs-code-generator" name="vs-code-generator">
+</a>
+  VS Code Generator
+</h4>
+<p>To set up a template for my VS Code Extension, I installed the VS Code Extension Generator and Yeoman with the command below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>npm install -g yo generator-code
+</code></pre>
+</div>
+<h3>
+<a href="#vs-code-extension-anatomy" name="vs-code-extension-anatomy">
+</a>
+  VS Code Extension Anatomy
+</h3>
+<h4>
+<a href="#essential-vs-code-concepts" name="essential-vs-code-concepts">
+</a>
+  Essential VS Code Concepts
+</h4>
+<ul>
+<li>
+<a href="https://code.visualstudio.com/api/references/activation-events" rel="noopener noreferrer" target="_blank">Activation Events</a>: events upon which your extension becomes active.</li>
+<li>
+<a href="https://code.visualstudio.com/api/references/contribution-points" rel="noopener noreferrer" target="_blank">Contribution Points</a>: static declarations that you make in the <code>package.json</code> <a href="https://code.visualstudio.com/api/get-started/extension-anatomy#extension-manifest" rel="noopener noreferrer" target="_blank">Extension Manifest</a> to extend VS Code.</li>
+<li>
+<a href="https://code.visualstudio.com/api/references/vscode-api" rel="noopener noreferrer" target="_blank">VS Code API</a>: a set of JavaScript APIs that you can invoke in your extension code.</li>
+</ul>
+<h4>
+<a href="#extension-config-files" name="extension-config-files">
+</a>
+  Extension Config Files
+</h4>
+<p>A VS Code extension includes these three configuration files: </p>
+<ul>
+<li>Tasks.json defines VS Code Tasks within your project. For my particular use case, I didn’t need to touch this file.</li>
+<li>tsconfig.json is a file in a directory that indicates the use of TypeScript in a project.</li>
+<li>launch.json configures VS Code Debugging. Although I didn’t update this section, Burke Holland did update this file. He added the code so that this extension could run when folks use Visual Studio Code as an editor in the browser.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqosl6xu82l0rfywfr3tv.png"><img data-capture="" alt=" " height="485" loading="lazy" src="../_assets/3d32b819d1621793af27.png" width="800"/></a></p>
+<h4>
+<a href="#extension-manifest" name="extension-manifest">
+</a>
+  Extension Manifest
+</h4>
+<p>The extension manifest is a package.json file. It includes scripts, devDependencies, a VS Code publisher, VS Code activationEvents, and VS Code contributes. In the screenshot below, I use the contributes to define my command called “extension.deployToGitHubPages”.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fe718kr8tr6iiojwwv5bu.png"><img data-capture="" alt=" " height="552" loading="lazy" src="../_assets/ab5534005d355ee21995.png" width="800"/></a></p>
+<h4>
+<a href="#extension-entry-file" name="extension-entry-file">
+</a>
+  Extension Entry File
+</h4>
+<p>The entry point to my VS Code extension is called extension.js. In this entry file, I imported two classes that I created: credentials and repositories. The credentials file handles authentication so that the GitHub API can gain access to the user’s repositories. The repositories file fetches the user’s repositories and posts the chosen repository to a GitHub Page.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6mfa76hnzqk23mwqupza.png"><img data-capture="" alt=" " height="404" loading="lazy" src="../_assets/a229bbbf8e019eb03140.png" width="799"/></a></p>
+<h3>
+<a href="#interacting-with-github" name="interacting-with-github">
+</a>
+  Interacting with GitHub
+</h3>
+<h4>
+<a href="#authentication" name="authentication">
+</a>
+  Authentication
+</h4>
+<p>I needed an access token to make API calls to retrieve repositories and deploy the code to GitHub Pages. I generated a new access token for each session using the vscode.authentication object. The getSession method attached to that object returns an access token. Note that GitHub’s access tokens have different levels of permissions called scopes. I need the token for my application to have access to the user, repository, and workflow.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxabc8hpmqfdvno2yaqey.png"><img data-capture="" alt=" " height="502" loading="lazy" src="../_assets/afa05b21f379ae3dacc5.png" width="800"/></a></p>
+<h4>
+<a href="#vs-code-quickpick" name="vs-code-quickpick">
+</a>
+  VS Code QuickPick
+</h4>
+<p>The vscode.QuickPick API, enabled me easily collect user input or let the user make a selection from multiple options. </p>
+<ul>
+<li>Showing a list of options - The extension makes a GET request to retrieve a list of the 10 most recently created repositories and load those options into the QuickPick dialog.</li>
+<li>Responding to the user’s selection - The extension makes a POST request to publish the chosen repository to GitHub Pages based on the user’s choice.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frbt8d3bet7fv85u7c80w.png"><img data-capture="" alt=" " height="757" loading="lazy" src="../_assets/00aa7305459b4e3a6f51.png" width="800"/></a></p>
+<h4>
+<a href="#deploying-to-github-pages" name="deploying-to-github-pages">
+</a>
+  Deploying to GitHub Pages
+</h4>
+<p>To deploy to GitHub Pages, I made an API call with Octokit. The API call, as mentioned above, is a POST request that takes the user’s login, selected repository, and default branch. If successful, the application will respond with a message stating that your GitHub Actions is building and deploying your site. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fmxr7vq132kjvw5b26r5k.png"><img data-capture="" alt=" " height="580" loading="lazy" src="../_assets/64a76ff3f1d979da34cd.png" width="800"/></a></p>
+<h2>
+<a href="#how-to-use-it" name="how-to-use-it">
+</a>
+  How to Use It
+</h2>
+<p>I wrote about using the GitHub extension in <a href="https://dev.to/github/deploy-your-first-website-without-leaving-your-ide-2mpp">this blog post</a>. </p>
+<h2>
+<a href="#open-to-contributions" name="open-to-contributions">
+</a>
+  Open to Contributions
+</h2>
+<p>Honestly, I didn’t invest as much time as I wanted into creating this extension. There’s room for improvement. I’m open to contributions in helping me improve my README, improving the workflow, and my use of the any keyword is embarrassing. Feel free to open up an issue and a pull request in this repository: <a href="https://github.com/blackgirlbytes/vscodeextension-deploy-to-gh-pages" rel="noopener noreferrer" target="_blank">https://github.com/blackgirlbytes/vscodeextension-deploy-to-gh-pages</a></p>
+<p><em>Tell me about an open source project you maintain or contribute to in the comments below!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

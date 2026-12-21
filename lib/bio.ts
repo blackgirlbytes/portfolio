@@ -1,0 +1,5 @@
+export const bio = [
+  "Rizel Scarlett is a technologist and developer relations leader driven by a singular mission: making powerful technology feel human, practical, and real. Specializing in agentic engineering, MCP, and voice AI, her work sits at the intersection of technical storytelling, creative experimentation, and human-AI interaction.",
+  "Rizel believes the best way to understand emerging technology is to build with it, challenge its limitations, and share those discoveries openly. Her approach to developer relations goes beyond education. She aims to inspire curiosity, challenge conventional thinking, and empower developers to reimagine what's possible with technology.",
+  "Throughout her career at GitHub, Block, Entire, and Deepgram, Rizel has brought this philosophy to life by driving open source adoption, cultivating developer communities, and translating complex technical concepts into compelling narratives and practical applications. BostonInno named her one of its 25 Under 25.",
+];

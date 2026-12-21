@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How PulseMCP Automated Their Newsletter Workflow with Goose · Rizel Scarlett</title>
+<meta name="description" content="&quot;The best AI agent workflows go beyond demos. They deliver real productivity.&quot; The DevRel team at Block is a huge fan of PulseMCP . Their weekly…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-pulsemcp-automated-their-newsletter-workflow-with-goose/index.html">
+<meta property="og:title" content="How PulseMCP Automated Their Newsletter Workflow with Goose">
+<meta property="og:description" content="&quot;The best AI agent workflows go beyond demos. They deliver real productivity.&quot; The DevRel team at Block is a huge fan of PulseMCP . Their weekly…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-08-13">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-pulsemcp-automated-their-newsletter-workflow-with-goose/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-pulsemcp-automated-their-newsletter-workflow-with-goose/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/dmserifdisplay.woff2);font-display:swap}
+body{--bg:#e5f7ee;--ink:#163a31;--paper:#fff;--face:Headline;--weight:400;--spacing:-.018em;--accent:#ace7c9;--fg:#183a31}
+.mast{background:#fff7e9;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene{display:grid;grid-template-columns:1fr 1fr;border:1px solid;border-radius:10px;overflow:hidden}.scene a{padding:23px 12px;border-bottom:1px dotted;text-decoration:none}.scene a:nth-child(odd){border-right:1px dotted}.scene a:hover{background:#ace7c9}.copy{font-family:Georgia,serif}.copy h3{padding-left:16px;border-left:3px solid #307854}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="print" data-post="33"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>How PulseMCP Automated Their Newsletter Workflow with Goose</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/08/13/pulse-mcp-automates-recipe/">Block · goose blog</a> · <time datetime="2025-08-13">August 13, 2025</time></p>
+</div>
+<div class="scene"><a href="#1-sourcer-agent">1. Sourcer Agent</a><a href="#2-organizer-agent">2. Organizer Agent</a><a href="#3-drafter-agent">3. Drafter Agent</a><a href="#4-polisher-agent">4. Polisher Agent</a><a href="#5-publisher-agent">5. Publisher Agent</a><a href="#6-sender-agent">6. Sender Agent</a></div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="pulsemcp" class="img_ev3q" decoding="async" height="840" loading="lazy" src="../_assets/330303d08000d3049e7d.png" width="1600"/></p>
+<p><em>"The best AI agent workflows go beyond demos. They deliver real productivity."</em></p>
+<p>The DevRel team at Block is a huge fan of <a class="" href="https://pulsemcp.com" rel="noopener noreferrer" target="_blank">PulseMCP</a>. Their weekly newsletter has been an amazing way for us to discover trending MCP servers and stay in the loop with any changes within the ecosystem. When the PulseMCP creators, Mike and Tadas, shared their goals of using Goose to help <a class="" href="https://www.pulsemcp.com/building-agents-with-goose" rel="noopener noreferrer" target="_blank">automate the boring parts of their newsletter workflow</a>, we were excited to see what they'd build.</p>
+<p>Their implementation showcased exactly why we built Goose's feature set the way we did, and they documented the entire journey to help others learn from their experience.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-challenge">The Challenge</h2>
+<p>Every week, the PulseMCP team faced the same time-consuming workflow: sourcing relevant news from multiple platforms, organizing and removing duplicates, drafting compelling narratives, polishing for quality and accuracy, publishing across multiple channels, and managing email distribution. This repetitive workflow seemed perfect for AI automation, but was complex enough that most attempts fail.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-solution-why-sequential-beats-monolithic">The Solution: Why Sequential Beats Monolithic</h2>
+<p>Instead of building one massive "do-everything" agent (which inevitably fails on complex tasks), PulseMCP broke their workflow into six distinct phases. Each phase gets handled by focused <a class="" href="https://goose-docs.ai/docs/guides/recipes/session-recipes">recipes</a>, <a class="" href="https://goose-docs.ai/docs/guides/recipes/subrecipes">subrecipes</a> and <a class="" href="https://goose-docs.ai/docs/guides/context-engineering/subagents">subagents</a> with clear inputs, outputs, and a single job.</p>
+<p>This approach has three main benefits: debugging becomes easier when agents have single responsibilities, results become more predictable with clear handoffs between stages, and humans stay in control of the editorial process while automating the tedious work.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-six-agent-pipeline">The Six-Agent Pipeline</h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-sourcer-agent"><strong>1. Sourcer Agent</strong></h3>
+<p>Automatically scans GitHub, Reddit, and HackerNews for relevant content through MCP integration while humans curate the most interesting finds throughout the week.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-organizer-agent"><strong>2. Organizer Agent</strong></h3>
+<p>Removes duplicates, categorizes items, and adds context, turning raw links into organized content.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-drafter-agent"><strong>3. Drafter Agent</strong></h3>
+<p>Merges statistics and context into human-written narratives, handling tedious data assembly while preserving the editorial voice.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-polisher-agent"><strong>4. Polisher Agent</strong></h3>
+<p>Handles typo checking, link verification, and consistency reviews that would otherwise take hours of human attention.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-publisher-agent"><strong>5. Publisher Agent</strong></h3>
+<p>Manages the technical publishing: HTML formatting, CMS uploads, and content deployment through MCP servers.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-sender-agent"><strong>6. Sender Agent</strong></h3>
+<p>Handles email campaign setup, preview generation, and distribution scheduling.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="helping-humans-not-replacing-them">Helping Humans, Not Replacing Them</h2>
+<p>What's remarkable isn't just that PulseMCP automated their newsletter but how they kept human creativity while eliminating boring work. Humans still make editorial decisions, craft narratives, and maintain creative control, while agents handle repetitive tasks that drain human energy.</p>
+<p>The result is a workflow that's both more efficient and higher quality. Agents never tire of checking links or formatting content, freeing humans to focus on strategic thinking and creative storytelling.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-glimpse-of-the-future">A Glimpse of the Future</h2>
+<p>The PulseMCP team envisions agents that "build these recipes on your behalf." Imagine describing your workflow in natural language and having AI automatically generate the agent architecture and integration points.</p>
+<p>We're already seeing hints of this capability. As Tadas demonstrated this by prompting:</p>
+<blockquote>
+<p>"Hey Goose: I have these AI agent log files that are hard to read. Can you build me a simple web server with a pretty UI where I can parse through these as a human?"*</p>
+</blockquote>
+<p>This points toward a future where AI handles the mechanics while humans focus on strategy, creativity, and judgment.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-blueprint-is-available">The Blueprint is Available</h2>
+<p>The PulseMCP team documented everything in a comprehensive 95-page handbook that serves as both inspiration and implementation guide. Their work proves that successful AI agent deployment isn't about replacing humans or building complex AI systems but about thoughtful workflow design, clear boundaries, and practical patterns.</p>
+<p><strong><a class="" href="https://www.pulsemcp.com/building-agents-with-goose" rel="noopener noreferrer" target="_blank">Read the complete PulseMCP handbook: "A Human, A Goose, and Some Agents"</a></strong></p>
+<p>Their detailed case study includes complete agent architectures, actual YAML recipe files, production deployment lessons, and a practical cheatsheet for building your own agents.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-next">What's Next?</h2>
+<p>The PulseMCP implementation proves we're past the demo phase of AI agents. Real productivity gains are happening right now, in production workflows, through thoughtful human-AI collaboration. Organizations that master these patterns will have a significant advantage.</p>
+<hr/>
+<p><em>Want to build your own AI agent workflows? <a class="" href="https://goose-docs.ai/" rel="noopener noreferrer" target="_blank">Get started with Goose</a> and join the community of developers building the future of human-AI collaboration.</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

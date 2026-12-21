@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to View Build Logs for GitHub Pages · Rizèl Scarlett</title>
+<meta name="description" content="GitHub Pages has always felt magical because we never had a way to see the build logs for Jekyll sites. Admittedly, that can be a bit frustrating because…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-view-build-logs-for-github-pages/index.html">
+<meta property="og:title" content="How to View Build Logs for GitHub Pages">
+<meta property="og:description" content="GitHub Pages has always felt magical because we never had a way to see the build logs for Jekyll sites. Admittedly, that can be a bit frustrating because…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2021-12-17">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-view-build-logs-for-github-pages/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-view-build-logs-for-github-pages/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#05479d;--type:#ffffff;--spot:#d1edff;--face:Space;--weight:700}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="115"></script>
+</head>
+<body class="reverse">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">GitHub Pages / Actions</div>
+<h1>How to View Build Logs for GitHub Pages</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/visualize-github-pages-build-logs-1mc1">dev.to</a> · <time datetime="2021-12-17">December 17, 2021</time></p>
+</div><div class="visual"><img class="capture" src="../_assets/595304896ca827fcc760.png" alt="GitHub Pages build log"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/89ce87d6d112b86ba470.png" alt="How to View Build Logs for GitHub Pages">
+
+<p>GitHub Pages has always felt magical because we never had a way to see the build logs for Jekyll sites. Admittedly, that can be a bit frustrating because it's harder to identify and solve problems without context. If GitHub Pages failed to build a site, the reason wasn't always clear.</p>
+<p>Fortunately, GitHub recently enabled GitHub Pages builds with GitHub Actions, a feature that allows developers to view the logs for their Jekyll and HTML page builds and deployments in the same place they see action logs. </p>
+<p>Before I explain how this works, I'll briefly describe GitHub Pages and GitHub Actions for those unfamiliar with these products.</p>
+<h2>
+<a href="#about-github-pages" name="about-github-pages">
+</a>
+  About GitHub Pages
+</h2>
+<p>GitHub Pages is a static hosting service. It generates and publishes a website based on the HTML, CSS, and JavaScript stored in your repository. The website will have a github.io domain by default, but you can also use a custom domain if preferred. For more information on GitHub Pages, read the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener noreferrer" target="_blank">official documentation</a>.</p>
+<h2>
+<a href="#about-github-actions" name="about-github-actions">
+</a>
+  About GitHub Actions
+</h2>
+<p>GitHub Actions is a tool that conveniently enables you to automate custom workflows inside of your GitHub repository. The workflows fire on specific events, such as a pull request or push. For example, one can trigger a workflow by creating a pull request.  While you can write your own action, you can use an existing action. There are over 10,000 actions in the GitHub Marketplace created by developers worldwide. Developers commonly use GitHub Actions for repetitive tasks such as checking for passing tests and release management. Visit GitHub’s <a href="https://docs.github.com/en/actions" rel="noopener noreferrer" target="_blank">documentation</a> about GitHub Actions for more information. You can better understand the difference between an action, an event, a workflow, and other GitHub Action related terminology with this <a href="https://dev.to/github/whats-the-difference-between-a-github-action-and-a-workflow-2gba">post</a> by Michelle Mannering. </p>
+<h2>
+<a href="#view-build-logs-for-jekyll-and-html-pages" name="view-build-logs-for-jekyll-and-html-pages">
+</a>
+  View Build Logs for Jekyll and HTML Pages
+</h2>
+<p>By default, when you enable GitHub Pages for your static site's repo, it will create and trigger a workflow called <code>pages build and deployment</code>. </p>
+<p><strong><em>Let’s try it!</em></strong></p>
+<p><strong>Step 1</strong>: In an empty repo, create an index.html file with any contents you prefer. For now, you can add<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight html" tabindex="0"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+   <span class="nt">&lt;body&gt;</span>
+      <span class="nt">&lt;h1&gt;</span>What’s up world?<span class="nt">&lt;/h1&gt;</span>
+   <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre>
+</div>
+<p><strong>Step 2</strong>: In your repo, click Settings. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fc37pjzjihy4gfwyb4zgo.png"><img data-capture="" alt=" " height="142" loading="lazy" src="../_assets/c4b364803895aecce76c.png" width="798"/></a></p>
+<p><strong>Step 3</strong>: On the left sidebar, choose Pages.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8wvng567fgi7i0xmy4wa.png"><img data-capture="" alt=" " height="506" loading="lazy" src="../_assets/594e1389546da99797e3.png" width="622"/></a></p>
+<p><strong>Step 4</strong>:  Enable GitHub Pages by choose the branch with the code you want reflected on your site, and don't forget to press save!</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhnzxy8h2btonoa961am5.png"><img data-capture="" alt=" " height="156" loading="lazy" src="../_assets/cad094ace0329168a5e3.png" width="799"/></a></p>
+<p><strong>Step 5</strong>: Head over to the Actions tab within your repo.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fde3g3uobiw3hontg2vvc.png"><img data-capture="" alt=" " height="50" loading="lazy" src="../_assets/3ed97f33ea5e9f072185.png" width="800"/></a></p>
+<p><strong>Step 6</strong>: Now, you should see the newly created workflow called <code>pages build and deployment</code>.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvfhawd9yijuwagq65qc7.png"><img data-capture="" alt=" " height="189" loading="lazy" src="../_assets/80022f5c757479431ce8.png" width="800"/></a></p>
+<p><strong>Step 7</strong>: View the log details by clicking the workflow. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ftyq5fc4b24lps3zw9avj.png"><img data-capture="" alt="Image of build logs" height="456" loading="lazy" src="../_assets/595304896ca827fcc760.png" width="369"/></a></p>
+<p><strong>Step 8</strong>: If successful, you can view your live site at: <code>https://{your github name}.github.io/{your repo name}/</code></p>
+<p><strong>Step 9</strong>: A new pages build and deployment workflow will run with every new push to the branch hosted on GitHub Pages. Try this out by adding this new line to your index.html:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight html" tabindex="0"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+   <span class="nt">&lt;body&gt;</span>
+      <span class="nt">&lt;h1&gt;</span>What’s up world?<span class="nt">&lt;/h1&gt;</span>
+      <span class="nt">&lt;h2&gt;</span>I’m using GitHub Pages builds with GitHub Actions<span class="nt">&lt;/h2&gt;</span>
+   <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre>
+</div>
+<p>Your workflow should successfully run a second time and update your GitHub Pages site. If the update fails, you can check the logs to analyze and diagnose the problem!</p>
+<h2>
+<a href="#the-nonjekyll-workaround" name="the-nonjekyll-workaround">
+</a>
+  The Non-Jekyll Workaround
+</h2>
+<p>If you want to see the logs for a site that's not built in Jekyll or HTML, you can do that with community-built workarounds. </p>
+<p>Below is an example workflow (created by the community) that builds and deploys a static React application to GitHub Pages:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">name</span><span class="pi">:</span> <span class="s">React build &amp; deploy</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">push</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">main</span>
+  <span class="na">pull_request</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">main</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">build</span><span class="pi">:</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Build</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+
+    <span class="na">steps</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Checkout code</span>
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v2</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install Node.js</span>
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/setup-node@v1</span>
+      <span class="na">with</span><span class="pi">:</span>
+        <span class="na">node-version</span><span class="pi">:</span> <span class="s">14.x</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install NPM packages</span>
+      <span class="na">run</span><span class="pi">:</span> <span class="s">npm ci</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build project</span>
+      <span class="na">run</span><span class="pi">:</span> <span class="s">npm run build</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Run tests</span>
+      <span class="na">run</span><span class="pi">:</span> <span class="s">npm run test</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Upload production-ready build files</span>
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-artifact@v2</span>
+      <span class="na">with</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">production-files</span>
+        <span class="na">path</span><span class="pi">:</span> <span class="s">./build</span>
+
+  <span class="na">deploy</span><span class="pi">:</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy</span>
+    <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">if</span><span class="pi">:</span> <span class="s">github.ref == 'refs/heads/main'</span>
+
+    <span class="na">steps</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Download artifact</span>
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/download-artifact@v2</span>
+      <span class="na">with</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">production-files</span>
+        <span class="na">path</span><span class="pi">:</span> <span class="s">./build</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to gh-pages</span>
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">peaceiris/actions-gh-pages@v3</span>
+      <span class="na">with</span><span class="pi">:</span>
+        <span class="na">github_token</span><span class="pi">:</span> <span class="s">${{ secrets.GITHUB_TOKEN }}</span>
+        <span class="na">publish_dir</span><span class="pi">:</span> <span class="s">./build</span>
+</code></pre>
+</div>
+<p>I learned this genius method from Clyde D'Souza's blog post on <a href="https://codeburst.io/deploying-a-react-app-using-github-pages-and-github-actions-7fc14d380796" rel="noopener noreferrer" target="_blank">Deploying a React App Using GitHub Pages and GitHub Actions</a>.</p>
+<h3>
+<a href="#reminders" name="reminders">
+</a>
+  Reminders
+</h3>
+<p>Remember that GitHub Pages is looking for an index.html, index.md, or readme.md in the root of your project to render as a landing page. If you are using a framework like React, those files don't reside in the root of your project, so you need to run <code>npm run build</code> to generate static assets, including an index.html file, for your app. Read this Pluralsight <a href="https://www.pluralsight.com/guides/fix-create-react-app-showing-readme.md" rel="noopener noreferrer" target="_blank">blog post</a> by Desmond Nyamador for detailed guidance on how to generate the needed assets. Desmond walks readers through generating an index.html and pointing GitHub pages to the correct file.</p>
+<p><em>Learn more about GitHub Pages using GitHub Actions for builds with this <a href="https://github.blog/changelog/2021-12-16-github-pages-using-github-actions-for-builds-and-deployments-for-public-repositories/" rel="noopener noreferrer" target="_blank">announcement post</a>.</em></p>
+<p><em>If you liked this post, follow <a href="https://dev.to/blackgirlbytes">me</a> and <a href="https://dev.to/github">GitHub</a> on Dev.to for more content!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

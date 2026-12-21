@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Manage Localhost Port Conflicts With an AI Agent · Rizel Scarlett</title>
+<meta name="description" content="Localhost Ports Hoarding I&#x27;m perpetually drowning in open tabs. Yes, I do need Bluesky, ChatGPT, Claude, Goose, Cursor, Discord, Slack, Netflix, and…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-manage-localhost-port-conflicts-with-an-ai-agent/index.html">
+<meta property="og:title" content="How I Manage Localhost Port Conflicts With an AI Agent">
+<meta property="og:description" content="Localhost Ports Hoarding I&#x27;m perpetually drowning in open tabs. Yes, I do need Bluesky, ChatGPT, Claude, Goose, Cursor, Discord, Slack, Netflix, and…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-05-22">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-manage-localhost-port-conflicts-with-an-ai-agent/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-manage-localhost-port-conflicts-with-an-ai-agent/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/courierprime.woff2);font-display:swap}
+body{--bg:#e0f6f8;--ink:#132c33;--paper:#fff;--face:Headline;--weight:400;--spacing:-.018em;--accent:#65efd6;--fg:#dffbfd}
+.mast{background:#132c33;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.ports{background:#081f25;padding:7%;font-family:monospace;border-radius:10px}.ports b{float:right;color:#77efb1}.ports p{padding-bottom:12px;border-bottom:1px solid #42646d}.copy h2{font-weight:700}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="37"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>How I Manage Localhost Port Conflicts With an AI Agent</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/05/22/manage-local-host-conflicts-with-goose/">Block · goose blog</a> · <time datetime="2025-05-22">May 22, 2025</time></p>
+</div>
+<div class="scene"><div class="ports"><small>localhost · simulation</small><p>Node.js :3000 <b>LISTEN</b></p><p>Node.js :3001 <b>LISTEN</b></p><p>Node.js :3002 <b>LISTEN</b></p><button>Free ports</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);q("button").onclick=()=>{let free=q("button").textContent==="Free ports";scene.querySelectorAll("b").forEach(t=>t.textContent=free?"FREE":"LISTEN");q("button").textContent=free?"Reset":"Free ports"}})();</script>
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1260" loading="lazy" src="../_assets/5322e66bc3965e196ecb.png" width="2240"/></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="localhost-ports-hoarding">Localhost Ports Hoarding</h2>
+<p>I'm perpetually drowning in open tabs. Yes, I do need Bluesky, ChatGPT, Claude, Goose, Cursor, Discord, Slack, Netflix, and Google Docs all open at the same time. I've learned that tab management isn't my only vice.</p>
+<blockquote>
+<p>"Hi, my name is Rizel, and I'm a localhost ports hoarder. 👋🏿"</p>
+</blockquote>
+<p>It always starts innocently with me running one project that uses localhost:3000. Then a teammate pings me to review their PR. Their project also runs on localhost:3000. Fortunately, modern frameworks are smart enough to automatically bump to ports 3001 or 3002. Before I know it, 3003, 3004, and 3005 are running too, and my laptop sounds like it’s about to take off as it crawls under the weight of too many processes.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="traditional-ports-management">Traditional Ports Management</h2>
+<p>Typically, freeing up ports involves running the following commands:</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-shell"># Step 1: list all open ports
+lsof -i -P | grep LISTEN
+
+# Step 2: find a specific port
+lsof -i :3000
+
+# Step 3: kill the process
+kill -9 98026</code></pre></div></div>
+<p>Because I don't do this often, I often end up searching for the commands, which derails what I was initially working on.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="using-goose-as-my-port-manager">Using Goose as My Port Manager</h2>
+<p>To avoid that interruption, I started offloading the task to <a class="" href="https://goose-docs.ai/">Goose</a>, an open source AI agent.</p>
+<p>Goose uses its built-in <a class="" href="https://goose-docs.ai/docs/mcp/developer-mcp">Developer</a> MCP server to handle coding-related tasks on my machine. Here's what the interaction looks like:</p>
+<p><strong>Prompt to Goose:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">Can you tell me which ports I have running?</code></pre></div></div>
+<p><strong>Goose Response:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">Development Servers:
+- Node.js servers on ports 3000, 3001, 3002
+- Port 18030
+
+Database:
+- PostgreSQL on port 5432
+
+Development Tools:
+- Ollama on port 11434
+- Multiple Goose instances (ports 49377, 49899, 63594, 64365)
+
+Applications:
+- Okta Verify (port 8769)
+- inSync (ports 7010, 49831, 49830)
+- Pieces (ports 39300, 62638)
+- Rapportd macOS service (port 60151)</code></pre></div></div>
+<p><strong>Prompt to Goose:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">Kill all the Node.js servers running on localhost.</code></pre></div></div>
+<p><strong>Goose Response:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">The command executed successfully, freeing up ports 3000, 3001, and 3002.</code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-use-ai-for-simple-tasks">Why Use AI for Simple Tasks</h2>
+<p>Freeing up ports is something I know how to do. But I use AI tools like Goose for small tasks that create friction and slow me down. I'm not trying to cram more work into the day. My goal is to work efficiently, make a positive impact, and still have time for my personal life.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

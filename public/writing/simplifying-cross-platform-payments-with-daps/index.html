@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplifying Cross-Platform Payments with DAPs · Rizèl Scarlett</title>
+<meta name="description" content="&quot;Dap me up!&quot; is a colloquial term followed by a gesture used in Western cultures to greet people or express solidarity. At TBD, we&#x27;re adding a new meaning…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/simplifying-cross-platform-payments-with-daps/index.html">
+<meta property="og:title" content="Simplifying Cross-Platform Payments with DAPs">
+<meta property="og:description" content="&quot;Dap me up!&quot; is a colloquial term followed by a gesture used in Western cultures to greet people or express solidarity. At TBD, we&#x27;re adding a new meaning…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-07-31">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/simplifying-cross-platform-payments-with-daps/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/simplifying-cross-platform-payments-with-daps/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:white;border-radius:24px;padding:6%;box-shadow:0 6px var(--ink)}.visual strong{margin:22px 0;font-size:clamp(18px,2vw,30px)}#domain{background:var(--tone)}.visual [aria-pressed=false]{color:var(--ink);background:#eef6f1}.copy code{border-radius:20px}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="67"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body style="--bg:#c7f9da;--ink:#153029;--tone:#80efb8;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Simplifying Cross-Platform Payments with DAPs</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2024-07-31-simplying-cross-platform-payments-daps.md">TBD</a> · <a href="https://dev.to/tbdevs/simplifying-cross-platform-payments-with-daps-2210">DEV edition</a> · <time datetime="2024-07-31">July 31, 2024</time></p>
+</div><div class="visual"><samp>@local-handle/domain</samp><strong>@blackgirlbytes/<span id="domain">cash.app</span></strong><button aria-pressed="true">cash.app</button> <button aria-pressed="false">didpay.me</button><script>for (const button of document.querySelectorAll(".visual button"))button.onclick=()=>{document.querySelector("#domain").textContent=button.textContent;for (const b of document.querySelectorAll(".visual button")) b.setAttribute("aria-pressed",b===button)}</script></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/2f1fbf61bdf910b165a3.png" alt="Simplifying Cross-Platform Payments with DAPs">
+
+<p>"Dap me up!" is a colloquial term followed by a gesture used in Western cultures to greet people or express solidarity. At TBD, we're adding a new meaning to this phrase with Decentralized Agnostic Paytags (DAPs), an open source approach designed to simplify peer-to-peer payments across various applications.</p>
+<h2>
+<a href="#solving-an-awkward-issue" name="solving-an-awkward-issue">
+</a>
+  Solving an Awkward Issue
+</h2>
+<p>Peer-to-peer (P2P) payment applications have existed since the late '90s, starting with tools like PayPal. With the rise of smartphones, innovative mobile apps like Venmo, Zelle, and Block's very own Cash App have made it easier to exchange funds directly from our phones. </p>
+<p>However, a persistent issue remains: the sender and recipient must use the same app to complete a transaction. People have personal and valid reasons for choosing their preferred payment apps.</p>
+<p>This situation creates an uncomfortable, unspoken battle when you need to pay a friend after dinner or a contractor for a service, only to discover that you use CashApp while they use Venmo. Now, you both face the dilemma of deciding who will download a new app, set up a new account, and link it to their bank account.</p>
+<p>Instead, P2P payment apps can use DAPs—agnostic unique identifiers stored in a registry—to identify and route payments to the correct destination across different platforms. This allows you and the recipient to financially "dap each other up" regardless of which apps you prefer.</p>
+<h2>
+<a href="#introducing-decentralized-agnostic-paytags-daps" name="introducing-decentralized-agnostic-paytags-daps">
+</a>
+  Introducing Decentralized Agnostic Paytags (DAPs)
+</h2>
+<p>A DAP is a user-friendly handle for payments, structured as <code>@local-handle/domain</code>. </p>
+<p>Here's an example: I love the handle blackgirlbytes. If I registered that handle on Cash App's DAP registry, my DAP would be <code>@blackgirlbytes/cash.app</code>. Similarly, if I registered that handle on DIDPay's DAP registry, my handle would be <code>@blackgirlbytes/didpay.me</code>.</p>
+<p>Each DAP links to a <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/what-are-dids.md" rel="noopener noreferrer" target="_blank">Decentralized Identifier (DID)</a> to help identify who you are, regardless of the platform. While your DID includes cryptographic keys for identity protection, it also contains your money address—a unique identifier that directs different payment systems where to send your funds.</p>
+<h2>
+<a href="#get-started-with-daps" name="get-started-with-daps">
+</a>
+  Get Started with DAPs
+</h2>
+<p>The DAP ecosystem has two key actors: the payment platform that offers DAPs and the users who own the DAPs.</p>
+<p><strong>For Organizations:</strong> Any organization can enable users to create a DAP on their platform by setting up a DAP registry associated with their domain. This registry serves two main functions:</p>
+<ul>
+<li>It allows users to sign up for DAPs.</li>
+<li>It maps users' DAPs with their DID and money address.</li>
+</ul>
+<p><strong>For Users:</strong> Once a DAP registry is available on your preferred platform, you can sign up for a DAP using your chosen handle.</p>
+<p>If you're eager to experiment with DAPs but your preferred payment platform hasn't implemented a DAPs registry yet, you can obtain a DAP via our <a href="https://github.com/TBD54566975/dap-registry-static" rel="noopener noreferrer" target="_blank">static DAP registry</a>.</p>
+<h2>
+<a href="#keep-up-to-date" name="keep-up-to-date">
+</a>
+  Keep Up to Date
+</h2>
+<p>DAPs debuted during a company-wide Hackathon at Block, where TBD, Cash App, and Square teams collaborated to bring this vision to life. As the DAP implementation continues to evolve, here are a few ways you can stay involved:</p>
+<ul>
+<li>Join the <a href="http://discord.gg/tbd" rel="noopener noreferrer" target="_blank">TBD Discord</a>
+</li>
+<li>Read the DAP <a href="https://github.com/TBD54566975/dap" rel="noopener noreferrer" target="_blank">specification</a>
+</li>
+<li>Contribute to the open source SDKs:
+
+<ul>
+<li><a href="https://github.com/tbd54566975/dap-js" rel="noopener noreferrer" target="_blank">dap-js</a></li>
+<li><a href="https://github.com/tbd54566975/dap-go" rel="noopener noreferrer" target="_blank">dap-go</a></li>
+<li><a href="https://github.com/tbd54566975/dap-kt" rel="noopener noreferrer" target="_blank">dap-kt</a></li>
+<li><a href="https://github.com/tbd54566975/dap-dart" rel="noopener noreferrer" target="_blank">dap-dart</a></li>
+</ul>
+</li>
+<li>Create a DAP in our <a href="https://github.com/TBD54566975/dap-registry-static" rel="noopener noreferrer" target="_blank">static DAP registry</a>
+</li>
+</ul>
+<p><strong>Watch the video below to learn more</strong><br/>
+<button class="watch-original" data-clip="raFmsGNQtb8" data-start="0" aria-label="Play Show &amp; Tell: Decentralized Agnostic Paytag (DAP)"><img alt="" loading="lazy" src="../_assets/video-covers/raFmsGNQtb8.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=raFmsGNQtb8" aria-label="YouTube · Show &amp; Tell: Decentralized Agnostic Paytag (DAP) ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

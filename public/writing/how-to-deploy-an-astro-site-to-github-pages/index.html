@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to deploy an Astro site to GitHub Pages · Rizèl Scarlett</title>
+<meta name="description" content="GitHub Pages now uses customizable GitHub Action workflows to build and deploy your code so that developers can control their authoring framework and…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-deploy-an-astro-site-to-github-pages/index.html">
+<meta property="og:title" content="How to deploy an Astro site to GitHub Pages">
+<meta property="og:description" content="GitHub Pages now uses customizable GitHub Action workflows to build and deploy your code so that developers can control their authoring framework and…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-08-12">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-deploy-an-astro-site-to-github-pages/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-deploy-an-astro-site-to-github-pages/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="menu" data-post="95"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="bites">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How to deploy an Astro site to GitHub Pages</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-deploy-a-static-site-in-any-framework-of-your-choice-github-pages-neh">dev.to</a> · <time datetime="2022-08-12">August 12, 2022</time></p>
+</div><div class="menu"><img src="../_assets/vector-2.png" alt=""><div>Black Gyal Bites</div><small>Caribbean Cuisine</small></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/a8ff1e87f91353c8d2cf.png" alt="How to deploy an Astro site to GitHub Pages">
+
+<p>GitHub Pages now uses customizable GitHub Action workflows to build and deploy your code so that developers can control their authoring framework and deployment. GitHub Pages is a powerful option for storing static content for the following reasons:</p>
+<ul>
+<li>It’s free.</li>
+<li>It makes collaboration easy. Anyone can open a pull request to update the site.</li>
+<li>Your repository syncs with any changes you made to your site.</li>
+<li>While GitHub Pages comes with a default domain name like, <code>https://YOUR_USER_NAME.github.io/</code> , it supports custom domains. </li>
+<li>It uses customizable GitHub Action workflows for builds and deployments.</li>
+</ul>
+<p>The team at GitHub made a few starter workflows available to you, so you don’t have to write them from scratch, and you can use them as examples to support deployments in other frameworks. Currently there are <a href="https://github.com/actions/starter-workflows/tree/main/pages" rel="noopener noreferrer" target="_blank">starter workflows</a> for Next.js, Nuxt.js, Gatsby, Hugo, Jekyll, and HTML. </p>
+<p>Let’s learn how to host static sites built with Astro or any workflow of your choice on GitHub Pages!</p>
+<p><em>Please note that your repository must be public to publish your site on GitHub Pages.</em></p>
+<p><strong>After you write your code (using a framework or static generator of your choice) and store it in a repository, go to the settings tab for that repository.</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F3raq26t4wdejjko3me2i.png"><img data-capture="" alt=" " height="277" loading="lazy" src="../_assets/30095111162586c12868.png" width="800"/></a></p>
+<p><strong>Click Pages on the left sidebar</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fg5hs463f7z9i5qf927c1.png"><img data-capture="" alt=" " height="610" loading="lazy" src="../_assets/12504065ecc9bd95e88b.png" width="618"/></a></p>
+<p><strong>Under build and deployment, choose GitHub Actions</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frcqhvagwy5q10kdx92uu.png"><img data-capture="" alt=" " height="573" loading="lazy" src="../_assets/c48bad3137bce48778f1.png" width="800"/></a></p>
+<p><strong>Create a folder at the root of your project called <code>.github/workflows</code></strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ff8v7xztnyrz85cmleokb.png"><img data-capture="" alt=" " height="272" loading="lazy" src="../_assets/f69a51db32d119f651d0.png" width="800"/></a></p>
+<p><strong>Inside of your <code>.github/workflows</code> folder, create a customized workflow to deploy your specified framework to GitHub Pages (see examples in the section below):</strong></p>
+<p><em>Example workflow for Astro</em><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">name</span><span class="pi">:</span> <span class="s">Deploy Astro to GitHub Pages</span>
+
+    <span class="s">on</span><span class="err">:</span>
+     <span class="c1"># Trigger the workflow every time you push to the `main` branch</span>
+      <span class="na">push</span><span class="pi">:</span>
+        <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span> <span class="nv">main</span> <span class="pi">]</span>
+      <span class="c1"># Allows you to run this workflow manually from the Actions tab on GitHub.</span>
+      <span class="na">workflow_dispatch</span><span class="pi">:</span>
+
+      <span class="c1"># Allow this job to clone the repo and create a page deployment</span>
+<span class="err">    </span><span class="na">permissions</span><span class="pi">:</span>
+      <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
+      <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
+      <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
+
+    <span class="na">jobs</span><span class="pi">:</span>
+      <span class="na">build</span><span class="pi">:</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">steps</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Check out your repository using git</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v2</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Use Node.js </span><span class="m">16</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/setup-node@v2</span>
+          <span class="na">with</span><span class="pi">:</span>
+            <span class="na">node-version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">16'</span>
+            <span class="na">cache</span><span class="pi">:</span> <span class="s1">'</span><span class="s">npm'</span>
+
+        <span class="c1"># Not using npm? Change `npm ci` to `yarn install` or `pnpm i`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install dependencies</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">npm ci</span>
+
+        <span class="c1"># Not using npm? Change `npm run build` to `yarn build` or `pnpm run build`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build Astro</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">npm run build --if-present</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Upload artifact</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v1</span>
+          <span class="na">with</span><span class="pi">:</span>
+            <span class="na">path</span><span class="pi">:</span> <span class="s">./dist</span>
+
+      <span class="na">deploy</span><span class="pi">:</span>
+        <span class="na">environment</span><span class="pi">:</span>
+          <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
+          <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+        <span class="na">steps</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to GitHub Pages</span>
+            <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
+            <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v1</span>
+
+</code></pre>
+</div>
+<p><em>Example workflow for React</em><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>    <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to React GitHub Pages</span>
+
+    <span class="na">on</span><span class="pi">:</span>
+     <span class="c1"># Trigger the workflow every time you push to the `main` branch</span>
+      <span class="na">push</span><span class="pi">:</span>
+        <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span> <span class="nv">main</span> <span class="pi">]</span>
+      <span class="c1"># Allows you to run this workflow manually from the Actions tab on GitHub.</span>
+      <span class="na">workflow_dispatch</span><span class="pi">:</span>
+
+      <span class="c1"># Allow this job to clone the repo and create a page deployment</span>
+    <span class="na">permissions</span><span class="pi">:</span>
+      <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
+      <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
+      <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
+
+    <span class="na">jobs</span><span class="pi">:</span>
+      <span class="na">build</span><span class="pi">:</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">steps</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Check out your repository using git</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v2</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Use Node.js </span><span class="m">16</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/setup-node@v2</span>
+          <span class="na">with</span><span class="pi">:</span>
+            <span class="na">node-version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">16'</span>
+            <span class="na">cache</span><span class="pi">:</span> <span class="s1">'</span><span class="s">npm'</span>
+
+        <span class="c1"># Not using npm? Change `npm ci` to `yarn install` or `pnpm i`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install dependencies</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">npm ci</span>
+
+        <span class="c1"># Not using npm? Change `npm run build` to `yarn build` or `pnpm run build`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build React</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">npm run build --if-present</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Upload artifact</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v1</span>
+          <span class="na">with</span><span class="pi">:</span>
+            <span class="na">path</span><span class="pi">:</span> <span class="s">./build</span>
+
+      <span class="na">deploy</span><span class="pi">:</span>
+        <span class="na">environment</span><span class="pi">:</span>
+          <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
+          <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+        <span class="na">steps</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to GitHub Pages</span>
+            <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
+            <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v1</span>
+</code></pre>
+</div>
+<p><em>Example template for any static generator of your choice</em><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>    <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to “your frameworks” GitHub Pages</span>
+
+    <span class="na">on</span><span class="pi">:</span>
+     <span class="c1"># Trigger the workflow every time you push to the `main` branch</span>
+      <span class="na">push</span><span class="pi">:</span>
+        <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span> <span class="nv">main</span> <span class="pi">]</span>
+      <span class="c1"># Allows you to run this workflow manually from the Actions tab on GitHub.</span>
+      <span class="na">workflow_dispatch</span><span class="pi">:</span>
+
+      <span class="c1"># Allow this job to clone the repo and create a page deployment</span>
+    <span class="na">permissions</span><span class="pi">:</span>
+      <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
+      <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
+      <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
+
+    <span class="na">jobs</span><span class="pi">:</span>
+      <span class="na">build</span><span class="pi">:</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">steps</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Check out your repository using git</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v2</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Use “REPLACE WITH THE RUNTIME OF YOUR CHOICE”</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">“REPLACE WITH THE ACTION THAT SETS UP THE RUN TIME OF YOUR CHOICE”</span>
+
+        <span class="c1"># Not using npm? Change `npm ci` to `yarn install` or `pnpm i`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install dependencies</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">“REPLACE WITH COMMANDS TO INSTALL DEPENDENCIES”</span>
+
+        <span class="c1"># Not using npm? Change `npm run build` to `yarn build` or `pnpm run build`</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build “YOUR STATIC GENERATOR HERE”</span>
+          <span class="na">run</span><span class="pi">:</span> <span class="s">“REPLACE WITH YOUR BUILD COMMAND”</span>
+
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Upload artifact</span>
+          <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v1</span>
+          <span class="na">with</span><span class="pi">:</span>
+            <span class="na">path</span><span class="pi">:</span> <span class="s">“REPLACE WITH YOUR BUILD OUTPUT FOLDER”</span>
+
+      <span class="na">deploy</span><span class="pi">:</span>
+        <span class="na">environment</span><span class="pi">:</span>
+          <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
+          <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
+        <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+        <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+        <span class="na">steps</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to GitHub Pages</span>
+            <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
+            <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v1</span>
+</code></pre>
+</div>
+<p><strong>Within a few seconds, your Action will start running. It will generate a URL and deploy your static site to GitHub Pages if successful.</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgvrj0siaezzapxtcdict.png"><img data-capture="" alt=" " height="233" loading="lazy" src="../_assets/e4b7b6c6d4ab10b3c2eb.png" width="800"/></a></p>
+<p><strong>Head over to your URL named <code>yourusername.github.io/your_repo_name</code> to check out your live website!</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Feys6qboy8v3d7xbd0vye.png"><img data-capture="" alt=" " height="423" loading="lazy" src="../_assets/066dc6f6f128f79fab5a.png" width="800"/></a></p>
+<h2>
+<a href="#gotchas-handling-asset-paths" name="gotchas-handling-asset-paths">
+</a>
+  Gotchas: handling asset paths
+</h2>
+<p>When I first published my site on GitHub Pages, I was confused and surprised that I couldn’t see any images or PDFs even though they were present when I locally hosted the site. This happened because GitHub Pages handles paths differently. </p>
+<p>For example, if I have PDF living in this relative path: <code>assets/pdfs/menu-food.pdf</code>, then once hosted on GitHub Pages, update the new path to <code>{“REPOSITORY NAME”}/assets/pdfs/menu-food.pdf</code></p>
+<h2>
+<a href="#example" name="example">
+</a>
+  Example
+</h2>
+<p>Here's an example repository I built using this method<br/>
+</p>
+<div class="ltag-github-readme-tag">
+<div class="readme-overview">
+<h2>
+<img alt="GitHub logo" loading="lazy" src="../_assets/008554afb52ac122443e.svg"/>
+<a href="https://github.com/blackgirlbytes" rel="noopener noreferrer" target="_blank">
+        blackgirlbytes
+      </a> / <a href="https://github.com/blackgirlbytes/blackgyalbites-astro" rel="noopener noreferrer" style="font-weight: 600;" target="_blank">
+        blackgyalbites-astro
+      </a>
+</h2>
+<h3>
+      no touch restaurant menu template hosted on GitHub Pages
+    </h3>
+</div>
+<div class="ltag-github-body">
+<div class="md" data-path="README.md" id="readme"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto">
+<h1 class="heading-element" dir="auto">blackgyalbites</h1>
+</div>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Template for No-touch Menus and Host Static Pages Built with Any Framework on GitHub Pages</h2>
+</div>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/182385358-364d812f-a5a8-48ad-9ac7-3bf9e14d9614.png" rel="noopener noreferrer" target="_blank"><img data-capture="" alt="screenshot of website with 3 buttons that read: food menu, drinks menu, and catering menu. on the right of it is a screenshot of the drinks menu" loading="lazy" src="../_assets/93fa7212b86dfafd9074.webp" style="max-width: 100%;"/></a></p>
+<div class="markdown-heading" dir="auto">
+<h3 class="heading-element" dir="auto">Website built with Astro to display restaurant menus when users scan a QR code.</h3>
+</div>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Powered By GitHub Pages</h2>
+</div>
+<p dir="auto">This is a demonstration to show developers that they can build and host static websites using any framework.
+See more example frameworks hosted on GitHub Pages:</p>
+<ul dir="auto">
+<li><a href="https://github.com/blackgirlbytes/blackgyalbites" rel="noopener noreferrer" target="_blank">HTML and CSS</a></li>
+<li><a href="https://github.com/blackgirlbytes/blackgyalbites-nextjs" rel="noopener noreferrer" target="_blank">Next.js and Tailwind CSS</a></li>
+<li><a href="https://github.com/blackgirlbytes/blackgyalbites-astro" rel="noopener noreferrer" target="_blank">Astro</a></li>
+</ul>
+<p dir="auto">Link to live site: <a href="https://blackgirlbytes.github.io/blackgyalbites-astro/" rel="noopener noreferrer" target="_blank">https://blackgirlbytes.github.io/blackgyalbites-astro/</a></p>
+<div class="markdown-heading" dir="auto">
+<h3 class="heading-element" dir="auto">Design and Development</h3>
+</div>
+<p dir="auto">All designs and elements are open source, available for free for anyone to use.</p>
+<p dir="auto">Owned by Rizel Scarlett <a href="https://github.com/blackgirlbytes" rel="noopener noreferrer" target="_blank">(@blackgirlbytes)</a></p>
+<p dir="auto">Designed by <a href="https://holistictech.io" rel="noopener noreferrer" target="_blank">The Holistic Technologist</a></p>
+<p dir="auto">Illustrations by <a href="https://www.cuocdoiprints.com" rel="noopener noreferrer" target="_blank">Cuoc Doi Prints</a></p>
+<p dir="auto">Feel free to fork, copy, tweak, and use for any purpose. This project is completely open source, and under <a href="https://github.com/blackgirlbytes/blackgyalbites-astro/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">MIT license</a>.</p>
+<p dir="auto">Menu Design Template: <a href="https://www.canva.com/design/DAFGhaCejFw/zy2w9ZjXJBZ3NssSdfhpTw/view?utm_content=DAFGhaCejFw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton" rel="noopener noreferrer" target="_blank">Canva</a></p>
+<p dir="auto">Download Assets &amp; Design Elements: <a href="https://drive.google.com/drive/u/0/folders/12vHecd82FiiphDGSpwRA8cndsdzDy5QG" rel="noopener noreferrer" target="_blank">Google Drive</a></p>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/182384548-5af4d85e-3439-449a-bac4-6b213eb6b18c.png" rel="noopener noreferrer" target="_blank"><img alt="blackgirlbytes logo" loading="lazy" src="../_assets/4c1d98edf026b096b0ec.webp" style="max-width: 100%;"/></a></p>
+</article></div>
+</div>
+<br/>
+<div class="gh-btn-container"><a class="gh-btn" href="https://github.com/blackgirlbytes/blackgyalbites-astro" rel="noopener noreferrer" target="_blank">View on GitHub</a></div>
+<br/>
+</div>
+<br/>
+<h2>
+<a href="#learn-more" name="learn-more">
+</a>
+  Learn more
+</h2>
+<ul>
+<li>Watch this talk delivered by Tommy Byrd on <a href="https://www.youtube.com/watch?v=Z_7RIuf_Z-Q" rel="noopener noreferrer" target="_blank">Using GitHub Pages with Actions to deploy Hugo sites in seconds</a>
+</li>
+<li>The <a href="https://github.com/actions/deploy-pages" rel="noopener noreferrer" target="_blank">repository and ReadMe</a> for Deploy Pages</li>
+<li>GitHub’s <a href="https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/" rel="noopener noreferrer" target="_blank">changelog</a> announcement</li>
+<li>Official <a href="https://github.blog/2022-08-10-github-pages-now-uses-actions-by-default/" rel="noopener noreferrer" target="_blank">GitHub Blog Post</a>
+</li>
+</ul>
+<p> <button class="watch-original" data-clip="Kq28yBigDYw" data-start="0" aria-label="Play Deploy to GitHub Pages with Custom GitHub Actions"><img alt="" loading="lazy" src="../_assets/video-covers/Kq28yBigDYw.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=Kq28yBigDYw" aria-label="YouTube · Deploy to GitHub Pages with Custom GitHub Actions ↗"></a>
+<br/>
+<em>Watch this awesome YouTube short by Kedasha demonstrating how to use a customized workflow to deploy a static site generator to GitHub Pages!</em></p>
+<p><strong><em>I'd love your thoughts on the new customized workflows to deploy to GitHub Pages. Comment below! For more content like this, follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me</a> on DEV!</em></strong></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

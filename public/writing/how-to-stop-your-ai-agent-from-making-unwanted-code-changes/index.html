@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Stop Your AI Agent From Making Unwanted Code Changes · Rizel Scarlett</title>
+<meta name="description" content="AI agents are often described as brilliant, overeager interns. They&#x27;re desperate to help, but sometimes that enthusiasm leads to changes you never asked…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-stop-your-ai-agent-from-making-unwanted-code-changes/index.html">
+<meta property="og:title" content="How to Stop Your AI Agent From Making Unwanted Code Changes">
+<meta property="og:description" content="AI agents are often described as brilliant, overeager interns. They&#x27;re desperate to help, but sometimes that enthusiasm leads to changes you never asked…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-12-10">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-stop-your-ai-agent-from-making-unwanted-code-changes/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-stop-your-ai-agent-from-making-unwanted-code-changes/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#fff3c8;--ink:#432813;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#fcdf80;--fg:#3f2817}
+.mast{background:#fff3c8;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.hint{background:#fffdf4;box-shadow:5px 7px #eeb657;padding:8%;transform:rotate(-2deg);font:1.05em/1.5 monospace}.hint p{padding:1em 0;border-block:1px dashed #a68649}.copy h2{border-bottom:2px dashed #eeb657;padding-bottom:.2em}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="27"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>How to Stop Your AI Agent From Making Unwanted Code Changes</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/12/10/stop-ai-agent-unwanted-changes/">Block · goose blog</a> · <time datetime="2025-12-10">December 10, 2025</time></p>
+</div>
+<div class="scene"><div class="hint"><b>AGENTS.md</b><p>Every time you make a change, make a commit with a clear message.</p><a href="#3-set-rules-in-a-context-file">Set rules ↗</a></div></div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="goose, revert this change!" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/27628fc5d9bb6715d038.png" width="1206"/></p>
+<p>AI agents are often described as brilliant, overeager interns. They're desperate to help, but sometimes that enthusiasm leads to changes you never asked for. This is by design: the large language models powering agents are trained to be helpful. But in code, unchecked helpfulness can create chaos. Even with clear instructions and a meticulous plan, you might hear, "Let me just change this too…" A modification that's either unnecessary or, worse, never surfaced for review.</p>
+<p>Sure, you can scour <code>git diff</code> to find and revert issues. But in a multi-step process touching dozens of files, untangling one small, unwanted change becomes a manual nightmare. I've spent hours combing through 70 files to undo a single "helpful" adjustment. Asking the agent to revert is often futile, as conversational memory isn't a snapshot of your codebase.</p>
+<p>This problem has a classic engineering solution. We commit early and often to create checkpoints, enabling easy rollbacks and clean collaboration. So, why don't we enforce the same discipline on our AI agents? Here’s the workflow I use with <a class="" href="https://goose-docs.ai/">goose</a> to ensure we're creating snapshots of the codebase:</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-set-up-version-control">1. Set Up Version Control</h3>
+<p>I set up the <a class="" href="https://cli.github.com/" rel="noopener noreferrer" target="_blank">GitHub CLI</a> (<code>gh</code>). I've found Goose interacts with it flawlessly. The <a class="" href="https://goose-docs.ai/docs/mcp/github-mcp">GitHub MCP Server</a> is a good alternative.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-branch-first">2. Branch First</h3>
+<p>Always start on a new feature branch. Never let an agent commit directly to main.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-set-rules-in-a-context-file">3. Set Rules in a Context File</h3>
+<p>This is the key. I use a <a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints"><code>.goosehints</code></a> or <a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints#custom-context-files"><code>AGENTS.md</code></a> file with one critical instruction:</p>
+<blockquote>
+<p>"Every time you make a change, make a commit with a clear message."</p>
+</blockquote>
+<p>This does two things: it automates checkpointing so I don't have to babysit the session, and it captures perfect snapshots in time, turning the git history into an undo stack for the entire collaboration.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-collaborate-with-confidence">4. Collaborate with Confidence</h3>
+<p>Now I can prompt goose to build, fix, or refactor. If it veers off course or makes a design choice I dislike, I can instantly review the git log or simply say:</p>
+<blockquote>
+<p><em>"Revert to commit abc123."</em></p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-result">The Result</h2>
+<p>Then, when I'm happy with the final changes, I can push my code to remote. By integrating this basic software practice, I replace anxiety with awareness. goose gets to be brilliantly helpful, and I get to stay in control.</p>
+<p>Try out this method with <a class="" href="https://goose-docs.ai/">goose</a> to help you build your next project. Your future self (and your git history) will thank you.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

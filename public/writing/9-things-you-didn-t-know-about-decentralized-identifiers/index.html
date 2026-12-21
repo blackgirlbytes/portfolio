@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Things You Didn&#x27;t Know About Decentralized Identifiers · Rizèl Scarlett</title>
+<meta name="description" content="Remember your first username? If you were anything like me in the early 2000s—too young to surf the web but excited about the possibilities of connecting…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/9-things-you-didn-t-know-about-decentralized-identifiers/index.html">
+<meta property="og:title" content="9 Things You Didn&#x27;t Know About Decentralized Identifiers">
+<meta property="og:description" content="Remember your first username? If you were anything like me in the early 2000s—too young to surf the web but excited about the possibilities of connecting…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-04-19">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/9-things-you-didn-t-know-about-decentralized-identifiers/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/9-things-you-didn-t-know-about-decentralized-identifiers/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{border:5px solid #fff;background:white;box-shadow:0 6px 18px #12345430}.visual strong{background:#174898;color:white;font:bold 18px Arial;padding:10px}.copy h2{background:#ffdfbf;font:700 1.5em Arial;text-decoration:none;padding:.5em}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="passes" data-post="69"></script>
+</head>
+<body style="--bg:#dbeffd;--ink:#173463;--tone:#ffc88c;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>9 Things You Didn&#x27;t Know About Decentralized Identifiers</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2024-04-29-things-you-didnt-know-about-dids.md">TBD</a> · <a href="https://dev.to/tbdevs/9-things-you-didnt-know-about-decentralized-identifiers-2eh9">DEV edition</a> · <time datetime="2024-04-19">April 19, 2024</time></p>
+</div><div class="visual"><strong>Myspace</strong><img src="../_assets/7f674b3e15ce072bac0c.png" alt="Myspace profile"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/fb2e6e8c872c8075e7fb.png" alt="9 Things You Didn&#x27;t Know About Decentralized Identifiers">
+
+<p>Remember your first username? If you were anything like me in the early 2000s—too young to surf the web but excited about the possibilities of connecting with the rest of the world—your username probably makes you cringe today.</p>
+<p>Self-expression is the main driver for my internet usage. Over the years, I've created various usernames representing different parts of me at distinct periods of my life. From <a href="https://tvtropes.org/pmwiki/pmwiki.php/Website/Millsberry" rel="noopener noreferrer" target="_blank">Millsberry</a> to <a href="https://myspace.com/" rel="noopener noreferrer" target="_blank">Myspace</a>, each new website meant a new profile, leading to a fragmented experience. The most annoying part is that there's no connection between my profiles or "identities", so I have to remember all my passwords or rely on a password manager. Unfortunately, password managers are susceptible to <a href="https://www.darkreading.com/vulnerabilities-threats/how-password-managers-can-get-hacked" rel="noopener noreferrer" target="_blank">security breaches</a>.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvit81zx4jvzyt2ok4n2y.jpeg"><img data-capture="" alt="Millsberry" height="332" loading="lazy" src="../_assets/05fd7b84295f4b84dfa7.jpeg" width="420"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9mxikreznf49nurc7625.png"><img data-capture="" alt="Myspace profile" height="480" loading="lazy" src="../_assets/7f674b3e15ce072bac0c.png" width="640"/></a></p>
+<p>This fragmentation of identity on the web poses a significant challenge: <strong><em>How do we manage these scattered identities efficiently and securely?</em></strong></p>
+<p>Many organizations are working hard to answer this question. Some are going passwordless via passkeys. Others, like the <a href="https://orcid.org/" rel="noopener noreferrer" target="_blank">Open Researcher and Contributor ID</a> (ORCID), implemented digital identifiers to associate publications, research, and open source contributions with a particular researcher.</p>
+<p>Companies focused on advancing identity tech and self-sovereign identity are embracing <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/what-are-dids.md" rel="noopener noreferrer" target="_blank">Decentralized Identifiers (DIDs)</a> as a solution. DIDs are globally unique, alphanumeric, immutable strings representing who you are across the decentralized web. </p>
+<p>Speaking of DIDs -- <strong><em>did</em></strong> you know that Decentralized Identifiers are one of the pillars of Web5? </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqoglht3482ia3bdijg8b.jpeg"><img alt="badumtss" height="600" loading="lazy" src="../_assets/402af0a62229eddaf2f4.jpeg" width="600"/></a></p>
+<p>In this post, we'll explore nine more things you may not have known about Decentralized Identifiers.</p>
+<h2>
+<a href="#1-dids-are-a-w3c-standard" name="1-dids-are-a-w3c-standard">
+</a>
+  1. DIDs are a W3C Standard
+</h2>
+<p>In 1994, Tim Berners Lee, the creator of the World Wide Web, founded the World Wide Web Consortium (W3C). The W3C is made up of groups of people focused on setting the best practices and standards for building the web. For example, the W3C develops and maintains standards for HTML, CSS, Web Accessibility, and Web Security. In July 2022, The W3C officially <a href="https://www.w3.org/TR/did-core/" rel="noopener noreferrer" target="_blank">published standards for Decentralized Identifiers</a>. This way, technologists would have blueprint for building and managing digital identities as we make the shift towards controlling your own identity on the internet.   </p>
+<h2>
+<a href="#2-dids-can-represent-more-than-just-humans" name="2-dids-can-represent-more-than-just-humans">
+</a>
+  2. DIDs can represent more than just humans
+</h2>
+<p>While DIDs represent people across the web, they can also represent organizations such as manufacturers, businesses, or government agencies. Technologists are exploring using <a href="https://www.arcadian-iot.eu/iot-decentralized-identity-arcadian/" rel="noopener noreferrer" target="_blank">DIDs to represent IoT devices</a> like smart hubs, smart thermostats, or autonomous cars, allowing you to maintain control over your data usage! Here's a taboo but realistic use case that might make you blush— DIDs can even represent sex tech devices! 😳</p>
+<h2>
+<a href="#3-its-nearly-impossible-for-someone-to-steal-your-did" name="3-its-nearly-impossible-for-someone-to-steal-your-did">
+</a>
+  3. It's nearly impossible for someone to steal your DID
+</h2>
+<p>A common question people often ask me is, "Can someone steal my DID?" DIDs are alphanumeric strings, so they may give people the impression that DIDs are top-secret passwords or API keys. But that's not the case; you can share your DID with anyone without compromising your safety. It's nearly impossible for someone to steal your DID and pretend to be you because DIDs are all cryptographically signed. </p>
+<p><strong>What does 'cryptographically signed' mean?</strong></p>
+<p>Cryptographically signed means that each DID has a unique digital fingerprint generated by a fancy, complicated algorithm. Two keys—a public key and a private key—make up the digital fingerprint. Your public key shows other people that the DID legitimately belongs to you, but the private key <strong><em>needs</em></strong> to remain private. The private key is like your master key. Someone can only steal your DID, tamper with your DID, or impersonate you if they have access to your private key. Fortunately, it's not easy to access your private key because it is protected by encryption and multiple layers of security. Some <a href="#every-did-has-a-did-method">DID methods</a> even support key rotation meaning you can update your cryptographic keys to reduce the risk of compromise.</p>
+<p><strong>Store your DID in an authenticated digital wallet</strong></p>
+<p>In addition to all these security algorithms that protect your DID from being stolen, users typically store their DIDs in an authenticated digital wallet (similar to how your Apple Wallet or Google Wallet stores your debit card information). Storing your DID in a digital wallet provides an additional layer of security because you often have to use a form of authentication like Face ID or a passcode to access items stored in the wallet. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fnoh03yerdgasf4yhcmpm.png"><img alt="digital wallet with did" height="800" loading="lazy" src="../_assets/40fe5cc182ef0d8ccebb.png" width="800"/></a></p>
+<h2>
+<a href="#4-your-did-is-more-than-a-string" name="4-your-did-is-more-than-a-string">
+</a>
+  4. Your DID is more than a string
+</h2>
+<p>While your DID <em>is</em> a string, it's part of a larger JSON object called a DID document. In addition to the DID string, the DID document includes metadata like:</p>
+<ul>
+<li>Cryptographic keys to prove ownership </li>
+<li>Rules about how your DID can be used, managed, or modified </li>
+</ul>
+<p>Below is an example of a DID document:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"@context"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+    </span><span class="s2">"https://www.w3.org/ns/did/v1"</span><span class="p">,</span><span class="w">
+
+    </span><span class="s2">"https://w3id.org/security/suites/ed25519-2020/v1"</span><span class="w">
+
+  </span><span class="p">]</span><span class="w">
+
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:example:123456789abcdefghi"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"verificationMethod"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:example:123456789abcdefghi#key-1"</span><span class="p">,</span><span class="w">
+
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ed25519VerificationKey2020"</span><span class="p">,</span><span class="w"> 
+
+    </span><span class="nl">"controller"</span><span class="p">:</span><span class="w"> </span><span class="s2">"did:example:123456789abcdefghi"</span><span class="p">,</span><span class="w">
+
+    </span><span class="nl">"publicKeyMultibase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zH3C2AVvLMv6gmMNam3uVAjZpfkcJCwDwnZn6z3wXmqPV"</span><span class="w">
+
+  </span><span class="p">},</span><span class="w"> </span><span class="err">...</span><span class="p">],</span><span class="w">
+
+  </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+    </span><span class="s2">"#key-1"</span><span class="w">
+
+  </span><span class="p">]</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<p><em>Source: <a href="https://www.w3.org/TR/did-core/#example-an-example-of-a-relative-did-url" rel="noopener noreferrer" target="_blank">https://www.w3.org/TR/did-core/#example-an-example-of-a-relative-did-url</a></em></p>
+<p>Learn more about DID documents <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/did_documents.md" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h2 id="every-did-has-a-did-method">
+<a href="#5-every-did-has-a-did-method" name="5-every-did-has-a-did-method">
+</a>
+  5. Every DID has a DID method
+</h2>
+<p>Let's examine the anatomy of a DID method. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Flau53rvwygytxvyoj9wy.png"><img alt="anatomy of a DID" height="192" loading="lazy" src="../_assets/cab1d73a840f99974e50.png" width="799"/></a></p>
+<p>Every DID:</p>
+<ul>
+<li>Starts with the schema <code>did:</code>
+</li>
+<li>Followed by a word or acronym representing the did method </li>
+<li>Then, ends with a did method-specific identifier in the form of an alphanumeric string</li>
+</ul>
+<p>A schema and a DID method together may look like <code>did:web</code> or <code>did:jwk</code>. </p>
+<p><strong>What are DID methods?</strong></p>
+<p>DID methods define the rules for creating, managing, and deactivating DIDs. </p>
+<h2>
+<a href="#6-there-are-over-100-did-methods" name="6-there-are-over-100-did-methods">
+</a>
+  6. There are over 100 DID methods
+</h2>
+<p><strong>Anyone</strong> can create a DID method. Companies, individuals, or communities may create a custom DID method to fit a specific use case or live on a specific type of ledger. However, to ensure the DID method is recognized, interoperable, and meets the correct standards, it's strongly recommended to include the DID method on the <a href="https://github.com/w3c/did-spec-registries" rel="noopener noreferrer" target="_blank">W3C DID Spec Registry</a>.</p>
+<h2>
+<a href="#7-tbd-created-its-own-did-method" name="7-tbd-created-its-own-did-method">
+</a>
+  7. TBD created its own DID method
+</h2>
+<p>We (TBD) created our own DID method called DID:DHT. DHT stands for <strong>Distributed Hash Table</strong> indicating the use of Mainline DHT. You can learn more about DID:DHT via the <a href="https://github.com/TBD54566975/did-dht" rel="noopener noreferrer" target="_blank">spec</a> and this <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2024-04-08-did-dht.md" rel="noopener noreferrer" target="_blank">blog post</a> written by TBD’s Director of Open Standards, <a href="https://www.linkedin.com/in/cohengabe" rel="noopener noreferrer" target="_blank">Gabe Cohen</a>.</p>
+<p>At TBD, we colloquially call DID:DHT, DID THAT.</p>
+<p><a class="article-body-image-wrapper" href="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTc0dWhhdTE5ZHNiZGRkeWZjcmE3MzFieHgzYzNrcnN5cmwyYWV5ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oD3YF49jXQaqcpsGI/giphy.gif"><img alt="tamar braxton saying she did that" data-animated="true" height="180" loading="lazy" src="../_assets/f0bb796b379761435c13.gif" width="320"/></a></p>
+<h2>
+<a href="#8-you-dont-have-to-use-blockchain-we-use-bittorrent" name="8-you-dont-have-to-use-blockchain-we-use-bittorrent">
+</a>
+  8. You don't have to use blockchain; we use BitTorrent
+</h2>
+<p>When I hear the words, "decentralized" or "immutable", I immediately think of blockchain and cryptocurrency. I don't think that train of thought is in the minority.</p>
+<p>For instance, to ensure DIDs have no central authority and that individual users can own them, folks typically anchor DIDs on an immutable ledger.</p>
+<p><strong>What does anchoring a DID mean?</strong> </p>
+<p>Anchoring a DID means recording DID transactions on a distributed ledger. </p>
+<p><strong>DID:DHT uses BitTorrent; not blockchain</strong> </p>
+<p>At TBD, we <em><strong>actually</strong></em> took a blockchain-less approach. We anchored DID:DHT to BitTorrent. As mentioned above, DID:DHT uses a Mainline DHT, which is a distributed hash table used by the <a href="https://github.com/bittorrent/bittorrent.org" rel="noopener noreferrer" target="_blank">BitTorrent protocol</a>.</p>
+<h2>
+<a href="#9-you-can-create-a-did-with-the-web5-sdk" name="9-you-can-create-a-did-with-the-web5-sdk">
+</a>
+  9. You can create a DID with the Web5 SDK
+</h2>
+<p>You can use the Web5 SDK to <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/how-to-create-did.mdx" rel="noopener noreferrer" target="_blank">create a DID</a>!</p>
+<h3>
+<a href="#-raw-web5connect-endraw-" name="-raw-web5connect-endraw-">
+</a>
+<strong><code>Web5.connect()</code></strong>
+</h3>
+<p>You can generate a DID using the Web5.connect() method with the following steps:</p>
+<p><strong>Install the web5/api package</strong></p>
+<ul>
+<li>
+<code>npm install @web5/api</code> </li>
+</ul>
+<p><strong>Import the package</strong></p>
+<ul>
+<li><code>import { Web5 } from '@web5/api';</code></li>
+</ul>
+<p><strong>Call Web5.connect()</strong></p>
+<ul>
+<li><code>const { web5, did: myDid } = await Web5.connect();</code></li>
+<li><code>console.log(myDid)</code></li>
+</ul>
+<h3>
+<a href="#more-ways-to-create-a-did" name="more-ways-to-create-a-did">
+</a>
+<strong>More ways to create a DID</strong>
+</h3>
+<p>Check out the <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/how-to-create-did.mdx" rel="noopener noreferrer" target="_blank">documentation</a> to learn more ways to create a DID in various languages including JavaScript, Kotlin, and Swift.</p>
+<h2>
+<a href="#learn-more-about-decentralized-identifiers" name="learn-more-about-decentralized-identifiers">
+</a>
+  Learn more about Decentralized Identifiers
+</h2>
+<ul>
+<li>Have a question? Ask it in our <a href="https://discord.gg/tbd" rel="noopener noreferrer" target="_blank">Discord</a>; we're happy to help!</li>
+<li>Eager to start building? Follow the guides in our <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/index.mdx" rel="noopener noreferrer" target="_blank">documentation</a>.</li>
+<li>Curious about the entire ecosystem? Watch our <a href="https://www.youtube.com/@TBD54566975" rel="noopener noreferrer" target="_blank">YouTube videos</a>.</li>
+</ul>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

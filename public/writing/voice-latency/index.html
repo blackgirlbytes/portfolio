@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra ·
+      Rizèl Scarlett
+    </title>
+    <meta
+      name="description"
+      content="Benchmarking Jev and GPT-6.3 Astra for voice commands in Bite Blitz."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="post.js"></script>
+    <link rel="stylesheet" href="counter.css" />
+    <script defer src="counter.js"></script>
+    <meta
+      property="og:title"
+      content="How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra · Rizèl Scarlett"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:image"
+      content="https://blackgirlbytes.github.io/portfolio/writing/voice-latency/cover.png"
+    />
+    <link
+      rel="canonical"
+      href="https://blackgirlbytes.github.io/portfolio/writing/voice-latency/index.html"
+    />
+  <link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="progress" data-post="0"></script>
+</head>
+  <body>
+    <header>
+      <nav>
+        <a href="../../writing/">← Portfolio</a
+        ><a href="https://github.com/blackgirlbytes/voice-diner-dash"
+          >Game source ↗</a
+        >
+      </nav>
+      <h1>
+        How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra
+      </h1>
+      <p>Rizèl Scarlett &nbsp; / &nbsp; 4 min read<br><small>Originally published on <a href="https://www.linkedin.com/pulse/how-i-made-my-voice-agent-respond-faster-jev-gpt-63-astra-scarlett-gykkc">LinkedIn</a> · <time datetime="2026-12-18">December 18, 2026</time></small></p>
+      <img
+        src="cover.png"
+        alt="Median model response time of 1,703 milliseconds with Astra and 83 milliseconds with Jev 1.16."
+      />
+    </header>
+    <main>
+      <article>
+<video controls playsinline preload="metadata" style="width:100%;height:auto" aria-label="LinkedIn animation" src="original.mp4"></video>
+        <p>
+          How many of you remember the game Diner Dash? I love that game, and
+          I've been rebuilding it with a twist. My version, which I'm calling
+          Bite Blitz, has a task-oriented voice agent embedded within the game.
+          Instead of using my mouse and keyboard, I use natural language to
+          direct an agent to seat customers, take orders, and serve food.
+        </p>
+        <p>
+          My main reason for building this game was to learn how
+          <a href="https://pipecat.ai/">Pipecat</a> works. Pipecat is an
+          orchestration framework for building real-time AI applications,
+          including voice agents.
+        </p>
+        <p>
+          It's been pretty fun to build, but I noticed it wasn't particularly
+          fun to play. The game took so long to respond to my commands that
+          there was no way I could possibly win. While people enjoy a challenge,
+          they also want a chance to win.
+        </p>
+        <p>
+          I experimented with several optimizations to improve the experience,
+          including adding conversational memory using Pipecat's
+          <a href="https://docs.pipecat.ai/pipecat/learn/context-management"
+            ><code>LLMContext</code></a
+          >. However, I didn't see a significant improvement in latency until I
+          introduced a
+          <a
+            href="https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+            >System One Model</a
+          >
+          into the flow. I have to give credit to Max, my former coworker at
+          Block, and my two current coworkers, Ed and Sam, for reminding me to
+          explore System One Models to improve the game's responsiveness.
+        </p>
+        <h2><strong>My original architecture</strong></h2>
+        <p>
+          Before introducing a System One Model, my game relied on an LLM to
+          interpret every command. The architectural flow looked like this:
+        </p>
+        <p>
+          <strong>🎙️ I speak</strong><br />
+          <strong
+            ><a
+              href="https://developers.deepgram.com/docs/models-languages-overview"
+              >Deepgram Nova-3</a
+            ></strong
+          ><br />
+          Converts speech to text<br />
+          <strong>Pipecat</strong><br />
+          Collects conversation history and current restaurant state<br />
+          <strong
+            ><a
+              href="https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+              >GPT-6.3 Astra</a
+            ></strong
+          ><br />
+          Interprets my instructions and generates a list of actions<br />
+          <strong>Game engine</strong><br />
+          Validates the requested actions<br />
+          <strong>🏃🏾‍♀️ Character moves</strong>
+        </p>
+        <video
+          muted
+          controls
+          playsinline
+          preload="none"
+          poster="media/original.jpg"
+          aria-label="From speech to movement through Deepgram, Pipecat and Astra"
+          src="media/original.mp4"
+        ></video>
+        <p>
+          The problem was that my LLM had to process quite a bit of information
+          each time I issued a command:
+        </p>
+        <ul>
+          <li>What the player just said.</li>
+          <li>What the player said previously.</li>
+          <li>Which tables are occupied.</li>
+          <li>Which customers are waiting.</li>
+          <li>Which orders are ready.</li>
+          <li>What actions the character is allowed to perform.</li>
+          <li>The rules of the game.</li>
+        </ul>
+        <p>
+          It then had to translate all of that information into a structured
+          response that my game could understand:
+        </p>
+        <pre id="snippet"><code>{
+  "actions": [
+    {
+      "do": "seat",
+      "table": 3,
+      "guest": 1
+    }
+  ]
+}</code></pre>
+        <p>
+          My game had to wait for the LLM to interpret my instructions and
+          generate a response before the character could take action. Meanwhile,
+          the clock was still counting down, and my customers were getting
+          impatient.
+        </p>
+        <h2><strong>Introducing a System One Model</strong></h2>
+        <p>
+          My friend suggested using a System One Model because these models
+          specialize in quickly choosing between available options, which is
+          actually what most of Bite Blitz requires. Most of the time, my game
+          just needs to determine whether it should:
+        </p>
+        <ul>
+          <li>Seat a customer.</li>
+          <li>Take an order.</li>
+          <li>Send an order to the chef.</li>
+          <li>Pick up food.</li>
+          <li>Serve food.</li>
+        </ul>
+        <p>
+          I asked my coding agent to run a
+          <a
+            href="https://github.com/blackgirlbytes/voice-diner-dash/blob/57ac83c/server/eval/results.md"
+            >quick benchmark</a
+          >
+          to determine which System One Model would work best for my game. Based
+          on the results, I decided to use
+          <a href="https://docs.typesafe.ai/introduction">Jev 1.16</a>. Here's
+          what the benchmark looked like:
+        </p>
+        <table>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Median model response time</th>
+          </tr>
+          <tr>
+            <td>GPT-6.3 Astra</td>
+            <td>96%</td>
+            <td>1,703 ms</td>
+          </tr>
+          <tr>
+            <td><strong>Jev 1.16</strong></td>
+            <td><strong>87%</strong></td>
+            <td><strong>83 ms</strong></td>
+          </tr>
+          <tr>
+            <td>Earlier Jev version</td>
+            <td>53%</td>
+            <td>92 ms</td>
+          </tr>
+          <tr>
+            <td>Clef-2</td>
+            <td>36%</td>
+            <td>204 ms</td>
+          </tr>
+          <tr>
+            <td>Clef Flash</td>
+            <td>25%</td>
+            <td>179 ms</td>
+          </tr>
+        </table>
+        <video
+          muted
+          controls
+          playsinline
+          preload="none"
+          poster="media/benchmark.jpg"
+          aria-label="Response times and accuracy for all five models"
+          src="media/benchmark.mp4"
+        ></video>
+        <p>
+          Jev responds in 83 milliseconds compared to Astra's 1,703
+          milliseconds. That's approximately 20 times faster.
+        </p>
+        <p>
+          Rather than asking a general-purpose LLM to generate a structured
+          response from scratch, I can use Jev to answer a series of questions
+          with predefined options. For example, if I say, "Seat the next
+          customer at table three," here's what that decision-making process
+          might look like:
+        </p>
+        <video
+          muted
+          controls
+          playsinline
+          preload="none"
+          poster="media/choices.jpg"
+          aria-label="Jev seats the next guest at table three"
+          src="media/choices.mp4"
+        ></video>
+        <h3>
+          <strong>Question 1: How many actions did the player request?</strong>
+        </h3>
+        <ul class="options">
+          <li>☐ Zero</li>
+          <li>☑ One</li>
+          <li>☐ Two</li>
+          <li>☐ Three</li>
+          <li>☐ Four</li>
+          <li>☐ Five</li>
+          <li>☐ Six</li>
+        </ul>
+        <h3>
+          <strong>Question 2: What action should the character perform?</strong>
+        </h3>
+        <ul class="options">
+          <li>☑ Seat a customer</li>
+          <li>☐ Take an order</li>
+          <li>☐ Pick up food</li>
+          <li>☐ Serve food</li>
+          <li>☐ Send an order</li>
+          <li>☐ Do nothing</li>
+        </ul>
+        <h3><strong>Question 3: Which table?</strong></h3>
+        <ul class="options">
+          <li>☐ Table 1</li>
+          <li>☐ Table 2</li>
+          <li>☑ Table 3</li>
+          <li>☐ Table 4</li>
+        </ul>
+        <h3><strong>Question 4: Which customer?</strong></h3>
+        <ul class="options">
+          <li>☑ Next customer in line</li>
+          <li>☐ Customer with glasses</li>
+          <li>☐ Customer wearing purple</li>
+          <li>☐ Customer wearing yellow</li>
+        </ul>
+        <p>
+          You may have noticed that I sacrificed some accuracy for speed.
+          However, because my game has a finite set of actions and predictable
+          rules, I don't necessarily need the reasoning capabilities of a larger
+          LLM for every command. I can also validate those decisions against the
+          game's rules.
+        </p>
+        <h2><strong>My new architecture</strong></h2>
+        <p>Here's what the architecture for Bite Blitz looks like now:</p>
+        <video
+          muted
+          controls
+          playsinline
+          preload="none"
+          poster="media/routing.jpg"
+          aria-label="Commands follow a Python shortcut, Jev, or the Astra fallback"
+          src="media/routing.mp4"
+        ></video>
+        <p>My game now uses three different routes to make decisions:</p>
+        <p>
+          1. <strong>Rule-based shortcuts:</strong> The first route doesn't
+          require a model at all. I use
+          <a href="https://www.python.org/">Python</a> to recognize simple
+          commands and map them directly to game actions. If I issue a
+          straightforward command that matches a predefined rule, there's no
+          reason to involve a model.
+        </p>
+        <p>
+          2. <strong>System One Model:</strong> Jev interprets commands that
+          require more context by choosing from a predefined set of options.
+        </p>
+        <p>
+          3. <strong>General-purpose LLM:</strong> Astra acts as a fallback when
+          Jev fails, times out, or the game receives a more complex command that
+          the other routes can't handle.
+        </p>
+        <h2><strong>Every millisecond counts</strong></h2>
+        <video
+          muted
+          controls
+          playsinline
+          preload="none"
+          poster="media/movement.jpg"
+          aria-label="A seating request took 2171 ms with Astra and 784 ms with Jev before the first movement."
+          src="media/movement.mp4"
+        ></video>
+        <p>
+          If you're building a voice agent and notice a delay between issuing a
+          command and receiving a response, consider whether a System One Model
+          could handle some of the decision-making. While people might be okay
+          with waiting a few seconds for a coding agent, we tend to be a little
+          less patient with voice agents. We expect them to respond at the pace
+          of a natural conversation. Not every decision requires the full
+          reasoning capabilities of a general-purpose LLM, and any processing
+          time you can shave off is valuable.
+        </p>
+        <p>
+          I'm still looking for other areas where I can reduce latency in Bite
+          Blitz, but so far, I'm pretty satisfied with the experience. Now when
+          my customers get impatient and leave the restaurant, it's because I'm
+          actually bad at the game.
+        </p>
+      </article>
+      <footer>
+        <a href="../../writing/">← All technical articles</a
+        ><a href="../conversational-memory/index.html"
+          >Conversational memory →</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Copilot Chat to Guide Your JavaScript to TypeScript Migration · Rizèl Scarlett</title>
+<meta name="description" content="People migrate JavaScript applications to TypeScript for many reasons, including helping developers catch errors quickly during development. But,…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-chat-to-guide-your-javascript-to-typescript-migration/index.html">
+<meta property="og:title" content="Use Copilot Chat to Guide Your JavaScript to TypeScript Migration">
+<meta property="og:description" content="People migrate JavaScript applications to TypeScript for many reasons, including helping developers catch errors quickly during development. But,…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-08-23">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-chat-to-guide-your-javascript-to-typescript-migration/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-chat-to-guide-your-javascript-to-typescript-migration/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:var(--ink);padding:16px;color:white;border-radius:10px}.visual details{font:500 16px monospace;border:0}.visual details[open] summary{color:var(--tone)}.copy h2{border-left:6px solid #2271cd;text-decoration:none;padding-left:.5em}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="78"></script>
+</head>
+<body style="--bg:#e1eafd;--ink:#102346;--tone:#ffe589;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Use Copilot Chat to Guide Your JavaScript to TypeScript Migration</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/migrate-from-javascript-to-typescript-with-copilot-chat-2f91">dev.to</a> · <time datetime="2023-08-23">August 23, 2023</time></p>
+</div><div class="visual"><details open name="preview"><summary>Copilot Chat</summary><img src="../_assets/a8b9e2233fdc56364cfa.png" alt="me asking Copilot Chat to convert my project to TypeScript"></details><details  name="preview"><summary>TypeScript</summary><img src="../_assets/e91382be61e7644b1fc3.png" alt="Updated TypeScript for my index file"></details></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/3525ce60959a10bd1100.png" alt="Use Copilot Chat to Guide Your JavaScript to TypeScript Migration">
+
+<p>People migrate JavaScript applications to TypeScript for many reasons, including helping developers catch errors quickly during development. But, converting a project from JavaScript to TypeScript can be complicated. Luckily, there are tools that can help us with the migration. In this blog post, we'll explore how Copilot Chat aids in migrating your JavaScript application to TypeScript.</p>
+<h2>
+<a href="#what-is-copilot-chat" name="what-is-copilot-chat">
+</a>
+  What is Copilot Chat?
+</h2>
+<p>Copilot Chat is a chat interface that allows you to ask coding-related questions and receive answers directly in a supported IDE. </p>
+<h2>
+<a href="#migrating-javascript-to-typescript" name="migrating-javascript-to-typescript">
+</a>
+  Migrating JavaScript to TypeScript
+</h2>
+<p>In my case, I built an AI-powered task management app built with Next.js and the Web5 SDK. I wanted my Next.js project to use TypeScript. I plan to add more features to this application, and switching to TypeScript can help me manage the application's maintainability. </p>
+<p>Unfortunately, I couldn’t remember all the steps for converting a JavaScript application to TypeScript because it’s not something I do everyday, so I leaned on Copilot Chat for help. <a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fd0lyzs0iojkc3rcx7e4i.png"><img data-capture="" alt="My AI powered task management app that expands tasks into subtasks and adds an estimated time to completion" height="450" loading="lazy" src="../_assets/a961d17852a4c7ed4458.png" width="800"/></a></p>
+<h3>
+<a href="#step-1-ask-copilot-chat-for-assistance" name="step-1-ask-copilot-chat-for-assistance">
+</a>
+  Step 1: Ask Copilot Chat for assistance
+</h3>
+<p>To get started, I opened my project in my preferred IDE (Codespaces/Visual Studio Code), and I asked Copilot Chat, “Can you help me convert my Next.js project to TypeScript?“ <br/>
+<a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsqlgqapexptshy3zlza9.png"><img data-capture="" alt="me asking Copilot Chat to convert my project to TypeScript" height="286" loading="lazy" src="../_assets/a8b9e2233fdc56364cfa.png" width="799"/></a></p>
+<p>Copilot Chat responded to my query with a step-by-step guide. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgnrtck9d1vzj1seuo4v3.png"><img data-capture="" alt="Copilot Chat responding with a step by step guide" height="906" loading="lazy" src="../_assets/0be0bed72f2859e2d41e.png" width="800"/></a></p>
+<h3>
+<a href="#step-2-install-required-types" name="step-2-install-required-types">
+</a>
+  Step 2: Install required types
+</h3>
+<p>First, Copilot Chat recommended running a command in my terminal to install the required types for Next.js and React.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>npm <span class="nb">install</span> <span class="nt">--save-dev</span> typescript @types/react @types/node 
+</code></pre>
+</div>
+<h3>
+<a href="#step-3-rename-my-files" name="step-3-rename-my-files">
+</a>
+  Step 3: Rename my files
+</h3>
+<p>Next, Copilot Chat then suggested I rename all my files from <code>.js</code> to <code>.tsx</code>. It further explained that using a <code>.tsx</code> file extension helps TypeScript realize the file contains JSX. </p>
+<h3>
+<a href="#step-4-create-a-tsconfigjson-file" name="step-4-create-a-tsconfigjson-file">
+</a>
+  Step 4: Create a tsconfig.json file
+</h3>
+<p>Then, to configure the TypeScript compiler and specify how TypeScript code should be compiled, Copilot Chat suggested I create a <code>tsconfig.json</code> at the root of my project. It also provided compilerOptions that I could just copy and paste into the file.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">compilerOptions</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">target</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">esnext</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">module</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">commonjs</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">lib</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">dom</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">dom.iterable</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">esnext</span><span class="dl">"</span><span class="p">],</span>
+    <span class="dl">"</span><span class="s2">allowJs</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">jsx</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">preserve</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">noEmit</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">isolatedModules</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">esModuleInterop</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">strict</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">noImplicitAny</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">moduleResolution</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">resolveJsonModule</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">skipLibCheck</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">forceConsistentCasingInFileNames</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span>
+  <span class="p">},</span>
+  <span class="dl">"</span><span class="s2">include</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">next-env.d.ts</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">**/*.ts</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">**/*.tsx</span><span class="dl">"</span><span class="p">],</span>
+  <span class="dl">"</span><span class="s2">exclude</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">node_modules</span><span class="dl">"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<h3>
+<a href="#step-5-modify-my-nextconfigjs-file" name="step-5-modify-my-nextconfigjs-file">
+</a>
+  Step 5: Modify my next.config.js file
+</h3>
+<p>Copilot Chat recommended I update my next.config.js file, enabling Webpack to recognize and compile the TypeScript files in my project.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="nx">module</span><span class="p">.</span><span class="nx">exports</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="c1">// ...</span>
+  <span class="nf">webpack</span><span class="p">(</span><span class="nx">config</span><span class="p">,</span> <span class="nx">options</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">config</span><span class="p">.</span><span class="nx">resolve</span><span class="p">.</span><span class="nx">extensions</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="dl">'</span><span class="s1">.ts</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">.tsx</span><span class="dl">'</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nx">config</span><span class="p">;</span>
+  <span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+</div>
+<h3>
+<a href="#step-6-update-my-packagejson-file" name="step-6-update-my-packagejson-file">
+</a>
+  Step 6: Update my package.json file
+</h3>
+<p>Copilot Chat suggested I add the following scripts to my <code>package.json</code><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">scripts</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">dev</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">next dev</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">build</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">next build</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">start</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">next start</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">type-check</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">tsc</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">lint</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">eslint . --ext .ts,.tsx</span><span class="dl">"</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<p><code>"type-check": "tsc"</code> runs the TypeScript compiler to check my TypeScript code for errors. </p>
+<p><code>"lint": "eslint . --ext .ts,.tsx"</code> runs the ESLint linter to check my code for style and syntax errors. </p>
+<h3>
+<a href="#step-7-convert-the-code-in-my-index-file" name="step-7-convert-the-code-in-my-index-file">
+</a>
+  Step 7: Convert the code in my index file
+</h3>
+<p>The final step involved converting the code in my index file to TypeScript. Copilot Chat converted my <code>index.js</code> file to use TypeScript syntax. Additionally, Copilot Chat generated two interfaces for a Task and a Subtask to ensure type safety.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight typescript" tabindex="0"><code><span class="kr">interface</span> <span class="nx">Task</span> <span class="p">{</span>
+  <span class="nl">id</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">text</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">subTasks</span><span class="p">:</span> <span class="nx">SubTask</span><span class="p">[];</span>
+<span class="p">}</span>
+
+<span class="kr">interface</span> <span class="nx">SubTask</span> <span class="p">{</span>
+  <span class="nl">text</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">completed</span><span class="p">:</span> <span class="nx">boolean</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fcbwfpua6mxucel7h4ebh.png"><img data-capture="" alt="Updated TypeScript for my index file" height="835" loading="lazy" src="../_assets/e91382be61e7644b1fc3.png" width="800"/></a></p>
+<h2>
+<a href="#the-beauty-of-copilot-chat" name="the-beauty-of-copilot-chat">
+</a>
+  The Beauty of Copilot Chat
+</h2>
+<p>Here’s what I love: in addition to streamlining a potentially intimidating migration process, Copilot Chat also provided clear explanations for each change. This helped me make informed decisions about the AI-generated code that I added. I could also ask Copilot Chat follow-up questions for concepts or suggestions that I’m still unclear about. For example, I asked Copilot Chat: “Why do I need to update my package.json?“</p>
+<p>In response, Copilot Chat informed me that the update would assist me in type-checking my code. It also broke down each line in the new <code>package.json</code> </p>
+<ul>
+<li>
+<code>"dev": "next dev"</code> starts the development server for your Next.js application. </li>
+<li>
+<code>"build": "next build"</code> builds your Next.js application for production. </li>
+<li>
+<code>"start": "next start"</code> starts the production server for your Next.js application. </li>
+<li>
+<code>"type-check": "tsc"</code> runs the TypeScript compiler to check your TypeScript code for errors.</li>
+<li>
+<code>"lint": "eslint . --ext .ts,.tsx"</code> runs the ESLint linter to check your code for style and syntax errors. </li>
+</ul>
+<h2>
+<a href="#looking-to-try-out-copilot-chat" name="looking-to-try-out-copilot-chat">
+</a>
+  Looking to try out Copilot Chat?
+</h2>
+<p>Check out Kedasha Kerr’s blog post on <a href="https://dev.to/github/getting-started-with-github-copilot-chat-in-vscode-174m">Getting Started with Copilot Chat.</a> </p>
+<h2>
+<a href="#how-have-you-been-using-generative-ai-to-assist-you-with-your-role" name="how-have-you-been-using-generative-ai-to-assist-you-with-your-role">
+</a>
+  How have you been using generative AI to assist you with your role?
+</h2>
+<p>Let me know in the comments below!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automating GitHub Org Invitations · Rizèl Scarlett</title>
+<meta name="description" content="Quick Recap: I work at a non-profit called G{Code} (in addition to working at GitHub). Since working at GitHub, I realized I could store course materials…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/automating-github-org-invitations/index.html">
+<meta property="og:title" content="Automating GitHub Org Invitations">
+<meta property="og:description" content="Quick Recap: I work at a non-profit called G{Code} (in addition to working at GitHub). Since working at GitHub, I realized I could store course materials…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-02-14">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/automating-github-org-invitations/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/automating-github-org-invitations/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#211c34;--type:#ffffff;--spot:#dca0ff;--face:Space;--weight:700}.tag{display:inline-block;background:#e4d3ff;color:#422475;padding:4px 16px;border-radius:50px;font-weight:700}.flow{justify-content:center}.flow span{background:#ffffff10}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="109"></script>
+</head>
+<body class="reverse">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">G{Code} / issue_comment.created</div>
+<h1>Automating GitHub Org Invitations</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/automating-org-invitations-with-github-37b9">dev.to</a> · <time datetime="2022-02-14">February 14, 2022</time></p>
+</div><div class="visual"><div class="editor"><b>index.js</b><pre>  app.on(
+    [
+      &quot;issue_comment.created&quot;,
+    ],
+    handleCommentingOnIssue.bind(null, app)
+  );</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/64c7157c6a50493fc479.png" alt="Automating GitHub Org Invitations">
+
+<h2>
+<a href="#quick-recap" name="quick-recap">
+</a>
+  Quick Recap:
+</h2>
+<p>I work at a non-profit called G{Code} (in addition to working at GitHub). Since working at GitHub, I realized I could store course materials in a repository rather than reaching storage limits in Google Drive. I wanted people to collaborate with me and join my GitHub organization with little to no facilitation on my side. Still, I didn't want anyone harmful to join the organization. I've been building a GitHub App with Probot to solve the problem.</p>
+<p>So far, I've completed the following steps:</p>
+<ul>
+<li><a href="https://dev.to/github/developing-my-first-github-app-with-probot-3g0p">Developed a GitHub App with Probot </a></li>
+<li><a href="https://dev.to/github/automatically-open-issues-with-code-51hb">Programmed the application to open an issue (requesting information from the actor on why they want to join) if an actor stars the repository</a></li>
+<li>
+<a href="https://dev.to/github/programmatically-add-labels-to-your-issues-50dn">Added labels to the open issues to easily filter issues, including requests to join the org vs. other miscellaneous issues</a>.</li>
+</ul>
+<p>Today, I will programmatically add the actor to the organization.</p>
+<p>I ask the potential organization member a few questions to vet the requests in the open issue. The questions are below: </p>
+<ul>
+<li>What is your current involvement with G{Code}?</li>
+<li>Which repository do you want to contribute to?</li>
+<li>Why do you want to contribute to that repository?</li>
+</ul>
+<p>I plan that if the user responds to the questions and the responses pass my criteria, I'll respond with a comment that automatically adds them to the org.</p>
+<h2>
+<a href="#first-i-created-a-team" name="first-i-created-a-team">
+</a>
+  First, I created a team.
+</h2>
+<p>I think it's easier to control permissions if I group collaborators. I created a team named 'mentors' by clicking the 'Teams' tab on my organization's GitHub page. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm9fhyuw4vr8hevws1wel.png"><img data-capture="" alt="Screenshot of creating a team" height="513" loading="lazy" src="../_assets/e3f99ba32fb5456c85bf.png" width="800"/></a></p>
+<h2>
+<a href="#then-i-updated-the-permissions" name="then-i-updated-the-permissions">
+</a>
+  Then, I updated the permissions
+</h2>
+<p>I want my app to subscribe to issue comment events. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjqocte23rkp064jmtvnv.png"><img data-capture="" alt=" " height="502" loading="lazy" src="../_assets/fda9ccb620139e660d81.png" width="800"/></a></p>
+<h2>
+<a href="#then-i-made-my-app-listen-for-an-approval-comment" name="then-i-made-my-app-listen-for-an-approval-comment">
+</a>
+  Then, I made my app listen for an approval comment.
+</h2>
+<h3>
+<a href="#restructuring-my-indexjs-file" name="restructuring-my-indexjs-file">
+</a>
+  Restructuring my index.js file
+</h3>
+<p>First, I had to figure out how my app could listen to two webhook events. I changed the structure of my application for this to work. I restructured my index.js to listen to multiple events. In the screenshot below, you can see that my app is now listening for comments and stars. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frplksj9lahx42on67wlk.png"><img data-capture="" alt=" " height="620" loading="lazy" src="../_assets/51e83158d77c3aa642a9.png" width="800"/></a></p>
+<h3>
+<a href="#i-moved-the-logic-for-handling-stars" name="i-moved-the-logic-for-handling-stars">
+</a>
+  I moved the logic for handling stars
+</h3>
+<p>Now that my app is listening for different events, it's cleaner to move the logic for handling stars into a new file. That logic initially lived in the index.js file, but I made a file called <code>webhook-handlers/handle-starring.js</code> to hold that logic. I also had to export the function to reference it in the index.js file. See below: </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqmrzftlyq2ld3eufs8ly.png"><img data-capture="" alt=" " height="471" loading="lazy" src="../_assets/5d718f157a3f93056eb1.png" width="799"/></a></p>
+<h3>
+<a href="#i-created-a-file-to-handle-the-comments" name="i-created-a-file-to-handle-the-comments">
+</a>
+  I created a file to handle the comments
+</h3>
+<p>I named the file <code>webhook-handlers/handle-comments-on-issue.js</code> and grabbed the comment's payload.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fz35tfkshmvwbhcbdw3ea.png"><img data-capture="" alt=" " height="395" loading="lazy" src="../_assets/5f3f284edda036c6332e.png" width="800"/></a></p>
+<h3>
+<a href="#i-checked-for-comments-specific-comments" name="i-checked-for-comments-specific-comments">
+</a>
+  I checked for comments specific comments
+</h3>
+<p>I didn't care to run functions on every single comment. I only wanted to handle comments that fit this specific criterion:</p>
+<ul>
+<li>I authored the comment</li>
+<li>The comment's body said "approved"</li>
+</ul>
+<h4>
+<a href="#checking-the-comments-author" name="checking-the-comments-author">
+</a>
+  Checking the comment’s author
+</h4>
+<p>Here's how I checked to see if I was the comment's author. I added my GitHub handle in an array (just in case I had one or two more people I could eventually entrust to approve incoming requests). I retrieved the comment author from the comment payload. Then, I wrote a conditional statement to check if the comment's author matches one of the names in the array. </p>
+<p>Note: I probably didn't need to create an array of authorized approvers in hindsight. Perhaps, there's a property in the payload to find the repository's owner, but I didn't do that.  </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fi802cldyzt6thwhczx6e.png"><img data-capture="" alt=" " height="675" loading="lazy" src="../_assets/b3ea86c5f10a5fd2a465.png" width="799"/></a></p>
+<h4>
+<a href="#checking-the-comments-body" name="checking-the-comments-body">
+</a>
+  Checking the comment’s body
+</h4>
+<p>If I wrote the comment, the GitHub App checks the comment's body. I convert the comment to uppercase using <code>comment.body.toUpperCase()</code> for consistency. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl9hp70j33xisbkgkb803.png"><img data-capture="" alt=" " height="891" loading="lazy" src="../_assets/739dc7d92e826719739e.png" width="800"/></a></p>
+<h2>
+<a href="#then-i-added-the-user-to-a-team" name="then-i-added-the-user-to-a-team">
+</a>
+  Then, I added the user to a team
+</h2>
+<p><strong>Getting the user’s handle</strong></p>
+<p>First, I needed the handle of the user who starred the repo. I wasn't sure how to determine who starred the repo. If there were multiple issues opened and multiple stars, it's hard to find the relevant context. I ultimately decided to grab the user's handle from the issue's title like this: <code>context.payload.issue.title</code>. This returned the title: “Pending invitation for @rizel-botany”, and I used regex to isolate the username like this: <code>context.payload.issue.title.match(/\@(.*)/)</code>.</p>
+<p><strong>Approving</strong></p>
+<p>Now that I have the user's handle and I'm checking for my comments with the exact words "approved," I can call a function that adds a user to the team. I used octokit to interact with GitHub's API and make a PUT request to add the user to my'  mentors' team. This method sends an invitation to the user. Once the user accepts the request, they will be a member of the mentors team in my GitHub organization. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5hpe04m8x4tpqpqv0w54.png"><img data-capture="" alt=" " height="803" loading="lazy" src="../_assets/d38c1fc14b002d9f4927.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F2rsrb6i6tlueof9f5l29.png"><img data-capture="" alt=" " height="390" loading="lazy" src="../_assets/5f02a01711a490a09956.png" width="800"/></a></p>
+<p>In my next blog post, I'll talk about transforming this locally running Probot application into a serverless Probot application. </p>
+<p><em>Want to learn more about automating with GitHub? Follow GitHub and me (<a class="mentioned-user" href="https://dev.to/blackgirlbytes">@blackgirlbytes</a>) on DEV for more content. I'll try to post daily!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

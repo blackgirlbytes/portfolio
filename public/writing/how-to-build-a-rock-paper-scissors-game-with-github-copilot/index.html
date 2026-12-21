@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build a rock, paper, scissors game with GitHub Copilot · Rizèl Scarlett</title>
+<meta name="description" content="In this tutorial, we will build a rock, paper, scissors game with GitHub Copilot. We will also explore GitHub Copilot, a cloud-based AI tool that assists…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-rock-paper-scissors-game-with-github-copilot/index.html">
+<meta property="og:title" content="How to build a rock, paper, scissors game with GitHub Copilot">
+<meta property="og:description" content="In this tutorial, we will build a rock, paper, scissors game with GitHub Copilot. We will also explore GitHub Copilot, a cloud-based AI tool that assists…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-03-03">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-rock-paper-scissors-game-with-github-copilot/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-rock-paper-scissors-game-with-github-copilot/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#fff1e6;--type:#331b2b;--spot:#a2204b;--face:Syne;--weight:700}.round{text-align:center}.round button{margin:5px;font-weight:700;color:white;background:#ae1644;border-radius:99px;padding:14px 24px}.round button:hover{background:#741035}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="arcade" data-post="86"></script>
+</head>
+<body class="wide">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">main.py / Try a round</div>
+<h1>How to build a rock, paper, scissors game with GitHub Copilot</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-build-a-rock-paper-scissors-game-with-github-copilot-1flo">dev.to</a> · <time datetime="2023-03-03">March 3, 2023</time></p>
+</div><div class="visual"><div class="round"><div><button>Rock</button><button>Paper</button><button>Scissors</button></div><output aria-live="polite">Pick your move</output></div>
+<script>
+const choices = ['Rock','Paper','Scissors'];
+document.querySelectorAll('.round button').forEach((btn,i) => btn.onclick = () => {
+ const cpu = Math.floor(Math.random()*3);
+ const outcome = ['Draw','You win','Computer wins'][(3+i-cpu)%3];
+ document.querySelector('.round output').textContent = btn.textContent+' vs. '+choices[cpu]+' · '+outcome;
+});
+</script></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/a121c8d74f8ec75fcdb8.png" alt="How to build a rock, paper, scissors game with GitHub Copilot">
+
+<p>In this tutorial, we will build a rock, paper, scissors game with GitHub Copilot. We will also explore GitHub Copilot, a cloud-based AI tool that assists users of various editors in suggesting lines of code and whole functions instantly. We will discuss how Copilot has redefined productivity for millions of developers, and the benefits it provides. This tutorial includes the use of CodeTour, a VS Code extension, that allows developers to create and follow a guided walkthrough of a codebase. Let's get started!</p>
+<h2>
+<a href="#what-is-github-copilot" name="what-is-github-copilot">
+</a>
+  What is GitHub Copilot?
+</h2>
+<p>GitHub Copilot has helped redefine productivity for millions of developers by introducing them to the magic of AI assistance. GitHub Copilot is a cloud-based artificial intelligence tool developed by GitHub and OpenAI to assist users of Visual Studio, Visual Studio Code, Neovim, and JetBrains by suggesting lines of code and whole functions instantly. With Copilot, you can write a regular expression or interact with an API for the first time without leaving your editor. </p>
+<h2>
+<a href="#why-i-love-github-copilot" name="why-i-love-github-copilot">
+</a>
+  Why I love GitHub Copilot
+</h2>
+<p>GitHub Copilot boosts productivity because it helps developers spend more time thinking about the theory they are building than about the code itself. </p>
+<p>However, beyond productivity, GitHub Copilot helps provide me with psychological safety. Psychological safety refers to the belief that you can speak up, ask questions, make mistakes, and contribute without fear of punishment or humiliation. When employees feel safe to learn, ask questions, contribute, and lead, it boosts the team’s and individual’s overall confidence, morale, and performance.</p>
+<p>Unfortunately, the reality is psychological safety is not always common at work. When I’m feeling uncertain about asking for help, or I’m not even sure how to word my questions, I can use GitHub Copilot to help me:</p>
+<ul>
+<li>Brainstorm ideas when I reach a mental block</li>
+<li>Jog my memory</li>
+<li>Retain focus</li>
+<li>Determine if I’m going in the right direction</li>
+</ul>
+<h2>
+<a href="#why-would-i-build-a-rock-paper-scissors-game" name="why-would-i-build-a-rock-paper-scissors-game">
+</a>
+  Why would I build a rock, paper, scissors game?
+</h2>
+<ul>
+<li>I did this for fun</li>
+<li>I did this to build my Python skills. I’m a baby Pythonista. For the past 5 years, I’ve been writing different forms of JavaScript on the frontend and backend, but ever since I started using GitHub Copilot, I’ve taken up an interest in Python. And I want to continue to read, type, and navigate code written in Python. It’s a less verbose language than JavaScript, so it feels easy for me to learn.</li>
+<li>I wanted to create a short, fun activity to help folks learn how to leverage GitHub Copilot because it’s not always obvious how to get started. Hint: Provide as much context as possible through comments and lines of code.</li>
+<li>I remember building a rock, paper, scissors game when I was in a coding bootcamp back in 2018. At the time, the logic seemed so difficult. I’m hoping this can be a helpful tool for developers who are learning to code. </li>
+<li>I want to continue to creatively use GitHub Copilot for different situations to understand its limitations and strengths.</li>
+</ul>
+<h2>
+<a href="#to-complete-this-tutorial-you-will-need" name="to-complete-this-tutorial-you-will-need">
+</a>
+  To complete this tutorial, you will need:
+</h2>
+<ul>
+<li>Access to <a href="https://github.com/features/copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot</a>
+</li>
+<li>Open this <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot/" rel="noopener noreferrer" target="_blank">repository</a>
+</li>
+</ul>
+<div class="ltag-github-readme-tag">
+<div class="readme-overview">
+<h2>
+<img alt="GitHub logo" loading="lazy" src="../_assets/008554afb52ac122443e.svg"/>
+<a href="https://github.com/blackgirlbytes" rel="noopener noreferrer" target="_blank">
+        blackgirlbytes
+      </a> / <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot" rel="noopener noreferrer" style="font-weight: 600;" target="_blank">
+        rock-paper-scissors-copilot
+      </a>
+</h2>
+<h3>
+      This is a self-guided tutorial to help folks learn how to use GitHub Copilot using the CodeTour extension to build a rock, paper, scissors game
+    </h3>
+</div>
+<div class="ltag-github-body">
+<div class="md" data-path="README.md" id="readme"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto">
+<h1 class="heading-element" dir="auto">Build a Rock, Paper, Scissors Game with GitHub Copilot</h1>
+</div>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Description</h2>
+</div>
+<p dir="auto">This is a self-guided tutorial to help folks learn how to use GitHub Copilot. In this project you will find:</p>
+<ul dir="auto">
+<li>a <code>main.py</code> file with no contents</li>
+<li>a devcontainer that installs CodeTour and GitHub Copilot when the Codespace is created</li>
+<li>a CodeTour to guide the developer through using GitHub Copilot to develop a rock, paper, scissors game.</li>
+</ul>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">To complete this tutorial, you will need:</h2>
+</div>
+<ul dir="auto">
+<li>Access to <a href="https://github.com/features/copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot</a>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">How does this work?</h2>
+</div>
+<p dir="auto">The CodeTour prompts developers to write comments and lines of code that trigger GitHub Copilot to generate code to create a rock, paper, scissors game.</p>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">How to use the guided CodeTour</h2>
+</div>
+<ol dir="auto">
+<li>Choose 'Use this template', and 'Open in a codespace'</li>
+</ol>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/222702705-3b6a58e5-bde4-4197-8372-056629d87006.png" rel="noopener noreferrer" target="_blank"><img data-capture="" alt="Open in a codespace image" loading="lazy" src="../_assets/f3fa785fec6cbe2e7a83.webp" style="max-width: 100%;" width="618"/></a></p>
+<ol dir="auto" start="2">
+<li>Choose the “Explorer Icon” on the left sidebar of your editor.</li>
+</ol>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/222706773-ad2fcb4f-5346-4bcc-995f-88c1ceec8083.png" rel="noopener noreferrer" target="_blank"><img data-capture="" alt="Highlighting the Explorer Icon" loading="lazy" src="../_assets/8d8a5837e91a2c69917c.webp" style="max-width: 100%;" width="431"/></a></p>
+<ol dir="auto" start="3">
+<li>Toggle the CodeTour panel</li>
+</ol>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/222707067-f03533f9-3625-4597-a201-1d17b76f112a.png" rel="noopener noreferrer" target="_blank"><img data-capture="" alt="Highlighting the Code Tour panel" loading="lazy" src="../_assets/d69defbaa8d65edf94ac.webp" style="max-width: 100%;" width="411"/></a></p>
+<ol dir="auto" start="4">
+<li>Press the “Play button” to start the tour.</li>
+</ol>
+<p dir="auto"><a href="https://user-images.githubusercontent.com/22990146/222708745-53e644aa-dc2b-44d0-8484-ac335847e14d.png" rel="noopener noreferrer" target="_blank"><img data-capture="" alt="Highlighting the Play button" loading="lazy" src="../_assets/1e8b05a50c4de2615dae.webp" style="max-width: 100%;" width="437"/></a></p>
+<ol dir="auto" start="5">
+<li>Your CodeTour will begin! Follow the…</li>
+</ol></article></div>
+</div>
+<div class="gh-btn-container"><a class="gh-btn" href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot" rel="noopener noreferrer" target="_blank">View on GitHub</a></div>
+</div>
+<h2>
+<a href="#how-does-this-work" name="how-does-this-work">
+</a>
+  How does this work?
+</h2>
+<p>The CodeTour prompts developers to write comments and lines of code that trigger GitHub Copilot to generate code to create a rock, paper, scissors game.</p>
+<h2>
+<a href="#what-is-codetour" name="what-is-codetour">
+</a>
+  What is CodeTour?
+</h2>
+<p><a href="https://marketplace.visualstudio.com/items?itemName=vsls-contrib.codetour" rel="noopener noreferrer" target="_blank">CodeTour</a> is a VS Code extension developed by my amazing coworker, <a href="https://github.com/lostintangent" rel="noopener noreferrer" target="_blank">Jonathan Carter</a>! It allows developers to create and follow a guided walkthrough of a codebase. </p>
+<h2>
+<a href="#what-you-will-find-in-this-repository" name="what-you-will-find-in-this-repository">
+</a>
+  What you will find in this repository
+</h2>
+<p>In this <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot/" rel="noopener noreferrer" target="_blank">repository</a>, you will find:</p>
+<ul>
+<li>a <code>main.py</code> file with no contents</li>
+<li>a devcontainer that installs CodeTour and GitHub Copilot when the Codespace is created</li>
+<li>a CodeTour to guide the developer through using GitHub Copilot to develop a rock, paper, scissors game. </li>
+</ul>
+<h2>
+<a href="#how-to-use-the-guided-codetour" name="how-to-use-the-guided-codetour">
+</a>
+  How to use the guided CodeTour
+</h2>
+<p>Navigate to this <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot/" rel="noopener noreferrer" target="_blank">repository</a> that I created. Then follow the instructions below:</p>
+<h4>
+<a href="#step-1" name="step-1">
+</a>
+  Step 1
+</h4>
+<p>Choose 'Use this template', and 'Open in a codespace'</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222702705-3b6a58e5-bde4-4197-8372-056629d87006.png"><img data-capture="" alt="Open in a codespace image" height="192" loading="lazy" src="../_assets/f3fa785fec6cbe2e7a83.webp" width="800"/></a></p>
+<h4>
+<a href="#step-2" name="step-2">
+</a>
+  Step 2
+</h4>
+<p>Choose the “Explorer Icon” on the left sidebar of your editor.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222706773-ad2fcb4f-5346-4bcc-995f-88c1ceec8083.png"><img data-capture="" alt="Highlighting the Explorer Icon" height="1529" loading="lazy" src="../_assets/8d8a5837e91a2c69917c.webp" width="800"/></a></p>
+<h4>
+<a href="#step-3" name="step-3">
+</a>
+  Step 3
+</h4>
+<p>Toggle the CodeTour panel</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222707067-f03533f9-3625-4597-a201-1d17b76f112a.png"><img data-capture="" alt="Highlighting the Code Tour panel" height="1616" loading="lazy" src="../_assets/d69defbaa8d65edf94ac.webp" width="800"/></a></p>
+<h4>
+<a href="#step-4" name="step-4">
+</a>
+  Step 4
+</h4>
+<p>Press the “Play button” to start the tour.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222708745-53e644aa-dc2b-44d0-8484-ac335847e14d.png"><img data-capture="" alt="Highlighting the Play button" height="1525" loading="lazy" src="../_assets/1e8b05a50c4de2615dae.webp" width="800"/></a></p>
+<h4>
+<a href="#step-5" name="step-5">
+</a>
+  Step 5
+</h4>
+<p>Your CodeTour will begin! Follow the CodeTour’s steps to learn how to use GitHub Copilot.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222709106-ebdfe7c2-e198-4e76-8be4-cdd592453b6a.png"><img data-capture="" alt="Highlighting the start of a CodeTour" height="1525" loading="lazy" src="../_assets/08fb20724f58ae51d1fb.webp" width="800"/></a></p>
+<h2>
+<a href="#your-codetour-will-take-you-through-the-following-steps" name="your-codetour-will-take-you-through-the-following-steps">
+</a>
+  Your CodeTour will take you through the following steps
+</h2>
+<h4>
+<a href="#step-1" name="step-1">
+</a>
+  Step 1
+</h4>
+<p>Introduction: Hi there! this is a guided tour to help you learn GitHub Copilot. We will build a rock, paper, scissors game with Python.</p>
+<h4>
+<a href="#step-2" name="step-2">
+</a>
+  Step 2
+</h4>
+<p>Let's give GitHub Copilot some context about what we're building. Write this comment <code># Write a rock, paper, scissors, game</code> at the top of your main.py file. <br/>
+<a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222714683-d065c102-9b0c-4645-83d6-dfcf732d3b20.png"><img data-capture="" alt="Write a rock paper scissors game comment" height="241" loading="lazy" src="../_assets/eb4647baa99e96039fa8.webp" width="800"/></a></p>
+<p>Now, let's prompt Copilot to import the random module. Write this comment <code># import random module</code> on the next line. Press enter to create a new line and accept Copilot's suggestion.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222715309-72f40d08-e94f-438a-9719-cf0d14a2aebb.png"><img data-capture="" alt="Screen Shot 2023-03-03 at 6 58 46 AM" height="445" loading="lazy" src="../_assets/b4458eee39a7b11b61f8.webp" width="800"/></a></p>
+<h4>
+<a href="#step-3" name="step-3">
+</a>
+  Step 3
+</h4>
+<p>Now, let's prompt Copilot to create a main function that handles the logic of the game with a comment that says <code># define main function that handles all the logic</code>. Press enter to create a new line and accept Copilot's suggestion. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222715649-84631082-4771-4b5b-9236-9b396a7b313e.png"><img data-capture="" alt="define main function" height="423" loading="lazy" src="../_assets/4ba344d796428281e271.webp" width="800"/></a></p>
+<h4>
+<a href="#step-4" name="step-4">
+</a>
+  Step 4
+</h4>
+<p>Now, let's prompt Copilot to call the main function. Write this comment <code># call main function</code> on the next line. Press enter to create a new line and accept Copilot's suggestion. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222715869-176895c5-26bb-43a7-adb1-fe579064f689.png"><img data-capture="" alt="Call main function" height="316" loading="lazy" src="../_assets/d1386104186ea7683386.webp" width="800"/></a></p>
+<h4>
+<a href="#step-5" name="step-5">
+</a>
+  Step 5
+</h4>
+<p>Try it out! Let's run the code to see if it works. In your terminal, run <code>python3 main.py</code>. It should start the rock, paper, scissors game. Mission complete! You've used GitHub Copilot to create a rock, paper, scissors game in Python!<br/>
+<a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fuser-images.githubusercontent.com%2F22990146%2F222713921-70e04ad7-6522-4b28-8eea-819da728c3d0.png"><img data-capture="" alt="Playing the game in the terminal" height="225" loading="lazy" src="../_assets/3f62fb2119368e9c4ebc.webp" width="799"/></a></p>
+<h2>
+<a href="#do-you-have-feedback" name="do-you-have-feedback">
+</a>
+  Do you have feedback?
+</h2>
+<p>Feel free to create an issue in the <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot/" rel="noopener noreferrer" target="_blank">repo</a> or comment below!! <br/>
+There’s definitely room for improvement as this is my first time using CodeTour to guide people through GitHub Copilot. </p>
+<p>Follow <a href="https://dev.to/blackgirlbytes">me</a> and <a href="https://dev.to/github">GitHub</a> for similar content about GitHub!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

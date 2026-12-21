@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to set up a dev container for a Next.js/TypeScript app · Rizèl Scarlett</title>
+<meta name="description" content="It&#x27;s the first day of your new software engineering job, and you&#x27;re super excited to make your first pull request to the codebase, but before you can do…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-set-up-a-dev-container-for-a-next-js-typescript-app/index.html">
+<meta property="og:title" content="How to set up a dev container for a Next.js/TypeScript app">
+<meta property="og:description" content="It&#x27;s the first day of your new software engineering job, and you&#x27;re super excited to make your first pull request to the codebase, but before you can do…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-05-17">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-set-up-a-dev-container-for-a-next-js-typescript-app/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-set-up-a-dev-container-for-a-next-js-typescript-app/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#101926;--type:#f6f8fa;--spot:#91caff;--face:Manrope;--weight:700}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="84"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Open Contributions / Codespaces</div>
+<h1>How to set up a dev container for a Next.js/TypeScript app</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-set-up-a-dev-container-for-a-nextjstypescript-app-2jd">dev.to</a> · <time datetime="2023-05-17">May 17, 2023</time></p>
+</div><div class="visual"><div class="editor"><b>.devcontainer/devcontainer.json</b><pre>{
+  &quot;name&quot;: &quot;Node.js &amp; TypeScript&quot;,
+  &quot;image&quot;: &quot;mcr.microsoft.com/devcontainers/typescript-node:0-18&quot;,
+  &quot;waitFor&quot;: &quot;onCreateCommand&quot;,
+  &quot;updateContentCommand&quot;: &quot;pnpm install&quot;,
+  &quot;postAttachCommand&quot;: &quot;pnpm dev&quot;,</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/7d82e8a420630f8da481.png" alt="How to set up a dev container for a Next.js/TypeScript app">
+
+<p>It's the first day of your new software engineering job, and you're super excited to make your first pull request to the codebase, but before you can do that, you have to get your local environment up and running. This painstaking process can take you an entire day or week. You will need accounts with multiple cloud providers and access to environment variables, and you will spend considerable time editing outdated documentation. And now, you've lost the spark to contribute to the team.</p>
+<p><strong><em>OR</em></strong></p>
+<p>You're looking for an open source project to contribute to. You follow the documentation, but it's outdated and hard to follow, so you abandon your pursuit of contributing.</p>
+<p><strong><em>OR</em></strong> </p>
+<p>You want to try out a new framework and understand how it works behind the scenes, but to do that, you have to <code>npm install</code> 5 million different things, and you're not <em>that</em> interested, so you decide to binge-watch HBO's Succession instead.</p>
+<p>These are three very common experiences that happen to software engineers of all levels, whether new to a job or to an open source project. So, what's the solution?</p>
+<p>The software engineering industry acknowledges that the time-to-first-pull-request or time-to-first-contribution can be time-consuming and cumbersome. As a result, the industry created many solutions in-browser sandbox solutions like CodeSandbox and Replit. For larger projects, cloud-based development environments like GitPod and GitHub Codespaces streamline onboarding and collaboration. One major hurdle in using tools like GitHub Codespaces or GitPod is the lack of knowledge on how to configure them to automatically run your projects, which is understandable since these concepts are still relatively new in the software engineering industry. Luckily, you have me, and you found this blog post. <strong>Disclaimer</strong>: I work at GitHub as a Developer Advocate. However, there was a part of me that felt a little intimidated by the process of setting up a development container. Like, what even is a development container? Should I just copy and paste one? After taking some time to truly understand devcontainers, they feel more approachable for me.</p>
+<p><em><strong>In this blog post, I'll walk you through setting up a development container for a static Next.js/TypeScript web application so that it can automatically run in GitHub Codespaces.</strong></em></p>
+<h4>
+<a href="#my-new-open-source-project" name="my-new-open-source-project">
+</a>
+  My new open source project
+</h4>
+<p>On a related note, I'm excited to share that I've started maintaining my first open source project, the Open Contributions Project, alongside Josh Goldberg. Our goal is to advocate for and explain corporate contributions to open source. It's a static documentation website built with Next.js and TypeScript. We welcome contributions in design, documentation, and code, particularly from beginners. Check out the repository below.</p>
+<div class="ltag-github-readme-tag">
+<div class="readme-overview">
+<h2>
+<img alt="GitHub logo" loading="lazy" src="../_assets/008554afb52ac122443e.svg"/>
+<a href="https://github.com/OpenContributionsProject" rel="noopener noreferrer" target="_blank">
+        OpenContributionsProject
+      </a> / <a href="https://github.com/OpenContributionsProject/opencontributionssite" rel="noopener noreferrer" style="font-weight: 600;" target="_blank">
+        opencontributionssite
+      </a>
+</h2>
+<h3>
+      A resource to help advocate for and explain corporate contributions to open source.
+    </h3>
+</div>
+<div class="ltag-github-body">
+<div class="md" data-path="README.md" id="readme"><article class="markdown-body entry-content container-lg" itemprop="text"><blockquote>
+<p dir="auto"><strong>On hold</strong>.
+None of us have time to work on this.
+If you'd like to pick it up, please let us know.
+Otherwise this will sit for a while.
+👋</p>
+</blockquote>
+<div class="markdown-heading" dir="auto">
+<h1 align="center" class="heading-element" dir="auto">Open Contributions Site</h1>
+</div>
+<p align="center" dir="auto">A resource to help advocate for and explain corporate contributions to open source.
+Our goal is to empower employees advocating for open source contributions to their employers. 💙</p>
+<p align="center" dir="auto">
+<em>
+See <a href="https://github.com/OpenContributionsProject" rel="noopener noreferrer" target="_blank">github.com/OpenContributionsProject</a> for more details.
+</em>
+</p>
+<p align="center" dir="auto">
+<a href="https://github.com/OpenContributionsProject/opencontributionssite#contributors" rel="noopener noreferrer" target="_blank">
+<img alt="All Contributors: 6" data-canonical-src="https://img.shields.io/badge/all_contributors-6-21bb42.svg" loading="lazy" src="../_assets/45d8c19387cc7a1f511c.svg" style="max-width: 100%;"/>
+</a>
+<a href="https://codecov.io/gh/OpenContributionsProject/opencontributionssite" rel="noopener noreferrer" target="_blank">
+<img alt="Codecov Test Coverage" data-canonical-src="https://codecov.io/gh/OpenContributionsProject/opencontributionssite/branch/main/graph/badge.svg?token=eVIFY4MhfQ" loading="lazy" src="../_assets/74ea65cacd4fb21da133.svg" style="max-width: 100%;"/>
+</a>
+<a href="https://github.com/OpenContributionsProject/opencontributionssite/blob/main/.github/CODE_OF_CONDUCT.md" rel="noopener noreferrer" target="_blank">
+<img alt="Contributor Covenant" data-canonical-src="https://img.shields.io/badge/code_of_conduct-enforced-21bb42" loading="lazy" src="../_assets/bb163879a643248c8063.svg" style="max-width: 100%;"/>
+</a>
+<a href="https://github.com/OpenContributionsProject/opencontributionssite/blob/main/LICENSE.md" rel="noopener noreferrer" target="_blank">
+<img alt="License: MIT" data-canonical-src="https://img.shields.io/github/license/OpenContributionsProject/opencontributionssite?color=21bb42" loading="lazy" src="../_assets/1ccc5b43e333c35d7284.svg" style="max-width: 100%;"/>
+</a>
+<a href="https://github.com/sponsors/OpenContributionsProject" rel="noopener noreferrer" target="_blank">
+<img alt="Sponsor: On GitHub" data-canonical-src="https://img.shields.io/badge/sponsor-on_github-21bb42.svg" loading="lazy" src="../_assets/f5825d9d57f8bbe988fd.svg" style="max-width: 100%;"/>
+</a>
+<a href="https://img.shields.io/badge/style-prettier-21bb42.svg" rel="noopener noreferrer" target="_blank"><img alt="Style: Prettier" data-canonical-src="https://img.shields.io/badge/style-prettier-21bb42.svg" loading="lazy" src="../_assets/97d26a1718024cd5a25d.svg" style="max-width: 100%;"/></a>
+<a href="https://img.shields.io/badge/typescript-strict-21bb42.svg" rel="noopener noreferrer" target="_blank"><img alt="TypeScript: Strict" data-canonical-src="https://img.shields.io/badge/typescript-strict-21bb42.svg" loading="lazy" src="../_assets/bd3d45650a25559d25d6.svg" style="max-width: 100%;"/></a>
+</p>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Getting Started</h2>
+</div>
+<p dir="auto">See <a href="https://github.com/OpenContributionsProject/opencontributionssite/blob/main/.github/DEVELOPMENT.md" rel="noopener noreferrer" target="_blank">Development</a> for our guide to getting started working in this project.
+We'd love to have you contribute! 💖</p>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Contributors</h2>
+</div>
+<markdown-accessiblity-table><div class="table-wrapper-paragraph"><table tabindex="0">
+<tbody>
+<tr>
+<td align="center" valign="top" width="14.28%">
+<a href="http://www.joshuakgoldberg.com" rel="noopener noreferrer" target="_blank"><img alt="Josh Goldberg" loading="lazy" src="../_assets/d6cc644ad91b888fd80b.jpeg" style="max-width: 100%;" width="100px;"/><br/><sub><b>Josh Goldberg</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite/issues?q=author%3AJoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Bug reports">🐛</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Code">💻</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#content-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Content">🖋</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#ideas-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Ideas, Planning, &amp; Feedback">🤔</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#infra-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#maintenance-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Maintenance">🚧</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#platform-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Packaging/porting to new platform">📦</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#projectManagement-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Project Management">📆</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/pulls?q=is%3Apr+reviewed-by%3AJoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Reviewed Pull Requests">👀</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#tool-JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Tools">🔧</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=JoshuaKGoldberg" rel="noopener noreferrer" target="_blank" title="Tests"><g-emoji alias="warning" class="g-emoji">⚠️</g-emoji></a>
+</td>
+<td align="center" valign="top" width="14.28%">
+<a href="https://blackgirlbytes.dev" rel="noopener noreferrer" target="_blank"><img alt="Rizel Scarlett" loading="lazy" src="../_assets/1aeaa5b261e0e348507d.png" style="max-width: 100%;" width="100px;"/><br/><sub><b>Rizel Scarlett</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite/issues?q=author%3Ablackgirlbytes" rel="noopener noreferrer" target="_blank" title="Bug reports">🐛</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Code">💻</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#content-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Content">🖋</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#ideas-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Ideas, Planning, &amp; Feedback">🤔</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#infra-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#maintenance-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Maintenance">🚧</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#platform-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Packaging/porting to new platform">📦</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#projectManagement-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Project Management">📆</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/pulls?q=is%3Apr+reviewed-by%3Ablackgirlbytes" rel="noopener noreferrer" target="_blank" title="Reviewed Pull Requests">👀</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite#tool-blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Tools">🔧</a> <a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=blackgirlbytes" rel="noopener noreferrer" target="_blank" title="Tests"><g-emoji alias="warning" class="g-emoji">⚠️</g-emoji></a>
+</td>
+<td align="center" valign="top" width="14.28%">
+<a href="https://kingsley.vzy.io/" rel="noopener noreferrer" target="_blank"><img alt="Kingsley Mkpandiok" loading="lazy" src="../_assets/6d29a927a17f984f2a86.png" style="max-width: 100%;" width="100px;"/><br/><sub><b>Kingsley Mkpandiok</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite#design-iamkingsleey" rel="noopener noreferrer" target="_blank" title="Design">🎨</a>
+</td>
+<td align="center" valign="top" width="14.28%">
+<a href="https://emmadawson.dev" rel="noopener noreferrer" target="_blank"><img alt="Emma Dawson" loading="lazy" src="../_assets/c69c983bda77c0782bf7.png" style="max-width: 100%;" width="100px;"/><br/><sub><b>Emma Dawson</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=EmmaDawsonDev" rel="noopener noreferrer" target="_blank" title="Documentation">📖</a>
+</td>
+<td align="center" valign="top" width="14.28%">
+<a href="http://www.kevinzunigacuellar.com" rel="noopener noreferrer" target="_blank"><img alt="Kevin Zuniga Cuellar" loading="lazy" src="../_assets/a08924e726e32a7836d7.jpeg" style="max-width: 100%;" width="100px;"/><br/><sub><b>Kevin Zuniga Cuellar</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite#tool-kevinzunigacuellar" rel="noopener noreferrer" target="_blank" title="Tools">🔧</a>
+</td>
+<td align="center" valign="top" width="14.28%">
+<a href="https://github.com/CBID2" rel="noopener noreferrer" target="_blank"><img alt="Christine Belzie" loading="lazy" src="../_assets/f9159c3b93cb64d7fc5f.jpeg" style="max-width: 100%;" width="100px;"/><br/><sub><b>Christine Belzie</b></sub></a><br/><a href="https://github.com/OpenContributionsProject/opencontributionssite/commits?author=CBID2" rel="noopener noreferrer" target="_blank" title="Documentation">📖</a>
+</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+</article></div>
+</div>
+<br/>
+<div class="gh-btn-container"><a class="gh-btn" href="https://github.com/OpenContributionsProject/opencontributionssite" rel="noopener noreferrer" target="_blank">View on GitHub</a></div>
+<br/>
+</div>
+<br/>
+<p>I set up a development container and enabled GitHub Codespaces to streamline the development process for the Open Contributions Project. If you launch the Open Contributions Project in GitHub Codespaces, it will install the required dependencies, run the project, and launch a browser preview of the project. You can try it out <a href="https://codespaces.new/OpenContributionsProject/opencontributionssite?devcontainer_path=/.devcontainer/basics/devcontainer.json" rel="noopener noreferrer" target="_blank">here</a> or by clicking the button below!</p>
+<p><a href="https://codespaces.new/OpenContributionsProject/opencontributionssite?devcontainer_path=/.devcontainer/basics/devcontainer.json" rel="noopener noreferrer" target="_blank"><img alt="Open in GitHub Codespaces" height="32" loading="lazy" src="../_assets/d8ca87574c8e4d604d8d.svg" width="249"/></a></p>
+<h2>
+<a href="#what-is-github-codespaces" name="what-is-github-codespaces">
+</a>
+  What is GitHub Codespaces?
+</h2>
+<p>GitHub Codespaces is a cloud-based development environment. This helps developers onboard faster, code on any device, and code in a consistent environment. The UI for GitHub Codespaces can resemble your favorite IDE – like Visual Studio Code, Visual Studio, Jupyter Notebook, or JetBrains, but it opens in your browser. You can customize your project for GitHub Codespaces by creating config files. These config files create a repeatable codespace configuration for all users of your project. If you don't set up any custom configuration, your project will use the default built-in GitHub Codespaces configuration.</p>
+<p>You can learn more about GitHub Codespaces from the following resources:</p>
+<ul>
+<li><a href="https://docs.github.com/en/codespaces" rel="noopener noreferrer" target="_blank">Overview and Getting Started with GitHub Codespaces - GitHub documentation</a></li>
+<li><a href="https://github.blog/2023-05-10-revolutionize-your-open-source-workflows-the-top-3-reasons-why-github-codespaces-is-a-must-have-for-maintainers/" rel="noopener noreferrer" target="_blank">Revolutionize your open source workflows: the top 3 reasons why GitHub Codespaces is a must-have for maintainers</a></li>
+<li><a href="https://github.blog/2023-02-28-10-things-you-didnt-know-you-could-do-with-github-codespaces/" rel="noopener noreferrer" target="_blank">10 Things you didn't know you could with GitHub Codespaces</a></li>
+<li><a href="https://github.blog/2023-02-22-a-beginners-guide-to-learning-to-code-with-github-codespaces/" rel="noopener noreferrer" target="_blank">A beginner's guide to learning to code with GitHub Codepsaces</a></li>
+<li><a href="https://github.blog/2021-12-16-technical-interviews-via-codespaces/" rel="noopener noreferrer" target="_blank">Technical Interviews via Codespaces</a></li>
+</ul>
+<h2>
+<a href="#what-is-a-development-container" name="what-is-a-development-container">
+</a>
+  What is a development container?
+</h2>
+<p>GitHub Codespaces are built on top of virtual machines that utilize development containers, or dev containers, which are essentially Docker containers that offer a comprehensive development environment. You can configure a dev container to provide a uniform developer experience. You can configure a dev container with these three files: <code>devcontainer.json</code>, <code>Dockerfile</code>, and <code>docker-compose.yml</code>. For a small, static Next.js/Typescript project like ours, we only need the <code>devcontainer.json</code> file. </p>
+<p>You can learn more about development containers from the following resources:</p>
+<ul>
+<li><a href="https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers" rel="noopener noreferrer" target="_blank">Introduction to dev containers - GitHub documentation</a></li>
+<li><a href="https://containers.dev/implementors/json_reference/" rel="noopener noreferrer" target="_blank">Dev Containers Specification Guide</a></li>
+<li><a href="https://dev.to/github/why-are-people-developing-inside-containers-38o6">Why are people coding inside containers?</a></li>
+<li><a href="https://github.blog/2023-03-06-how-to-automate-your-dev-environment-with-dev-containers-and-github-codespaces/" rel="noopener noreferrer" target="_blank">How to automate your dev environment with dev containers and GitHub Codespaces</a></li>
+<li><a href="https://dev.to/github/chatgpt-meets-github-codespaces-how-im-optimizing-chatgpt-quickstart-plugins-for-remote-development-5bc8">How I used dev containers to enable GitHub Codespaces for ChatGPT</a></li>
+</ul>
+<h2>
+<a href="#understanding-codespace-lifecycle-properties" name="understanding-codespace-lifecycle-properties">
+</a>
+  Understanding Codespace lifecycle properties
+</h2>
+<p>In this guide, I use a few Codespace lifecycle properties, so I figured I would give a brief overview of what they are and why we use them. Codespaces lifecycle properties are special properties that are run automatically at specific points during the creation and management of a Codespace environment. You can use them to perform customized tasks at specific points during the lifecycle of the environment.</p>
+<p>Here are some commonly used Codespace lifecycle properties:</p>
+<ul>
+<li>
+<strong>preCreateCommand:</strong> runs before a Codespace is created and is used to set up the environment by installing any required software or dependencies. </li>
+<li>
+<strong>onCreateCommand:</strong> runs immediately after the Codespace is created and is used to perform any additional setup tasks that are required. </li>
+<li>
+<strong>postCreateCommand:</strong> runs after the environment is created and is used to perform any final configuration tasks. </li>
+<li>
+<strong>updateCommand:</strong> updates the environment and is typically used to install any new software or dependencies that have been added since the last time the environment was created</li>
+<li>
+<strong>updateContentCommand</strong>: updates the content of the environment and is typically used to update files or data within the environment. </li>
+<li>
+<strong>postAttachCommand</strong>: In this context, "attach" means to connect to an existing and already created Codespace. This command runs after a user attaches to the Codespace and is used to perform any tasks that should be executed each time the Codespace is attached, such as starting a development server. </li>
+</ul>
+<h2>
+<a href="#steps-for-building-a-development-container-for-a-nextjstypescript-codebase" name="steps-for-building-a-development-container-for-a-nextjstypescript-codebase">
+</a>
+  Steps for building a development container for a Next.js/TypeScript codebase
+</h2>
+<h3>
+<a href="#step-1-create-a-codespace-for-your-project" name="step-1-create-a-codespace-for-your-project">
+</a>
+  Step 1: Create a Codespace for your project
+</h3>
+<p>Let's open our projects in GitHub Codespaces by choosing "Code"&gt; "Codespaces"&gt; "Create Codespace on [default branch]."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjiruss0uvf1m9daeqw1o.png"><img data-capture="" alt="Shows code popover and Codespaces tab with green button that says Create Codespace " height="450" loading="lazy" src="../_assets/d12fcd612597dad27d51.png" width="800"/></a></p>
+<h3>
+<a href="#step-2-add-a-premade-dev-container" name="step-2-add-a-premade-dev-container">
+</a>
+  Step 2: Add a pre-made dev container
+</h3>
+<p>First, open the command palette. We can access the command palette using either of these options:</p>
+<ul>
+<li>Pressing this keyboard shortcut combination Shift+Command+P (Mac) <strong>OR</strong> Ctrl+Shift+P (Windows/Linux)</li>
+<li>From the Application Menu, click View &gt; Command Palette</li>
+<li>Pressing F1 </li>
+</ul>
+<p>Then, in the command palette, choose: "Add dev container configuration files."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F57fv05un5ak2bfj1370v.png"><img data-capture="" alt="shows command palette with add a dev container option" height="450" loading="lazy" src="../_assets/9c5d18ad21f4a5ecfcf1.png" width="800"/></a></p>
+<h3>
+<a href="#%E2%80%8B%E2%80%8Bstep-3-create-a-new-configuration" name="%E2%80%8B%E2%80%8Bstep-3-create-a-new-configuration">
+</a>
+  ​​Step 3: Create a new configuration
+</h3>
+<p>Then, we will see two options:</p>
+<ul>
+<li>Modify your active configuration</li>
+<li>Create a new configuration</li>
+</ul>
+<p>Since we don't have a configured dev container yet, we want to choose "Create a new configuration."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fa44jv4zo23gmjegwe6q3.png"><img data-capture="" alt="Shows command palette with create a new configuration option" height="450" loading="lazy" src="../_assets/e46f8818a66df885cdb7.png" width="800"/></a></p>
+<h3>
+<a href="#step-4-choose-the-nodejs-and-typescript-template" name="step-4-choose-the-nodejs-and-typescript-template">
+</a>
+  Step 4: Choose the Node.js and TypeScript template
+</h3>
+<p>This next step leads us to a list of predefined dev containers, so we don't have to start from scratch! Currently, the "Node.js &amp; TypeScript" dev container is the most suitable start for a Next.js/TypeScript project.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ff43m8e057802fx9x05xa.png"><img data-capture="" alt="Shows command palette with node and typescript definition" height="450" loading="lazy" src="../_assets/7af819bfa28cf0ff664a.png" width="800"/></a></p>
+<h3>
+<a href="#step-5-choose-your-preferred-nodejs-version" name="step-5-choose-your-preferred-nodejs-version">
+</a>
+  Step 5: Choose your preferred Node.js version
+</h3>
+<p>The next screen will prompt us for our preferred Node.js version. I chose 20, but you should choose whatever version works best for your project. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpl4nin5wor03wufhye5w.png"><img data-capture="" alt="Shows command palette with Node versions" height="450" loading="lazy" src="../_assets/3feb45452e4e20a38eae.png" width="800"/></a></p>
+<h3>
+<a href="#step-6-skip-the-features-create-the-dev-container" name="step-6-skip-the-features-create-the-dev-container">
+</a>
+  Step 6: Skip the features! Create the dev container
+</h3>
+<p>The next step is to add features. In our case, we don't need any features, so we can press "OK." Pressing "OK" adds a .devcontainer directory to your project with a devcontainer.json file that we can further customize.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fh9zo17fzkr9c4w8dbcn4.png"><img data-capture="" alt="Shows command palette with 0 selected features" height="450" loading="lazy" src="../_assets/59475b0fb08383e5f8d9.png" width="800"/></a></p>
+<p>Here's what our initial devcontainer.json file should look like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">​​//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/typescript-node</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Node.js &amp; TypeScript"</span><span class="p">,</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+    </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/typescript-node:0-20"</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+    </span><span class="err">//</span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yarn install"</span><span class="p">,</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<h3>
+<a href="#step-7-automate-installing-project-dependencies" name="step-7-automate-installing-project-dependencies">
+</a>
+  Step 7: Automate installing project dependencies
+</h3>
+<p>As part of the local setup, I run <code>pnpm install</code> to install my project's dependencies. <code>pnpm</code> is a package manager for Node.js packages. It is designed to be fast, disk space efficient, and feature-rich. It creates a single instance of each package on a disk and uses symlinks to link to the installed packages in other projects.</p>
+<p>Your project might use a different command and package manager for installing project dependencies. Perhaps, your project is using yarn or npm, so you don't want to copy me verbatim for this step. Instead, you can use my advice in this step as a guiding example! If you're using <code>npm install</code> or <code>yarn install</code> to install your project dependencies, replace <code>pnpm install</code> with the required command for your project.</p>
+<p>Anyways, I wanted to automate this step so that project contributors wouldn't have to manually run <code>pnpm install</code>, so I used my dev container to automate this. In my <code>devcontainer.json</code> file, I added a property called:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="nl">"updateContentCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm install"</span><span class="w">
+</span></code></pre>
+</div>
+<p>This will enable my codespace to install the latest project dependencies. I considered delegating the <code>pnpm install</code> command to a different Codespace lifecycle property, but I wanted the benefits of the <code>updateCommentCommand</code>. The biggest benefit of using <em>this</em> lifecycle property is that instead of installing all dependencies each time the environment is created, it would only install new dependencies that have been added since the last time the environment was created.</p>
+<h3>
+<a href="#step-8-automatically-run-the-local-development-server" name="step-8-automatically-run-the-local-development-server">
+</a>
+  Step 8: Automatically run the local development server
+</h3>
+<p>Because my project is static and doesn't have too many complexities, after installing the required dependencies, I need to start my local environment with the command <code>pnpm dev</code>. Again, I don't want project contributors to manually type this in. I want the project up and running when they open my project in GitHub Codespaces, so I automated this portion in my dev container by adding the following lines to my <code>devcontainer.json</code> file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm dev"</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>This line is saying after EVERYTHING in the codespace is set up, and the user connects to the codespace, start the development server. Please remember that the commands to run your local development server may differ. Maybe you need to use <code>npm run dev</code> or <code>yarn start.</code> Double-check before copying and pasting!</p>
+<h3>
+<a href="#step-9-choose-your-forwarded-port" name="step-9-choose-your-forwarded-port">
+</a>
+  Step 9: Choose your forwarded port
+</h3>
+<p>Now that we automated running our local development server in the step above, we can now choose a specific port for Codespaces to forward traffic in the container to a port on your local machine. In the example below, I chose port 3000.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">    </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3000</span><span class="p">]</span><span class="w">
+</span></code></pre>
+</div>
+<p>As a result, GitHub Codespaces will generate a URL that follows this naming convention:</p>
+<p><code>https://&lt;your-github-handle&gt;-&lt;a-codespaces-id-which-combines-a-words-and-random-characters&gt;-&lt;your-port-number&gt;.preview.app.github.dev/</code></p>
+<p>For me, it generated this URL:</p>
+<p><code>https://blackgirlbytes-ubiquitous-couscous-777759vgvpjcrv4q-3000.preview.app.github.dev/</code></p>
+<p>You have the ability to change your port's visibility! To learn more about forwarded ports, check out the following resources:</p>
+<ul>
+<li><a href="https://dev.to/github/share-your-locally-hosted-web-app-using-codespaces-276k">Share your locally hosted web app using Codespaces</a></li>
+<li><a href="https://docs.github.com/en/codespaces/developing-in-codespaces/forwarding-ports-in-your-codespace" rel="noopener noreferrer" target="_blank">Forwarding ports in your Codespace - GitHub Documentation</a></li>
+</ul>
+<h3>
+<a href="#step-10-get-a-browser-preview" name="step-10-get-a-browser-preview">
+</a>
+  Step 10: Get a browser preview
+</h3>
+<p>My favorite part of GitHub Codespaces is that you can open a browser preview directly within your codespace by adding the following lines to your devcontainer.json file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+    </span><span class="nl">"portsAttributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"3000"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Application"</span><span class="p">,</span><span class="w">
+
+            </span><span class="nl">"onAutoForward"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openPreview"</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl7tb4xahxuez5a2ayp2v.png"><img data-capture="" alt="Shows Codespace with browser preview" height="450" loading="lazy" src="../_assets/71389c54da10123e038a.png" width="800"/></a></p>
+<h3>
+<a href="#step-11-automatically-add-extensions" name="step-11-automatically-add-extensions">
+</a>
+  Step 11: Automatically add extensions
+</h3>
+<p>We can configure a project to automatically install extensions in GitHub Codespaces. We can do this by right-clicking on any extension and selecting "Add to devcontainer.json."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8toq4fgtjrv3qgot68ia.png"><img data-capture="" alt="Shows option to add extension to devcontainer" height="450" loading="lazy" src="../_assets/0131e5b063911cb8cdd8.png" width="800"/></a></p>
+<p>I added the following extensions:</p>
+<ul>
+<li>Code spell checker</li>
+<li>ES Lint</li>
+<li>Markdown-lint</li>
+<li>Remote-containers</li>
+</ul>
+<p>After this, it should add the following object to our devcontainer.json file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"vscode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+            </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+                </span><span class="s2">"streetsidesoftware.code-spell-checker"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"dbaeumer.vscode-eslint"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"esbenp.prettier-vscode"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"DavidAnson.vscode-markdownlint"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"ms-vscode-remote.remote-containers"</span><span class="w">
+
+            </span><span class="p">]</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<h3>
+<a href="#step-12-make-it-synchronous" name="step-12-make-it-synchronous">
+</a>
+  Step 12: Make it synchronous
+</h3>
+<p>Using the <code>waitFor</code> property empowers us to have more control over the Codespace lifecycle and the timing of specific commands. For instance, I used the following configuration in my devcontainer.json file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"waitFor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"onCreateCommand"</span><span class="w"> 
+
+</span></code></pre>
+</div>
+<p>This tells the Codespace creation process to wait for the onCreateCommand to complete before moving on to the next step in the Codespaces lifecycle. This ensures the environment is set up before running other commands.</p>
+<h4>
+<a href="#caveat" name="caveat">
+</a>
+  Caveat
+</h4>
+<p>I actually don't have an onCreateCommand in my <code>devcontainer.json</code> file at all, so it doesn't make sense that I added this line. Perhaps, it might make more sense if I add the line below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"waitFor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updateContentCommand"</span><span class="w">
+</span></code></pre>
+</div>
+<p>I'm still learning about GitHub Codespaces extensively, so that was a mistake I made that I'd like to rectify.</p>
+<h3>
+<a href="#step-13-the-final-devcontainerjson-file" name="step-13-the-final-devcontainerjson-file">
+</a>
+  Step 13: The final devcontainer.json file
+</h3>
+<p>Let's confirm the final result! In my <code>.devcontainer</code> directory, I have a <code>devcontainer.json</code> with the contents below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/typescript-node</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Node.js &amp; TypeScript"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/typescript-node:0-18"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"waitFor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"onCreateCommand"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updateContentCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm install"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm dev"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"vscode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="s2">"streetsidesoftware.code-spell-checker"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"dbaeumer.vscode-eslint"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"esbenp.prettier-vscode"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"DavidAnson.vscode-markdownlint"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"ms-vscode-remote.remote-containers"</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"portsAttributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"3000"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Application"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"onAutoForward"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openPreview"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3000</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<h3>
+<a href="#step-14-try-it-out" name="step-14-try-it-out">
+</a>
+  Step 14: Try it out!
+</h3>
+<p>We can test out our changes to ensure that GitHub Codespaces will install the required dependencies, install required extensions, run our local development server, and open a browser preview by fully rebuilding the container.</p>
+<p>To rebuild the container, we'll need to access the command palette. We can access the command palette using either of these options:</p>
+<ul>
+<li>Pressing this keyboard shortcut combination Shift+Command+P (Mac) **OR **Ctrl+Shift+P (Windows/Linux)</li>
+<li>From the Application Menu, click View &gt; Command Palette</li>
+<li>Pressing F1 </li>
+</ul>
+<p>Then, in the command palette, choose: "Codespaces: Full Rebuild Container."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsnevdbohyoxjo5gpvzud.png"><img data-capture="" alt="Shows command palette with option to rebuild container" height="450" loading="lazy" src="../_assets/45ced370f50ecd69e757.png" width="800"/></a></p>
+<h3>
+<a href="#video-walkthrough" name="video-walkthrough">
+</a>
+  Video walkthrough
+</h3>
+<p>I live streamed myself walking through the steps to build a development container and planning this blog post. Check it out!<br/>
+<button class="watch-original" data-clip="M42_6q1S3bE" data-start="0" aria-label="Play Writing a blog post about development containers, Next.js, and GitHub Codespaces"><img alt="" loading="lazy" src="../_assets/video-covers/M42_6q1S3bE.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=M42_6q1S3bE" aria-label="YouTube · Writing a blog post about development containers, Next.js, and GitHub Codespaces ↗"></a>
+</p>
+<h2>
+<a href="#share-your-learnings" name="share-your-learnings">
+</a>
+  Share your learnings
+</h2>
+<p>If you've tried out development containers or picked up any cool tips and tricks for using GitHub Codespaces, comment below!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

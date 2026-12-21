@@ -1,0 +1,31 @@
+name: Weekly portfolio discovery
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/discovery
+      - name: Collect public leads for local Codex review
+        run: python3 .github/discovery/collect.py > leads.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-leads
+          path: leads.json
+          if-no-files-found: error
+          retention-days: 30

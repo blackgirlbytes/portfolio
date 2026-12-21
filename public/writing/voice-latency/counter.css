@@ -1,0 +1,39 @@
+@font-face{font-family:Blitz;src:url(../conversational-memory/title.woff2);font-display:swap}
+@font-face{font-family:Reader;src:url(../_assets/dmsans.woff2);font-weight:400 800;font-display:swap}
+:root{--night:#101b2c;--mint:#87efcf;--honey:#ffc759;--linen:#fff9ec}
+body{background:var(--linen);font-family:Reader,system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:radial-gradient(ellipse at 50% 0,#183848,transparent 68%),var(--night)}
+header:after,footer:before{content:"";display:block;height:20px;background:repeating-conic-gradient(var(--mint) 0 25%,var(--night) 0 50%) center/20px 20px}
+header p{padding:0 5%;line-height:1.65}
+header img{border-radius:26px 26px 0 0}
+h1,h2{font-family:Blitz,system-ui;font-weight:400;letter-spacing:-.012em}
+h1{color:var(--linen);text-shadow:0 4px #086354}
+h2{color:#0f524e;margin-top:2em}
+h2 strong{font-weight:inherit}
+h2:before{content:"";display:block;width:74px;height:13px;background:repeating-conic-gradient(#17655b 0 25%,transparent 0 50%) left/13px 13px;margin-bottom:14px}
+h3{font:750 1.12em/1.3 Reader,system-ui;margin-top:2em;border-top:1px dashed #b4a484;padding-top:1.4em}
+.options{font:500 17px/1.4 Reader,system-ui;gap:6px 14px}
+.options li{padding:5px 8px}
+.options li.picked{background:#ffe090;color:#503213;border-radius:5px;font-weight:750}
+article video{border:3px solid var(--night);box-shadow:0 5px var(--night)}
+article video:first-child{aspect-ratio:auto;max-height:66vh;background:var(--night)}
+table{font-family:Reader,system-ui;font-variant-numeric:tabular-nums}
+td:nth-child(2){background:linear-gradient(90deg,#8cd9bb var(--accuracy),transparent 0) center bottom 4px/100% 4px no-repeat}
+.timing{margin:2em 0;background:var(--night);color:var(--linen);padding:clamp(14px,4vw,32px);border-radius:18px;box-shadow:0 5px #216259}
+.timing button{display:block;margin:auto;background:var(--honey);color:var(--night);border:none;font:400 clamp(18px,2vw,22px) Blitz,system-ui;padding:12px 20px;cursor:pointer;border-radius:24px}
+.timing button:focus-visible{outline:3px solid white;outline-offset:4px}
+.timing button:hover{background:#ffe598}
+.timing figcaption{text-align:center;font:500 15px/1.4 Reader,system-ui;color:var(--mint);margin:0 0 18px}
+.lane{display:flex;align-items:center;gap:1em;font:600 clamp(14px,1.5vw,17px)/1.4 Reader,system-ui;padding:14px 0;border-top:1px dashed #ffffff40}
+.lane span{flex:1}
+.lane time{font:600 1em monospace;color:var(--mint)}
+.lane i{display:grid;place-items:center;width:42px;height:42px}
+.lane i:before{content:"";width:42px;height:42px;background:url(../conversational-memory/burger.svg) center/contain no-repeat}
+.lane.waiting i:before{width:12px;height:12px;background:transparent;border:2px solid var(--honey);border-radius:50%}
+.lane.waiting time{color:#fff9ecc4}
+footer{position:relative;flex-wrap:wrap}
+footer:before{position:absolute;inset:0 0 auto;height:10px;background-size:10px 10px}
+@media(min-width:1050px){
+ body{background:linear-gradient(90deg,#e4f0e9, var(--linen) 29%,var(--linen) 71%,#e4f0e9)}
+ nav:before{content:"";background:url(../conversational-memory/burger.svg) center/contain no-repeat;width:54px;height:54px;position:absolute;left:50%;transform:translate(-50%,-15px)}
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Your AI Agent Need a Plan? · Rizel Scarlett</title>
+<meta name="description" content="Outdated The CLI /plan command described in this post has since been removed from goose, along with the GOOSE_PLANNER_PROVIDER and GOOSE_PLANNER_MODEL…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/does-your-ai-agent-need-a-plan/index.html">
+<meta property="og:title" content="Does Your AI Agent Need a Plan?">
+<meta property="og:description" content="Outdated The CLI /plan command described in this post has since been removed from goose, along with the GOOSE_PLANNER_PROVIDER and GOOSE_PLANNER_MODEL…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-12-19">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/does-your-ai-agent-need-a-plan/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/does-your-ai-agent-need-a-plan/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/spacegrotesk.woff2);font-display:swap}
+body{--bg:#e3efff;--ink:#143f7f;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#93cdff;--fg:#f1f7ff}
+.mast{background:#143f7f;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.mast{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:30px 30px}.blueprint{display:grid;grid-template-columns:1fr 1fr;border:2px solid}.blueprint a{display:grid;place-items:center;text-align:center;border:2px solid;padding:3em .5em;text-decoration:none}.blueprint a:first-child{grid-row:span 2}.blueprint a:hover{background:#1b549f}.copy h2{font-family:monospace}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="26"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>Does Your AI Agent Need a Plan?</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/12/19/does-your-ai-agent-need-a-plan/">Block · goose blog</a> · <time datetime="2025-12-19">December 19, 2025</time></p>
+</div>
+<div class="scene"><div class="blueprint"><a href="#for-the-architect">For The Architect</a><a href="#for-the-director">For The Director</a><a href="#for-the-explorer">For The Explorer</a></div></div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/c0a86c2108de9baaf062.png" width="1206"/></p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>Outdated</div><div class="admonitionContent_BuS1"><p>The CLI <code>/plan</code> command described in this post has since been removed from goose, along with the <code>GOOSE_PLANNER_PROVIDER</code> and <code>GOOSE_PLANNER_MODEL</code> settings. The other approaches described here still work.</p></div></div>
+<p>To plan or not to plan, that's the wrong question. Rather than a binary yes/no, planning exists on a spectrum. The real question is which approach fits your current task and working style.</p>
+<p>Different developers approach planning in different ways. One builder might draft detailed pseudocode before touching a keyboard, while another practices test driven development to let the architecture emerge organically. You'll find teams sketching complex diagrams on whiteboards and others spinning up fast prototypes to "fail fast" and refactor later.</p>
+<p>If planning is a spectrum when coding manually, why wouldn't it be a spectrum when using an agent to code as well?</p>
+<p>Lately, there's been a healthy debate in the industry about planning in AI coding agents. While some find dedicated plan modes essential, others see them as unnecessary overhead. After all, you can always just tell an agent to "make a plan first." Some even argue that if you need a durable plan, you should write it in a file yourself so you can see it, edit it, and version it alongside your code.</p>
+<p>This reveals an interesting truth: the value of a plan mode isn't just about the plan itself. It's about creating the right mental model and workflow for the developer using it. Sometimes you want the agent to just execute. Other times, you want to see its thinking, provide feedback, and collaborate on the approach before any code changes happen.</p>
+<p>Rather than picking one philosophy, <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose</a> supports multiple approaches because different situations call for different methods.</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="choose-your-strategy">Choose Your Strategy</h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-the-architect">For The Architect</h3>
+<p><strong><code>/plan</code> Mode</strong></p>
+<p>When you enter plan mode in the goose CLI, goose shifts into an interactive dialogue. Instead of immediately executing, it asks clarifying questions to understand your project deeply. It might ask about your tech stack preferences, authentication requirements, deployment targets, or how you want to handle error cases. This back and forth continues until goose has enough context to generate a comprehensive, actionable plan.</p>
+<p>Plan mode uses a separate planner configuration that you can customize. By setting <strong><code>GOOSE_PLANNER_PROVIDER</code></strong> and <strong><code>GOOSE_PLANNER_MODEL</code></strong> <a class="" href="https://goose-docs.ai/docs/guides/environment-variables">environment variables</a>, you can use one model for strategic planning and a different model for execution. When you're satisfied with the plan, goose asks if you want to clear the message history and act on it, giving you a clear checkpoint before any code changes happen.</p>
+<p>I used this approach recently when converting a static Vite/React project to Next.js. I understood the scope clearly since it's a common migration pattern, so I asked goose to make a comprehensive plan before starting any work. It produced an 11 phase migration plan with specific checkboxes for each step, covering everything from dependency updates to routing changes to component boundaries. Once I approved, I said "yes start" and goose executed methodically, committing after each phase.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-the-director">For The Director</h3>
+<p><strong>Instruction Files</strong></p>
+<p>Sometimes you already know exactly what needs to happen. You've thought through the steps, you've made the decisions, and you just need goose to do the work. Instead of explaining your plan through conversation, you write it down and hand it over.</p>
+<p>You can write your instructions in a markdown file as a detailed execution plan, a living document that guides goose through implementation step by step. The plan can include context about the codebase, specific files to modify, expected outcomes, and validation steps. When you're ready, you <a class="" href="https://goose-docs.ai/docs/guides/running-tasks">run it</a> with <code>goose run -i plan.md</code> and goose executes what you've specified.</p>
+<p>This approach works when you've already done the thinking. Maybe you sketched the architecture on a whiteboard. Maybe you wrote a technical design doc. Maybe you just know this codebase well enough that you don't need goose to ask clarifying questions. You write the spec, goose executes it.</p>
+<p>You can also run instruction files in <a class="" href="https://goose-docs.ai/docs/tutorials/headless-goose">headless mode</a> for CI/CD pipelines or automation, but that's just one use case. The core idea is: you own the plan, goose owns the execution.</p>
+<p><a class="" href="https://goose-docs.ai/docs/guides/running-tasks">Learn more about running tasks →</a></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-the-explorer">For The Explorer</h3>
+<p><strong>Conversational Context Building</strong></p>
+<p>This approach combines three goose features that work together:</p>
+<p><strong>Conversational planning</strong> means treating goose as a pairing partner rather than a task executor. You ask goose to analyze, explain, and explore. You build a shared mental model together. Then, when you're ready, you shift into execution.</p>
+<p><strong>The <a class="" href="https://goose-docs.ai/docs/mcp/todo-mcp">todo extension</a></strong> watches for complexity in the background. When goose recognizes that a task has two or more steps, involves multiple files, or has uncertain scope, it automatically creates a checklist. As goose works, it updates progress and checks off completed items. The plan emerges from the work rather than preceding it.</p>
+<p><strong>Project rules</strong> provide invisible scaffolding. Using files like <strong><a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints"><code>goosehints</code></a></strong> or <strong><code>agents.md</code></strong>, you encode persistent preferences, commit policies, testing requirements, project conventions, that automatically steer the agent in the right direction. This gives goose the context to make better decisions without you repeating the rules every time.</p>
+<p>Together, these features let you have a casual, exploratory conversation while maintaining structure underneath. You scope your prompts deliberately. The todo extension creates organization when complexity appears. The project rules ensure your preferences are always in play.</p>
+<p>This is typically how I work. When I migrated a legacy LLM credit provisioning app to Next.js, many cringed at my approach. However, in context, I was returning to a codebase I'd built eight months earlier and didn't remember well. The app was split across two repositories and I didn't know which one handled what. Writing a plan.md file upfront would have been guessing.</p>
+<p>So I asked goose to analyze both projects and explain how they communicated. I scoped my prompts deliberately: "just the frontend, no API calls." I had the todo extension enabled, knowing it would create structure once the scope became clear. I had project rules configured to handle commits automatically.</p>
+<p>The approach took more back and forth than an upfront plan would have. But those prompts weren't wasted effort. They were building the context that made the actual migration possible. By the time goose created its checklist, we both understood what needed to happen.</p>
+<p><a class="" href="https://goose-docs.ai/docs/mcp/todo-mcp">Learn more about the todo extension →</a><br/>
+<a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints">Configure your project rules with goosehints →</a></p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-your-style">What's Your Style?</h2>
+<p>goose supports multiple planning philosophies because developers don't work in a single mode. The architect wants clarity before code. The director wants control. The explorer discovers the plan through the work.</p>
+<p>None of these approaches is superior. Each fits different situations. The same developer might use <code>/plan</code> mode for a well scoped migration on Monday and conversational context building for an unfamiliar codebase on Tuesday.</p>
+<p>The question isn't whether to plan. The question is which kind of planning fits your situation today.</p>
+<hr/>
+<p><em>Ready to try different planning approaches with goose? Start with our <a class="" href="https://goose-docs.ai/docs/quickstart">quickstart guide</a> or explore the <a class="" href="https://goose-docs.ai/docs/guides/context-engineering">context engineering documentation</a> to set up your scaffolding.</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

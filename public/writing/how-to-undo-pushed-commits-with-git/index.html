@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Undo Pushed Commits with Git · Rizèl Scarlett</title>
+<meta name="description" content="Introduction One major benefit of version control is that you can roll back your code to any time in history without significantly disrupting your…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-undo-pushed-commits-with-git/index.html">
+<meta property="og:title" content="How to Undo Pushed Commits with Git">
+<meta property="og:description" content="Introduction One major benefit of version control is that you can roll back your code to any time in history without significantly disrupting your…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-04-05">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-undo-pushed-commits-with-git/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-undo-pushed-commits-with-git/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#151921;--type:#f7f8fa;--spot:#9be7ab;--face:Courier;--weight:400}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="107"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Git / History</div>
+<h1>How to Undo Pushed Commits with Git</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-undo-pushed-commits-with-git-2pe6">dev.to</a> · <time datetime="2022-04-05">April 5, 2022</time></p>
+</div><div class="visual"><div class="editor"><b>index.md</b><pre>git add index.md
+git commit -m &quot;added a greeting&quot;
+git push
+
+git revert 0a3d</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/a695d53733ed06f72f23.png" alt="How to Undo Pushed Commits with Git">
+
+<h2>
+<a href="#introduction" name="introduction">
+</a>
+  Introduction
+</h2>
+<p>One major benefit of version control is that you can roll back your code to any time in history without significantly disrupting your teammates. However, reverting your code isn’t always straightforward, especially when you’re still learning Git or gaining confidence navigating the command line. In this post, I will walk you through undoing a commit after you push your changes via the terminal.</p>
+<p><em>Please note that this post's target audience includes students, early-career developers, or folks who have less experience reverting commits. Please refrain from adding discouraging comments critiquing those less experienced with version control. As software engineers, we have to remember that easy is relative, and there is a steep learning curve in tech. Some people may even have several years of experience, but still feel uncertain about reverting commits.</em></p>
+<p>To follow along, you should already have:</p>
+<ul>
+<li>A GitHub account - If you don’t have one, you can find the <a href="https://docs.github.com/en/get-started/onboarding/getting-started-with-your-github-account" rel="noopener noreferrer" target="_blank">signup instructions here</a>
+</li>
+<li>Git installed on your computer - You can find the instructions to <a href="https://github.com/git-guides/install-git" rel="noopener noreferrer" target="_blank">install Git here</a>.</li>
+<li><a href="https://docs.github.com/en/get-started/quickstart/create-a-repo" rel="noopener noreferrer" target="_blank">Created a GitHub repository </a></li>
+</ul>
+<h3>
+<a href="#understanding-what-a-commit-is" name="understanding-what-a-commit-is">
+</a>
+  Understanding what a commit is
+</h3>
+<p>A commit is a snapshot of your repository. Running the command <code>git commit</code> saves a version of the codebase at that point in time. Imagine this: Git takes a “picture” of your codebase with information stating, “This is what your codebase looked like on January 12, 2022 at 3:55 pm. <a class="mentioned-user" href="https://dev.to/blackgirlbytes">@blackgirlbytes</a> fixed a typo in the codebase at this time.” It’s suggested to make frequent, small commits to:</p>
+<ul>
+<li>Easily roll back small portions of your code if you make a mistake</li>
+<li>Enable you (and others) to understand the evolution of the codebase</li>
+</ul>
+<h2>
+<a href="#undoing-a-commit-after-you-push" name="undoing-a-commit-after-you-push">
+</a>
+  Undoing a commit after you push
+</h2>
+<p>Let’s recreate a situation where you need to undo a commit after you push.</p>
+<h3>
+<a href="#setup" name="setup">
+</a>
+  Setup
+</h3>
+<ul>
+<li>In your repository, create a new file called index.md in our repository.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fkmr58mr8738uwnsko1nt.png"><img data-capture="" alt="This image is a screenshot of a repository that contains a file named index.md" height="218" loading="lazy" src="../_assets/f1148a5e1a23e4b1092c.png" width="799"/></a></p>
+<ul>
+<li>Let’s commit and push some changes to our repository. I added a few arbitrary changes for the sake of the tutorial. In the image below, I added the words “hey, there” on line 1 of our index.md. Then I ran the following commands to add, commit, and push the changes.
+</li>
+</ul>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>git add index.md
+git commit -m "added a greeting"
+git push
+</code></pre>
+</div>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fox8i4qkcqxqgzvzjzg6p.png"><img data-capture="" alt="This image contains a screenshot of an IDE containing a file named index.html with the words " height="558" loading="lazy" src="../_assets/7f2136f34b7ae587df09.png" width="800"/></a></p>
+<h3>
+<a href="#reverting-a-commit" name="reverting-a-commit">
+</a>
+  Reverting a commit
+</h3>
+<ul>
+<li>But, let’s say I realized I didn’t want to commit or push the words “hey, there” to my repository. Perhaps, I just added that for testing purposes, or I’m missing another line that I wanted to include in the commit. Let’s figure out how to undo the commit:</li>
+</ul>
+<p><strong>Look at the list of commits you made in this repository by running the command:</strong></p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>git log -p
+</code></pre>
+</div>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl2xkq5x8b08s7safkhdu.png"><img data-capture="" alt="A screenshot containing a log of all my commits" height="648" loading="lazy" src="../_assets/b64097c5886bf98e1c55.png" width="800"/></a></p>
+<p>From the image, we can see that we made two commits. The most recent commit indicates that we added the words “hey, there” on line 1. The oldest commit indicates that we created an index.md file. Each commit has a commit hash (the long alphanumeric unique string preceded by the word commit), a unique identifier for the attached commit.</p>
+<p><strong>To undo the most recent commit, we can copy the commit hash and run the command:</strong></p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>git revert [commit hash]
+</code></pre>
+</div>
+<p>In my case, I will run </p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>git revert 0a3dbc774ea29bfd68fe55caf1ade33dba1bda35<br/>
+</code></pre>
+</div>
+<h4>
+<br/>
+<a href="#other-options" name="other-options"><br/>
+</a><br/>
+  Other options<br/>
+</h4>
+<ul>
+<li>A shorter method is to run the command <code>git revert 0a3d</code>. Git is smart enough to identify the commit based on the first four (or more) characters.</li>
+<li>You don’t have to use the commit hash to identify the commit you want to revert. You can use any value that is considered a gitrevision, including the:
+
+<ul>
+<li>Tag</li>
+<li>Branch</li>
+<li>Hash </li>
+<li>Reference</li>
+</ul>
+</li>
+</ul>
+<p><em>You can learn more about <a href="http://dionisev.com/2016/03/git-revisions" rel="noopener noreferrer" target="_blank">git revisions here</a> or on the <a href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection?msclkid=0ffe2e3fb4f311ecb90dafbdc221e5e8" rel="noopener noreferrer" target="_blank">git scm documentation</a>.</em></p>
+<ul>
+<li><p>You may see a message similar to the image below. This is called a COMMIT_EDITMSG; it holds a commit message of a commit in progress. It includes information about the commit that you’re reverting, including the author, the branch, the file, and the message. The goal for you is to review it and close the commit editor.</p></li>
+<li><p>If this file opens in your IDE, you can just close the file at the top. If you’re seeing this message in your terminal via Vim, you can use the command <code>:wq</code></p></li>
+</ul>
+<p><em>Learn more about exiting this mode in this <a href="https://stackoverflow.com/questions/13239368/git-how-to-close-commit-editor" rel="noopener noreferrer" target="_blank">Stackoverflow answer</a>.</em></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxh9rl2sn16bw0icq6139.png"><img data-capture="" alt=" " height="406" loading="lazy" src="../_assets/71f1a8f63392fcb391cd.png" width="800"/></a></p>
+<p>Now that you’ve exited the terminal, you can finalize the process by running the command <code>git push</code>. After running this command, you’ve successfully reverted your commit. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F1kru1s35f8s1qwquc2zc.png"><img data-capture="" alt=" " height="119" loading="lazy" src="../_assets/f72086ebadcf581b6bf3.png" width="800"/></a></p>
+<p>You can double-check that you reverted the commit by viewing the repo's commit history on GitHub.com. The image below reflects an accurate commit log highlighting the moments I: </p>
+<ul>
+<li>Created the index.md file</li>
+<li>Added a greeting</li>
+<li>Reverted the commit</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F50gytfb4inkdxo8zqo0w.png"><img data-capture="" alt=" " height="247" loading="lazy" src="../_assets/a47d16700918ee9810be.png" width="799"/></a></p>
+<p><strong>Thank you to <a href="https://twitter.com/nathanktruong" rel="noopener noreferrer" target="_blank">Nathan</a> for reviewing and providing valuable feedback on this post.</strong>  ❤️</p>
+<p><em>If this post helped you understand reverting commits, follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me</a> on DEV!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

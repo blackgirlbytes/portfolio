@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should we open source AI? · Rizèl Scarlett</title>
+<meta name="description" content="The Great Debate The phrase &quot;Open Source AI&quot; has sparked passionate reactions, creating a divide among the tech community. In tandem, the Open Source…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/should-we-open-source-ai/index.html">
+<meta property="og:title" content="Should we open source AI?">
+<meta property="og:description" content="The Great Debate The phrase &quot;Open Source AI&quot; has sparked passionate reactions, creating a divide among the tech community. In tandem, the Open Source…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-10-21">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/should-we-open-source-ai/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/should-we-open-source-ai/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual>a{font:400 1.4em Serif}.visual>a:nth-child(even){text-align:right}.copy h2{text-decoration:none;border-bottom:4px double}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="print" data-post="65"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body style="--bg:#e5e7ff;--ink:#321d58;--tone:#f3d0ff;--paper:#fff;--face:Serif;--weight:400;--spacing:-.025em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Should we open source AI?</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/should-we-open-source-ai-hed">dev.to</a> · <time datetime="2024-10-21">October 21, 2024</time></p>
+</div><div class="visual"><a href="#the-great-debate">The Great Debate ↘</a><a href="#my-stance-on-open-source-ai">My Stance on Open Source AI ↘</a><a href="#as-a-user">As a user ↘</a><a href="#as-a-contributor">As a contributor ↘</a></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/d529a969125a18b1b6fd.png" alt="Should we open source AI?">
+
+<h2>
+<a href="#the-great-debate" name="the-great-debate">
+</a>
+  The Great Debate
+</h2>
+<p>The phrase "Open Source AI" has sparked passionate reactions, creating a divide among the tech community. In tandem, the<a href="https://opensource.org/deepdive" rel="noopener noreferrer" target="_blank"> Open Source Initiative</a> (OSI) is laying the groundwork by drafting a standard definition for Open Source AI, but<a href="https://www.theregister.com/2024/09/14/opinion_column_osi/" rel="noopener noreferrer" target="_blank"> community consensus remains elusive</a>. </p>
+<p>People have different perspectives on <a href="https://thenewstack.io/why-open-source-ai-has-no-meaning/" rel="noopener noreferrer" target="_blank">whether or not Artificial Intelligence can truly be open source</a>. </p>
+<p>There are technologists who believe Open Source AI is a misnomer because: </p>
+<ul>
+<li>Due to privacy concerns, AI models rely on large data sets that aren't available to the public.</li>
+<li>AI models are not just large blocks of code. They involve massive amounts of data, specialized hardware, complex workflows, and deep expertise. Releasing only the source code for an AI model doesn't necessarily enable others to replicate or contribute to it unless they have access to the same data, infrastructure, and expertise.</li>
+</ul>
+<p>Others are concerned about the potential misuse of Open Source AI:</p>
+<ul>
+<li>They worry that Open Source AI can put power in the wrong hands, enabling everyday people to create tools potentially lethal to society. </li>
+</ul>
+<p>Then, there are those who support Open Source AI. For example:</p>
+<ul>
+<li>Some technologists embrace platforms like Hugging Face, which host open source AI models. These platforms address concerns about large datasets and complex models by hosting smaller, less resource-intensive models trained on publicly available datasets.</li>
+<li>Still, platforms like Hugging Face face a challenge: infrastructure, fine-tuning strategies, preprocessing pipelines, and scalability limit full replication through open source.</li>
+</ul>
+<p>While I respect the open source community for pushing the OSI to reach an accurate definition, I also understand how difficult it must be to define such a complex concept.</p>
+<p>In this blog post, I'll share:</p>
+<ul>
+<li>My opinions on Open Source AI</li>
+<li>Insights from my experience with Open Source AI tools</li>
+<li>Examples of tools developed by my company</li>
+<li>Why I believe the Open Source AI seems promising, despite its current limitations</li>
+</ul>
+<h2>
+<a href="#my-stance-on-open-source-ai" name="my-stance-on-open-source-ai">
+</a>
+  My Stance on Open Source AI
+</h2>
+<p>Without open source, AI wouldn’t exist. My friend Dawn Wages, a Microsoft Developer Advocate and Python community expert, recently reminded me of this fact.</p>
+<p><iframe class="tweet-embed" id="tweet-1847714823418888440-809" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=1847714823418888440" title="platform.twitter.com · Should we open source AI?">
+</iframe><a class="source-media" href="https://x.com/i/status/1847714823418888440" aria-label="View original post on X ↗"></a>
+</p>
+<p>I was excited when I heard the phrase Open Source AI because it’s a combination of my two favorite ecosystems. I credit both Open Source and AI for accelerating my career. I also recognize that the concept is a bit idealistic and not straightforward to achieve.</p>
+<p>While Big Tech has a monopoly on Artificial Intelligence because large companies have more resources, I believe it’s time for AI to get back to its open source roots. Moving in the direction of open sourcing AI presents an opportunity for transparency, democratization, and community-driven innovation. Yes, the concept is imperfect, but it’s a worthwhile effort to push AI systems towards a future where communities and individuals have more control over the impact AI will have on society. After all, AI is going to continue to expand in influence, and it's we, the people, who feel AI's impact. </p>
+<p>So, I’m excited to see how our industry approaches this problem. </p>
+<h2>
+<a href="#open-source-tools-that-use-ai" name="open-source-tools-that-use-ai">
+</a>
+  Open Source Tools that use AI
+</h2>
+<p>Since we haven’t yet perfected the ideal Open Source AI model, I’ve been exploring open source tools that use AI. I believe keeping these tools open source is a step in the right direction, as it answers key questions like:</p>
+<ul>
+<li>How does this software use AI, and how is it handling my data?</li>
+<li>Who controls this tooling?</li>
+<li>Can I customize it to fit my specific use case?</li>
+</ul>
+<p>As with many open source projects, these tools empower individuals worldwide to solve problems beyond the original creators’ vision.</p>
+<p>Recently, I hosted a Twitter Space about open source tools using AI, such as:</p>
+<ul>
+<li>
+<a href="https://opensauced.pizza/blog/meet-starsearch" rel="noopener noreferrer" target="_blank">Open Sauced’s Star Search</a> - Copilot for your git history</li>
+<li>
+<a href="https://cerebras.ai/" rel="noopener noreferrer" target="_blank">Cerebras Systems</a> - AI hardware optimized for deep learning</li>
+<li>
+<a href="https://goose-docs.ai/" rel="noopener noreferrer" target="_blank">Goose</a> - A developer agent that automates coding tasks </li>
+</ul>
+<p>The panelists and company representatives on the Twitter Space resoundingly agreed that open sourcing these products enables global innovation.</p>
+<p><iframe class="tweet-embed" id="tweet-1838656919348875545-760" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=1838656919348875545" title="platform.twitter.com · Should we open source AI?">
+</iframe><a class="source-media" href="https://x.com/i/status/1838656919348875545" aria-label="View original post on X ↗"></a>
+</p>
+<h2>
+<a href="#exploring-goose" name="exploring-goose">
+</a>
+  Exploring Goose
+</h2>
+<h3>
+<a href="#what-is-it" name="what-is-it">
+</a>
+  What is it?
+</h3>
+<p>An open source AI tool I’ve recently been experimenting with is called Goose. It’s formally described as an interactive developer agent that can flexibly assist both programming (e.g. writing code) and operational tasks (e.g. fix my development environment).</p>
+<p>To get a better understanding of what Goose is, it’s a semi-autonomous CLI tool (built with Python) with full context of your repository. Because of its nature, you can give it one instruction and it uses its “intelligence” to execute that plan from beginning to end without further human intervention.  This contrasts with many other AI programming tools that require you to prompt them at each step.</p>
+<p> <button class="watch-original" data-clip="j7-tCa0Oh94" data-start="0" aria-label="Play Describe Goose"><img alt="" loading="lazy" src="../_assets/video-covers/j7-tCa0Oh94.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=j7-tCa0Oh94" aria-label="YouTube · Describe Goose ↗"></a>
+<br/>
+<em>How my skip manager describes Goose. Watch the full video: <a href="https://www.youtube.com/watch?v=lppDgrHY88Y" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=lppDgrHY88Y</a></em></p>
+<p> <button class="watch-original" data-clip="svQ_eYxHfOs" data-start="0" aria-label="Play why my skip manager uses Goose"><img alt="" loading="lazy" src="../_assets/video-covers/svQ_eYxHfOs.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=svQ_eYxHfOs" aria-label="YouTube · why my skip manager uses Goose ↗"></a>
+<br/>
+<em>Why my skip manager uses Goose. Watch the full video: <a href="https://www.youtube.com/watch?v=lppDgrHY88Y" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=lppDgrHY88Y</a></em></p>
+<h3>
+<a href="#the-history-of-goose" name="the-history-of-goose">
+</a>
+  The History of Goose
+</h3>
+<p>A few months ago, engineers at my company created Goose to help streamline migrations for internal engineers. Simultaneously, as a company, we decided to embrace open source more intentionally. As Goose started to gain momentum internally, it made sense for us to share it with the broader developer community.</p>
+<h3>
+<a href="#how-is-open-sourcing-goose-going-so-far" name="how-is-open-sourcing-goose-going-so-far">
+</a>
+  How Is Open Sourcing Goose Going So Far?
+</h3>
+<p>From my perspective, it’s an optimal move that opened the door to community-driven innovation and customizability.</p>
+<h4>
+<a href="#customizability" name="customizability">
+</a>
+  Customizability
+</h4>
+<p>Goose shines in two key areas of customizability:</p>
+<ul>
+<li>
+<p>You can use it with any Large Language Model (LLM) - Goose is not an LLM. Instead, Goose is an agent that leverages LLMs. At the moment, you can Goose with any of the <a href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/plugins/providers.md" rel="noopener noreferrer" target="_blank">available providers</a> such as:</p>
+<ul>
+<li>Azure</li>
+<li>Anthorpic</li>
+<li>Bedrock</li>
+<li>Databricks</li>
+<li>Google</li>
+<li>Ollama</li>
+<li>OpenAI</li>
+<li>If your preferred LLM isn’t on this list, don’t worry! Because Goose is open source, you can write your own code to add support for a new LLM provider.</li>
+</ul>
+</li>
+<li><p>Goose comes with built-in helpers called toolkits - While most AI pair programming assistants focus solely on writing code, Goose can do other things like screenshot a code snippet from your IDE or your application’s UI. It can even browse the web for you. Because it’s open source, you can always include a toolkit that would suit your use case.</p></li>
+<li><p>You can refine Goose’s output - You can provide more context to Goose through a file called .goosehints leading Goose to provide you with more relevant results. </p></li>
+</ul>
+<h4>
+<a href="#community" name="community">
+</a>
+  Community
+</h4>
+<p>One of the most rewarding aspects of working on Goose has been the camaraderie it’s fostered across my company's various teams. As a company that includes multiple brands it’s easy to feel siloed from others. However, working on Goose has brought together people from different parts of the company, providing an opportunity to collaborate with colleagues I might not have otherwise worked with.</p>
+<h2>
+<a href="#how-to-explore-goose" name="how-to-explore-goose">
+</a>
+  How to explore Goose
+</h2>
+<p>The community is continuing to grow. If you find the idea of Goose interesting, I invite you to join the fun as a user or contributor. I think it’s a pretty cool opportunity to influence the direction of AI tools at early stages of development. Hang out with us in <a href="https://discord.gg/DCAZKnGZFa" rel="noopener noreferrer" target="_blank">Discord</a> </p>
+<h3>
+<a href="#as-a-user" name="as-a-user">
+</a>
+  As a user
+</h3>
+<p>You can try it out as a user by <a href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/installation.md" rel="noopener noreferrer" target="_blank">installing Goose.</a></p>
+<h3>
+<a href="#as-a-contributor" name="as-a-contributor">
+</a>
+  As a contributor
+</h3>
+<p>And if you’re itching to contribute ideas, code, or content, check out:</p>
+<ul>
+<li><a href="https://github.com/block-open-source/goose" rel="noopener noreferrer" target="_blank">Goose repo</a></li>
+<li><a href="https://github.com/block-open-source/goose-plugins" rel="noopener noreferrer" target="_blank">Goose plugins repo</a></li>
+<li><a href="https://github.com/square/goose-vscode" rel="noopener noreferrer" target="_blank">Goose VS Code extension</a></li>
+<li><a href="https://plugins.jetbrains.com/plugin/25296-goose" rel="noopener noreferrer" target="_blank">Goose IntelliJ plugin</a></li>
+<li><a href="https://github.com/marketplace/actions/goose-ai-developer-agent" rel="noopener noreferrer" target="_blank">Goose GitHub Action</a></li>
+</ul>
+<h2>
+<a href="#should-we-open-source-ai" name="should-we-open-source-ai">
+</a>
+  Should we Open Source AI?
+</h2>
+<p>In my opinion – yes. However, we must do it carefully and thoughtfully with the mindset that we want users to have data privacy and ownership over their internet usage. Yes, in tech we want innovation, but we often want it in exchange for people’s privacy. Instead, let’s work together to create a transparent internet where people know where their data is going and they feel empowered to continue to shape the future of AI.</p>
+<p>For now, while fully open source AI models remain a challenge, I’m excited about—and supportive of—open source tools that leverage AI. I believe they represent an important step forward. Tools like Goose are examples of how we can start building toward a future where AI is truly democratized. I encourage you to explore and contribute to tools like Goose to help shape the future of AI.</p>
+<h3>
+<a href="#share-your-thoughts" name="share-your-thoughts">
+</a>
+  Share your thoughts!
+</h3>
+<p>Where do you stand on the topic of open source AI?</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

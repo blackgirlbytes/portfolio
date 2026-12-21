@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Text Area Popovers Taught Me About Browser APIs · Rizèl Scarlett</title>
+<meta name="description" content="I recently went down several rabbit holes about building WYSIWYG editors and popovers. While on maternity leave, I finally have time to deeply explore…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/what-text-area-popovers-taught-me-about-browser-apis/index.html">
+<meta property="og:title" content="What Text Area Popovers Taught Me About Browser APIs">
+<meta property="og:description" content="I recently went down several rabbit holes about building WYSIWYG editors and popovers. While on maternity leave, I finally have time to deeply explore…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-01-28">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/what-text-area-popovers-taught-me-about-browser-apis/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/what-text-area-popovers-taught-me-about-browser-apis/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual textarea{display:block;width:100%;padding:20px;font:inherit;border:2px solid;border-radius:8px;margin-top:8px;color:inherit}#pop{padding:30px;border-radius:16px;color:var(--ink);box-shadow:0 0 0 100vmax #1d304844}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="60"></script>
+<link rel="stylesheet" href="../_assets/media.css"></head>
+<body style="--bg:#d7f0fa;--ink:#193047;--tone:#a7dfff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>What Text Area Popovers Taught Me About Browser APIs</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/what-text-area-popovers-taught-me-about-browser-apis-9cf">dev.to</a> · <time datetime="2025-01-28">January 28, 2025</time></p>
+</div><div class="visual"><label for="field">Text area</label><textarea id="field" rows="3">What Text Area Popovers Taught Me About Browser APIs</textarea><button popovertarget="pop">Open popover</button><div id="pop" popover>Popover API <button popovertarget="pop">Close</button></div></div></div>
+</header>
+
+<article id="article" class="copy">
+
+<p>I recently went down several rabbit holes about building WYSIWYG editors and popovers. While on maternity leave, I finally have time to deeply explore random technical problems without deadlines - a rare opportunity.</p>
+<p>Thus far, I've focused on contributing to an open source AI agent called <a href="https://goose-docs.ai/" rel="noopener noreferrer" target="_blank">codename goose</a> built with a Rust backend and Electron-based chat interface. I submitted a <a href="https://github.com/block/goose/pull/542" rel="noopener noreferrer" target="_blank">pull request</a> to add a WYSIWYG editor to its chat interface, opting to build a custom solution instead of using existing packages. The maintainers appreciated this approach since editor dependencies bloat bundle size, but raised concerns about the toolbar consuming too much visual space. They suggested implementing a popover toolbar instead.</p>
+<p>I wrongly assumed creating a floating toolbar would be simple. I aimed to:</p>
+<ul>
+<li>Show a popover toolbar when text is selected
+</li>
+<li>Position it precisely above the selection
+</li>
+<li>Handle word-wrapped text spanning multiple lines
+</li>
+<li>Maintain accurate positioning during scroll</li>
+</ul>
+<p>Handling popovers in a text area element turned out to be more complex than expected. In this blog post, I’ll share what I learned.</p>
+<h2>
+<a href="#text-areas-arent-your-average-dom-elements" name="text-areas-arent-your-average-dom-elements">
+</a>
+  Text areas aren’t your average DOM elements.
+</h2>
+<p>Unlike typical HTML elements where we can manipulate contents, measure positions, and add new elements, text areas only expose raw text content and basic selection APIs. Browsers control their rendering behind the scenes.</p>
+<p>I asked Claude to generate an analogy for further illustration:</p>
+<ul>
+<li>
+<strong>Regular HTML elements</strong> are like having a house where you can move the furniture around, add new items, measure distances between things, etc.
+</li>
+<li>
+<strong>Text areas</strong> are more like looking through a window into a room you can't enter. You can see what's inside and make some basic changes (like adding/removing text), but you can't reach in and manipulate things directly. The browser handles all the internal workings using native OS text editing capabilities.</li>
+</ul>
+<h2>
+<a href="#popovers-outside-of-text-areas" name="popovers-outside-of-text-areas">
+</a>
+  Popovers outside of text areas
+</h2>
+<h3>
+<a href="#the-popover-api" name="the-popover-api">
+</a>
+  The Popover API
+</h3>
+<p>All modern browsers include a built-in Popover API for creating popup elements. Here's an example:</p>
+<p><iframe loading="lazy" sandbox="allow-modals allow-forms allow-popups allow-scripts allow-same-origin" src="https://codesandbox.io/embed/knpf7w" style="width:100%; height:calc(300px + 8vw); border:0; border-radius: 4px; overflow:hidden;" title="codesandbox.io · What Text Area Popovers Taught Me About Browser APIs">
+</iframe><a class="source-media" href="https://codesandbox.io/s/knpf7w" aria-label="Open native-popover on CodeSandbox ↗"></a>
+</p>
+<h4>
+<a href="#limitations" name="limitations">
+</a>
+  Limitations
+</h4>
+<p>While this API is cross-browser compatible and straightforward to implement, it comes with several limitations:</p>
+<ul>
+<li>It only works with button elements since the required <code>popovertarget</code> attribute is only available on buttons
+</li>
+<li>You have to use CSS to position the popover relative to its target element
+</li>
+<li>And, my biggest limitation is that it doesn’t work within text areas.</li>
+</ul>
+<p>Shout out to Mark Techson for introducing me to the Popover API via Una Kravets’ conference talk called <a href="https://youtu.be/-0qa-UqTh_Q?si=IiwhJiXJbi_u4n-n&amp;t=642" rel="noopener noreferrer" target="_blank">Less Cruft, More Power: Leverage the Power of the Web Platform</a>.</p>
+<h3>
+<a href="#the-selection-api" name="the-selection-api">
+</a>
+  The Selection API
+</h3>
+<p>I wanted my popover to appear wherever the user selected text. This required me to:</p>
+<ul>
+<li>Know the position of the selected text
+</li>
+<li>Listen for events that happened when text was selected and deselected</li>
+</ul>
+<p>I came across Colby Fayock’s blog post called <a href="https://spacejelly.dev/posts/how-to-share-selected-text-in-react-with-the-selection-api" rel="noopener noreferrer" target="_blank">How to Share Selected Text in React with the Selection API</a>. While Colby's focus was on text sharing functionality, his post introduced me to the Selection API - which could help me position my popover relative to selected text.</p>
+<p>The Selection API lives in <code>window.getSelection()</code>. When you call this method, it returns a Selection object that tells you about the text a user has selected on the page.</p>
+<h4>
+<a href="#getrangeat0" name="getrangeat0">
+</a>
+  getRangeAt(0)
+</h4>
+<p>From this Selection object, you can call <code>getRangeAt(0)</code> to find out exactly where the selection begins and ends. It gives you two numbers: </p>
+<ul>
+<li>
+<code>startOffset</code> - where the selection begins
+</li>
+<li>
+<code>endOffset</code> - where the selection ends</li>
+</ul>
+<p>In a selection, each character has an index. For the text "Hello, World! Welcome.", the indexes look like this:</p>
+<p><iframe loading="lazy" sandbox="allow-modals allow-forms allow-popups allow-scripts allow-same-origin" src="https://codesandbox.io/embed/vj49mj" style="width:100%; height:calc(300px + 8vw); border:0; border-radius: 4px; overflow:hidden;" title="codesandbox.io · What Text Area Popovers Taught Me About Browser APIs">
+</iframe><a class="source-media" href="https://codesandbox.io/s/vj49mj" aria-label="Open Select-Coordinates-Position on CodeSandbox ↗"></a>
+</p>
+<p>If you select the word "World", then <code>startOffset</code> is 7 (where "W" begins) and <code>endOffset</code> is 12 (right after "d").</p>
+<p><strong>Side note:</strong> I learned that the parameter 0 in getRangeAt(0) tells the browser which selection you want information about. Most browsers only let you select one piece of text at a time, so you'll only have one item at index 0. But browsers like Firefox let you hold Ctrl to select multiple pieces of text. If you try to access indexes greater than 0 in browsers that don't support multiple selections, you'll get an error.</p>
+<h4>
+<a href="#getboundingclientrect" name="getboundingclientrect">
+</a>
+  getBoundingClientRect()
+</h4>
+<p><code>getRangeAt(0)</code> gives you access to <code>getBoundingClientRect()</code>.  </p>
+<p><code>getBoundingClientRect()</code> returns a box of measurements around your selected text. It tells you the top, right, bottom, and left positions of this box, plus its width and height.</p>
+<p>With these measurements, I could place my popover right above any text the user selects, like this:</p>
+<p><iframe loading="lazy" sandbox="allow-modals allow-forms allow-popups allow-scripts allow-same-origin" src="https://codesandbox.io/embed/mhxtkr" style="width:100%; height:calc(300px + 8vw); border:0; border-radius: 4px; overflow:hidden;" title="codesandbox.io · What Text Area Popovers Taught Me About Browser APIs">
+</iframe><a class="source-media" href="https://codesandbox.io/s/mhxtkr" aria-label="Open SelectionAPI on CodeSandbox ↗"></a>
+</p>
+<p>While this approach worked for most HTML elements, text area elements provide limited access to the Selection API, so I needed an alternative approach. </p>
+<h3>
+<a href="#the-mirrored-div" name="the-mirrored-div">
+</a>
+  The Mirrored Div
+</h3>
+<p>Through rubber ducking with Claude, I learned about the mirrored div approach, a workaround for determining selection coordinates in a text area.</p>
+<p>Here's how it works: create an invisible div that overlays the text area, containing the exact same content and styling. When a user selects text, they're actually interacting with this invisible div rather than the text area underneath it. This gives you access to the full Selection API while maintaining what looks and feels like a standard text area to the user.</p>
+<p>I found validation for this technique in Jhey Thompkins' blog post "<a href="https://jh3y.medium.com/how-to-where-s-the-caret-getting-the-xy-position-of-the-caret-a24ba372990a" rel="noopener noreferrer" target="_blank">HOW TO: Where's the text cursor?</a>", which introduced me to the <code>getComputedStyle()</code> method. This API returns the computed CSS styles of HTML elements, letting developers match the text area's appearance in the overlay div with precision.</p>
+<p>But just like with a real mirror, things aren't always what they seem. Similar to the warning on car mirrors that "objects may be closer than they appear," our mirrored div can distort reality in subtle ways:</p>
+<ul>
+<li>Text can wrap at different points between the div and text area
+</li>
+<li>Browsers handle spacing and font rendering differently, causing text positions to shift unexpectedly</li>
+</ul>
+<p><iframe loading="lazy" sandbox="allow-modals allow-forms allow-popups allow-scripts allow-same-origin" src="https://codesandbox.io/embed/wtsqcv" style="width:100%; height:calc(300px + 8vw); border:0; border-radius: 4px; overflow:hidden;" title="codesandbox.io · What Text Area Popovers Taught Me About Browser APIs">
+</iframe><a class="source-media" href="https://codesandbox.io/s/wtsqcv" aria-label="Open MirroredDiv on CodeSandbox ↗"></a>
+</p>
+<h2>
+<a href="#why-not-use-an-npm-package" name="why-not-use-an-npm-package">
+</a>
+  Why not use an NPM package?
+</h2>
+<p>I’ve tried a few packages, and I found that most of these packages work well with regular DOM elements. However, they struggle with text areas due to the same fundamental limitations I stated earlier - limited access to the text area's internal rendering and positioning.</p>
+<h2>
+<a href="#conclusion" name="conclusion">
+</a>
+  Conclusion
+</h2>
+<p>While browsers have come a long way in supporting rich text interactions, working with text areas remains surprisingly complex. I had fun learning about these browser APIs, but I still haven't found a solution that fits my use case. Maybe future APIs will make tasks like selection-based popovers more straightforward.</p>
+<p>If you've tackled text area customization in a way I haven’t explored, I'd love to hear about your approaches.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Prevent Merge Conflicts (or at least have less of them) · Rizèl Scarlett</title>
+<meta name="description" content="A few months ago, I wrote a DEV post about resolving merge commits . The resounding feedback I received from readers was: &quot;JUST AVOID THEM.&quot; While I…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-prevent-merge-conflicts-or-at-least-have-less-of-them/index.html">
+<meta property="og:title" content="How to Prevent Merge Conflicts (or at least have less of them)">
+<meta property="og:description" content="A few months ago, I wrote a DEV post about resolving merge commits . The resounding feedback I received from readers was: &quot;JUST AVOID THEM.&quot; While I…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-06-15">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-prevent-merge-conflicts-or-at-least-have-less-of-them/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-prevent-merge-conflicts-or-at-least-have-less-of-them/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#eef6f0;--type:#132c28;--spot:#126347;--face:Space;--weight:700}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="101"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Git / Merge conflicts</div>
+<h1>How to Prevent Merge Conflicts (or at least have less of them)</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-prevent-merge-conflicts-or-at-least-have-less-of-them-109p">dev.to</a> · <time datetime="2022-06-15">June 15, 2022</time></p>
+</div><div class="visual"><div class="sheet"><b>Pull request</b><label><input type="checkbox">Standardize formatting rules</label><label><input type="checkbox">Make small commits and frequently review pull requests</label><label><input type="checkbox">Rebase, rebase, rebase (early and often)</label><label><input type="checkbox">Pay attention and communicate</label></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/6bc65151c1300c200177.png" alt="How to Prevent Merge Conflicts (or at least have less of them)">
+
+<p><a class="article-body-image-wrapper" href="https://i.giphy.com/media/cFkiFMDg3iFoI/giphy.gif"><img alt="" data-animated="true" height="224" loading="lazy" src="../_assets/a264dae796e8f068c930.gif" width="400"/></a></p>
+<p>A few months ago, I wrote <a href="https://dev.to/github/how-do-i-resolve-merge-conflicts-5438">a DEV post about resolving merge commits</a>. The resounding feedback I received from readers was: "JUST AVOID THEM." While I agree, I wrote the post for technologists who were past the point of prevention. </p>
+<p>Merge conflicts are mostly inevitable. You will experience more than one merge conflict in your career, but with good communication and planning, you can reduce the number of merge conflicts you encounter. Let's discuss how we can do that!</p>
+<h2>
+<a href="#understand-why-merge-conflicts-happen" name="understand-why-merge-conflicts-happen">
+</a>
+  Understand why merge conflicts happen
+</h2>
+<p><em>I mentioned this in an earlier DEV post, but I think it's worth repeating.</em></p>
+<p>Version control systems, like git, auto-magically manage code contributions. It identifies the change, when it occurred, who made it, and on what line so that developers can easily track the history of their codebase. However, git sometimes gets confused in the following situations:</p>
+<ul>
+<li>When more than one person changes the same line in a file and tries to merge the change to the same branch</li>
+<li>When a developer deletes a file, but another developer edits it, and they both try to merge their changes to the same branch.</li>
+<li>When a developer deletes a line, but another developer edits it, and they both try to merge their changes to the same branch</li>
+<li>When a developer is cherry-picking a commit, which is the act of picking a commit from a branch and applying it to another</li>
+<li>When a developer is rebasing a branch, which is the process of moving a sequence of commits to a base commit</li>
+</ul>
+<p>Git is unsure which change to apply, so it leans on the developer for help and notifies them of a merge conflict. Your job is to help git determine which proposed change is most accurate and up to date.</p>
+<h2>
+<a href="#the-benefits-of-preventing-merge-conflicts" name="the-benefits-of-preventing-merge-conflicts">
+</a>
+  The benefits of preventing merge conflicts
+</h2>
+<p>Sometimes, doing that upfront work for your team or yourself to avoid merge conflicts may seem tedious, but it's worthwhile. Using guard rails to prevent merge conflicts will save time and increase developer happiness. Solving a bug, writing a new feature, or scripting automation is time-consuming. Adding the barrier of debugging and resolving a merge conflict means it takes longer to merge to 'main' and longer to deploy to production. Also, if your team is constantly experiencing conflicts, they'll eventually feel disenchanted with their work.</p>
+<h2>
+<a href="#four-ways-to-prevent-merge-conflicts" name="four-ways-to-prevent-merge-conflicts">
+</a>
+  Four ways to prevent merge conflicts
+</h2>
+<h3>
+<a href="#standardize-formatting-rules" name="standardize-formatting-rules">
+</a>
+<strong>Standardize formatting rules</strong>
+</h3>
+<p>Many times conflicts occur because of formatting discrepancies. For example, a technologist inadvertently added extra white space on the same line where another developer added new code. Also, people have different coding styles. For instance, some JavaScript developers use semicolons, but some don't. If you're working on a team, enforce code formatters and linting rules. Make sure everyone on the team is aware of these rules and tools to reduce the number of merge conflicts you experience due to formatting. </p>
+<h3>
+<a href="#make-small-commits-and-frequently-review-pull-requests" name="make-small-commits-and-frequently-review-pull-requests">
+</a>
+<strong>Make small commits and frequently review pull requests</strong>
+</h3>
+<p>I'm going to admit something super embarrassing. Back in the day (~3 years ago), I would make pull requests changing over 50 files, and then I would get annoyed that I had so many merge conflicts. In hindsight, I was wrong. Changing over 50 files in less than two weeks increased the chances that other developers also made updates to those files.</p>
+<p>Also, creating large pull requests discouraged my teammates from thoroughly and quickly reviewing my code. My pull request would sit longer than necessary because it was a behemoth my teammates preferred to avoid.</p>
+<p>Take my mistakes as a lesson to make small changes, commit them, and have folks review the pull request as soon as they are available. This way, you'll have fewer chances to change files that other teammates are simultaneously working on. </p>
+<h3>
+<a href="#rebase-rebase-rebase-early-and-often" name="rebase-rebase-rebase-early-and-often">
+</a>
+<strong>Rebase, rebase, rebase (early and often)</strong>
+</h3>
+<p><em>(I write this hesitantly, and I'm preparing for the comments section to disapprove. Clearly, I don't want peace; I want problems always. I'm being dramatic and referencing a meme. See below:)</em></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fyohh6amu2mbu02ux0oay.jpeg"><img alt="Image of a man saying I don't want peace. I want problems always" height="625" loading="lazy" src="../_assets/461803fe088f021bcb1d.jpeg" width="800"/></a></p>
+<p>I learned about rebasing in 2019 from a coworker that my team dubbed the "Git-tator" (Git and dictator combined). He was earnest about improving our startup's git history and reducing the number of blockers we experienced due to merge conflicts. Arguments ensued because many developers were often working on extensive features simultaneously. We even argued over simple conflicts when people imported new dependencies for different features in the same file on the same line. Thus, he introduced us to rebasing, which significantly improved our software development workflow.</p>
+<h4>
+<a href="#what-is-rebasing" name="what-is-rebasing">
+</a>
+  What is rebasing?
+</h4>
+<p>The git rebase command reapplies changes from one branch into another, which is very similar to the git merge command. However, in this case, git rebase rewrites the commit history to produce a straight, linear succession of commits.</p>
+<h4>
+<a href="#how-rebasing-helps-prevent-merge-conflicts" name="how-rebasing-helps-prevent-merge-conflicts">
+</a>
+  How rebasing helps prevent merge conflicts
+</h4>
+<p>Rebasing is not going to magically remove all merge conflicts. In fact, you may encounter conflicts while rebasing. Sometimes, you will have to repeatedly resolve the same conflict while rebasing. However, merge conflicts happen because multiple changes happen to the same chunk of code simultaneously. If you rebase your local working branch with the default branch (main or master), you're rewriting your local commit history with the default branch's history and then reapplying your changes. In many situations, rebasing first and then merging can make teamwork easier. Rebasing is an option, but not the only solution. </p>
+<h4>
+<a href="#be-careful-with-rebasing" name="be-careful-with-rebasing">
+</a>
+<strong>Be careful with rebasing</strong>
+</h4>
+<p>Be warned – there are moments when rebasing is not recommended. Rebasing is dangerous because you're rewriting history. When rebasing, pay attention to the changes you're accepting because you risk overwriting teammates' changes or including files your teammates intended to delete. You also probably wouldn't want to rebase a public repository on the main branch because that would inaccurately rewrite the history.</p>
+<p><em>If you're new to rebasing or nervous about rebasing, pair with a teammate to sanity check.</em></p>
+<h4>
+<a href="#how-i-rebase-to-avoid-merge-conflicts" name="how-i-rebase-to-avoid-merge-conflicts">
+</a>
+<strong>How I rebase to avoid merge conflicts</strong>
+</h4>
+<p>There's no correct workflow – just preferred ones. Here's the workflow I follow as determined by teams and codebases I’ve worked in:</p>
+<ul>
+<li>If I'm working with more than one person, I'll create a feature branch from the default branch. This way, we can contribute to the feature branch in tandem.</li>
+<li>I'll make a new local branch from the default or feature branch</li>
+<li>I'll add and commit new changes to my local branch</li>
+<li>I'll rebase updates from the default or feature branch</li>
+<li>I'll merge changes from my local branch to the default or feature branch</li>
+</ul>
+<h3>
+<a href="#pay-attention-and-communicate" name="pay-attention-and-communicate">
+</a>
+<strong>Pay attention and communicate</strong>
+</h3>
+<p>No git command or software tool can replace the need for communication in engineering teams. Being a good software developer and collaborator goes beyond writing code. Good software developers communicate with teammates. Keep your team aware of what files you will be touching and coordinate with your Product Manager and SCRUM Master to avoid working on features that conflict with other features. </p>
+<p>If you're working alone, pretend you're working on a team by:</p>
+<ul>
+<li>creating branches </li>
+<li>creating pull requests</li>
+<li>Avoid allowing pull requests to become stale</li>
+<li>Make sure you're not changing the same lines of code before merging a prior change</li>
+<li>Establish and follow formatting rules </li>
+</ul>
+<p>Working alone shouldn't stop you from practicing healthy coding habits, so try to keep your codebase clean! Your codebase may turn into an open source project or a project that you show off in interviews.</p>
+<p><strong>If you're reading this and you're thinking, "I just need help resolving a conflict," head over to this <a href="https://dev.to/github/how-do-i-resolve-merge-conflicts-5438">post</a>.</strong> </p>
+<p><em>Please note: I didn't exhaust all the options for preventing merge conflicts, so comment below with methods you use to avoid merge conflicts.</em></p>
+<p><em>Also, follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me</a> on DEV for more awesome content.</em></p>
+<p>Stay tuned for a post I'm working on that identifies the differences between a merge commit, squash, and rebase.<br/>
+<a class="article-body-image-wrapper" href="https://i.giphy.com/media/zQOmyYc8TXzSBfrTFb/giphy.gif"><img alt="" data-animated="true" height="360" loading="lazy" src="../_assets/2a7e9c642a2f6a44d0f7.gif" width="480"/></a></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

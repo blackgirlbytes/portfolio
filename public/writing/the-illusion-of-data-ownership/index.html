@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Illusion of Data Ownership · Rizèl Scarlett</title>
+<meta name="description" content="Table of Contents Introduction Why I&#x27;m reflecting on this The Illusion of Ownership The Tyranny of Social Media Exploitation of Disenfranchised People AI…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/the-illusion-of-data-ownership/index.html">
+<meta property="og:title" content="The Illusion of Data Ownership">
+<meta property="og:description" content="Table of Contents Introduction Why I&#x27;m reflecting on this The Illusion of Ownership The Tyranny of Social Media Exploitation of Disenfranchised People AI…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-10-30">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/the-illusion-of-data-ownership/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/the-illusion-of-data-ownership/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{font:400 clamp(40px,7vw,94px)/1.1 Serif;text-align:center;letter-spacing:-.07em}.visual div+div{transform:scaleY(-1);mask-image:linear-gradient(transparent 10%,#0009);border-bottom:1px solid}.copy p{font:20px/1.8 Georgia,serif}.copy h2{text-decoration:none;font-style:italic}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="print" data-post="75"></script>
+</head>
+<body style="--bg:#f5ddd5;--ink:#391916;--tone:#ffc0af;--paper:#fff;--face:Serif;--weight:400;--spacing:-.025em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>The Illusion of Data Ownership</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/tbdevs/the-illusion-of-data-ownership-3nbi">dev.to</a> · <time datetime="2023-10-30">October 30, 2023</time></p>
+</div><div class="visual"><div aria-hidden="true">Ownership</div><div aria-hidden="true">Ownership</div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/6ba540805dfd3205a1f6.png" alt="The Illusion of Data Ownership">
+
+<h2>
+<a href="#table-of-contents" name="table-of-contents">
+</a>
+  Table of Contents
+</h2>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#why-im-reflecting-on-this">Why I'm reflecting on this</a></li>
+<li><a href="#the-illusion-of-ownership">The Illusion of Ownership</a></li>
+<li><a href="#the-tyranny-of-social-media">The Tyranny of Social Media</a></li>
+<li><a href="#exploitation-of-disenfranchised-people">Exploitation of Disenfranchised People</a></li>
+<li>
+<a href="#ai-thrives-on-our-data">AI Thrives On Our Data</a>
+<ul>
+<li><a href="#chatgpt">ChatGPT</a></li>
+<li><a href="#the-art-community">The Art Community</a></li>
+</ul>
+</li>
+<li><a href="#the-original-intent-of-the-internet">The Original Intent of the Internet</a></li>
+<li>
+<a href="#web5">Web5</a>
+<ul>
+<li><a href="#how-web5-enables-data-sovereignty">How Web5 Enables Data Sovereignty</a></li>
+</ul>
+</li>
+<li><a href="#curious-about-web5">Curious about Web5?</a></li>
+</ul>
+<h2>
+<a href="#introduction" name="introduction">
+</a>
+  Introduction
+</h2>
+<p>The rise of Mastodon and BlueSky as decentralized Twitter alternatives highlights the need for data ownership. But the slow adoption of a decentralized web reveals a gap in our collective comprehension. For as long as the internet has existed, internet users rarely owned their data, so it's hard to envision a web where data sovereignty is the norm. </p>
+<p>I'm a quintessential baby millennial – born in '95. I was born on the cusp of GenZ, but I don't identify with GenZ because I'm not hip to their lingo, dances, or fashion sense. I started surfing the web during the early 2000s. I grew up using PBS Kids, Everything Girl, The Doll Palace, Club Penguin, MySpace, and Tumblr. Today, I use platforms like Twitter, GitHub, and Instagram. Each login, each acceptance of terms and conditions, was an implicit agreement to share fragments of my identity. As a result, corporations capitalize on trading and harnessing my data for profit. I mindlessly accepted it because I didn't know any other way of using the internet. </p>
+<p>The idea that users can have full data sovereignty seemed like a utopian fantasy. Listening to company leaders share the organization's vision during a company offsite transformed my interpretation of data ownership.</p>
+<h2>
+<a href="#why-im-reflecting-on-this" name="why-im-reflecting-on-this">
+</a>
+  Why I'm reflecting on this
+</h2>
+<p>I am someone who likes to reflect on the philosophy behind a technology, so I can confidently endorse it. While I believe all technology can be used for good and evil, I like to determine its current impact. If it leans towards the negative, I'm driven to influence people to use it in a way that positively impacts society. Take generative AI, for instance. While it poses the risk of job losses for some creatives, I dedicated two years to championing its use as an educational tool—one that offers a sense of psychological safety to learners. Similarly, I want to think holistically about decentralized web technologies such as Web5.</p>
+<p>In this blog post, we will discuss the meaning of data ownership on the web and how it impacts society.</p>
+<h2>
+<a href="#the-illusion-of-ownership" name="the-illusion-of-ownership">
+</a>
+  The Illusion of Ownership
+</h2>
+<p>Many internet users operate under the assumption that our online data is ours.The reality is we merely possess our data. There’s a huge difference between holding our data (possession) and owning our data (property). </p>
+<ul>
+<li>
+<p><strong>Possession</strong>: This is about having control or physical custody of data. Here’s an example of what that looks like on social media platforms:</p>
+<ul>
+<li>
+<strong>Access and View</strong>: You can log in, view your posts, and interact with content.</li>
+<li>
+<strong>Modify</strong>: Edit captions, comments, or profile details.</li>
+<li>
+<strong>Interact</strong>: Engage with content through likes, comments, and shares.</li>
+<li>
+<strong>Upload</strong>: Add new content.</li>
+<li>
+<strong>Delete (with limitations)</strong>: Remove posts or deactivate accounts, but the platform might still retain or use your data.</li>
+</ul>
+</li>
+<li>
+<p><strong>Property</strong>: This is about having inherent rights to own, control, and manage data. Truly owning your data on a social media platform looks like:</p>
+<ul>
+<li>
+<strong>Complete Deletion</strong>: You'd have the right to permanently erase all traces of your data from the platform's servers, with no backups or archives retained.</li>
+<li>
+<strong>Data Portability</strong>: You could seamlessly transfer all your data, including posts, comments, and likes, to another platform without any loss or format change.</li>
+<li>
+<strong>Monetization Control</strong>: You'd have the authority to decide if and how your data is used for advertising or other revenue-generating purposes.</li>
+<li>
+<strong>Data Access Control</strong>: You could dictate who, including the platform itself, can access or view your data.</li>
+<li>
+<strong>No Unilateral Changes</strong>: The platform couldn't change terms of service or data policies without your explicit consent.</li>
+</ul>
+</li>
+</ul>
+<p>We are more possessors than owners.</p>
+<h2>
+<a href="#the-tyranny-of-social-media" name="the-tyranny-of-social-media">
+</a>
+  The Tyranny of Social Media
+</h2>
+<p>Recent changes on platforms like Twitter/X underscore my point. </p>
+<p>Here are examples:</p>
+<ul>
+<li>
+<strong>Usernames taken</strong> - When X rebranded from Twitter, they claimed the username '@X', despite it already being in use by another individual.</li>
+<li>
+<strong>Vanishing features</strong> - Recently, X announced they are removing Twitter Circles. Twitter Circles allows users to select a subgroup of followers to receive particular posts. Many people use this for private sharing, but now that option will not exist. And while X promises to leave the Circle posts private, there have been instances in the past where bugs made Circle posts publicly viewable.</li>
+<li>
+<strong>Lost content</strong> - Integrated newsletters like Revue were suddenly removed, leading to loss of content and subscribers. </li>
+</ul>
+<p>Twitter/X is not the only culprit. Google has a history of discontinuing products including Google Podcasts. See: <a href="https://killedbygoogle.com/" rel="noopener noreferrer" target="_blank">Killed by Google</a>.</p>
+<h3>
+<a href="#exploitation-of-disenfranchised-people" name="exploitation-of-disenfranchised-people">
+</a>
+  Exploitation of Disenfranchised People
+</h3>
+<blockquote>
+<p>“If you know whence you came, there are absolutely no limitations to where you can go.” - James Baldwin</p>
+</blockquote>
+<p>I don’t know my ancestral history, but I want to. All I know is I was born in Antigua and my parents and grandparents were born in Guyana. I want to take an ancestry test, but there are data privacy risks. The powers that be have exploited disenfranchised people enough. I want to shield our history from potential data breaches and commercial interests. I don’t want to offer more of our narrative to those who might exploit it.</p>
+<h2>
+<a href="#ai-thrives-on-our-data" name="ai-thrives-on-our-data">
+</a>
+  AI Thrives On Our Data
+</h2>
+<p>I am a huge fan of generative AI because it’s so powerful. However, I recognize that it’s only that powerful because it was trained on our data. </p>
+<h3>
+<a href="#chatgpt" name="chatgpt">
+</a>
+  ChatGPT
+</h3>
+<p>ChatGPT is an integral part of my daily routine. It helps me brainstorm ideas and refactor code. I'm not sure how I could survive or how I ever survived without it. But there's a catch -- ChatGPT is super helpful because it was trained on public data, including data from users like us. This means that any confidential information we share could become part of its training data. There's a risk that if you tell ChatGPT sensitive information about you or your company, someone else can potentially prompt ChatGPT for that data, and get ahold of it. One of many examples is the <a href="https://www.forbes.com/sites/siladityaray/2023/05/02/samsung-bans-chatgpt-and-other-chatbots-for-employees-after-sensitive-code-leak/?sh=4813eefe6078" rel="noopener noreferrer" target="_blank">case with Samsung</a> where employees inadvertently shared proprietary code and internal business strategies with ChatGPT. </p>
+<h3>
+<a href="#the-art-community" name="the-art-community">
+</a>
+  The Art Community
+</h3>
+<p>Many artists are upset with the rise of generative AI art. They suspect the tools were trained on their work because they recognize their own styles in generated AI pieces. </p>
+<p>Whether these are actual problems or ethical gray areas, one thing is clear: <em>wouldn’t it be better if we had a say in how our data is used and who uses it?</em></p>
+<h3>
+<a href="#the-original-intent-of-the-internet" name="the-original-intent-of-the-internet">
+</a>
+  The Original Intent of the Internet
+</h3>
+<p>These are some of the reasons why data ownership is important to me. Even Tim Berners-Lee, the inventor of the World Wide Web, is disappointed in how we leveraged data on the Internet. </p>
+<blockquote>
+<p>“I think the public has been concerned about privacy--the fact that these platforms have a huge amount of data, and they abuse it. But I think what they're missing sometimes is the lack of empowerment. You need to get back to a situation where you have autonomy, you have control of all your data.” - Tim Berners-Lee</p>
+</blockquote>
+<h2>
+<a href="#web5" name="web5">
+</a>
+  Web5
+</h2>
+<p><a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2022-07-01-what-is-web5.md" rel="noopener noreferrer" target="_blank">Web5</a> is a platform (currently under development) that puts users in control of their data and identity. It doesn’t aim to replace current technologies, but enhance.</p>
+<h3>
+<a href="#how-web5-enables-data-sovereignty" name="how-web5-enables-data-sovereignty">
+</a>
+  How Web5 Enables Data Sovereignty
+</h3>
+<p>Here’s how Web5 puts users in control of their data:</p>
+<h4>
+<a href="#decentralized-identifiers" name="decentralized-identifiers">
+</a>
+  Decentralized Identifiers
+</h4>
+<p>Identity on traditional systems often looks like username and password pairings. </p>
+<p>In the Web5 ecosystem, every person has a Decentralized Identifier (DID), represented as an alphanumeric string. DIDs are:</p>
+<ul>
+<li>a W3C open standard </li>
+<li>based on cryptographic principles. </li>
+<li>not tied to one web application or system </li>
+</ul>
+<p>Because of these factors, DIDs enable users to securely authenticate to any web app within the Web5 ecosystem.</p>
+<h4>
+<a href="#decentralized-web-nodes" name="decentralized-web-nodes">
+</a>
+  Decentralized Web Nodes
+</h4>
+<p>Your DID gives you access to a Decentralized Web Node (DWN) or a personal data store. You can think of a DWN like your personal Dropbox. However, centralized platforms like Dropbox can change terms of service, access your data, or even shut down services, leaving you without access. Instead, a DWN provides a personal space where your data is stored and you decide who gets access.</p>
+<h4>
+<a href="#protocols" name="protocols">
+</a>
+  Protocols
+</h4>
+<p>Protocols are responsible for structuring your data and establishing rules for data access and interaction within a DWN. </p>
+<p>In other words, you can control who has access to your DWN and who interacts with it via a protocol. Here's an abridge example of a protocol you can write for a user's interactions on social media applications:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">socialMediaProtocolDefinition</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="na">protocol</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://sovereignsocialmedia.org/protocol</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">published</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+    <span class="na">types</span><span class="p">:</span> <span class="p">{</span>
+      <span class="na">personalInfo</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/Person</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">application/json</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">preferences</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/UserPreferences</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">application/json</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">posts</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/BlogPosting</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">application/json</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">comments</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/Comment</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">application/json</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">photos</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/ImageObject</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">image/jpeg</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">image/png</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">videos</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">schema</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://schema.org/VideoObject</span><span class="dl">"</span><span class="p">,</span>
+        <span class="na">dataFormats</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">video/mp4</span><span class="dl">"</span><span class="p">],</span>
+      <span class="p">},</span>
+    <span class="p">},</span>
+    <span class="na">structure</span><span class="p">:</span> <span class="p">{</span>
+      <span class="na">personalInfo</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">preferences</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">posts</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">anyone</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">comments</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">anyone</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">photos</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">anyone</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+      <span class="na">videos</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">$actions</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">author</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">write</span><span class="dl">"</span> <span class="p">},</span>
+          <span class="p">{</span> <span class="na">who</span><span class="p">:</span> <span class="dl">"</span><span class="s2">anyone</span><span class="dl">"</span><span class="p">,</span> <span class="na">can</span><span class="p">:</span> <span class="dl">"</span><span class="s2">read</span><span class="dl">"</span> <span class="p">},</span>
+        <span class="p">],</span>
+      <span class="p">},</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+</code></pre>
+</div>
+<p>Here's a breakdown of the permissions (who has access to this data) in this protocol:</p>
+<ul>
+<li>
+<p><strong>Personal Info Permissions</strong>:</p>
+<ul>
+<li>
+<strong>Write</strong>: Only the user (author) can write or update their personal information.</li>
+<li>
+<strong>Read</strong>: Only the user (author) can view their personal information.</li>
+</ul>
+</li>
+<li>
+<p><strong>Preferences Permissions</strong>:</p>
+<ul>
+<li>
+<strong>Write</strong>: Only the user (author) can set or change their preferences.</li>
+<li>
+<strong>Read</strong>: Only the user (author) can view their preferences.</li>
+</ul>
+</li>
+<li>
+<p><strong>Posts Permissions</strong>:</p>
+<ul>
+<li>
+<strong>Write</strong>: Only the user (author) can create or update their posts.</li>
+<li>
+<strong>Read</strong>: Both the user (author) and the public can view the posts.</li>
+</ul>
+</li>
+<li>
+<p><strong>Comments Permissions</strong>:</p>
+<ul>
+<li>
+<strong>Write</strong>: Only the user (author) can create or update their comments on posts.</li>
+<li>
+<strong>Read</strong>: Both the user (author) and the public can view the comments.</li>
+</ul>
+</li>
+</ul>
+<p>With this protocol, content creation is open to all, but users have control over their personal data and preferences.</p>
+<p>Data ownership isn't just a technical decision or a fun concept for developers. It is about creating a more equitable online ecosystem.</p>
+<p><em>What are your thoughts on data ownership and Web5?</em></p>
+<h2>
+<a href="#curious-about-web5" name="curious-about-web5">
+</a>
+  Curious about Web5?
+</h2>
+<ul>
+<li>Read: <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2022-07-01-what-is-web5.md" rel="noopener noreferrer" target="_blank">What is Web5?</a>
+</li>
+<li>Read: <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2023-09-25-why-would-companies-embrace-web5%20copy.md" rel="noopener noreferrer" target="_blank">Why Companies Would Embrace Web5</a>
+</li>
+<li>Read: <a href="https://dev.to/tbdevs/web5-how-to-query-records-by-protocol-path-1g6h">How to Query Records by Protocol Path</a>
+</li>
+<li>Read: <a href="https://dev.to/tbdevs/whats-the-point-of-web5-2kjb">What’s the point of Web5?</a>
+</li>
+<li>Build: <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/apps/shared-todo-app.mdx" rel="noopener noreferrer" target="_blank">How to build a Web5 shared to do list with Nuxt</a>
+</li>
+<li>Build: <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/apps/dinger-tutorial.mdx" rel="noopener noreferrer" target="_blank">How to build a Web5 chat app with Next</a>
+</li>
+<li>Join: <a href="https://www.eventbrite.com/e/an-intro-to-tbds-web-5-sdk-and-decentralized-web-nodes-tickets-729176565737?aff=tbd" rel="noopener noreferrer" target="_blank">An Intro to TBD's Web 5 SDK and Decentralized Web Nodes </a>
+</li>
+<li>Join: <a href="https://cfe.dev/events/on-wednesdays-we-use-web5/" rel="noopener noreferrer" target="_blank">On Wednesdays We Use Web5: A 'Mean Girls' Guide to Data Sovereignty</a> </li>
+<li>Join: <a href="https://discord.com/invite/tbd" rel="noopener noreferrer" target="_blank">TBD's Discord</a>
+</li>
+</ul>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

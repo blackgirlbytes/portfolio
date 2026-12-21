@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banning Agent PRs Won&#x27;t Save Open Source · Rizèl Scarlett</title>
+<meta name="description" content="It&#x27;s an unspoken rule that large pull requests are poor etiquette. Traditionally, Agile teams break features into manageable slices to make it easier for…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/banning-agent-prs-won-t-save-open-source/index.html">
+<meta property="og:title" content="Banning Agent PRs Won&#x27;t Save Open Source">
+<meta property="og:description" content="It&#x27;s an unspoken rule that large pull requests are poor etiquette. Traditionally, Agile teams break features into manageable slices to make it easier for…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-05-23">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/banning-agent-prs-won-t-save-open-source/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/banning-agent-prs-won-t-save-open-source/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:white;border:1px solid #9fb0ba;border-radius:10px;overflow:hidden}.visual details{padding:14px;border-color:#dae2ea}.visual summary{font:600 15px monospace}.visual details[open]{background:#e9f9ee}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="print" data-post="50"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body style="--bg:#edf4fa;--ink:#18273a;--tone:#b7f6c4;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Banning Agent PRs Won&#x27;t Save Open Source</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/why-banning-agent-prs-wont-save-open-source-4822">dev.to</a> · <time datetime="2026-05-23">May 23, 2026</time></p>
+</div><div class="visual"><details open name="preview"><summary>Review 01</summary><img src="../_assets/b57fe35544a76d79b845.png" alt=""></details><details  name="preview"><summary>Review 02</summary><img src="../_assets/9612a5957882d2f1bcfa.png" alt=""></details></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/3a5a5b9da4d69b6586d1.png" alt="Banning Agent PRs Won&#x27;t Save Open Source">
+
+<p>It's an unspoken rule that large pull requests are poor etiquette. Traditionally, Agile teams break features into manageable slices to make it easier for developers to tackle the logic and for peers to actually review. That is until the adoption of agents. Now developers are shipping end-to-end features in a fraction of the time, but the result is often an unmanageable wall of code that is discouraging to even open. These "Agent-PRs" almost guarantee a reviewer's eyes will glaze over, leading to a quick "LGTM" that misses subtle logical flaws. This tension has become so high that some open source maintainers have moved to outright banning agent-authored contributions.</p>
+<p>Before the invention of pull requests, contributors would email maintainers their code changes or ask maintainers to pull updates from the contributor's repository. In 2008, GitHub introduced pull requests, giving teams a structured way to propose, discuss, and review changes before merging them. For almost two decades, the pull request provided the perfect workflow. But now the very structure that enabled collaboration is cracking under the weight of AI-generated velocity.</p>
+<p>Prominent open source developers, such as Rémi Verschelde and Jeff Geerling, have taken to social media to express their concerns.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fa280omuu6m1biyohjqor.png"><img data-capture="" alt=" " height="457" loading="lazy" src="../_assets/b57fe35544a76d79b845.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fwdf25kwrkdzohsjf39p6.png"><img data-capture="" alt=" " height="257" loading="lazy" src="../_assets/9612a5957882d2f1bcfa.png" width="800"/></a></p>
+<p>But their sentiment isn’t isolated. Many developers feel this way, and faced with deluge, many have decided to take drastic measures to protect their codebase and sanity by banning AI-assisted contributions completely.</p>
+<p><iframe class="tweet-embed" id="tweet-2044406553508274554-2" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=2044406553508274554" title="platform.twitter.com · Banning Agent PRs Won't Save Open Source">
+</iframe><a class="source-media" href="https://x.com/i/status/2044406553508274554" aria-label="View original post on X ↗"></a>
+</p>
+<p><iframe class="tweet-embed" id="tweet-2011911073834672138-971" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=2011911073834672138" title="platform.twitter.com · Banning Agent PRs Won't Save Open Source">
+</iframe><a class="source-media" href="https://x.com/i/status/2011911073834672138" aria-label="View original post on X ↗"></a>
+</p>
+<p><iframe class="tweet-embed" id="tweet-2014433315261124760-629" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=2014433315261124760" title="platform.twitter.com · Banning Agent PRs Won't Save Open Source">
+</iframe><a class="source-media" href="https://x.com/i/status/2014433315261124760" aria-label="View original post on X ↗"></a>
+</p>
+<p>However, as more developers are encouraged to use AI throughout the software development life cycle, running away from AI-assisted pull requests only hurts open source by closing the door to potentially valuable contributors. Angie Jones, my former manager, argues that <a href="https://angiejones.tech/stop-closing-the-door-fix-the-house/" rel="noopener noreferrer" target="_blank">closing the door isn't the solution</a>. Instead, she advocates for better guidelines for both agents and humans.</p>
+<p>She's right. Closing the door isn't the answer, and clearer guidelines are a step forward.<br/><br/>
+But even with better guidelines, the review process remains fundamentally unchanged. Maintainers are still staring down massive PRs, trying to make sense of what an agent produced.</p>
+<p>To remedy this problem, GitHub recently released a feature giving maintainers the power to set contribution limits, starting with a PR cap for outside contributors and an allowlist for trusted ones.  </p>
+<p><iframe class="tweet-embed" id="tweet-2057864556488306833-259" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=2057864556488306833" title="platform.twitter.com · Banning Agent PRs Won't Save Open Source">
+</iframe><a class="source-media" href="https://x.com/i/status/2057864556488306833" aria-label="View original post on X ↗"></a>
+</p>
+<p>Many maintainers are excited about this release, but a PR cap is a short-term band-aid. I think it’s a good move, but our industry needs a complete overhaul of how we handle code reviews.</p>
+<p>As a maintainer of <a href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose</a>, an open source AI agent, I have spent 2025 and 2026 sifting through pull requests. I do not want to limit who can contribute. I want everyone to be able to contribute. The goal is to understand the context of a PR at a fast pace, even if an external contributor uses an agent to build it. Open source needs infrastructure built to support both human-authored and agent-authored work.</p>
+<p>I joined <a href="https://entire.io" rel="noopener noreferrer" target="_blank">Entire</a> because our convictions aligned: we need to fix the structural breakdown in open source. Right now, we have built a CLI that provides a system of record that captures the context behind agent-assisted code changes. The record gets stored as a This serves as the baseline for a new era of developer tooling that can help our industry move towards:   </p>
+<ul>
+<li>Shifting from code review to intent review: This means instead of parsing 500 lines of syntax, reviewers will start with intent by examining the prompt, the session transcript, and the reasoning behind key decisions. This allows reviewers to focus on the problem being solved and whether the right calls were made along the way.
+</li>
+<li>The ability to search for the why: Developers and maintainers can ask why a change was made a certain way and receive an answer derived directly from the agent session context.
+</li>
+<li>Infrastructure for the AI-native velocity: The open source community needs a foundation that can support the massive volume of human and agent contributions without falling under the weight of the traffic or causing platform outages.</li>
+</ul>
+<p>To explore the full scope of what we are building, you can read about our <a href="https://entire.io/vision" rel="noopener noreferrer" target="_blank">vision</a> and learn more about <a href="https://entire.io/blog/the-entire-cli-how-it-works-and-where-its-headed" rel="noopener noreferrer" target="_blank">where we are headed</a>.</p>
+<p>Open source is where innovation happens. It is how large companies thrive, relying on thousands of open source dependencies. Yet if we shut down external contributions out of fear or fatigue, the community disappears, leaving the ecosystem at risk of stagnation.  Developers are genuinely excited to contribute because agents have given them the confidence to do so. We need to embrace that momentum by building an infrastructure designed for the AI-native software development lifecycle.</p>
+<p> <button class="watch-original" data-clip="C8n4j6g_ejE" data-start="0" aria-label="Play Open Source is NOT Dead!"><img alt="" loading="lazy" src="../_assets/video-covers/C8n4j6g_ejE.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=C8n4j6g_ejE" aria-label="YouTube · Open Source is NOT Dead! ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

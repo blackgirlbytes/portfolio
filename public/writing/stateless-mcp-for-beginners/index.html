@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stateless MCP for Beginners · Rizèl Scarlett</title>
+<meta name="description" content="I&#x27;ve been seeing news everywhere that MCP just went stateless, but I had no clue what it means. So I decided to dig into it and write a blog post about…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/stateless-mcp-for-beginners/index.html">
+<meta property="og:title" content="Stateless MCP for Beginners">
+<meta property="og:description" content="I&#x27;ve been seeing news everywhere that MCP just went stateless, but I had no clue what it means. So I decided to dig into it and write a blog post about…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-07-31">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/stateless-mcp-for-beginners/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/stateless-mcp-for-beginners/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:var(--ink);color:white;padding:6%;border-radius:16px;box-shadow:0 14px 0 var(--tone)}.visual strong{font:600 .9em monospace;color:var(--tone);border-bottom:1px solid #ffffff42;padding-bottom:14px}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="45"></script>
+</head>
+<body style="--bg:#e3f6ff;--ink:#003058;--tone:#91e2ff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Stateless MCP for Beginners</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/stateless-mcp-for-beginners-23dg">dev.to</a> · <time datetime="2026-07-31">July 31, 2026</time></p>
+</div><div class="visual"><strong>MCP · browser_id</strong><pre>// Open a browser and receive its handle
+open_browser()
+// Returns: { &quot;browser_id&quot;: &quot;<mark>browser_abc123</mark>&quot; }
+
+// Pass the handle into later calls
+navigate({
+  &quot;browser_id&quot;: &quot;<mark>browser_abc123</mark>&quot;,
+  &quot;url&quot;: &quot;https://example.com&quot;
+})
+</pre></div></div>
+</header>
+
+<article id="article" class="copy">
+
+<p>I've been seeing news everywhere that MCP just went stateless, but I had no clue what it means. So I decided to dig into it and write a blog post about it. </p>
+<h1>
+<a href="#stateless-mcp-for-beginners" name="stateless-mcp-for-beginners">
+</a>
+  Stateless MCP for Beginners
+</h1>
+<p>The Model Context Protocol (MCP) connects AI assistants to tools, databases, and external applications. In the <code>2026-07-28</code> specification revision, MCP removed protocol-level sessions and became stateless.</p>
+<p>That change makes remote MCP servers easier to operate. They can scale behind ordinary load balancers without sticky routing or a shared MCP session store. Clients can safely cache tool definitions, and agents get more control over which application resources they share.</p>
+<p>But stateless does not mean MCP servers can no longer remember anything. A browser can still have open tabs, a database transaction can still have uncommitted changes, and a shopping cart can still hold items. The difference is how the client refers to that state.</p>
+<h2>
+<a href="#why-mcp-sessions-became-a-problem" name="why-mcp-sessions-became-a-problem">
+</a>
+  Why MCP Sessions Became a Problem
+</h2>
+<p>State is information a system remembers between requests. Imagine an MCP server that controls a web browser. An agent might call <code>open_browser</code>, followed by <code>navigate</code>, <code>click</code>, and <code>take_screenshot</code>. The server needs to know that all four actions refer to the same browser.</p>
+<p>In earlier MCP versions, the connection could provide that context. The client began with an <code>initialize</code> request. Under Streamable HTTP, the server could respond with an <code>Mcp-Session-Id</code>, which the client attached to later requests. The server could then use that ID to recover information associated with the session.</p>
+<p>This worked naturally when one client talked to one server process. It became more complicated when an MCP service ran across several machines behind a load balancer. If Server A created a session and the next request reached Server B, Server B needed some way to recover that session. Infrastructure teams typically solved this with sticky routing, which kept the client tied to Server A, or a shared database that every server could use for session lookup.</p>
+<p>Sessions also meant different things in different clients. A session could last for one tool call, one conversation, one page load, or the lifetime of an application. Server authors could store a browser or shopping cart inside a session, but they could not reliably predict how long that state would survive or which conversations might share it.</p>
+<h2>
+<a href="#what-changed-in-stateless-mcp" name="what-changed-in-stateless-mcp">
+</a>
+  What Changed in Stateless MCP
+</h2>
+<p>Under the <code>2026-07-28</code> revision, the <code>initialize</code> and <code>notifications/initialized</code> handshake is gone. Servers no longer issue MCP session IDs, and clients no longer store or resend them.</p>
+<p>Instead, every request carries the protocol information needed to understand it, including the protocol version and client capabilities. A client can also call <code>server/discover</code> to learn which versions and features a server supports without opening a session.</p>
+<p>This means any compatible server instance can understand an incoming MCP request without recovering information from an earlier handshake. If a tool manages application state, such as a running browser, the service still needs a way to locate that resource. Stateless MCP removes protocol session state, not application state.</p>
+<h2>
+<a href="#making-application-state-explicit" name="making-application-state-explicit">
+</a>
+  Making Application State Explicit
+</h2>
+<p>When a tool needs state across calls, the server can return an explicit identifier, often called a handle. A handle is not a special MCP data type. It is an ordinary value returned by one tool and passed to another.</p>
+<p>For example, a browser server might work like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="c1">// Open a browser and receive its handle</span>
+<span class="nf">open_browser</span><span class="p">()</span>
+<span class="c1">// Returns: { "browser_id": "browser_abc123" }</span>
+
+<span class="c1">// Pass the handle into later calls</span>
+<span class="nf">navigate</span><span class="p">({</span>
+  <span class="dl">"</span><span class="s2">browser_id</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">browser_abc123</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://example.com</span><span class="dl">"</span>
+<span class="p">})</span>
+</code></pre>
+</div>
+<p>The browser still lives on the server and keeps its tabs, cookies, and history. The relationship between calls is now visible in the tool arguments instead of hiding inside the connection.</p>
+<p>Explicit handles also give orchestrators more control over shared state. If three agents are shopping together, they can share one <code>cart_id</code> while each receives a separate <code>browser_id</code>. A single MCP session could not express those two state boundaries cleanly.</p>
+<h2>
+<a href="#handling-multistep-work" name="handling-multistep-work">
+</a>
+  Handling Multi-Step Work
+</h2>
+<p>Some tools need more information before they can finish. A deployment tool might ask for confirmation before publishing to production. Under the Multi Round-Trip Requests (MRTR) pattern, the tool returns an <code>input_required</code> result describing what it needs. The result may include an opaque <code>requestState</code> value, which the client returns with the requested answers when it retries the original call. The information needed to continue travels with the retried request instead of remaining tied to an open connection.</p>
+<p>For longer-running or durable work, servers can use task handles through the Tasks extension. The client can check or update the task later without keeping a network connection open.</p>
+<h2>
+<a href="#making-tool-lists-easier-to-cache" name="making-tool-lists-easier-to-cache">
+</a>
+  Making Tool Lists Easier to Cache
+</h2>
+<p>In previous MCP versions, the tools returned by <code>tools/list</code> could vary by session. A server might expose a <code>connect_database</code> tool first, then add <code>query_database</code> after the connection was established. Because the list could depend on session history, clients could not safely reuse it elsewhere.</p>
+<p>Tool lists can still change when a server is updated or a user's permissions change, but they no longer vary by MCP connection. Servers return <code>ttlMs</code> and <code>cacheScope</code> values that tell clients how long a result should remain fresh and whether it can be shared. This allows an orchestrator to reuse tool definitions across subagents, reducing redundant requests and improving prompt-cache reuse.</p>
+<h2>
+<a href="#what-mcp-server-authors-need-to-change" name="what-mcp-server-authors-need-to-change">
+</a>
+  What MCP Server Authors Need to Change
+</h2>
+<p>If you build or maintain an MCP server:</p>
+<ul>
+<li>
+<strong>Update your SDK and version configuration:</strong> Use an SDK that supports <code>2026-07-28</code> and enable the new revision if your framework requires an explicit opt-in.</li>
+<li>
+<strong>Replace session state with explicit handles:</strong> Return identifiers such as <code>browser_id</code> or <code>connection_id</code> and require them in later calls.</li>
+<li>
+<strong>Plan for cleanup:</strong> Give temporary resources expiration policies or explicit cleanup tools instead of relying on a connection closing.</li>
+<li>
+<strong>Authorize every handle:</strong> Treat an ID as the name of a resource, not proof that the caller can access it.</li>
+<li>
+<strong>Make side effects safe to retry:</strong> Use idempotency keys where appropriate for operations such as charging a card or triggering a deployment. </li>
+</ul>
+<h2>
+<a href="#the-takeaway" name="the-takeaway">
+</a>
+  The Takeaway
+</h2>
+<p>MCP began with a connection-oriented model that worked naturally for local processes running on a single machine. As the ecosystem expanded into cloud services, hosted gateways, and multi-agent systems, connection-level state became a scaling bottleneck.</p>
+<p>The <code>2026-07-28</code> specification separates these concerns. Protocol details travel with the request, application state uses explicit handles, interactive workflows pass continuation state, and tool definitions are cached cleanly. MCP servers still remember everything they need to remember. They just name that state directly inside the request.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

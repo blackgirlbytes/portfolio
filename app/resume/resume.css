@@ -1,0 +1,73 @@
+.cv header,.cv footer {display:flex;align-items:center;gap:24px;padding:24px 0;font-weight:650;font-size:15px;flex-wrap:wrap}
+.cv header {border-bottom:1px solid var(--line)}
+.cv .brand,.cv footer a:first-child {margin-right:auto}
+.cvTitle {padding:56px 0 42px}
+.cvTitle p {color:var(--soft);overflow-wrap:anywhere}
+.cvTitle h1 {margin:12px 0 16px}
+.career {display:grid;grid-template-columns:26% minmax(0,1fr);gap:6%;align-items:start;border-top:1px solid var(--line);padding:40px 0}
+.career aside {position:sticky;top:32px}
+.career h2,.cvEnd h2 {font-size:30px;margin-bottom:18px}
+.skillFilters {display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.skillFilters button {padding:8px 16px;border-radius:24px;font-weight:600}
+.skillFilters button[aria-pressed=true] {color:#542897;background:#e9dffe}
+.career aside p {font-size:14px;color:var(--soft);margin-top:18px}
+.timeline details {position:relative;border-left:1px solid #c9b9e9;padding:0 0 30px 38px}
+.timeline details:last-child {border-color:transparent;padding-bottom:0}
+.timeline summary {display:grid;position:relative;cursor:pointer;list-style:none;padding-right:34px}
+.timeline summary::-webkit-details-marker {display:none}
+.timeline summary:before {content:"";position:absolute;top:5px;left:-45px;background:#fcfbff;box-shadow:0 0 0 5px #fcfbff;border:2px solid var(--purple);width:13px;height:13px;border-radius:50%}
+.timeline details[open] summary:before {background:var(--purple)}
+.timeline summary svg {position:absolute;right:4px;top:31px}
+.timeline details[open] summary svg {transform:rotate(45deg)}
+.timeline summary strong {font:normal 32px/1.24 Display,Georgia,serif;letter-spacing:-.025em;margin:4px 0}
+.timeline summary:hover strong,.samples a,.cvDate {color:var(--purple)}
+.cvDate,.samples small {font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.timeline summary span:last-of-type {font-size:17px;font-weight:650}
+.cv ul {list-style:disc;margin:16px 0 0 20px;color:#514b60;line-height:1.65}
+.cv li+li {margin-top:8px}
+.samples {display:flex;align-items:flex-start;flex-direction:column;gap:7px;border-bottom:1px solid var(--line);padding:18px 0 24px}
+.samples small {font-size:11px;color:var(--soft)}
+.samples a {font-weight:600;font-size:15px}
+.samples a:hover {text-decoration:underline}
+.samples svg {display:inline}
+.cvEnd {border-top:1px solid var(--line);padding:32px 0}
+.printExperience {display:none}
+@media screen and (min-width:800px) {
+  .cvEnd {display:grid;grid-template-columns:1fr 1fr;gap:36px}
+}
+@media screen and (max-width:799px) {
+  .cvEnd div+div {margin-top:25px}
+}
+@media(max-width:760px){
+  .cv header,.cv footer {font-size:13px;gap:12px}
+  .cv header>a:nth-child(2) {display:none}
+  .cv header .contact {padding:9px 10px;gap:5px}
+  .cv .brand {font-size:15px}
+  .cv .brand img {width:22px}
+  .cvTitle {padding:30px 0}
+  .cvTitle p {font-size:14px}
+  .career {display:block;padding-top:24px}
+  .career aside {position:static;margin-bottom:24px}
+  .skillFilters {flex-direction:row;flex-wrap:wrap}
+  .skillFilters button {font-size:14px;border:1px solid var(--line);padding:7px 12px}
+  .timeline {margin-left:7px}
+  .timeline details {padding-left:23px}
+  .timeline summary:before {left:-30px}
+}
+@media print {
+  @page {size:letter;margin:.48in .55in}
+  body:has(.cv) {background:white}
+  .cv.wrap {width:100%;font:10.5pt/1.3 DM,Arial,sans-serif}
+  .cv header,.cv footer,.career,.cv .role:before {display:none}
+  .cvTitle,.cvEnd {padding:0;border:0}
+  .cvTitle .role {font-size:9pt}
+  .cvTitle h1 {font-size:28pt;margin:4pt 0}
+  .cvTitle p {font-size:10pt}
+  .printExperience {display:block}
+  .cv h2 {font-size:15pt;border-bottom:1px solid #bbb;margin:10pt 0 5pt;padding-bottom:3pt}
+  .cv h3 {display:block;letter-spacing:0;font-size:11pt;font-weight:bold;margin-top:9pt}
+  .cv h3 span {float:right;font-size:9pt;font-weight:500}
+  .cv ul {margin:2pt 0 0 14pt;line-height:1.32;color:#272432}
+  .cv li+li {margin-top:1pt}
+  .cv section {break-inside:avoid}
+}

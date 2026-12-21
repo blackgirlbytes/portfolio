@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building an AI-Powered, Decentralized App for Time Management · Rizèl Scarlett</title>
+<meta name="description" content="What is the purpose of the application? The Tech Stack: A Blend of the Familiar and the New Familiar New to me Building the application GitHub Codespace…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/building-an-ai-powered-decentralized-app-for-time-management/index.html">
+<meta property="og:title" content="Building an AI-Powered, Decentralized App for Time Management">
+<meta property="og:description" content="What is the purpose of the application? The Tech Stack: A Blend of the Familiar and the New Familiar New to me Building the application GitHub Codespace…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-08-06">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/building-an-ai-powered-decentralized-app-for-time-management/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/building-an-ai-powered-decentralized-app-for-time-management/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="passes" data-post="79"></script>
+<link rel="stylesheet" href="../_assets/media.css"></head>
+<body class="timeblind">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Building an AI-Powered, Decentralized App for Time Management</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/building-an-ai-powered-decentralized-app-for-time-management-88l">dev.to</a> · <time datetime="2023-08-06">August 6, 2023</time></p>
+</div><form class="task"><h2>Time Blind</h2><input aria-label="New task" placeholder="New task" maxlength="80" required><button>Add task</button><ul aria-live="polite"></ul></form>
+<script>
+const form = document.querySelector('.task');
+form.onsubmit = e => {
+  e.preventDefault();
+  const input = form.querySelector('input');
+  if (!input.value.trim()) return;
+  const row = document.createElement('li');
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.textContent = 'Delete';
+  del.onclick = () => row.remove();
+  row.append(input.value.trim(),del);
+  form.querySelector('ul').append(row);
+  form.reset();
+  input.focus();
+};
+</script></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/531f2d32106f631eae74.png" alt="Building an AI-Powered, Decentralized App for Time Management">
+
+<ul>
+<li><a href="#what-is-the-purpose-of-the-application">What is the purpose of the application?</a></li>
+<li>
+<a href="#the-tech-stack-a-blend-of-the-familiar-and-the-new">The Tech Stack: A Blend of the Familiar and the New</a>
+<ul>
+<li><a href="#familiar">Familiar</a></li>
+<li><a href="#new-to-me">New to me</a></li>
+</ul>
+</li>
+<li>
+<a href="#building-the-application">Building the application</a>
+<ul>
+<li><a href="#github-codespace-nextjs-template">GitHub Codespace Next.js template</a></li>
+<li><a href="#understanding-web5-basics">Understanding Web5 basics</a></li>
+<li><a href="#starting-with-the-to-do-list">Starting with the To Do list</a></li>
+<li><a href="#copilot-chat-for-generating-tests-with-playwright-and-applitools">Copilot Chat for generating tests with Playwright and Applitools</a></li>
+<li><a href="#deploying-with-github-pages-with-github-actions">Deploying with GitHub Pages with GitHub Actions</a></li>
+<li><a href="#incorporating-ai-for-task-breakdown-and-estimation">Incorporating AI for task breakdown and estimation</a></li>
+<li><a href="#copilot-chat-for-documenting-my-code">Copilot Chat for documenting my code</a></li>
+<li><a href="#deploying-with-railway">Deploying with Railway</a></li>
+</ul>
+</li>
+<li>
+<a href="#final-thoughts">Final thoughts</a>
+<ul>
+<li><a href="#struggles">Struggles</a></li>
+<li><a href="#i-had-fun">I had fun</a></li>
+<li><a href="#be-easy-on-me">Be easy on me</a></li>
+</ul>
+</li>
+<li>
+<a href="#check-it-out">Check it out</a>
+<ul>
+<li><a href="#decentralized-to-do-list">Decentralized to do list</a></li>
+<li><a href="#time-blind">Time Blind</a></li>
+</ul>
+</li>
+</ul>
+<p>The beauty of developer advocacy is that it offers the freedom to build anything, anytime, and in any way I desire. The downside is that it's a role that comes with its fair share of responsibilities, often leaving little room for personal exploration. While this allowed me to become an expert in my company's tools and products, it also means I risk falling behind on the latest technologies</p>
+<p>Due to the hectic move of my life, I didn’t have reliable internet, so I couldn't hop on Zoom calls, watch Twitch streams, or host webinars for most of July. This was a blessing in disguise because it was the perfect opportunity to experiment with different technologies, despite the painfully slow execution times due to unreliable internet.</p>
+<p>With some of that time, I developed a prototype for a to-do list on steroids, which I’ve named Time Blind. This application allows users to create a to-do list and then expand each task to identify subtasks and estimate how long each task will realistically take.</p>
+<h3>
+<a href="#what-is-the-purpose-of-the-application" name="what-is-the-purpose-of-the-application">
+</a>
+  What is the purpose of the application?
+</h3>
+<p>It sounds fictitious, but time blindness is the inability to recognize when time has passed or to estimate how long something will take. Many people with ADHD or autism struggle with this. I struggle with this. I’m really glad I found a term for this condition because I used to be really hard on myself when I was late to appointments</p>
+<p>While some might suggest better planning as a solution, it's not that simple for those of us who either overestimate our capabilities or become so engrossed in a task that we lose track of time. For instance, I might plan to attend a party at 2pm and decide to start getting ready at noon. However, in the interim, I convince myself that I can wash dishes, do laundry, wash my hair (a process that takes at least 3 hours as a black woman), cook, and drive. Suddenly, it's 1:55 pm, and I'm just getting into my car.</p>
+<p>I once came across an application that addressed this issue, but when I couldn't find it again, I decided to create my own solution.</p>
+<p><strong>Disclaimer:</strong> This article is not a step-by-step tutorial, but rather a journey through my thought process and experiences as I explored these technologies. My aim is to inspire and provide insights into how these tools can be utilized in different ways. Please bear in mind that this was my first encounter with some of these technologies, so there may be instances where I haven't followed best practices. That's part of the learning process! This project was created for fun, and as such, the focus wasn't on aesthetics. The UI is basic (a little ugly to be honest) and functional, as my expertise lies in developer relations rather than design. Enjoy the read!</p>
+<h2>
+<a href="#the-tech-stack-a-blend-of-the-familiar-and-the-new" name="the-tech-stack-a-blend-of-the-familiar-and-the-new">
+</a>
+  The Tech Stack: A Blend of the Familiar and the New
+</h2>
+<p>In this project, I've combined tools and technologies that I'm well-versed in with some that were new to me.</p>
+<h3>
+<a href="#familiar" name="familiar">
+</a>
+  Familiar
+</h3>
+<ul>
+<li>
+<strong>Next.js</strong> - This React framework is a favorite of mine, particularly for its ease in defining serverless API endpoints.</li>
+<li>
+<strong>GitHub Pages</strong> - A free hosting solution for frontend web apps, it was a perfect fit for the initial iteration of my project (before I added a backend).</li>
+<li>
+<strong>GitHub Actions</strong> - I leveraged GitHub Actions to deploy my Next.js app to GitHub Pages. </li>
+<li>
+<strong>Copilot Chat</strong> - This was handy for generating JS Doc comments and unit tests for my code.</li>
+<li>
+<strong>OpenAI GPT-4</strong> - While I wouldn't call myself an expert, I've dabbled with OpenAI's models before. For this app, I used GPT-4 to break tasks into subtasks and estimate the time each subtask would take.</li>
+<li>
+<strong>GitHub Codespaces</strong> -  I love using this because of its boilerplate templates, which save me from writing boilerplate code myself. It also makes it easier to create shareable demos for other developers to try out.</li>
+</ul>
+<h3>
+<a href="#new-to-me" name="new-to-me">
+</a>
+  New to me
+</h3>
+<ul>
+<li>
+<strong>Web5 SDK</strong> - This is an SDK for building decentralized web apps with DIDs, VCs, and DWNs. The central goal of Web 5 is to empower users with full control over their identity and data. This sets it apart from Web 3 protocols, which primarily identify users through crypto wallet addresses. In contrast, Web 5 introduces innovative features like self-owned decentralized identifiers, verifiable credentials, and decentralized web nodes, enabling secure data storage and message relaying. The value of decentralized applications became more evident to me after Elon purchased Twitter. He’s made so many changes that I don’t appreciate. Elon even changed the name of Twitter to X and took someone’s handle. That made me realize how easily someone can take the handle <a class="mentioned-user" href="https://dev.to/blackgirlbytes">@blackgirlbytes</a>. All of those factors piqued my interest in decentralization. The ease of storing data in the DWN was a bonus, requiring less overhead than a SQL database.</li>
+<li>
+<strong>Web5 assistant</strong> - There’s a ChatGPT plugin for the Web5 SDK. It was really helpful in navigating a technology that I’m not familiar with.</li>
+<li>
+<strong>Applitools</strong> - I used this to implement automated visual tests to my application.</li>
+<li>
+<strong>Playwright</strong> - I used Playwright for unit tests. </li>
+<li>
+<strong>Railway</strong> - I needed a different hosting solution since GitHub Pages only supports frontend applications. I initially chose Vercel, but the long API calls to OpenAI would time out on the Hobby plan. Railway didn't have this limitation, but I'm currently using the trial plan, so I'm not sure how long I can use it for free.</li>
+</ul>
+<h2>
+<a href="#building-the-application" name="building-the-application">
+</a>
+  Building the application
+</h2>
+<h3>
+<a href="#github-codespace-nextjs-template" name="github-codespace-nextjs-template">
+</a>
+  GitHub Codespace Next.js template
+</h3>
+<p>Ah, GitHub Codespace templates – the reason why I will never run <code>npx create-next-app@latest</code>. I don’t hate running this command; I’m just a bit of a lazy developer. GitHub Codespace templates have a ton of ready-made boilerplate applications written in various, popular frameworks which makes it easy for me to get up and running in a sandbox environment. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ff1n8aprmi8qohgg268uk.png"><img data-capture="" alt="Highlights the use this template button for Nextjs" height="385" loading="lazy" src="../_assets/8046f955496306e6c193.png" width="800"/></a></p>
+<p>You can create a Next.js GitHub Codespace template by navigating to <a href="https://github.com/codespaces/templates" rel="noopener noreferrer" target="_blank">https://github.com/codespaces/templates</a>. Then choosing the “Use this template” button for Next.js. This will trigger a codespace to open with boilerplate Next.js code with a browser preview. </p>
+<p>What I particularly appreciate about this setup is the pre-configured dev container. It ensures that anyone who opens my project gets a running environment without any additional configuration on their part. This feature significantly streamlines the process of setting up a development environment, especially for new contributors or team members.</p>
+<p>GitHub Codespaces also supports environment variables and secrets. This means you can open my repository in a GitHub Codespace without worrying about generating an API key. I've already stored one in my repository settings, so there's no need to figure out how to securely share environment variables with multiple people.</p>
+<h3>
+<a href="#understanding-web5-basics" name="understanding-web5-basics">
+</a>
+  Understanding Web5 basics
+</h3>
+<h4>
+<a href="#authentication" name="authentication">
+</a>
+  Authentication
+</h4>
+<p>To authenticate users, Web 5 uses a W3C standard called Decentralized Identifiers (DID). A decentralized identifier is a verifiable id that can connect me to Web 5. The identifiers we use today are often tied to a specific service provider. For example, I’m <a class="mentioned-user" href="https://dev.to/blackgirlbytes">@blackgirlbytes</a> on Twitter and GitHub. In the Web 5 ecosystem, my id could look something like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>did:key:z6MkhvthBZDxVvLUswRey729CquxMiaoYXrT5SYbCAATc8V9
+</code></pre>
+</div>
+<p>Here’s how you can instantiate and connect to a DWN using a decentralized identifier:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="p">{</span> <span class="nx">web5</span><span class="p">,</span> <span class="na">did</span><span class="p">:</span> <span class="nx">aliceDid</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">Web5</span><span class="p">.</span><span class="nf">connect</span><span class="p">();</span>
+</code></pre>
+</div>
+<p>Here’s what how I implemented this for Next.js in my <code>src/pages/index.js</code> file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="p">[</span><span class="nx">web5Instance</span><span class="p">,</span> <span class="nx">setWeb5Instance</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="kd">const</span> <span class="p">[</span><span class="nx">aliceDid</span><span class="p">,</span> <span class="nx">setAliceDid</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+
+<span class="nf">useEffect</span><span class="p">(()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="k">async</span> <span class="kd">function</span> <span class="nf">connectToWeb5</span><span class="p">()</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="p">{</span> <span class="nx">web5</span><span class="p">,</span> <span class="nx">did</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">Web5</span><span class="p">.</span><span class="nf">connect</span><span class="p">();</span>
+      <span class="nf">setWeb5Instance</span><span class="p">(</span><span class="nx">web5</span><span class="p">);</span>
+      <span class="nf">setAliceDid</span><span class="p">(</span><span class="nx">did</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="nf">connectToWeb5</span><span class="p">();</span>
+
+  <span class="p">},</span> <span class="p">[]);</span>
+</code></pre>
+</div>
+<h4>
+<a href="#crud" name="crud">
+</a>
+  CRUD
+</h4>
+<p>Similar to REST APIs, a user can interact with Distributed Web Nodes (DWN) using CRUD principles. The DWN is our personal data store, so we’ll need to create, read, update, and delete data to interact with our store. </p>
+<p><strong>Create (write) records</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="p">{</span> <span class="nx">record</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">web5</span><span class="p">.</span><span class="nx">dwn</span><span class="p">.</span><span class="nx">records</span><span class="p">.</span><span class="nf">create</span><span class="p">({</span>
+  <span class="na">data</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Its me, snitches</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">message</span><span class="p">:</span> <span class="p">{</span>
+    <span class="na">dataFormat</span><span class="p">:</span> <span class="dl">'</span><span class="s1">text/plain</span><span class="dl">'</span><span class="p">,</span>
+  <span class="p">},</span>
+<span class="p">});</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">writeResult</span><span class="dl">'</span><span class="p">,</span> <span class="nx">record</span><span class="p">);</span>
+
+</code></pre>
+</div>
+<p><strong>Read records</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">readResult</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">record</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nf">text</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">readResult</span><span class="dl">'</span><span class="p">,</span> <span class="nx">readResult</span><span class="p">)</span>
+</code></pre>
+</div>
+<p><strong>Update (edit) records</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">updateResult</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">record</span><span class="p">.</span><span class="nf">update</span><span class="p">({</span><span class="na">data</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Professional bug maker</span><span class="dl">"</span><span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">updateResult</span><span class="dl">'</span><span class="p">,</span> <span class="nx">updateResult</span><span class="p">)</span>
+</code></pre>
+</div>
+<p><strong>Delete records</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">deleteResult</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">record</span><span class="p">.</span><span class="k">delete</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">deleteResult</span><span class="dl">'</span><span class="p">,</span> <span class="nx">deleteResult</span><span class="p">)</span>
+</code></pre>
+</div>
+<h3>
+<a href="#starting-with-the-to-do-list" name="starting-with-the-to-do-list">
+</a>
+  Starting with the To Do list
+</h3>
+<p>Before building Time Blind, I started by building a to-do list. I wanted to get the core functionality down, especially since I was new to the Web5 SDK. I built a few components that leveraged the methods I mentioned above.</p>
+<p>Here’s an example:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">async</span> <span class="kd">function</span> <span class="nf">addTask</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">event</span><span class="p">.</span><span class="nf">preventDefault</span><span class="p">();</span> <span class="c1">// Prevent form from submitting and refreshing the page</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">web5Instance</span> <span class="o">&amp;&amp;</span> <span class="nx">aliceDid</span> <span class="o">&amp;&amp;</span> <span class="nx">newTask</span><span class="p">.</span><span class="nf">trim</span><span class="p">()</span> <span class="o">!==</span> <span class="dl">''</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kd">const</span> <span class="nx">taskData</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="dl">'</span><span class="s1">@context</span><span class="dl">'</span><span class="p">:</span> <span class="dl">'</span><span class="s1">https://schema.org/</span><span class="dl">'</span><span class="p">,</span>
+        <span class="dl">'</span><span class="s1">@type</span><span class="dl">'</span><span class="p">:</span> <span class="dl">'</span><span class="s1">Action</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">name</span><span class="p">:</span> <span class="nx">newTask</span><span class="p">,</span>
+        <span class="na">completed</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+      <span class="p">};</span>
+
+      <span class="kd">const</span> <span class="p">{</span> <span class="nx">record</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">web5Instance</span><span class="p">.</span><span class="nx">dwn</span><span class="p">.</span><span class="nx">records</span><span class="p">.</span><span class="nf">create</span><span class="p">({</span>
+        <span class="na">data</span><span class="p">:</span> <span class="nx">taskData</span><span class="p">,</span>
+        <span class="na">message</span><span class="p">:</span> <span class="p">{</span>
+          <span class="na">dataFormat</span><span class="p">:</span> <span class="dl">'</span><span class="s1">application/json</span><span class="dl">'</span><span class="p">,</span>
+          <span class="na">schema</span><span class="p">:</span> <span class="dl">'</span><span class="s1">https://schema.org/Action</span><span class="dl">'</span><span class="p">,</span>
+        <span class="p">},</span>
+      <span class="p">});</span>
+
+      <span class="c1">// Send the record to the DWN.</span>
+      <span class="k">await</span> <span class="nx">record</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="nx">aliceDid</span><span class="p">);</span>
+
+      <span class="nf">setTasks</span><span class="p">((</span><span class="nx">prevTasks</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">[...</span><span class="nx">prevTasks</span><span class="p">,</span> <span class="p">{</span> <span class="na">id</span><span class="p">:</span> <span class="nx">record</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span> <span class="na">text</span><span class="p">:</span> <span class="nx">newTask</span> <span class="p">}]);</span>
+      <span class="nf">setNewTask</span><span class="p">(</span><span class="dl">''</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+</code></pre>
+</div>
+<p>When a user creates a task, the application uses the dwn.records.create method from the Web5.js SDK. This method creates a new record with the task data and sends it to the Decentralized Web Node (DWN) associated with the user's Decentralized Identifier (DID). The task data includes the task name and its completion status.</p>
+<p>You might’ve noticed that I’m using a schema. By using a schema, I’m ensuring that my tasks have a consistent, predictable structure.</p>
+<p>If you want to check out the code for this to-do list, here is the <a href="https://github.com/blackgirlbytes/decentralized-to-do-list" rel="noopener noreferrer" target="_blank">repository</a>. </p>
+<h3>
+<a href="#copilot-chat-for-generating-tests-with-playwright-and-applitools" name="copilot-chat-for-generating-tests-with-playwright-and-applitools">
+</a>
+  Copilot Chat for generating tests with Playwright and Applitools
+</h3>
+<p>I’m not super familiar with Playwright or Applitools, so I leaned on Copilot Chat to help me generate tests for me. Below are examples of interactions I had with Copilot Chat to generate the unit tests.</p>
+<p><strong>Copilot Chat generates more tests for me</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvoow1dzq82ztqqkkh0ky.png"><img data-capture="" alt=" " height="1076" loading="lazy" src="../_assets/3bd311ecf693a24148a9.png" width="800"/></a></p>
+<p><strong>I asked Copilot Chat for clarification on some code it suggested</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F51ywc5e3sce46psb1pa3.png"><img data-capture="" alt=" " height="698" loading="lazy" src="../_assets/8f7230579361da5f8a1a.png" width="800"/></a></p>
+<p><strong>I asked Copilot Chat for alternative suggestions after realizing the initial suggestion won’t work in my codebase.</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjn7q6c61iayszi8w96oc.png"><img data-capture="" alt=" " height="574" loading="lazy" src="../_assets/17e69c781d5656415899.png" width="799"/></a></p>
+<p><strong>Copilot Chat gave me advice on how to navigate the Applitools Eyes interface.</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F1433h9yl4ene3rs5us3y.png"><img data-capture="" alt=" " height="735" loading="lazy" src="../_assets/3da4f5c7ee177e06cb85.png" width="800"/></a></p>
+<h3>
+<a href="#deploying-with-github-pages-with-github-actions" name="deploying-with-github-pages-with-github-actions">
+</a>
+  Deploying with GitHub Pages with GitHub Actions
+</h3>
+<p>I used a GitHub Action to deploy my Next.js app to GitHub Pages.. It's important to note that this approach is suitable for applications without a server. . Upon successful deployment, the workflow automatically generated a URL for me: <a href="https://blackgirlbytes.github.io/decentralized-to-do-list/" rel="noopener noreferrer" target="_blank">https://blackgirlbytes.github.io/decentralized-to-do-list/</a>. </p>
+<p><strong>Here’s what the action workflow looked like:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="c1"># Sample workflow for building and deploying a Next.js site to GitHub Pages</span>
+<span class="c1">#</span>
+<span class="c1"># To get started with Next.js see: https://nextjs.org/docs/getting-started</span>
+<span class="c1">#</span>
+<span class="na">name</span><span class="pi">:</span> <span class="s">Deploy Next.js site to Pages</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="c1"># Runs on pushes targeting the default branch</span>
+  <span class="na">push</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">main"</span><span class="pi">]</span>
+
+  <span class="c1"># Allows you to run this workflow manually from the Actions tab</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span>
+
+<span class="c1"># Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages</span>
+<span class="na">permissions</span><span class="pi">:</span>
+  <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
+  <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
+  <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
+
+<span class="c1"># Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.</span>
+<span class="c1"># However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.</span>
+<span class="na">concurrency</span><span class="pi">:</span>
+  <span class="na">group</span><span class="pi">:</span> <span class="s2">"</span><span class="s">pages"</span>
+  <span class="na">cancel-in-progress</span><span class="pi">:</span> <span class="kc">false</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="c1"># Build job</span>
+  <span class="na">build</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Checkout</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v3</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Detect package manager</span>
+        <span class="na">id</span><span class="pi">:</span> <span class="s">detect-package-manager</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="pi">|</span>
+          <span class="s">if [ -f "${{ github.workspace }}/yarn.lock" ]; then</span>
+            <span class="s">echo "manager=yarn" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">echo "command=install" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">echo "runner=yarn" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">exit 0</span>
+          <span class="s">elif [ -f "${{ github.workspace }}/package.json" ]; then</span>
+            <span class="s">echo "manager=npm" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">echo "command=ci" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">echo "runner=npx --no-install" &gt;&gt; $GITHUB_OUTPUT</span>
+            <span class="s">exit 0</span>
+          <span class="s">else</span>
+            <span class="s">echo "Unable to determine package manager"</span>
+            <span class="s">exit 1</span>
+          <span class="s">fi</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Setup Node</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/setup-node@v3</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">node-version</span><span class="pi">:</span> <span class="s2">"</span><span class="s">16"</span>
+          <span class="na">cache</span><span class="pi">:</span> <span class="s">${{ steps.detect-package-manager.outputs.manager }}</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Setup Pages</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/configure-pages@v3</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="c1"># Automatically inject basePath in your Next.js configuration file and disable</span>
+          <span class="c1"># server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).</span>
+          <span class="c1">#</span>
+          <span class="c1"># You may remove this line if you want to manage the configuration yourself.</span>
+          <span class="na">static_site_generator</span><span class="pi">:</span> <span class="s">next</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Restore cache</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/cache@v3</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">path</span><span class="pi">:</span> <span class="pi">|</span>
+            <span class="s">.next/cache</span>
+          <span class="c1"># Generate a new cache whenever packages or source files change.</span>
+          <span class="na">key</span><span class="pi">:</span> <span class="s">${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}</span>
+          <span class="c1"># If source files changed but packages didn't, rebuild from a prior cache.</span>
+          <span class="na">restore-keys</span><span class="pi">:</span> <span class="pi">|</span>
+            <span class="s">${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install dependencies</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Build with Next.js</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">${{ steps.detect-package-manager.outputs.runner }} next build</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Static HTML export with Next.js</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">${{ steps.detect-package-manager.outputs.runner }} next export</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Upload artifact</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v2</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">path</span><span class="pi">:</span> <span class="s">./out</span>
+
+  <span class="c1"># Deployment job</span>
+  <span class="na">deploy</span><span class="pi">:</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy to GitHub Pages</span>
+        <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v2</span>
+</code></pre>
+</div>
+<h3>
+<a href="#incorporating-ai-for-task-breakdown-and-estimation" name="incorporating-ai-for-task-breakdown-and-estimation">
+</a>
+  Incorporating AI for task breakdown and estimation
+</h3>
+<p>With a functional to-do list in place, the next step was to incorporate AI to dissect each task on the list and provide estimated completion times. I added this on the server rather than the frontend to maintain the confidentiality of the API key required to make calls to the OpenAI model.</p>
+<p>In my request to OpenAI, I specified that I wanted to use the GPT-4 model, I gave the model an identity, and I made a request. You can see the code below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="nx">openai</span><span class="p">.</span><span class="nf">createChatCompletion</span><span class="p">({</span>
+      <span class="na">model</span><span class="p">:</span> <span class="dl">"</span><span class="s2">gpt-4</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// Using GPT-4</span>
+      <span class="na">messages</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="dl">"</span><span class="s2">role</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">user</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">content</span><span class="dl">"</span><span class="p">:</span> <span class="s2">`You are a helpful planning assistant. Please help me break down the following task on my to-do list with an estimated time that it could take: </span><span class="p">${</span><span class="nx">task</span><span class="p">}</span><span class="s2">`</span> <span class="p">},</span>
+      <span class="p">],</span>
+    <span class="p">});</span>
+</code></pre>
+</div>
+<p>My request prompts the AI model to act as a helpful planning assistant, breaking down the specified task and estimating the time it might take to complete.</p>
+<h3>
+<a href="#copilot-chat-for-documenting-my-code" name="copilot-chat-for-documenting-my-code">
+</a>
+  Copilot Chat for documenting my code
+</h3>
+<p>By highlighting the code, I can prompt Copilot Chat to generate JS Doc comments for my code. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6qdb1xj7wzavydpd4yh7.png"><img data-capture="" alt=" " height="807" loading="lazy" src="../_assets/00e9c550297cb1a47eec.png" width="800"/></a></p>
+<p><strong>Here’s an example of the JS Doc comments that Copilot Chat generated for my API endpoint:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="cm">/**
+ * This function is an API endpoint that generates a task breakdown using OpenAI's GPT-4 model.
+ * It expects a POST request with a body containing a 'tasks' property.
+ * If the OpenAI API key is not configured or if the 'tasks' property is not provided, it responds with an error.
+ * If the OpenAI API request fails, it responds with the error returned by the OpenAI API.
+ * If the OpenAI API request is successful, it responds with the generated task breakdown.
+ *
+ * @param {Object} req - The request object. It should have a 'body' property with a 'tasks' property.
+ * @param {Object} res - The response object. It is used to send the response back to the client.
+ * @returns {Promise&lt;void&gt;} - A Promise that resolves when the response has been sent.
+ */</span>
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">Configuration</span><span class="p">,</span> <span class="nx">OpenAIApi</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">"</span><span class="s2">openai</span><span class="dl">"</span><span class="p">);</span>
+
+<span class="kd">const</span> <span class="nx">configuration</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Configuration</span><span class="p">({</span>
+  <span class="na">apiKey</span><span class="p">:</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">OPENAI_API_KEY</span><span class="p">,</span>
+<span class="p">});</span>
+<span class="kd">const</span> <span class="nx">openai</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">OpenAIApi</span><span class="p">(</span><span class="nx">configuration</span><span class="p">);</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">async</span> <span class="nf">function </span><span class="p">(</span><span class="nx">req</span><span class="p">,</span> <span class="nx">res</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">configuration</span><span class="p">.</span><span class="nx">apiKey</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">res</span><span class="p">.</span><span class="nf">status</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nf">json</span><span class="p">({</span>
+      <span class="na">error</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">message</span><span class="p">:</span> <span class="dl">"</span><span class="s2">OpenAI API key not configured, please follow instructions in README.md</span><span class="dl">"</span><span class="p">,</span>
+      <span class="p">}</span>
+    <span class="p">});</span>
+    <span class="k">return</span><span class="p">;</span>
+  <span class="p">}</span>
+
+  <span class="kd">const</span> <span class="nx">task</span> <span class="o">=</span> <span class="nx">req</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">tasks</span> <span class="o">||</span> <span class="dl">''</span><span class="p">;</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">task</span> <span class="o">===</span> <span class="dl">''</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">res</span><span class="p">.</span><span class="nf">status</span><span class="p">(</span><span class="mi">400</span><span class="p">).</span><span class="nf">json</span><span class="p">({</span>
+      <span class="na">error</span><span class="p">:</span> <span class="p">{</span>
+        <span class="na">message</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Please enter a valid task</span><span class="dl">"</span><span class="p">,</span>
+      <span class="p">}</span>
+    <span class="p">});</span>
+    <span class="k">return</span><span class="p">;</span>
+  <span class="p">}</span>
+
+  <span class="k">try</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">completion</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">openai</span><span class="p">.</span><span class="nf">createChatCompletion</span><span class="p">({</span>
+      <span class="na">model</span><span class="p">:</span> <span class="dl">"</span><span class="s2">gpt-4</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// Using GPT-4</span>
+      <span class="na">messages</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="dl">"</span><span class="s2">role</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">user</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">content</span><span class="dl">"</span><span class="p">:</span> <span class="s2">`You are a helpful planning assistant. Please help me break down the following task on my to-do list with an estimated time that it could take: </span><span class="p">${</span><span class="nx">task</span><span class="p">}</span><span class="s2">`</span> <span class="p">},</span>
+      <span class="p">],</span>
+    <span class="p">});</span>
+
+    <span class="kd">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="nx">completion</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">message</span><span class="p">.</span><span class="nx">content</span><span class="p">;</span>
+    <span class="nx">res</span><span class="p">.</span><span class="nf">status</span><span class="p">(</span><span class="mi">200</span><span class="p">).</span><span class="nf">json</span><span class="p">({</span> <span class="nx">result</span> <span class="p">});</span>
+  <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// Consider adjusting the error handling logic for your use case</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">response</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span> <span class="nx">error</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
+      <span class="nx">res</span><span class="p">.</span><span class="nf">status</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="p">).</span><span class="nf">json</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+      <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="s2">`Error with OpenAI API request: </span><span class="p">${</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+      <span class="nx">res</span><span class="p">.</span><span class="nf">status</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="nf">json</span><span class="p">({</span>
+        <span class="na">error</span><span class="p">:</span> <span class="p">{</span>
+          <span class="na">message</span><span class="p">:</span> <span class="dl">'</span><span class="s1">An error occurred during your request.</span><span class="dl">'</span><span class="p">,</span>
+        <span class="p">}</span>
+      <span class="p">});</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<h3>
+<a href="#deploying-with-railway" name="deploying-with-railway">
+</a>
+  Deploying with Railway
+</h3>
+<p>I chose to deploy my application to Railway because I needed a hosting solution that supports full stack applications. This worked perfectly for me!   However, I did encounter a few challenges while navigating through Railway's user interface. For example, I just wanted to deploy my repository, and I got stuck in a loop of configuring the GitHub App for Railway. The part of the documentation I checked lacked visual aids, and I’m a visual learner, so that was hard for me. I ended up watching a YouTube video to navigate the platform. Despite these minor hiccups, my overall experience with Railway was positive, and I was particularly pleased with the successful deployment of my application.</p>
+<h2>
+<a href="#final-thoughts" name="final-thoughts">
+</a>
+  Final thoughts
+</h2>
+<h3>
+<a href="#struggles" name="struggles">
+</a>
+  Struggles
+</h3>
+<p><iframe class="tweet-embed" id="tweet-1683480039851974665-278" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=1683480039851974665" title="platform.twitter.com · Building an AI-Powered, Decentralized App for Time Management">
+</iframe><a class="source-media" href="https://x.com/i/status/1683480039851974665" aria-label="View original post on X ↗"></a>
+</p>
+<p>The app is unbearably slow. My proficiency in performance optimization is admittedly lacking, as I've never held a role where optimizing an application's speed was a primary responsibility. I believe the key to enhancing my application's performance lies in the GPT-4 calls. I was told making my prompt more specific should help, but I’m not sure how. If you have suggestions for improvement, feel free to make a <a href="https://github.com/blackgirlbytes/time-blind" rel="noopener noreferrer" target="_blank">pull request</a>. I would love to learn from folks.</p>
+<h3>
+<a href="#i-had-fun" name="i-had-fun">
+</a>
+  I had fun
+</h3>
+<p>Coding for fun is therapeutic. Hopefully, I make time to do this again.</p>
+<h3>
+<a href="#be-easy-on-me" name="be-easy-on-me">
+</a>
+  Be easy on me
+</h3>
+<p>Like I mentioned, this is not a perfect application written in perfect code. I’m just sharing it as a means for learning in public, for insight, and to start a conversation.</p>
+<h2>
+<a href="#check-it-out" name="check-it-out">
+</a>
+  Check it out
+</h2>
+<h3>
+<a href="#decentralized-to-do-list" name="decentralized-to-do-list">
+</a>
+  Decentralized to do list
+</h3>
+<p>You can access my decentralized to do list here: <a href="https://blackgirlbytes.github.io/decentralized-to-do-list/" rel="noopener noreferrer" target="_blank">https://blackgirlbytes.github.io/decentralized-to-do-list/</a></p>
+<p>If you want to improve it, you can make a pull request: <a href="https://github.com/blackgirlbytes/decentralized-to-do-list" rel="noopener noreferrer" target="_blank">https://github.com/blackgirlbytes/decentralized-to-do-list</a></p>
+<h3>
+<a href="#time-blind" name="time-blind">
+</a>
+  Time Blind
+</h3>
+<p>You can access my Time Blind app here: <a href="https://github.com/blackgirlbytes/time-blind" rel="noopener noreferrer" target="_blank">https://time-blind-production.up.railway.app/</a></p>
+<p>If you want to improve it, you can make a pull request: <a href="https://github.com/blackgirlbytes/time-blind" rel="noopener noreferrer" target="_blank">https://github.com/blackgirlbytes/time-blind</a></p>
+<p>If it stops working, you can open an issue in my repository! </p>
+<p><strong>What are your opinions on the different technologies that I’ve leveraged? What tools and technologies should I try next? Comment below.</strong></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

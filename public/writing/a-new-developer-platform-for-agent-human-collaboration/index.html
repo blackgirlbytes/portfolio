@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Developer Platform for Agent-Human Collaboration · Rizèl Scarlett</title>
+<meta name="description" content="We&#x27;ve entered a new coding paradigm. Agents can now generate full features at a pace that outstrips traditional engineering workflows, but the systems we…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/a-new-developer-platform-for-agent-human-collaboration/index.html">
+<meta property="og:title" content="A New Developer Platform for Agent-Human Collaboration">
+<meta property="og:description" content="We&#x27;ve entered a new coding paradigm. Agents can now generate full features at a pace that outstrips traditional engineering workflows, but the systems we…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-07-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/a-new-developer-platform-for-agent-human-collaboration/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/a-new-developer-platform-for-agent-human-collaboration/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="46"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>A New Developer Platform for Agent-Human Collaboration</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/a-new-developer-platform-for-agent-human-collaboration-f1h">dev.to</a> · <time datetime="2026-07-08">July 8, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Entire hosting network"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/954fc80bf035a1802ea2.png" alt="A New Developer Platform for Agent-Human Collaboration">
+
+<p>We've entered a new coding paradigm. Agents can now generate full features at a pace that outstrips traditional engineering workflows, but the systems we use to review, understand, and ship software still assume humans wrote every line.</p>
+<p>For decades, the software development lifecycle was paced by human comprehension. Teams had time and mental bandwidth to align on implementation, intent, and quality before code reached production.</p>
+<p>AI-assisted coding changes that balance. Code generation has accelerated, but the diff still does not carry the reasoning, tradeoffs, or intent that shaped it.</p>
+<p>According to <a href="https://cursor.com/insights" rel="noopener noreferrer" target="_blank">data from Cursor</a>, PRs are 3x bigger than they were 18 months ago! Consequently, developers resort to rubber-stamping agent-generated code with little understanding or accountability. As ownership erodes, codebases accumulate hidden risks, and poor-quality software inevitably slips into production.</p>
+<p>And human cognition isn't the only system under strain.</p>
+<p>As coding agents create more branches, commits, clones, pushes, and automated workflows, today's Git infrastructure is hitting limits it was never designed around. Rate limits, latency, and outages are becoming part of the developer experience.</p>
+<p>It's time to rebuild the software development lifecycle for human-to-agent collaboration.</p>
+<p>Today we're launching an entirely new Git network, built for agent scale. The Entire Developer Platform is now in public preview: an open-core, agent-agnostic, distributed Git-hosting platform built to restore comprehension, traceability, and intent to how teams review and ship code.</p>
+<h2>
+<a href="#but-wait-what-is-entire" name="but-wait-what-is-entire">
+</a>
+  But wait, what is Entire?
+</h2>
+<p>Let's take a step back. <a href="https://entire.io" rel="noopener noreferrer" target="_blank">Entire</a> is a CLI-first system of record that captures the context behind agent-assisted code changes and links it to Git. In other words, whenever you commit changes from your agent, Entire automatically captures:</p>
+<ul>
+<li>Your prompts</li>
+<li>The agent's response</li>
+<li>The full transcript</li>
+<li>Files the agent inspected</li>
+<li>Tools it ran</li>
+<li>Decisions it made</li>
+</ul>
+<p>This helps you review, search, share, and continue agent work with confidence. This means if something goes wrong in production, you don't have to say, "I don't know. The agent did it."<br/>
+For example, Entire allows you to run commands such as:</p>
+<ul>
+<li>
+<code>entire search</code>: search not just your code history, but the prompts and reasoning behind it. "Why did we add this workaround?" is finally an answerable question.</li>
+<li>
+<code>entire blame</code>: like <code>git blame</code>, but for why. Surface the session, prompt, and decision behind any line, not just who last touched it.</li>
+<li>
+<code>entire review</code>: send a branch to multiple agents in parallel and get a review grounded in the actual sessions and intent behind the diff, not just the syntax.</li>
+<li>
+<code>/session handoff</code>: move work from one agent to another with the full session state carried forward, so the new agent doesn't rebuild context from scratch.</li>
+</ul>
+<h2>
+<a href="#were-launching-an-entirely-new-githosting-network" name="were-launching-an-entirely-new-githosting-network">
+</a>
+  We're Launching: An Entirely New Git-Hosting Network
+</h2>
+<p>All of that context lives in your repo. But your repo still lives on infrastructure that struggles to support your agents. That's what we're fixing today.</p>
+<p>Starting today, you can mirror your public or private GitHub repositories onto Entire's distributed Git network.</p>
+<p>Here's how it works: your repo stays on GitHub, and you keep pushing exactly like you do now. Commands like <code>git clone</code>, <code>git fetch</code>, and <code>git push</code> all work exactly as they always have. Behind the scenes, Entire syncs your changes into a read-optimized copy in the region you choose. Your coding agents clone and fetch from that regional Entire mirror, which absorbs the heavy, concurrent read traffic, so they run fast without hitting the origin repo's rate limits. And when we say fast, we mean it.</p>
+<p>We benchmarked the network under agent-fleet load patterns, and here's what it sustained:</p>
+<ul>
+<li>~570,000 clones per hour from a single repository</li>
+<li>586 pushes per second (about 2.1 million per hour)</li>
+<li>~470 clone + push operations per second on a single repo, at 50 to 60 ms p50 latency, simulating the real loop agents actually run: clone, push, repeat</li>
+</ul>
+<p>We measured all of this with <a href="https://github.com/entireio/forgemark" rel="noopener noreferrer" target="_blank">ForgeMark</a>, an open source benchmarking tool we're also releasing today, so you can run the numbers yourself.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fx9lan1ywyp509064jz8k.png"><img data-capture="" alt=" " height="450" loading="lazy" src="../_assets/0bdecf441a844cfd783b.webp" width="800"/></a></p>
+<h3>
+<a href="#how-to-mirror-your-repos" name="how-to-mirror-your-repos">
+</a>
+  How to Mirror Your Repos
+</h3>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code><span class="c"># 1. Install the Entire GitHub App: https://github.com/apps/entire</span>
+
+<span class="c"># 2. Install the CLI and log in</span>
+curl <span class="nt">-fsSL</span> https://entire.io/install.sh | bash
+entire login
+
+<span class="c"># 3. Create your mirror (interactive: pick repos, pick regions)</span>
+entire repo mirror create
+
+<span class="c"># 4. Clone from your regional mirror</span>
+entire repo clone /gh/OWNER/REPO
+</code></pre>
+</div>
+<p>Under the hood, Entire runs distributed nodes across multiple regions and jurisdictions, with our first active cells in the US, EU, and Australia. You pin your data to the region you choose, reads get served from the cell closest to your agents, and writes are replicated across multiple providers and availability zones so your repos stay available even if a node goes down.</p>
+<p>We're rolling users off the <a href="https://entire.io" rel="noopener noreferrer" target="_blank">waitlist</a> progressively starting today, aiming for full capacity in the coming weeks.</p>
+<h2>
+<a href="#tune-in" name="tune-in">
+</a>
+  Tune In
+</h2>
+<p>Our CEO Thomas Dohmke is speaking at WeAreDevelopers World Congress about why Git hosting needs to change and what we're building next. The talk streams live on Thursday, July 9th at 9:30 am CEST (3:30 am ET for the night owls):</p>
+<p> <button class="watch-original" data-clip="eSoHzgrhk6Q" data-start="0" aria-label="Play Official Opening of WeAreDevelopers World Congress 2026"><img alt="" loading="lazy" src="../_assets/video-covers/eSoHzgrhk6Q.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=eSoHzgrhk6Q" aria-label="YouTube · Official Opening of WeAreDevelopers World Congress 2026 ↗"></a>
+</p>
+<h2>
+<a href="#whats-next" name="whats-next">
+</a>
+  What's Next
+</h2>
+<p>This launch is only the beginning of what's to come! Here's what's on the horizon:</p>
+<ul>
+<li>Native repos: public and private repositories hosted directly on Entire's network, no GitHub required</li>
+<li>Multi-region mirroring for a single repo</li>
+<li>Intent-based review: a developer lifecycle where reviewers start with the prompt and the reasoning, not a 500-line diff</li>
+<li>Open sourcing more of Entire. (Our CLI is already open source!)</li>
+<li>Full decentralization, including self-hosting, so no single company (us included) sits at the center of how the world's software is hosted. We recognize that Git was designed to be decentralized, but we traded that for convenience. We're making a committed effort to build our way back to that original promise without giving up the convenience.</li>
+</ul>
+<h2>
+<a href="#join-the-rebellion" name="join-the-rebellion">
+</a>
+  Join the Rebellion
+</h2>
+<p>Sign up for the <a href="https://entire.io" rel="noopener noreferrer" target="_blank">waitlist</a>, and while you wait:</p>
+<ul>
+<li>📚 <a href="https://docs.entire.io/" rel="noopener noreferrer" target="_blank">Read the docs</a> to go deeper on mirroring and the CLI</li>
+<li>💬 Join our <a href="https://discord.gg/jZJs3Tue4S" rel="noopener noreferrer" target="_blank">Discord</a> and tell us what works, what breaks, and what you want next</li>
+<li>🐦 Follow <a href="https://twitter.com/EntireHQ" rel="noopener noreferrer" target="_blank">@EntireHQ</a> for updates as we roll out</li>
+</ul>
+<p>And because no launch is complete without him, meet our lovable, sarcastic, robot mascot, Marvin:</p>
+<p> <button class="watch-original" data-clip="2UDXavEqkog" data-start="0" aria-label="Play Hi, I&#x27;m Marvin."><img alt="" loading="lazy" src="../_assets/video-covers/2UDXavEqkog.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=2UDXavEqkog" aria-label="YouTube · Hi, I&#x27;m Marvin. ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

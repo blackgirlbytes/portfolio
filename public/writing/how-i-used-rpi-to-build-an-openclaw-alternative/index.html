@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Used RPI to Build an OpenClaw Alternative · Rizel Scarlett</title>
+<meta name="description" content="Everyone on Tech Twitter has been buying Mac Minis, so they could run a local agentic tool called OpenClaw . OpenClaw is a messaging-based AI assistant…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-rpi-to-build-an-openclaw-alternative/index.html">
+<meta property="og:title" content="How I Used RPI to Build an OpenClaw Alternative">
+<meta property="og:description" content="Everyone on Tech Twitter has been buying Mac Minis, so they could run a local agentic tool called OpenClaw . OpenClaw is a messaging-based AI assistant…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-02-06">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-rpi-to-build-an-openclaw-alternative/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-rpi-to-build-an-openclaw-alternative/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/spacegrotesk.woff2);font-display:swap}
+body{--bg:#ebeefd;--ink:#24263d;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#b1b9ff;--fg:#f6f7ff}
+.mast{background:#212329;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene img{border-radius:9px}.scene .panel{display:grid;place-content:center;min-height:240px}.scene .panel[hidden]{display:none}.copy h2{color:#414dc9}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="8"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>How I Used RPI to Build an OpenClaw Alternative</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2026/02/06/rpi-openclaw-alternative/">Block · goose blog</a> · <time datetime="2026-02-06">February 6, 2026</time></p>
+</div>
+<div class="scene"><div class="panel" ><img src="../_assets/17eae1813620d4ede393.png" alt="First message"></div><div class="panel" hidden><img src="../_assets/a7fcebdbdf4f2daf916f.png" alt="Before RPI"></div><div class="panel" hidden><img src="../_assets/ab1e089bd587bf9f4a3f.png" alt="In action"></div><div class="switch"><button type="button" aria-pressed="true">First message</button><button type="button" aria-pressed="false">Before RPI</button><button type="button" aria-pressed="false">In action</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy">
+<p><img alt="How I Used RPI to Build an OpenClaw Alternative" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/fd3b989b0cd4f4cf1ed8.png" width="1206"/></p>
+<p>Everyone on Tech Twitter has been buying Mac Minis, so they could run a local agentic tool called <a class="" href="https://openclaw.ai/" rel="noopener noreferrer" target="_blank">OpenClaw</a>. OpenClaw is a messaging-based AI assistant that connects to platforms such as Discord and Telegram allowing you to interact with an AI agent through DMs or @mentions. Under the hood, it uses an agent called Pi to execute tasks, browse the web, write code, and more.</p>
+<p>Seeing the hype made me want to get my hands dirty. I wanted to see if I could build a lite version for myself. I wanted something minimal that used <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose</a> as the engine instead of Pi. I tentatively dubbed it AltOpenClaw.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="choosing-rpi">Choosing RPI</h2>
+<p>My usual move is to just jump in, start breaking things, and refactor as I go. I actually prefer the back and forth conversation with an agent because it helps me learn how the project works in real time. But when I tried that here, I hit a wall fast. goose did not naturally know what OpenClaw was, and it kept hallucinating how to use its own backend. It would forget context mid-conversation or suggest API calls that simply did not exist.</p>
+<p>I realized I needed to change my approach. While I love the iterative learning process, I needed a way to give the agent a better foundation so our pair programming sessions actually made progress. I decided to try the <a class="" href="https://goose-docs.ai/docs/tutorials/rpi">RPI method (Research, Plan, Implement)</a>. This is a framework introduced by <a class="" href="https://humanlayer.dev/" rel="noopener noreferrer" target="_blank">HumanLayer</a> that trades raw speed for predictability. It is built into goose as a series of recipes. Since I did not fully understand the technical landscape myself, this investment in structure felt like the right move to help us both get on the same page.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="research">Research</h3>
+<p>First, I needed goose to understand what I was building and whether it was even possible. I kicked things off with a detailed research prompt:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">/research_codebase topic="learn what openclaw is, how people use it, 
+and how it works. learn if goose can actually be used as a backend 
+or if that's not yet possible; understand the port issues especially 
+if you have an instance of goose that's running to help you build 
+an agent that uses goose as a backend. learn if there will be any 
+auth issues"</code></pre></div></div>
+<p>goose spawned multiple parallel subagents to investigate.</p>
+<p><strong>Key findings from the research:</strong></p>
+<ul>
+<li class=""><strong>OpenClaw uses its own embedded agent runtime (Pi)</strong>, not goose. This meant there was no existing integration to copy.</li>
+<li class=""><strong>goose CAN be used as a backend!</strong> The <code>goosed</code> server exposes a full HTTP API.</li>
+<li class=""><strong>Port conflicts are manageable.</strong> We just needed to run on a different port with <code>GOOSE_PORT=3001</code>.</li>
+<li class=""><strong>Authentication is simple.</strong> We could pass a secret key in the <code>X-Secret-Key</code> header.</li>
+</ul>
+<p>The research also mapped out all the relevant API endpoints, such as <code>POST /sessions</code> to create a new session and <code>POST /sessions/{id}/reply</code> to handle the actual messaging.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="plan">Plan</h3>
+<p>With the research complete, I asked goose to create an implementation plan. This is where we defined the personality and security of the bot:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">/create_plan ticket-or-context="I want to build a Discord MCP server 
+for goose that replicates the popular features of OpenClaw but with 
+better security. Core Features: Users can DM the bot or @ it in a 
+channel to give goose tasks. goose responds in Discord with results. 
+Security requirements: Allowlist (only specific Discord user IDs can 
+interact), Approval flow (before goose executes any tool/action, the 
+bot posts what it wants to do and waits for user approval), 
+Non-allowlisted users get a polite 'you don't have access'"</code></pre></div></div>
+<p>goose analyzed the requirements and produced a detailed plan with four phases:</p>
+<ol>
+<li class="">Phase 1: Project Setup (Discord.js skeleton and allowlist)</li>
+<li class="">Phase 2: goose HTTP Client (Connecting to the API and handling SSE streaming)</li>
+<li class="">Phase 3: Tool Approval Flow (The UI for ✅/❌ reactions)</li>
+<li class="">Phase 4: Polish &amp; Error Handling (Slash commands and session management)</li>
+</ol>
+<p>I liked this phased approach because it gave us less to debug at each step. We could handle features in chunks rather than trying to fix everything at once.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="implement">Implement</h3>
+<p>With the plan in place, I gave the signal to start building:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">/implement_plan start building</code></pre></div></div>
+<p>The first two phases were surprisingly smooth. Within an hour, the bot was online and I could actually DM it. Seeing a Discord message trigger a goose session for the first time was a massive win.</p>
+<p>First, we tested if AltOpenClaw could respond to me with a joke!</p>
+<p><img data-capture="" alt="First successful message to the bot" class="img_ev3q" decoding="async" height="998" loading="lazy" src="../_assets/17eae1813620d4ede393.png" width="1354"/></p>
+<p>However, as every developer knows, it was not all perfect. We still ran into some classic real-world hurdles during implementation:</p>
+<ul>
+<li class="">The SSE (Server-Sent Events) format was different than we expected. We spent a good chunk of time debugging why the messages were not appearing until we realized the event structure was nested deeper than anticipated.</li>
+<li class="">My local path did not have npm properly mapped, which led to a brief detour.</li>
+<li class="">Discord has a strict limit on message length. If goose wrote a long script, the bot would just crash. We had to implement a chunking system on the fly.</li>
+</ul>
+<p>Currently, the tool approval feature is still a work in progress. I actually got so excited that the core part of the project was working that I sat down to write this post before finishing the UI for the reactions.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-takeaway">The Takeaway</h2>
+<p>The RPI method felt like a superpower, even if it didn't magically delete every bug from the project. There is a big difference between fighting a hallucination and fighting a real technical challenge.</p>
+<p>When I didn't use RPI, goose hallucinated nonexistent endpoints and tried to build a complex MCP server when a simple HTTP API was all we needed. Those are the kinds of bugs that waste hours because you are chasing ghosts.</p>
+<p><img data-capture="" alt="Before RPI: Debugging failures and hallucinations" class="img_ev3q" decoding="async" height="646" loading="lazy" src="../_assets/a7fcebdbdf4f2daf916f.png" width="1166"/></p>
+<p>Instead, RPI helped us clear the conceptual fog so we could focus on real implementation details like SSE parsing and character limits.</p>
+<p>By forcing the agent to research first, it built up the context it was missing. It is a bit slower at the start (which I barely have patience for), but it turns the agent into a much more capable partner for that back and forth learning process I enjoy.</p>
+<p>I even had AltOpenClaw push its own <a class="" href="https://github.com/blackgirlbytes/discord-goose-bot" rel="noopener noreferrer" target="_blank">repository</a> to GitHub.</p>
+<p><img data-capture="" alt="AltOpenClaw in action, completing a task" class="img_ev3q" decoding="async" height="1558" loading="lazy" src="../_assets/ab1e089bd587bf9f4a3f.png" width="1988"/></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="try-it-out">Try It Out</h2>
+<p>If you want more reliability from your agent, give the <a class="" href="https://goose-docs.ai/docs/tutorials/rpi">RPI recipes</a> in goose a shot:</p>
+<ul>
+<li class=""><code>/research_codebase</code></li>
+<li class=""><code>/create_plan</code></li>
+<li class=""><code>/implement_plan</code></li>
+<li class=""><code>/iterate_plan</code></li>
+</ul>
+<p>Happy hacking!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

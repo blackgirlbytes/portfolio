@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Don’t Make Slides Anymore. My Agent and Entire Do It for Me. · Rizèl Scarlett</title>
+<meta name="description" content="Signing up to speak at conferences is fun until the conference date starts approaching and you realize you still have to write and practice your talk. For…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/i-dont-make-slides-anymore-my-agent-and-entire-do-it-for-me/index.html">
+<meta property="og:title" content="I Don’t Make Slides Anymore. My Agent and Entire Do It for Me.">
+<meta property="og:description" content="Signing up to speak at conferences is fun until the conference date starts approaching and you realize you still have to write and practice your talk. For…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-04-25">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/i-dont-make-slides-anymore-my-agent-and-entire-do-it-for-me/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/i-dont-make-slides-anymore-my-agent-and-entire-do-it-for-me/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="54"></script>
+<link rel="stylesheet" href="../_assets/media.css"></head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>I Don’t Make Slides Anymore. My Agent and Entire Do It for Me.</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/i-dont-make-slides-anymore-my-agent-and-entire-do-it-for-me-m17">dev.to</a> · <time datetime="2026-04-25">April 25, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Presenter view"></div>
+</header>
+
+<article id="article" class="copy">
+
+<p>Signing up to speak at conferences is fun until the conference date starts approaching and you realize you still have to write and practice your talk. For me, writing the talk isn't the hard part. I have a process of talking to myself on a peaceful walk (or even in the shower), recording my voice, and then inserting the demos afterward. The part I often procrastinate is making the slides. Creating slides used to be fun, but as I’ve grown my career and my family, it's no longer a good use of my time.  </p>
+<p>I've looked for a way to automate slide generation, but most options have been fragile. They generally struggle with formatting and taste. However, a few months ago, some of my teammates at Block discovered the <a href="https://github.com/zarazhangrui/frontend-slides" rel="noopener noreferrer" target="_blank">frontend slides skill</a> and introduced me to it. This skill enables agents to build out HTML presentation decks that can be exported as PDFs or PowerPoint presentations.</p>
+<h2>
+<a href="#agent-skills" name="agent-skills">
+</a>
+  Agent Skills
+</h2>
+<p>If you're not familiar, <a href="https://agentskills.io/home" rel="noopener noreferrer" target="_blank">agent skills</a> are markdown files that provide instructions for the agent to understand how to use a tool (i.e., a CLI or an MCP server). This way, your agent immediately knows what commands to run and how to navigate the tooling when you make a request.</p>
+<h2>
+<a href="#how-i-use-the-frontend-slides-skill" name="how-i-use-the-frontend-slides-skill">
+</a>
+  How I Use the Frontend Slides Skill
+</h2>
+<p>As I mentioned, I already have my talk transcribed, which gives me a talk track to follow. I typically give the transcript to an agent and ask if there are any parts that don't make sense or any gaps for the audience.</p>
+<p>Once the talk track is polished, I give the copy to my agent and prompt it to use the frontend slides skill to build a deck based on the track. I prefer to use Claude Code for this task, as it seems to work really well with the frontend slides skill, but any agent that supports skills should work. The agent then produces a beautiful slide deck for me. It really doesn't look bad or overly generic at all. It has various themes to choose from, and since it's generated with HTML, CSS, and JavaScript, I can prompt my agent to edit parts like making the font bigger, changing colors, and so on.</p>
+<p>Here's an example:</p>
+<p><iframe class="tweet-embed" id="tweet-2024060044153692197-26" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=2024060044153692197" title="platform.twitter.com · I Don’t Make Slides Anymore. My Agent and Entire Do It for Me.">
+</iframe><a class="source-media" href="https://x.com/i/status/2024060044153692197" aria-label="View original post on X ↗"></a>
+</p>
+<p>My favorite thing to add is a presenter view. It doesn't generate that view by default, but I do like to take a peek at my notes as I speak. So I usually tell my agent to implement that view if I press a key like the letter "P," and I make sure it syncs with what everyone else can see. Then, I upload my deck to GitHub Pages. Goodbye, Canva, PowerPoint, and Google Slides.</p>
+<h2>
+<a href="#how-entire-enhanced-my-workflow" name="how-entire-enhanced-my-workflow">
+</a>
+  How Entire Enhanced My Workflow
+</h2>
+<p>Let me rewind for a second and introduce you to <a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Entire</a>. Entire is the company I work for. We're <a href="https://entire.io/vision" rel="noopener noreferrer" target="_blank">building the next developer platform</a> for the AI-native software development lifecycle. The team recognized that agents have changed our workflows, so the infrastructure we use should change too.</p>
+<p>Our first tool is a <a href="https://github.com/entireio/cli" rel="noopener noreferrer" target="_blank">CLI</a> that captures prompts, agent responses, tool calls, and other session data from the work you do with an agent. That gives you a way to inspect what happened, rewind work from a past session, and stay accountable. For example, if a production outage ever happens, instead of saying, "Oh, the root cause is that my agent did it," you can actually track the decisions made between the agent and the person prompting it. I described this to someone at a conference the other day, and they boiled it down to version control for agentic work, which is honestly exactly what it feels like.</p>
+<p>Now, it took me a while to see how Entire could make my workflow even better, but the founders opened my eyes. I can use Entire while I'm building out a demo and then use that captured work to help build the slide deck later. Entire has a command called <code>entire dispatch</code>. It generates a markdown summary of the work Entire captured between you and your agent in a repository.</p>
+<p>For example, after experimenting with OCR in a repo, Entire generated this dispatch summary for me:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight markdown" tabindex="0"><code><span class="gh"># Dispatch: blackgirlbytes/pretext-handwriting-demo</span>
+
+Shipped a full handwriting recognition demo built on Pretext, moving from  
+initial scaffolding to a polished scrapbook composition surface within a  
+single day.
+
+<span class="gu">## blackgirlbytes/pretext-handwriting-demo</span>
+
+<span class="gu">### Handwriting Recognition</span>
+
+• Built draw-mode handwriting recognition as the core interaction surface.  
+• Added image upload as a second recognition path alongside the drawing  
+canvas.  
+• Implemented auto-recognition after drawing completes, removing the manual  
+trigger step.  
+• Added camera mode to round out the three input methods.  
+• Removed the explicit draw button to streamline the input UX.
+
+<span class="gu">### Scrapbook Composition Surface</span>
+
+• Introduced a scrapbook composition surface for arranging recognized text  
+and shapes.  
+• Integrated Pretext to handle obstacle-aware text flow around placed shapes.  
+• Added animated motion layer to the scrapbook background.  
+• Added resize handles to scrapbook shapes for direct manipulation.  
+• Matched scrapbook background typography to the handwriter component for  
+visual consistency.  
+• Moved scrapbook controls into the composition header to consolidate the  
+toolbar.  
+• Fixed scrapbook layout and output tab rendering, then simplified and  
+tightened tab spacing across multiple passes.  
+• Corrected background line wrapping and ensured background renders before  
+shapes are placed.
+
+<span class="gu">### API Key &amp; Session Management</span>
+
+• Added session-based OpenAI key setup to avoid requiring environment-level  
+configuration.  
+• Hardened API key gate interactions to handle edge cases more reliably.  
+• Added environment key setup path as an alternative to session entry.
+
+<span class="gu">### Documentation</span>
+
+• Added project agent working rules and intent guidance early in the commit  
+sequence.  
+• Documented project setup and architecture in the README.  
+• Refined and clarified the README project description across two follow-up  
+commits.
+
+All core features landed on main on April 1, 2026; the repo is in a  
+reviewable state.  
+</code></pre>
+</div>
+<p>That's helpful for me because building a demo usually takes a few days. I'll leave it, come back to it later, and then have to remember what I actually did, what mattered most, and which technical details are worth calling out. Instead of trying to reconstruct all of that from memory, I can use the dispatch summary, give it back to the agent, and ask it to make a strong slide that captures the main technical highlights of the demo. That saves me from having to recall every step I took days or even weeks later.</p>
+<h2>
+<a href="#beyond-devrel" name="beyond-devrel">
+</a>
+  Beyond DevRel
+</h2>
+<p>My particular use case works best for folks in Developer Relations or folks who do DevRel-related work like conference speaking, but this can actually work well for various roles. Here are a few:</p>
+<ul>
+<li>Developers demoing completed features to their team. My husband is a developer, and he's expressed that building the slide deck is time-consuming just to show off a feature he built to his team.
+</li>
+<li>Hackathon participants demoing their project to judges. Presentation decks often get neglected because everyone is focused on building the actual project during a small window of time.
+</li>
+<li>Solutions engineers or sales engineers preparing customer demos. A lot of time goes into building out the demo environment itself, so having help turning that work into a clear deck can save a lot of time.
+</li>
+<li>Workshop instructors or developer educators teaching technical material. It can be useful to turn the work captured while building the demo or sample app into slides that explain the flow, architecture, or key takeaways.
+</li>
+<li>Engineering managers or tech leads giving project updates. Sometimes the hard part is not the work itself, but summarizing what happened clearly enough for leadership or cross-functional teams.
+</li>
+<li>Founders or indie hackers pitching what they built. When you are moving quickly, the last thing you want is to spend hours making slides after already doing the hard part of building the product.</li>
+</ul>
+<p>I don’t believe in automating things that deserve a human touch, but I do believe in automating things so I can spend more time with humans. The slides skill has been great for me, but adding Entire to this workflow has made it even easier for me to do that.</p>
+<p>Much of my previous work with GitHub and Block (<a href="https://goose-docs.ai/" rel="noopener noreferrer" target="_blank">goose</a>) was focused on using agents to build faster. Recently joining the team at Entire has pushed me to think more about the next layer: making agentic work durable and accountable.</p>
+<p>Building fast with agents is fun, but in practice, I also need to be able to understand what happened, pick work back up later, explain it to other people, and turn it into something useful beyond the moment it was created. I’ll be sharing more of my agent-native workflows as I continue experimenting.</p>
+<p>If you want to learn more about Entire, check out our:</p>
+<ul>
+<li>
+<a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Website</a>
+</li>
+<li>
+<a href="https://docs.entire.io/" rel="noopener noreferrer" target="_blank">Docs</a>
+</li>
+<li>
+<a href="https://x.com/EntireHQ" rel="noopener noreferrer" target="_blank">Twitter</a>
+</li>
+<li><a href="https://discord.gg/jZJs3Tue4S" rel="noopener noreferrer" target="_blank">Discord</a></li>
+</ul>
+<p>And <a href="https://dev.to/blackgirlbytes">follow me</a>!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

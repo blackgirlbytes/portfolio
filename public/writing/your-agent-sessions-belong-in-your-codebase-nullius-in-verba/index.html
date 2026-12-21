@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Agent Sessions Belong in Your Codebase: Nullius in Verba · Rizèl Scarlett</title>
+<meta name="description" content="Your coding agent sessions belong in your codebase. Before I joined Entire , the company building the infrastructure to bring your agent sessions into…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/your-agent-sessions-belong-in-your-codebase-nullius-in-verba/index.html">
+<meta property="og:title" content="Your Agent Sessions Belong in Your Codebase: Nullius in Verba">
+<meta property="og:description" content="Your coding agent sessions belong in your codebase. Before I joined Entire , the company building the infrastructure to bring your agent sessions into…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-05-19">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/your-agent-sessions-belong-in-your-codebase-nullius-in-verba/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/your-agent-sessions-belong-in-your-codebase-nullius-in-verba/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="51"></script>
+</head>
+<body class="genuary">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Genuary 2026 / Day 03</div><h1>Your Agent Sessions Belong in Your Codebase: Nullius in Verba</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/your-agent-sessions-belong-in-your-codebase-nullius-in-verba-3ggd">dev.to</a> · <time datetime="2026-05-19">May 19, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Fibonacci Forever"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/d7c3e0b034ac2a47002d.png" alt="Your Agent Sessions Belong in Your Codebase: Nullius in Verba">
+
+<p>Your coding agent sessions belong in your codebase. Before I joined <a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Entire</a>, the company building the infrastructure to bring your agent sessions into your code, I was already exploring this exact idea on my own.</p>
+<p>In January 2026, I participated in <a href="https://genuary.art/" rel="noopener noreferrer" target="_blank">Genuary</a>, a month-long creative coding challenge where artists, designers, and programmers make and share generative art based on a daily prompt. I used my coding agent, goose, to generate the creative code. For me, this was less of an exercise in creative coding and more of a self-taught lesson in orchestrating agents, since doing complex things with agents was on the rise.</p>
+<p>One of the things I built into my process was a repeating workflow where, after every session, my agent automatically committed the <a href="https://github.com/blackgirlbytes/genuary2026/blob/main/genuary/days/day03/transcript.md" rel="noopener noreferrer" target="_blank">session transcript</a> into the same repository that held the creative output. It wasn't elegant, because it was literally a huge transcript with every tool call mixed in and almost no structure to make it readable. I did it because some of the creations were so astonishingly beautiful that I wanted my agent and myself to be able to look back later and have enough context to reuse those same patterns for future challenges.</p>
+<p>Three months later, in March, I was working at a company that had built a far more elegant solution to the same problem. Instead of haphazardly dumping whole session transcripts, Entire saves each session as a series of navigable checkpoints. Each checkpoint is a snapshot of a meaningful moment in the session, capturing what the agent did, what changed in your code, and the reasoning that produced the change. Now after using Entire for a few months, I’m realizing that what I had treated as a nice-to-have for myself, I now see as a real necessity for engineers.</p>
+<p>I had this epiphany while doing what my job actually entails, which is advocating for developers. I started noticing a pattern across the developers and community members I talked to. While many of them wanted to track their agent sessions, they did not want those sessions to live in the same codebase. Some people felt their sessions were too embarrassing, full of mistakes or moments where they had been harsh with their agent, because all of us have lost patience with a coding agent that just refuses to understand us. Others felt the sessions were too private. Because Entire already supports <a href="https://docs.entire.io/cli/checkpoints#checkpoint-remote" rel="noopener noreferrer" target="_blank">storing sessions in a separate repository</a> and <a href="https://docs.entire.io/security#secret-redaction-always-on" rel="noopener noreferrer" target="_blank">redacting secrets</a> by default, I assumed we should be louder about that functionality.</p>
+<p>Surprisingly, one of my teammates disagreed with me. His philosophy was that agent sessions belong alongside your code by default, and that the discomfort developers would eventually go away. Because I am trained to empathize with developers, I initially felt this stance was dogmatic, and I struggled to see eye to eye. Over the past few weeks, though, the idea kept ringing through my mind, I see his perspective. </p>
+<p>Software engineering has never been about flawless first drafts. Our industry thrives precisely because we maintain a transparent, versioned track record of our technical evolution, and when engineers treat interactions with coding agents as ephemeral scratchpads, we end up ignoring a foundational principle of how software actually gets built. Every architectural and logical decision deserves a clear and traceable provenance, and right now that provenance is silently disappearing into chat windows.</p>
+<p>I did some historical research on how deeply embedded proof of work is in our industry, and I learned a lot about what happens when we abandon that proof of work. Here’s what I learned.</p>
+<h2>
+<a href="#proof-of-work-in-mathematics" name="proof-of-work-in-mathematics">
+</a>
+  Proof of Work in Mathematics
+</h2>
+<p>This foundation goes as far back as mathematics, the predecessor of computer science and software engineering. In the 1600s, mathematicians operated inside a genuinely toxic environment, settling disputes through public academic duels with brutal stakes. Winners kept their university chairs, while losers were publicly humiliated and often lost their livelihoods entirely.</p>
+<p>Because the consequences of losing were so severe, practitioners routinely hid their formulas and hoarded their methodologies. That culture of intense secrecy produced constant intellectual property disputes, redundant reverse-engineering, and a fragmented ecosystem that ended up stalling the progress of the entire discipline.</p>
+<p>The turning point came in the 1660s, when the Royal Society of London adopted a new motto, <em>Nullius in verba</em>, which translates to "take nobody's word for it." From that point on, mathematicians had to publish their complete, step-by-step processes in academic journals rather than only presenting final conclusions. In exchange for that transparency, they received institutional validation and undisputed peer credit, and the field finally had a shared ledger of truth.</p>
+<h2>
+<a href="#proof-of-work-in-software" name="proof-of-work-in-software">
+</a>
+  Proof of Work in Software
+</h2>
+<p>Three hundred years later, software engineering experienced a similar reckoning. In the 1960s, code was a tangible, physical artifact. Developers punched holes into cardboard cards, organized them into precise decks, and fed those decks into a mainframe. Version control was physical too, because changing a routine meant pulling a specific card out of the deck and slotting a new one into its place.</p>
+<p>Then, code moved to magnetic tape and hard disks and became digitally invisible. Multiple developers modified the same file and accidentally overwrote each other's changes without any shared source of truth. The industry's response was a slow march back toward visibility, moving from local file-locking systems like SCCS and RCS to centralized trackers like CVS and Subversion, and eventually to Git. Git decoupled development pipelines entirely through a distributed, non-linear architecture, but it was hard to use on its own, and it did not pick up real traction until GitHub layered a collaborative interface on top of it. That interface turned version history into a shared social ledger and defined the modern development workflow.</p>
+<p>The pattern is the same one the Royal Society set in motion three centuries earlier. Every time our industry has taken a leap forward, that leap has come from making invisible work visible.</p>
+<h2>
+<a href="#invisible-agent-work" name="invisible-agent-work">
+</a>
+  Invisible Agent Work
+</h2>
+<p>Agentic workflows are becoming the primary engine of software production, but they're abstracting away our work at the same time.</p>
+<p>By committing only the final file output of an agent session, we aren't hiding our work the way 17th-century mathematicians did. But the effect is the same: we are back to delivering an end product while erasing the lineage of how it was reasoned into existence.</p>
+<p>The prompts you write, the specific files your agent reads, and the back-and-forth debugging it takes to get things right are not just logs. They are first-class development artifacts. When we strip them away from a pull request, the rest of our tooling, our reviewers, and our future selves are all left to take the resulting code at face value.</p>
+<p>That is exactly the position the Royal Society found unworkable in the seventeenth century, and there is no good reason to expect it will work for us either.</p>
+<h2>
+<a href="#nullius-in-verba" name="nullius-in-verba">
+</a>
+  Nullius in Verba
+</h2>
+<p>Including your unedited session next to your code feels vulnerable, but so does pushing your first commit to a public repo or opening your first pull request in an open source project. </p>
+<p>That discomfort is not a flaw in the workflow, it is the price of admission for a trustworthy, auditable record of how software actually gets built. <em>Nullius in verba</em> is still the right principle 300+ years later: take nobody's word for it, not even your agent's. Let the work speak in the place where the work actually lives. That is the direction we are building toward at Entire: making the context behind agent-authored work as visible as the code itself. </p>
+<p><em>Did you like this blog post?</em></p>
+<p>Try out Entire: entire.io <br/>
+Join our Discord: <a href="https://discord.gg/WUzRcQ5PX4" rel="noopener noreferrer" target="_blank">https://discord.gg/WUzRcQ5PX4</a><br/>
+Read our docs: docs.entire.io</p>
+<p>If you have additional thoughts, feel free to leave a comment!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,54 @@
+.productCatalog {padding: 38px 0 70px}
+.productCatalog h1 {font-size:clamp(50px,6vw,76px)}
+.heard {
+  --amber:#f5b83d;
+  background:#0e0e13;
+  color:#efeff5;
+  display:grid;
+  grid-template-columns: 4fr 5fr;
+  align-items:center;
+  padding:clamp(24px,3.3vw,44px);
+  gap:32px;
+  border-radius:22px;
+}
+.heard h2 {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font:700 48px/1 DM, sans-serif;
+}
+.heard p {font-size:18px; color:#d6d6e0; margin-top:20px; text-wrap:pretty}
+.heard p+p {font-size:16px; margin-top:12px}
+.heardActions,.heardActions a,.heardMore,.heardDemo div,.heardDemo button {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:650;
+  font-size:15px;
+}
+.heardActions {flex-wrap:wrap; margin-top:24px; gap:12px}
+.heardActions a {border:1px solid #5a5a6c; padding:11px 15px; border-radius:10px}
+.heardActions a:first-child {background:var(--amber); color:#1d1404; border-color:transparent}
+.heardActions a:hover {background:#efeff5;color:#08080b}
+.heard small {display:block; margin-top:16px; color:#b6b6c6}
+.heard small a {text-decoration:underline; text-underline-offset:3px}
+.heard video {width:100%; aspect-ratio:16/9; border-radius:12px; background:#08080b}
+.heardPreview:hover video {outline:2px solid var(--amber)}
+.heardDemo div {gap:20px; margin-top:12px; flex-wrap:wrap}
+.heardDemo button {font-size:14px}
+.heardDemo svg {fill:var(--amber); stroke:var(--amber)}
+.heardMore {grid-column:1/-1; border-top:1px solid #383846; padding-top:22px; justify-content:space-between; flex-wrap:wrap}
+.heardMore a:hover,.heard small a:hover,.heardDemo button:hover {color:var(--amber)}
+@media(max-width:1050px) {
+  .heard {grid-template-columns:1fr 1fr; gap:24px}
+  .heardActions a {font-size:14px; padding:10px}
+}
+@media(max-width:850px) {
+  .heard {grid-template-columns:1fr}
+  .heard h2 {font-size:38px}
+  .heard p {font-size:16px}
+  .heardActions {gap:8px}
+  .heardActions a {flex:auto; justify-content:center}
+  .heardDemo div {gap:12px}
+  .heardDemo button {font-size:13px}
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Vibe Code Responsibly (with goose) · Rizel Scarlett</title>
+<meta name="description" content="Outdated The CLI /plan command described in step 1 has since been removed from goose. The other practices in this post still apply; ask goose for a plan…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-vibe-code-responsibly-with-goose/index.html">
+<meta property="og:title" content="How to Vibe Code Responsibly (with goose)">
+<meta property="og:description" content="Outdated The CLI /plan command described in step 1 has since been removed from goose. The other practices in this post still apply; ask goose for a plan…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-04-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-vibe-code-responsibly-with-goose/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-vibe-code-responsibly-with-goose/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#e0f6ec;--ink:#163526;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#b4eec9;--fg:#14352a}
+.mast{background:#def5e8;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene{font-size:clamp(14px,1.2vw,17px);background:white;padding:5%;box-shadow:0 8px 30px #11452915;border-radius:12px}.scene div{display:flex;align-items:center;gap:12px;padding:7px 0}.scene input{width:18px;height:18px;flex:none}.scene a{text-decoration:none}.scene input:checked+a{text-decoration:line-through}.copy h2{color:#146145}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="40"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>How to Vibe Code Responsibly (with goose)</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/04/08/vibe-code-responsibly/">Block · goose blog</a> · <time datetime="2025-04-08">April 8, 2025</time></p>
+</div>
+<div class="scene"><div><input type="checkbox" aria-label="Mark 1. Create a plan complete"><a href="#1-create-a-plan">1. Create a plan</a></div><div><input type="checkbox" aria-label="Mark 2. Choose the Right Mode for the Job complete"><a href="#2-choose-the-right-mode-for-the-job">2. Choose the Right Mode for the Job</a></div><div><input type="checkbox" aria-label="Mark 3. Use Version Control Religiously complete"><a href="#3-use-version-control-religiously">3. Use Version Control Religiously</a></div><div><input type="checkbox" aria-label="Mark 4. Ask Questions and Think Critically complete"><a href="#4-ask-questions-and-think-critically">4. Ask Questions and Think Critically</a></div><div><input type="checkbox" aria-label="Mark 5. Define .goosehints for Better Context complete"><a href="#5-define-goosehints-for-better-context">5. Define .goosehints for Better Context</a></div><div><input type="checkbox" aria-label="Mark 6. Integrate goose into Your CI/CD complete"><a href="#6-integrate-goose-into-your-cicd">6. Integrate goose into Your CI/CD</a></div><div><input type="checkbox" aria-label="Mark 7. Use an Allowlist to Block Unsafe MCP Servers complete"><a href="#7-use-an-allowlist-to-block-unsafe-mcp-servers">7. Use an Allowlist to Block Unsafe MCP Servers</a></div><div><input type="checkbox" aria-label="Mark 8. Pick a High-Performing LLM complete"><a href="#8-pick-a-high-performing-llm">8. Pick a High-Performing LLM</a></div></div></div>
+</header>
+
+<article id="article" class="copy">
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>Outdated</div><div class="admonitionContent_BuS1"><p>The CLI <code>/plan</code> command described in step 1 has since been removed from goose. The other practices in this post still apply; ask goose for a plan in plain language instead.</p></div></div>
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1260" loading="lazy" src="../_assets/8c65ba2e834744cc283d.png" width="2240"/></p>
+<p>On Feb 2, 2025, Andrej Karpathy coined the phrase "<a class="" href="https://x.com/karpathy/status/1886192184808149383" rel="noopener noreferrer" target="_blank">vibe coding</a>". Vibe coding represents a new approach to coding where developers ask an AI agent to build something, and they go with the flow.</p>
+<p>The <a class="" href="https://modelcontextprotocol.io/introduction" rel="noopener noreferrer" target="_blank">Model Context Protocol (MCP)</a> makes this practice possible. Before MCP, developers copied and pasted context between applications. This workflow fell short of the promised AI agent automation that everyone claimed. Today, AI agents can work autonomously using MCP and integrate with any application, from GitHub to Cloudflare, YouTube, and Figma.</p>
+<p>This shift democratizes coding. For example, it's empowered:</p>
+<ul>
+<li class="">Web developers to create video games with Unity</li>
+<li class="">Designers and product managers to prototype full-stack applications</li>
+<li class="">Business owners to transform their visions into functional products</li>
+</ul>
+<p>It's a freeing experience. But too often, we're <a class="" href="https://www.britannica.com/topic/Icarus-Greek-mythology" rel="noopener noreferrer" target="_blank">Icarus</a> with the keyboard, vibe coding too close to the sun.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-dark-side-of-vibe-coding">The Dark Side of Vibe Coding</h2>
+<p>This creative freedom comes with significant risks. Many developers have encountered serious issues while vibe coding:</p>
+<ul>
+<li class="">Committing code with security vulnerabilities</li>
+<li class="">Introducing difficult-to-fix bugs on top of "spaghetti" code</li>
+<li class="">Losing weeks or months of work due to lack of version control</li>
+<li class="">Accidentally exposing sensitive information like environment variables and API keys in production</li>
+</ul>
+<blockquote align="center" class="twitter-tweet" data-dnt="true"><p dir="ltr" lang="en">Today was the worst day ever☹️<br/>The project I had been working on for the last two weeks got corrupted, and everything was lost. Just like that, my SaaS was gone. Two weeks of hard work, completely ruined.<br/>But!!!<br/>I started from scratch and have already completed 50% of the work…</p>— CC Anuj (@vid_anuj) <a href="https://twitter.com/vid_anuj/status/1902379748501880934?ref_src=twsrc%5Etfw">March 19, 2025</a></blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-better-way-to-vibe-code-with-goose">A Better Way to Vibe Code with goose</h2>
+<p><a class="" href="https://goose-docs.ai" rel="noopener noreferrer" target="_blank">goose</a> is an open source AI agent local to your machine with built-in features for safe vibe coding.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>note</div><div class="admonitionContent_BuS1"><p>Most folks define "vibe coding" as purely chaotic development with no rules. I'm redefining it as flowing with AI while protecting your project, team, and future self.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-create-a-plan">1. Create a plan</h3>
+<p>goose's <code>/plan</code> command helps you align with your agent before any code is touched, giving you a clear understanding of what it intends to do and how it will do it.</p>
+<p>This is especially useful for tasks that span multiple files, involve side effects, or could impact critical areas of your codebase. No more guesswork—just a structured breakdown you can review and approve.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-choose-the-right-mode-for-the-job">2. Choose the Right Mode for the Job</h3>
+<p>While letting your AI agent take the lead is fun, not every moment calls for full autonomy. Sometimes, you need to pause, review, or plan before any code changes. goose offers several <a class="" href="https://goose-docs.ai/docs/guides/managing-tools/goose-permissions" rel="noopener noreferrer" target="_blank">modes</a> that help you stay in control without breaking your momentum. Here's how to use them intentionally during your sessions:</p>
+<ul>
+<li class="">
+<p><strong>Chat Mode</strong>
+goose will only respond with text so that you can brainstorm together.</p>
+</li>
+<li class="">
+<p><strong>Approval Mode</strong>
+Before goose executes an action, it asks for your approval. This is helpful when you want to keep building fast but still want to know what's about to happen before it does.</p>
+</li>
+<li class="">
+<p><strong>Smart Approval</strong>
+In this mode, goose requests your approval for risky actions. This mode is helpful for prototyping quickly while keeping guardrails in place.</p>
+</li>
+<li class="">
+<p><strong>Autonomous Mode</strong>
+In this mode, goose moves forward without asking for approval. Using this mode is best if you feel confident in the direction and have safety nets in place.</p>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-use-version-control-religiously">3. Use Version Control Religiously</h3>
+<p>There are moments when AI agents change too many files and lines that the Control + Z can't fix. It's best to commit to every change that you or goose make to get recovery points, clear diffs, and the ability to revert quickly.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-ask-questions-and-think-critically">4. Ask Questions and Think Critically</h3>
+<p>Even if you're vibe coding, don't turn off your brain.</p>
+<p>Ask goose:</p>
+<ul>
+<li class="">Why did you make this change?</li>
+<li class="">Is this secure?</li>
+<li class="">How are we handling secrets?</li>
+<li class="">Is this the best way to structure the database?</li>
+</ul>
+<p>By pushing your agent to explain itself, you'll build a better product and learn more along the way.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-define-goosehints-for-better-context">5. Define .goosehints for Better Context</h3>
+<p>The <a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints">.goosehints</a> file gives goose additional context about your project's coding standards, architectural preferences, and security practices.</p>
+<p>Here are a few examples:</p>
+<ul>
+<li class="">"Never expose API keys."</li>
+<li class="">"Use prepared statements for database queries."</li>
+<li class="">"Avoid using eval or unsafe dynamic code."</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-integrate-goose-into-your-cicd">6. Integrate goose into Your CI/CD</h3>
+<p>Before issues hit production, add <a class="" href="https://goose-docs.ai/docs/tutorials/cicd">goose to your CI/CD pipeline</a> to:</p>
+<ul>
+<li class="">Automate code reviews</li>
+<li class="">Validate documentation</li>
+<li class="">Run security checks</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-use-an-allowlist-to-block-unsafe-mcp-servers">7. Use an Allowlist to Block Unsafe MCP Servers</h3>
+<p>Some MCP servers can introduce security risks, especially if compromised.</p>
+<p>Use the goose <a class="" href="https://github.com/aaif-goose/goose/blob/f636a97faa3963999e7a66df34e75eee866d6f9c/crates/goose-server/ALLOWLIST.md" rel="noopener noreferrer" target="_blank">allowlist</a> feature to prevent goose from calling unsafe or untrusted tools.</p>
+<p>Here's how the team at Block is thinking about <a class="" href="https://goose-docs.ai/blog/2025/03/31/securing-mcp">securing the MCP</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-pick-a-high-performing-llm">8. Pick a High-Performing LLM</h3>
+<p>Not all LLMs are built the same. goose plays best with:</p>
+<ul>
+<li class="">Claude Sonnet 3.5</li>
+<li class="">GPT-4o</li>
+</ul>
+<p>Lower-performing models might work, but they're more likely to hallucinate or misunderstand your goals. Read more about how <a class="" href="https://goose-docs.ai/blog/2025/03/31/goose-benchmark/" rel="noopener noreferrer" target="_blank">different LLM's perform with goose</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="watch-vibe-coding-in-action">Watch Vibe Coding in Action</h2>
+<p>Here’s how folks vibe code with goose:</p>
+<button class="watch-original" data-clip="xZo3aA-vFi4" data-start="0" aria-label="Play We vibecoded a drawing app with Goose! | Vibe Coding Competition Highlights"><img alt="" loading="lazy" src="../_assets/video-covers/xZo3aA-vFi4.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=xZo3aA-vFi4" aria-label="YouTube · We vibecoded a drawing app with Goose! | Vibe Coding Competition Highlights ↗"></a>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="final-thoughts">Final Thoughts</h2>
+<p>Vibe coding isn't inherently wrong. It's marks a new chapter in how we build, and it opens the door for everyone. But experienced developers have a responsibility to define what smart, safe vibe coding looks like. goose gives us the tools to set that standard, so the whole community can code creatively without sacrificing quality.</p>
+<p>Download <a class="" href="https://goose-docs.ai/docs/getting-started/installation/" rel="noopener noreferrer" target="_blank">goose</a>, and start vibe coding with intention today!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

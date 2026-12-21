@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Extend your AI Agent for Custom Developer Workflows · Rizèl Scarlett</title>
+<meta name="description" content="The beauty of open source lies in its ability to breed innovation, which is why I was excited to discover Goose , an open source AI developer agent I…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-extend-your-ai-agent-for-custom-developer-workflows/index.html">
+<meta property="og:title" content="How to Extend your AI Agent for Custom Developer Workflows">
+<meta property="og:description" content="The beauty of open source lies in its ability to breed innovation, which is why I was excited to discover Goose , an open source AI developer agent I…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-11-12">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-extend-your-ai-agent-for-custom-developer-workflows/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-extend-your-ai-agent-for-custom-developer-workflows/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:white;padding:6%;box-shadow:0 8px var(--tone)}.visual label{display:block;padding:.5em 0;border-bottom:1px solid #dae1e1;font-size:.85em}.visual input{accent-color:var(--ink)}.visual label:has(:checked){text-decoration:line-through}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="62"></script>
+</head>
+<body style="--bg:#fbf6c8;--ink:#213931;--tone:#c7f0c5;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How to Extend your AI Agent for Custom Developer Workflows</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/how-to-extend-your-ai-agent-for-custom-developer-workflows-4fld">dev.to</a> · <time datetime="2024-11-12">November 12, 2024</time></p>
+</div><div class="visual"><strong>mytodo.py</strong><label><input type="checkbox"> Step 1: Install Goose</label><label><input type="checkbox"> Step 2: Fork the Goose Plugin Repository</label><label><input type="checkbox"> Step 3: Start a Development Session</label><label><input type="checkbox"> Step 4: Create Your Toolkit File</label><label><input type="checkbox"> Step 5: Set Up Boilerplate Code</label><label><input type="checkbox"> Step 6: Add Your Toolkit's First Action</label><label><input type="checkbox"> Step 7: Complete Your Toolkit</label><label><input type="checkbox"> Step 8: Make Your Toolkit Available to Others</label><label><input type="checkbox"> Step 9: Enable Your Toolkit</label></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/8c925bdeeca1d9f97c90.png" alt="How to Extend your AI Agent for Custom Developer Workflows">
+
+<p>The beauty of open source lies in its ability to breed innovation, which is why I was excited to discover <a href="https://github.com/block/goose" rel="noopener noreferrer" target="_blank">Goose</a>, an open source AI developer agent I could contribute to. Until now, many AI developer tools I've used have been closed source, limiting users to whatever features the product offers.</p>
+<p>While watching other engineers interact with Goose, I was pleasantly surprised to learn that anyone can extend its capabilities. This means I can take Goose's base functionality and customize it for my own use cases, no matter how unconventional they might be. I've seen engineers use it for practical purposes, like summarizing repositories or integrating with the GitHub CLI, as well as experimental ones, like having Goose browse the web for plushy toys or enabling voice interactions.</p>
+<p>Excited by these possibilities, I set out to create a toolkit of my own. I had ambitious ideas. I wanted to use Goose to:</p>
+<ul>
+<li>Assist in training AI models that interpret American Sign Language</li>
+<li>Generate memes</li>
+<li>Create a Sonic Pi integration for live coding music from the terminal</li>
+<li>Help plan Thanksgiving dinner</li>
+</ul>
+<p>Unfortunately, I failed at all of these attempts. I initially thought the problem was that I'm not a Pythonista, but I quickly realized I didn't fully understand how to create toolkits—and if I didn't, perhaps others were in the same boat. In this blog post, I'll share how to create your first toolkit using a simple but practical example: a to-do list manager.</p>
+<h2>
+<a href="#what-are-toolkits" name="what-are-toolkits">
+</a>
+  What Are Toolkits? 🤔
+</h2>
+<h3>
+<a href="#the-official-definition" name="the-official-definition">
+</a>
+  The Official Definition
+</h3>
+<p>According to the <a href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/plugins/plugins.md" rel="noopener noreferrer" target="_blank">official Goose documentation</a>, toolkits are plugins that "provide Goose with tools (functions) it can call and optionally will load additional context into the system prompt (such as 'The Github CLI is called via gh and you should use it to run git commands'). Toolkits can do basically anything, from calling external APIs, to taking screenshots, to summarizing your current project."</p>
+<h3>
+<a href="#my-definition" name="my-definition">
+</a>
+  My Definition
+</h3>
+<p>Think of toolkits like applications on your phone. At baseline, your phone can make calls, but you can download apps that extend its capabilities—from playing games to taking pictures and listening to music. Similarly, while Goose starts with basic capabilities like managing sessions and versions, toolkits extend its functionality to:</p>
+<ul>
+<li>Take screenshots for debugging</li>
+<li>Interact with the GitHub CLI</li>
+<li>Manage Jira projects</li>
+<li>Summarize repositories</li>
+</ul>
+<p>Want to see a toolkit in action? Check out my previous <a href="https://dev.to/blackgirlbytes/how-my-ai-dev-agent-turns-screenshots-into-ui-updates-189p">blog post</a> where I use the screen toolkit to fix UI bugs.</p>
+<h2>
+<a href="#how-to-create-your-own-toolkit" name="how-to-create-your-own-toolkit">
+</a>
+  How to Create Your Own Toolkit 📝
+</h2>
+<h3>
+<a href="#step-1-install-goose" name="step-1-install-goose">
+</a>
+  Step 1: Install Goose
+</h3>
+<p>To install Goose, run the following commands in your terminal:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>brew <span class="nb">install </span>pipx
+pipx ensurepath
+pipx <span class="nb">install </span>goose-ai
+</code></pre>
+</div>
+<h3>
+<a href="#step-2-fork-the-goose-plugin-repository" name="step-2-fork-the-goose-plugin-repository">
+</a>
+  Step 2: Fork the Goose Plugin Repository
+</h3>
+<p>The Goose plugin repo is where your toolkit will live. Follow the directions outlined in the <a href="https://github.com/block-open-source/goose-plugins?tab=readme-ov-file#developing-plugins" rel="noopener noreferrer" target="_blank">README</a> to get started.</p>
+<h3>
+<a href="#step-3-start-a-development-session" name="step-3-start-a-development-session">
+</a>
+  Step 3: Start a Development Session
+</h3>
+<p>Now, you can create a Goose development session. This is different from starting a regular session with Goose - you're starting a session where you want to build with Goose:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>uv run goose session start
+</code></pre>
+</div>
+<p>Note: You may need to <a href="https://docs.astral.sh/uv/#getting-started" rel="noopener noreferrer" target="_blank">install uv</a> first.</p>
+<h3>
+<a href="#step-4-create-your-toolkit-file" name="step-4-create-your-toolkit-file">
+</a>
+  Step 4: Create Your Toolkit File
+</h3>
+<p>Create a file called <code>mytodo.py</code> in this directory <code>goose-plugins/src/goose_plugins/toolkits</code></p>
+<h3>
+<a href="#step-5-set-up-boilerplate-code" name="step-5-set-up-boilerplate-code">
+</a>
+  Step 5: Set Up Boilerplate Code
+</h3>
+<p>Add the following lines of code to your <code>mytodo.py</code> file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight python" tabindex="0"><code><span class="kn">from</span> <span class="n">goose.toolkit.base</span> <span class="kn">import</span> <span class="n">tool</span><span class="p">,</span> <span class="n">Toolkit</span>
+
+<span class="k">class</span> <span class="nc">MyTodoToolkit</span><span class="p">(</span><span class="n">Toolkit</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">A simple to-do list toolkit for managing tasks.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="bp">None</span><span class="p">:</span>
+        <span class="nf">super</span><span class="p">().</span><span class="nf">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1"># Initialize tasks as a list of dictionaries with 'description' and 'completed' fields
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
+</code></pre>
+</div>
+<p>So far, in this file, we've:</p>
+<ul>
+<li>Imported the base toolkit library</li>
+<li>Created a class called <code>MyTodoToolkit</code> which extends the <code>Toolkit</code> class</li>
+<li>Initialized an empty dictionary that will hold our list of tasks</li>
+</ul>
+<h3>
+<a href="#step-6-add-your-toolkits-first-action" name="step-6-add-your-toolkits-first-action">
+</a>
+  Step 6: Add Your Toolkit's First Action
+</h3>
+<p>Let's start with writing a method to add tasks to our list. Add the following code to <code>mytodo.py</code>:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight python" tabindex="0"><code><span class="nd">@tool</span>
+<span class="k">def</span> <span class="nf">add_task</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">Add a new task to the to-do list.
+
+    Args:
+        task (str): The task description to add to the list.
+    </span><span class="sh">"""</span>
+    <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">.</span><span class="nf">append</span><span class="p">({</span><span class="sh">"</span><span class="s">description</span><span class="sh">"</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span> <span class="sh">"</span><span class="s">completed</span><span class="sh">"</span><span class="p">:</span> <span class="bp">False</span><span class="p">})</span>
+    <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Added task: </span><span class="sh">'</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="sh">'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Added task: </span><span class="sh">'</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="sh">'"</span>
+</code></pre>
+</div>
+<p>Let's break down what's happening in this method:</p>
+<ol>
+<li><p><strong>The @tool Decorator</strong>: This decorator tags a function as a tool, allowing it to be automatically identified and managed within a toolkit.</p></li>
+<li><p><strong>Method Definition</strong>: We created a method called <code>add_task</code>. In toolkits, you create methods to define specific actions that the toolkit can perform. In this case, we want our task management toolkit to be able to add tasks.</p></li>
+<li>
+<p><strong>Docstring</strong>: The docstring is required by Goose - it's not just for documentation. Goose uses it to:</p>
+<ul>
+<li>Validate the method's functionality</li>
+<li>Check if the parameters match</li>
+</ul>
+</li>
+</ol>
+<p>According to the creator of Goose, Bradley Axen, the docstrings often help Goose produce more refined results when processing commands.</p>
+<h3>
+<a href="#step-7-complete-your-toolkit" name="step-7-complete-your-toolkit">
+</a>
+  Step 7: Complete Your Toolkit
+</h3>
+<p>Now you can add more methods that handle removing tasks, updating tasks, listing all tasks, and listing completed tasks. Here's what your completed <code>mytodo.py</code> file should look like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight python" tabindex="0"><code><span class="kn">from</span> <span class="n">goose.toolkit.base</span> <span class="kn">import</span> <span class="n">tool</span><span class="p">,</span> <span class="n">Toolkit</span>
+
+
+<span class="k">class</span> <span class="nc">MyTodoToolkit</span><span class="p">(</span><span class="n">Toolkit</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">A simple to-do list toolkit for managing tasks.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="bp">None</span><span class="p">:</span>
+        <span class="nf">super</span><span class="p">().</span><span class="nf">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="c1"># Initialize tasks as a list of dictionaries with 'description' and 'completed' fields
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">add_task</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">Add a new task to the to-do list.
+
+        Args:
+            task (str): The task description to add to the list.
+        </span><span class="sh">"""</span>
+        <span class="c1"># Store task as dictionary with description and completion status
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">.</span><span class="nf">append</span><span class="p">({</span><span class="sh">"</span><span class="s">description</span><span class="sh">"</span><span class="p">:</span> <span class="n">task</span><span class="p">,</span> <span class="sh">"</span><span class="s">completed</span><span class="sh">"</span><span class="p">:</span> <span class="bp">False</span><span class="p">})</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Added task: </span><span class="sh">'</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="sh">'"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Added task: </span><span class="sh">'</span><span class="si">{</span><span class="n">task</span><span class="si">}</span><span class="sh">'"</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">list_tasks</span><span class="p">(</span><span class="n">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">List all tasks in the to-do list.</span><span class="sh">"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="s">No tasks in the to-do list.</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sh">"</span><span class="s">No tasks in the to-do list. Give user instructions on how to add tasks.</span><span class="sh">"</span>
+
+        <span class="n">task_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">task</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="sh">"</span><span class="s">✓</span><span class="sh">"</span> <span class="k">if</span> <span class="n">task</span><span class="p">[</span><span class="sh">"</span><span class="s">completed</span><span class="sh">"</span><span class="p">]</span> <span class="k">else</span> <span class="sh">"</span><span class="s"> </span><span class="sh">"</span>
+            <span class="n">task_list</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s">. [</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s">] </span><span class="si">{</span><span class="n">task</span><span class="p">[</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">task_list</span><span class="p">))</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Tasks listed successfully: </span><span class="si">{</span><span class="n">task_list</span><span class="si">}</span><span class="sh">"</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">remove_task</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">task_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">Remove a task from the to-do list by its number.
+
+        Args:
+            task_number (int): The index number of the task to remove (starting from 1).
+        </span><span class="sh">"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">removed_task</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Removed task: </span><span class="sh">'</span><span class="si">{</span><span class="n">removed_task</span><span class="p">[</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">'"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Removed task: </span><span class="sh">'</span><span class="si">{</span><span class="n">removed_task</span><span class="p">[</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">'"</span>
+        <span class="k">except</span> <span class="nb">IndexError</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="s">Invalid task number. Please try again.</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sh">"</span><span class="s">User input invalid task number and needs to try again.</span><span class="sh">"</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">mark_as_complete</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">task_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">Mark a task as complete by its number.
+
+        Args:
+            task_number (int): The index number of the task to mark as complete (starting from 1).
+
+        Raises:
+            IndexError: If the task number is invalid.
+        </span><span class="sh">"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">[</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sh">"</span><span class="s">completed</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">True</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Marked task </span><span class="si">{</span><span class="n">task_number</span><span class="si">}</span><span class="s"> as complete: </span><span class="sh">'</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">[</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">'"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Marked task </span><span class="si">{</span><span class="n">task_number</span><span class="si">}</span><span class="s"> as complete: </span><span class="sh">'</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">[</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">'"</span>
+        <span class="k">except</span> <span class="nb">IndexError</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="s">Invalid task number. Please try again.</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sh">"</span><span class="s">User input invalid task number and needs to try again.</span><span class="sh">"</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">list_completed_tasks</span><span class="p">(</span><span class="n">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">List all completed tasks.</span><span class="sh">"""</span>
+        <span class="n">completed_tasks</span> <span class="o">=</span> <span class="p">[</span><span class="n">task</span> <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">tasks</span> <span class="k">if</span> <span class="n">task</span><span class="p">[</span><span class="sh">"</span><span class="s">completed</span><span class="sh">"</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">completed_tasks</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="s">No completed tasks.</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sh">"</span><span class="s">No completed tasks. Provide instructions for marking tasks as complete.</span><span class="sh">"</span>
+
+        <span class="n">task_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">task</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">completed_tasks</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">task_list</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s">. [✓] </span><span class="si">{</span><span class="n">task</span><span class="p">[</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+        <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">task_list</span><span class="p">))</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Tasks listed successfully: </span><span class="si">{</span><span class="n">task_list</span><span class="si">}</span><span class="sh">"</span>
+
+    <span class="nd">@tool</span>
+    <span class="k">def</span> <span class="nf">update_task</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">task_number</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">new_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="sh">"""</span><span class="s">Update the description of a task by its number.
+
+        Args:
+            task_number (int): The index number of the task to update (starting from 1).
+            new_description (str): The new description for the task.
+
+        Raises:
+            IndexError: If the task number is invalid.
+        </span><span class="sh">"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">old_description</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">[</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sh">"</span><span class="s">description</span><span class="sh">"</span><span class="p">]</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">tasks</span><span class="p">[</span><span class="n">task_number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="sh">"</span><span class="s">description</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_description</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Updated task </span><span class="si">{</span><span class="n">task_number</span><span class="si">}</span><span class="s"> from </span><span class="sh">'</span><span class="si">{</span><span class="n">old_description</span><span class="si">}</span><span class="sh">'</span><span class="s"> to </span><span class="sh">'</span><span class="si">{</span><span class="n">new_description</span><span class="si">}</span><span class="sh">'"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Updated task </span><span class="si">{</span><span class="n">task_number</span><span class="si">}</span><span class="s"> successfully.</span><span class="sh">"</span>
+        <span class="k">except</span> <span class="nb">IndexError</span><span class="p">:</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">notifier</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="sh">"</span><span class="s">Invalid task number. Unable to update.</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="sh">"</span><span class="s">Invalid task number. Unable to update.</span><span class="sh">"</span>
+</code></pre>
+</div>
+<h3>
+<a href="#step-8-make-your-toolkit-available-to-others" name="step-8-make-your-toolkit-available-to-others">
+</a>
+  Step 8: Make Your Toolkit Available to Others
+</h3>
+<p>We now have to make the Toolkit available to other users by adding it to our <code>pyproject.toml</code>:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight toml" tabindex="0"><code><span class="nn">[project.entry-points."goose.toolkit"]</span>
+<span class="py">developer</span> <span class="p">=</span> <span class="s">"goose.toolkit.developer:Developer"</span>
+<span class="py">github</span> <span class="p">=</span> <span class="s">"goose.toolkit.github:Github"</span>
+<span class="c"># Add a line like this - the key becomes the name used in profiles</span>
+<span class="py">mytodo</span> <span class="p">=</span> <span class="s">"goose_plugins.toolkits.mytodo:MyTodoToolkit"</span>
+</code></pre>
+</div>
+<p>This follows the format <code>module.submodule:ClassName</code>:</p>
+<ul>
+<li>
+<code>goose_plugins</code> is the base module</li>
+<li>
+<code>toolkits</code> is a submodule within goose_plugins</li>
+<li>
+<code>mytodo</code> is a further submodule within toolkits</li>
+<li>
+<code>MyTodoToolkit</code> is the class name</li>
+</ul>
+<h3>
+<a href="#step-9-enable-your-toolkit" name="step-9-enable-your-toolkit">
+</a>
+  Step 9: Enable Your Toolkit
+</h3>
+<p>Now, you can elect to use this toolkit by adding it to your <code>~/.config/goose/profiles.yaml</code>:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">default</span><span class="pi">:</span>
+  <span class="na">provider</span><span class="pi">:</span> <span class="s">openai</span>
+  <span class="na">processor</span><span class="pi">:</span> <span class="s">gpt-4o</span>
+  <span class="na">accelerator</span><span class="pi">:</span> <span class="s">gpt-4o-mini</span>
+  <span class="na">moderator</span><span class="pi">:</span> <span class="s">truncate</span>
+  <span class="na">toolkits</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">developer</span>
+    <span class="na">requires</span><span class="pi">:</span> <span class="pi">{}</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">mytodo</span>
+    <span class="na">requires</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre>
+</div>
+<p>Now you can use the toolkit by prompting it in natural language to add tasks to your to-do list, mark tasks as complete, and update tasks. Here's an example of how it works:</p>
+<h2>
+<a href="#reference-my-pull-request" name="reference-my-pull-request">
+</a>
+  Reference my Pull Request 👀
+</h2>
+<p>You can take a look at my <a href="https://github.com/block-open-source/goose-plugins/pull/51" rel="noopener noreferrer" target="_blank">PR</a> to see the full implementation </p>
+<h2>
+<a href="#the-future-of-toolkits" name="the-future-of-toolkits">
+</a>
+  The Future of Toolkits 🚀
+</h2>
+<p>The way we build toolkits is evolving. Check out the <a href="https://github.com/block/goose/discussions/230" rel="noopener noreferrer" target="_blank">product roadmap plans</a> to see what's coming next.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqx3et3i5gws8olix12yb.png"><img data-capture="" alt="interacting with todo toolkit" height="433" loading="lazy" src="../_assets/ac958d4121ffc1002715.png" width="800"/></a></p>
+<h2>
+<a href="#join-our-community" name="join-our-community">
+</a>
+  Join Our Community 🤝
+</h2>
+<p>The Goose Open Source Community continues to grow, and I invite you join the fun by:</p>
+<ul>
+<li>Joining our <a href="https://discord.gg/vsYaEbfYWc" rel="noopener noreferrer" target="_blank">Discord community</a>
+</li>
+<li><a href="https://github.com/block/goose/issues" rel="noopener noreferrer" target="_blank">Contributing content</a></li>
+<li><a href="https://github.com/block/goose/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" target="_blank">Contributing code</a></li>
+<li><a href="https://github.com/block/goose/blob/main/README.md" rel="noopener noreferrer" target="_blank">Using goose</a></li>
+</ul>
+<p>Can't wait to see what you build!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Skeptic’s Guide to Context Windows · Rizel Scarlett</title>
+<meta name="description" content="Working with AI tools can feel like working with a flaky, chaotic, but overconfident coworker. You know, the kind who forgets tasks, lies unprovoked,…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/the-ai-skeptics-guide-to-context-windows/index.html">
+<meta property="og:title" content="The AI Skeptic’s Guide to Context Windows">
+<meta property="og:description" content="Working with AI tools can feel like working with a flaky, chaotic, but overconfident coworker. You know, the kind who forgets tasks, lies unprovoked,…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-08-18">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/the-ai-skeptics-guide-to-context-windows/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/the-ai-skeptics-guide-to-context-windows/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/dmserifdisplay.woff2);font-display:swap}
+body{--bg:#f1ebfb;--ink:#312254;--paper:#fff;--face:Headline;--weight:400;--spacing:-.018em;--accent:#bfa4f0;--fg:#322052}
+.mast{background:#ede0fa;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene .panel{text-align:center;font:clamp(23px,3.1vw,42px)/2 Headline}.scene .panel span{padding:6px 10px;border-radius:10px;background:#c1a9f8}.scene .panel span+span{margin-left:4px;background:#ffdba9}.copy h2{color:#582996}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="32"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>The AI Skeptic’s Guide to Context Windows</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/08/18/understanding-context-windows/">Block · goose blog</a> · <time datetime="2025-08-18">August 18, 2025</time></p>
+</div>
+<div class="scene"><div class="panel" ><span>Under</span><span>standing</span></div><div class="panel" hidden><span>Understanding</span></div><div class="switch"><button type="button" aria-pressed="true">Tokens</button><button type="button" aria-pressed="false">Word</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy">
+<p><img alt="Context Windows" class="img_ev3q" decoding="async" height="840" loading="lazy" src="../_assets/562385b59425ccb6537b.png" width="1600"/></p>
+<p>Working with AI tools can feel like working with a flaky, chaotic, but overconfident coworker. You know, the kind who forgets tasks, lies unprovoked, starts new projects without telling you, then quits halfway through. It's enough to make you say: "Forget it. I'll do it myself." But before we write off AI entirely, it's worth understanding what's actually happening under the hood so we can avoid common pitfalls and make AI tools worth using.</p>
+<p>The root of this behavior stems from how AI tools handle working memory. Similarly, as a human, you can only juggle so much information at once. For example, when I'm reading a really long research paper, I might forget key details from the introduction by the time I reach the conclusion, even though those early points were important for understanding the whole argument.</p>
+<p>The technical term for AI assistants' working memory is <strong>context window</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-a-context-window">What is a context window?</h2>
+<p>A context window is the maximum amount of information an AI model can process in a single session. It's measured in "tokens."</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-are-tokens">What are tokens?</h2>
+<p>Tokens are how AI models break down text for processing. They're roughly equivalent to words or word fragments, though different models vary in how they tokenize text based on their training data and design choices.</p>
+<p><strong>For example:</strong><br/>
+"Hello" = 1 token<br/>
+"Understanding" = 2 tokens ("Under" + "standing")<br/>
+"AI" = 1 token<br/>
+"Tokenization" = 3 tokens</p>
+<p>Test it yourself: paste any text into <a class="" href="https://platform.openai.com/tokenizer" rel="noopener noreferrer" target="_blank">OpenAI’s tokenizer tool</a> and explore how tokens are counted across models.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-goose-uses-tokens">How Goose uses tokens</h3>
+<p>Let's talk about how this works in practice. When you use an AI agent like Goose, you start a session and choose a model like Claude Sonnet 3.7. This model has a context window of 128,000 tokens. This means every session (or conversation) can handle up to 128,000 tokens. If you message "hey" to Goose, you would have used one token. And when Goose responds back, you would have used several more tokens. Now you've used a small portion of your 128,000 tokens, and you have the remainder left.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>note</div><div class="admonitionContent_BuS1"><p>Context windows vary per LLM.</p></div></div>
+<p>Once the conversation goes past 128,000 tokens or gets close to it, your agent may start to forget key details from earlier in the conversation, and it might prioritize the most recent information.</p>
+<p>But your conversation isn't the only thing using your tokens. Here are other things within Goose that consume your token budget:</p>
+<ul>
+<li class=""><strong>System prompt:</strong> A built-in prompt that instructs your agent on how to behave and defines its identity
+<ul>
+<li class="">The system prompt defines Goose’s name, creator (Block), current date/time, task and extension handling, and response format.</li>
+</ul>
+</li>
+<li class=""><strong>Extensions and their tool definitions</strong> - Many extensions have more than one tool built in. For example, a Google Drive extension may include tools like read file, create file, and comment on file. In addition, each tool comes with instructions on how to use it and an explanation of what the tool does.</li>
+<li class=""><strong>Tool response</strong> - The response that the tool returns. For example, the tool could respond with "Here's the entire contents of your 500-line code file."</li>
+<li class="">In addition to your conversation history, Goose keeps metadata about your conversation, such as timestamps.</li>
+</ul>
+<p>This is a lot of data, and it can easily consume your context window. In addition to impacting performance, token usage affects costs. The more tokens you use, the more money you pay, and you may feel frustrated wasting your tokens on your agent misinterpreting your request.</p>
+<p>Luckily, Goose has an intelligent design for helping you save your context window.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-goose-automatically-manages-your-context-window">How Goose automatically manages your context window</h2>
+<p>Goose has a method that auto-compacts (or summarizes) your conversation once it reaches a certain threshold. By default, when you reach 80% of your context window, Goose summarizes the conversation, preserving key parts while compressing the rest, reducing context window usage so you can stay in your session without starting a new one.</p>
+<p>You actually have the ability to customize the threshold. If you think 80% is too little or too much for your workflow, you can set the environment variable <code>GOOSE_AUTO_COMPACT_THRESHOLD</code> to your preferred threshold.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-to-manage-your-context-window">How to manage your context window</h2>
+<p>While Goose is adept at helping you manage your context window, you can proactively manage it, too. Here are some tips for efficiently managing your context window and your wallet.</p>
+<p><strong>1. Manual summarization</strong></p>
+<p>When your conversation gets too long, you can summarize the key points and start a new session. Copy important decisions, code snippets, or project requirements into the fresh session. This way, you keep the essential context without carrying over the full conversation history.</p>
+<p><strong>2. <code>.goosehints</code></strong></p>
+<p>Use <a class="" href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints/">.goosehints</a> files to avoid repeating the same instructions. Instead of typing out your project context, coding standards, and preferences in every conversation, define them once in a .goosehints file. This prevents wasting tokens on repetitive explanations and helps Goose understand your requirements more quickly.</p>
+<p><strong>3. Memory extension</strong></p>
+<p>The <a class="" href="https://goose-docs.ai/docs/mcp/memory-mcp" rel="noopener noreferrer" target="_blank">Memory extension</a> stores important information across sessions. Instead of re-explaining your project background, past decisions, or important context every time you start a new conversation, you can reference stored information. This keeps your prompts focused on the current task rather than repeating historical context.</p>
+<p><strong>4. Recipes</strong></p>
+<p><a class="" href="https://goose-docs.ai/docs/guides/recipes/" rel="noopener noreferrer" target="_blank">Recipes</a> package complete task setups into reusable configurations, eliminating the need to provide lengthy instructions repeatedly. Instead of consuming tokens explaining complex workflows in every session, recipes contain all necessary instructions, extensions, and parameters upfront. This is particularly valuable for repetitive tasks where you'd otherwise spend significant tokens on setup and explanation. And if your recipe starts to feel overly lengthy, you can break the tasks up into <a class="" href="https://goose-docs.ai/docs/guides/recipes/subrecipes" rel="noopener noreferrer" target="_blank">subrecipes</a>.</p>
+<p><strong>5. Subagents</strong></p>
+<p><a class="" href="https://goose-docs.ai/docs/guides/context-engineering/subagents" rel="noopener noreferrer" target="_blank">Subagents</a> handle specific tasks in their own isolated sessions. This prevents your main conversation from getting cluttered with implementation details and tool outputs. You delegate work to subagents and only see the final results, keeping your primary context window clean and focused.</p>
+<p><strong>6. Short sessions</strong></p>
+<p>Keep individual sessions focused on specific tasks. When you complete a task or reach a natural stopping point, start a new session. This prevents context window bloat from accumulated conversation history and ensures your tokens are spent on current, relevant work.</p>
+<p><strong>7. Planner model + focused execution</strong></p>
+<p>Use a strong <a class="" href="https://goose-docs.ai/docs/guides/multi-model/">reasoning model</a> for complex work and keep your default model focused on execution. This gives you control over cost and quality while keeping model behavior explicit and predictable.</p>
+<hr/>
+<p>The next time your AI agent seems to 'forget' something important or goes off track, check your context window usage first. The solution might be a better prompt or a cleaner context window. Often, the difference between flaky and focused is just a few tokens.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

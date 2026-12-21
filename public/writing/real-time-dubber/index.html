@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice AI Beyond Conversations: Building a Real-Time Dubber · Rizèl Scarlett</title>
+<meta name="author" content="Rizel Scarlett">
+<meta name="description" content="While I believe voice is emerging as the primary interface for agents, and that the underlying infrastructure is a petri dish for software engineering nerds, most of the products and demos built around voice AI feel cookie-cutter and underwhelming.">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/real-time-dubber/index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Voice AI Beyond Conversations: Building a Real-Time Dubber">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/real-time-dubber/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/real-time-dubber/cover.jpg">
+<meta property="article:published_time" content="2026-12-09">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<link rel="stylesheet" href="heard.css">
+<script defer src="../_assets/edition.js" data-edition="voice" data-post="dub"></script>
+</head>
+<body>
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread">
+<div>
+<h1>Voice AI Beyond Conversations: <span>Building a Real-Time Dubber</span></h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://x.com/blackgirlbytes/status/2130223416334553597">X</a> · <time datetime="2026-12-08">December 8, 2026</time><br>
+<a href="https://www.linkedin.com/pulse/voice-ai-beyond-conversations-building-real-time-dubber-scarlett-zlz9c">The Agent Whisperer on LinkedIn</a> · <time datetime="2026-12-09">December 9, 2026</time></p>
+</div>
+<video controls playsinline preload="none" aria-label="From finished line to dubbed audio" poster="0.jpg" src="0.mp4"></video>
+</div>
+</header>
+<article class="copy" id="article">
+
+
+<p>
+While I believe voice is emerging as the primary interface for agents, and that the underlying infrastructure is a petri dish for software engineering nerds, most of the products and demos built around voice AI feel cookie-cutter and underwhelming.
+</p>
+
+
+
+<p>
+Granted, voice agents gave us valuable dictation tools like <a href="https://wisprflow.ai/?trk=article-ssr-frontend-pulse_little-text-block">Wispr Flow</a>, customer service bots I have to scream "REPRESENTATIVE" at repeatedly, and demos of personal agents that book hotels and flights. These are all bangers. In fact, I'm using <a href="https://github.com/anomalyco/hex?trk=article-ssr-frontend-pulse_little-text-block">Hex</a> (OpenCode's voice dictation tool) to write this blog post right now. Even so, it raises the question: are standard conversations truly the ceiling for voice?
+</p>
+
+
+
+<p>
+I admit three things:
+</p>
+
+
+
+<p>
+
+<ul>
+<li>First, sharing these thoughts is risky as I’m days away from joining a voice AI company.</li>
+<li>Second, my opinion stems in part from my own ignorance. Most of my exposure to voice has been limited to customer service agents, personal assistants, and dictation tools.</li>
+<li>Third, commercially, voice AI is already a clear success.</li>
+</ul>
+
+</p>
+
+
+
+<p>
+Still, there is a discrepancy. <a href="https://ai.engineer/talks/18Um2VjMM_g-speech-speech-model-research-at-google-deepmind?trk=article-ssr-frontend-pulse_little-text-block">AI Engineers have boldly claimed that AGI will be spoken, not typed</a>, so why aren't we pushing the boundaries of what we can imagine building with voice?
+</p>
+
+
+
+<p>
+I felt validated after watching <a href="https://ai.engineer/talks/OpY6MmZFeHo-voice-agents-just-do-things?trk=article-ssr-frontend-pulse_little-text-block">a talk by Charlie Guo</a>, a Developer Experience Engineer at OpenAI, where he highlighted the untapped potential of event-to-speech, speech-to-action, or even a combination of the two.
+</p>
+
+
+
+<p>
+But it’s against my principles to complain with no action, so I'm on a mission to develop a stronger intuition for its architecture, capabilities, and limitations. Along the way, I’m aiming to use my newfound knowledge to help our industry reach its  “ChatGPT/MCP/coding agent” moment. My initial work won't be particularly novel, but I expect it to grow more ambitious with time.
+</p>
+
+
+
+<p>
+I started with my first experiment: Heard, a web app and Chrome extension that captions, translates, and dubs online video as it plays.
+</p>
+
+
+
+<p>
+<br/>
+</p>
+
+
+<figure><video aria-label="Heard demo" controls="" playsinline="" poster="1.jpg" preload="none" src="1.mp4"></video></figure>
+
+
+<p>
+ 
+</p>
+
+
+
+<p>
+Here's how I (well, my coding agent and I) built it:
+</p>
+
+
+
+<p>
+
+<ul>
+<li><a href="https://claude.com/product/claude-code?trk=article-ssr-frontend-pulse_little-text-block">Claude Code</a> (Opus 5.5) - my main coding agent.</li>
+<li><a href="https://openai.com/codex/?trk=article-ssr-frontend-pulse_little-text-block">Codex</a> (GPT 6 Sol) - a second agent for code review and release prep.</li>
+<li>
+ <a href="https://www.linkedin.com/company/goentire?trk=article-ssr-frontend-pulse_little-mention">Entire</a>
+  - to store a record of the sessions and decisions.</li>
+<li><a href="https://github.com/deepgram/skills?trk=article-ssr-frontend-pulse_little-text-block">Deepgram Skills</a> - guidance for building with Deepgram.</li>
+<li><a href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/README.md?trk=article-ssr-frontend-pulse_little-text-block">Frontend Design Skill</a> - guidance for the site’s look and layout.</li>
+<li><a href="https://nextjs.org/docs?trk=article-ssr-frontend-pulse_little-text-block">Next.js</a>, <a href="https://react.dev/?trk=article-ssr-frontend-pulse_little-text-block">React</a>, <a href="https://www.typescriptlang.org/docs/?trk=article-ssr-frontend-pulse_little-text-block">TypeScript</a>, <a href="https://wxt.dev/?trk=article-ssr-frontend-pulse_little-text-block">WXT</a>, and <a href="https://tailwindcss.com/docs?trk=article-ssr-frontend-pulse_little-text-block">Tailwind</a> - the app stack.</li>
+<li><a href="https://developers.deepgram.com/docs/models-languages-overview?trk=article-ssr-frontend-pulse_little-text-block">Deepgram Nova-3</a>, <a href="https://developer.chrome.com/docs/ai/translator-api?trk=article-ssr-frontend-pulse_little-text-block">Chrome’s Translator API</a>, and <a href="https://developers.deepgram.com/docs/flux-tts/voices?trk=article-ssr-frontend-pulse_little-text-block">Deepgram Flux TTS</a> - captions, translation, and dubbing.</li>
+</ul>
+
+</p>
+
+
+
+<h3>Adding Captions</h3>
+
+
+
+<p>
+To be honest, although I built a Chrome extension that dubs and translates audio, I didn’t start out with that idea. I started out with what I deemed as a small, achievable task: captioning YouTube livestreams.
+</p>
+
+
+
+<p>
+Because I was new to 
+ <a href="https://www.linkedin.com/company/deepgram?trk=article-ssr-frontend-pulse_little-mention">Deepgram</a>
+ 's tooling, SDKs, and APIs, I found a way to make my agent the wielder of domain Deepgram knowledge via Deepgram skills. With its newfound knowledge, my agent informed me of three things:
+</p>
+
+
+
+<p>
+
+<ul>
+<li>First, captioning YouTube livestreams was possible using <a href="https://developers.deepgram.com/docs/models-languages-overview?trk=article-ssr-frontend-pulse_little-text-block">Deepgram Nova-3</a> for speech-to-text because it supports event captioning, multilingual audio, and audio with multiple speakers.</li>
+<li>Second, <a href="https://developers.deepgram.com/docs/understand-endpointing-interim-results?trk=article-ssr-frontend-pulse_little-text-block">Deepgram’s streaming API supports interim results</a>, so captions can appear as someone is speaking rather than waiting for them to finish.</li>
+<li>Third, it suggested that I grab the audio from the Chrome tab using <a href="https://developer.chrome.com/docs/extensions/reference/api/tabCapture?trk=article-ssr-frontend-pulse_little-text-block">Chrome’s tab capture API</a> rather than the YouTube video itself because YouTube couldn’t expose that audio to my app.</li>
+</ul>
+
+</p>
+
+
+
+<p>
+To caption a finished video, you would typically send the full recording to Deepgram in one request. But I wanted captions while the video was still playing, so my app had to process the audio in chunks. As a result, my agent built an <a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet?trk=article-ssr-frontend-pulse_little-text-block">AudioWorklet</a>, a small program that processes sound inside the browser as it plays. The AudioWorklet converts the captured tab audio into a format Deepgram can read and packages it into roughly 100-millisecond chunks. The app then sends those chunks to Deepgram over a WebSocket. This is audio buffering and streaming: collecting a small amount of sound, then sending it while the video continues to play.
+</p>
+
+
+<figure><video aria-label="From tab audio to words" controls="" playsinline="" poster="2.jpg" preload="none" src="2.mp4"></video></figure>
+
+
+<p>
+As the audio arrives, Deepgram’s Nova-3 model turns speech into text. To present captions quickly, Deepgram makes an early, educated guess about the sentence before receiving full context. However, that guess can change as more audio comes in. For example, it might initially process the phrase “I scream,” but quickly adjust its interpretation upon realizing the speaker meant “ice cream.”
+</p>
+
+
+
+<p>
+Here's what the process of captioning the video looks like behind the scenes:
+</p>
+
+
+
+<p>
+
+<ol>
+<li>Deepgram sends an interim result, its best reading so far. The app shows it as a live caption immediately.</li>
+<li>More audio arrives. Deepgram may update that caption if it recognizes a word differently.</li>
+<li>Deepgram marks a segment final when it has settled on those words. The app keeps showing them and collects them for the transcript. The speaker may still be talking.</li>
+<li>When Deepgram detects a pause, the app saves the collected words as a transcript line.</li>
+</ol>
+
+</p>
+
+
+
+<p>
+Those changing guesses and confirmed segments are called interim and final transcription results.
+</p>
+
+
+<figure><video aria-label="One sentence, three kinds of result" controls="" playsinline="" poster="3.jpg" preload="none" src="3.mp4"></video></figure>
+
+
+<p>
+Here is the part of Heard’s TranscriptAssembler that saves a transcript line after a pause:
+</p>
+
+
+
+<pre>if (msg.speech_final) this.commit();
+else this.splitLongLine();
+this.emitCaption();        </pre>
+
+
+
+<p>
+Earlier in the same function, interim words appear as a caption without being saved. Confirmed words are collected for the transcript, and speech_final tells Heard when to save them as a line.
+</p>
+
+
+
+<h3>Adding Translation</h3>
+
+
+
+<p>
+I’m not going to lie, prototyping with coding agents makes me feel like anything is possible, so I felt inspired to expand beyond captioning livestreams. Since Deepgram’s Nova supports multilingual audio, I wondered: could my extension add captions for livestreams in other languages?
+</p>
+
+
+
+<p>
+With the help of Deepgram Skills, Claude Code confirmed that it can transcribe audio in many supported languages by adding the parameter <a href="https://developers.deepgram.com/docs/nova-3-language-prompting?trk=article-ssr-frontend-pulse_little-text-block">language=multi</a>. This parameter helps Deepgram auto-detect the spoken language.
+</p>
+
+
+
+<p>
+Awesome, Spanish livestreams had Spanish captions. Same for Japanese, German, and more.
+</p>
+
+
+
+<p>
+But I am pretty nosy curious, and I wanted to understand what they were actually saying in these livestreams. Could Deepgram take audio in Mandarin and produce English-translated captions? No, not on its own. So I pulled in <a href="https://developer.chrome.com/docs/ai/translator-api?trk=article-ssr-frontend-pulse_little-text-block">Chrome’s Translator API</a> to do the heavy lifting.
+</p>
+
+
+
+<p>
+Deepgram sends the transcribed text in its original language to my app. The app gives that text to Chrome’s Translator API, which translates it locally in the browser to the language of your choice.
+</p>
+
+
+
+<p>
+So if I were watching a livestream where the spoken language was French but I wanted the captions in English, Deepgram would transcribe the French speech into French text. Chrome’s Translator API would translate that text into English.
+</p>
+
+
+<figure><video aria-label="Two jobs: write, then translate" controls="" playsinline="" poster="4.jpg" preload="none" src="4.mp4"></video></figure>
+
+
+<p>
+As I mentioned earlier, Deepgram Nova-3 makes quick initial guesses before hearing a full sentence. Once it hears enough to settle on a group of words, it marks that part of the caption as final. Between that initial guess and the final version, Nova-3 might send several updates to the same caption while Chrome is still translating an earlier one. The Chrome Translator API could translate every single guess, but doing that in order might make the captions lag behind the audio. The solution: instead of letting new guesses pile up while Chrome processes a translation, my app skips the outdated ones and directs Chrome straight to the newest version of the caption.
+</p>
+
+
+
+<p>
+Picture it like this:
+</p>
+
+
+
+<p>
+
+<ol>
+<li>Its first guess is “I can make it.” Chrome starts translating it. The Spanish caption might say “Puedo hacerlo” (“I can do it”).</li>
+<li>Nova-3 changes the caption to “I can’t make it.” Chrome is still busy, so this version waits.</li>
+<li>Nova-3 adds the last word: “I can’t make it tonight.” The app replaces the waiting version with this newest one.</li>
+<li>Chrome finishes the first translation and translates the newest version next. The Spanish caption changes from something like “Puedo hacerlo” to “No puedo hacerlo esta noche.” The first caption briefly had the opposite meaning.</li>
+<li>If the app had kept every guess in line, Chrome would translate step 2 before step 3. The viewer would keep seeing older versions while the speaker moved on. Skipping step 2 lets the caption catch up sooner.</li>
+<li>When Nova-3 confirms the words and the speaker pauses, the app saves the confirmed line in the transcript and translates it too.</li>
+</ol>
+
+</p>
+
+
+<figure><video aria-label="Lines are all translated. Captions keep the newest." controls="" playsinline="" poster="5.jpg" preload="none" src="5.mp4"></video></figure>
+
+
+<p>
+This is how Heard’s TranslationEngine keeps just one caption waiting for Chrome:
+</p>
+
+
+
+<pre>private queueCaption(caption: CaptionState) {
+  this.nextCaption = caption;
+  if (!this.captionBusy) void this.pumpCaptions();
+}        </pre>
+
+
+
+<p>
+nextCaption is a single waiting slot. If Chrome is still translating an earlier guess, each new guess replaces the one waiting in that slot. This is request coalescing, a way to handle backpressure when new captions arrive faster than Chrome can translate them.
+</p>
+
+
+
+<h3>Adding Dubs</h3>
+
+
+
+<p>
+Reading subtitles for livestreams in another language felt like watching anime, where I would follow along with the audio while reading text. I wished that I could hear the audio in my own language as well. I quickly realized I could use text-to-speech to turn those translated words into audio.
+</p>
+
+
+
+<p>
+<em>Cue dramatic anime inner monologue...</em>
+</p>
+
+
+
+<p>
+Wait... NANI? Could it be? Could text-to-speech actually bridge this gap? The revelation struck like lightning! To make live dubbing work, I needed to wield a different Deepgram model: Flux TTS.
+</p>
+
+
+
+<figure>
+<img alt="Anime reaction with the text NANI!?" loading="lazy" src="figure.jpg"/>
+ </figure>
+
+
+
+<h3>Early Guess Limitation</h3>
+
+
+
+<p>
+I had to account for the early guesses Nova-3 sends while someone is speaking. It’s fine for a caption to show a guess and then correct it. A voice can’t take back something it has already said. If the dub spoke every guess, I might hear the same thought several times, with different words each time. Waiting for confirmed words is a <strong>l</strong>atency versus accuracy trade-off: the dub starts later, but it avoids speaking a guess that might change.
+</p>
+
+
+
+<p>
+So my agent built the dub from confirmed transcript lines, not the changing live captions. It combines short lines into phrases, asks Chrome to translate each phrase, and sends the translated text to Flux TTS. Deepgram streams the new audio back, and the extension plays the phrases in order.
+</p>
+
+
+<figure><video aria-label="From finished line to dubbed audio" controls="" playsinline="" poster="6.jpg" preload="none" src="6.mp4"></video></figure>
+
+
+<p>
+Once a confirmed phrase has been translated, Heard’s FluxSpeaker sends the text to Deepgram:
+</p>
+
+
+
+<pre>ws.send(JSON.stringify({ type: "Speak", text }));
+ws.send(JSON.stringify({ type: "Flush" }));        </pre>
+
+
+
+<p>
+Speak gives Flux TTS the translated words. Flush asks it to finish that turn so the extension can play the audio it streams back.
+</p>
+
+
+
+<p>
+That means the dub follows a few seconds behind the original speaker. If a phrase gets too old while the app is translating or generating speech, Heard skips it instead of letting the dub fall further and further behind. This is stale-work dropping: skipping phrases that are too late helps keep dubbing latency bounded.
+</p>
+
+
+<figure><video aria-label="Why the dub runs a few seconds behind" controls="" playsinline="" poster="7.jpg" preload="none" src="7.mp4"></video></figure>
+
+
+<h3>Matching the Pitch</h3>
+
+
+
+<p>
+I watched a recording of a livestream featuring my husband and me. My dub had a man’s voice. I’m a girl, so I didn’t like that. Deepgram has multiple voices to choose from, and I wanted the dubbed speakers to sound a little more like the people in the video.
+</p>
+
+
+
+<p>
+My agent used Nova-3’s <a href="https://developers.deepgram.com/docs/diarization?trk=article-ssr-frontend-pulse_little-text-block">speaker labels</a> to tell whose line was whose. The extension then measured how high or low each person’s voice sounded in the original audio and chose a higher or lower Flux TTS voice for that speaker. It isn’t copying anyone’s voice or deciding their gender. It’s using pitch to make a closer match from the voices Deepgram offers. Labeling the speakers is called speaker diarization. Measuring how high or low they sound is pitch estimation.
+</p>
+
+
+<figure><video aria-label="A different voice for each speaker" controls="" playsinline="" poster="8.jpg" preload="none" src="8.mp4"></video></figure>
+
+
+<h3>Chrome Extension Limitation</h3>
+
+
+
+<p>
+Although this was a limitation for the web app, it led to an exciting realization: since the extension captures audio directly from a Chrome tab, why limit it to videos? I tested it out on a Twitter Space and was ecstatic when it worked!”
+</p>
+
+
+
+<p>
+Up until this point, my web app and Chrome extension had feature parity. I had to make the decision to disable dubbing in the web app.
+</p>
+
+
+
+<p>
+The web app captures audio from the same tab where it plays the video. If it played the dub in that tab, it could capture its own new voice and send it back to Deepgram as though it were part of the video. Then it might dub the dub, creating a feedback loop. INCEPTION.
+</p>
+
+
+
+<p>
+The extension can keep those sounds apart. It captures the video tab, then plays the dub from an <a href="https://developer.chrome.com/docs/extensions/reference/api/offscreen?trk=article-ssr-frontend-pulse_little-text-block">offscreen document</a>, a hidden page that belongs to the extension. Deepgram hears the original video, while I hear the dub with the original audio turned down. Keeping the two audio paths apart is called audio isolation, and it prevents the feedback loop.
+</p>
+
+
+<figure><video aria-label="Why dubbing lives in the extension" controls="" playsinline="" poster="9.jpg" preload="none" src="9.mp4"></video></figure>
+
+
+<p>
+Although this was a limitation for the web app, it led to an exciting realization: since the extension captures audio directly from a Chrome tab, why limit it to videos? I tested it out on a Twitter Space and was ecstatic when it worked!”
+</p>
+
+
+
+<h3>Wrapping Up</h3>
+
+
+
+<p>
+To push myself even further, I published the extension on the Chrome Web Store and promoted it on my socials. This is huge for me. I’m your typical DevRel who makes a demo and uses it for content then moves on. But this extension is a stepping stone in my learning journey. Building voice agents feels like a whole different paradigm compared to building web apps.
+</p>
+
+
+
+<p>
+I’m not going to pretend this extension is perfect. I’ve already gotten complaints that the dub is too slow. Fair! It has to wait for confirmed words, translate them, and turn the translation into speech, so it follows the original audio by a few seconds. I aim to improve this experience
+</p>
+
+
+
+<p>
+ Follow along as I continue to tinker with voice AI. 
+</p>
+
+
+
+<h3>Resources</h3>
+
+
+
+<p>
+
+<ul>
+<li><strong>See my agent sessions:</strong> You can explore the prompts I gave my agents and their responses on Entire: <a href="https://entire.com/gh/blackgirlbytes/live-captions?trk=article-ssr-frontend-pulse_little-text-block">https://entire.com/gh/blackgirlbytes/live-captions</a>.</li>
+<li><strong>Read the voice agents guide:</strong> The CEO of Daily, the company behind Pipecat, shared a guide with me to help me build a better mental model of voice agents. You can read it <a href="https://voiceaiandvoiceagents.com/?trk=article-ssr-frontend-pulse_little-text-block">https://voiceaiandvoiceagents.com/</a></li>
+<li><strong>Try the extension:</strong> <a href="https://heardlive.online/?trk=article-ssr-frontend-pulse_little-text-block">Download the extension</a> and help me make it better.</li>
+</ul>
+
+</p>
+
+
+
+<p>
+<br/>
+</p>
+
+ </article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

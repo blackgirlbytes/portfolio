@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Web5 and Bluesky are Building the Next Layer of the Web - A Comparative Analysis · Rizèl Scarlett</title>
+<meta name="description" content="As companies increasingly commodify our personal data and privacy breaches make headlines, many technologists are creating user-centered frameworks that…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-web5-and-bluesky-are-building-the-next-layer-of-the-web-a-comparative-analysis/index.html">
+<meta property="og:title" content="How Web5 and Bluesky are Building the Next Layer of the Web - A Comparative Analysis">
+<meta property="og:description" content="As companies increasingly commodify our personal data and privacy breaches make headlines, many technologists are creating user-centered frameworks that…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-08-27">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-web5-and-bluesky-are-building-the-next-layer-of-the-web-a-comparative-analysis/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-web5-and-bluesky-are-building-the-next-layer-of-the-web-a-comparative-analysis/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual section{background:#086bd7;color:white;padding:6%;border-radius:30px 30px 30px 3px}.visual section+section{background:var(--ink);margin-top:12px;border-radius:30px 30px 3px 30px}.visual strong{margin-bottom:16px}.copy h2{color:#075bae}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="66"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body style="--bg:#e6f4ff;--ink:#112c59;--tone:#c1e6ff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How Web5 and Bluesky are Building the Next Layer of the Web - A Comparative Analysis</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/tbdevs/how-web5-and-bluesky-are-building-the-next-layer-of-the-web-a-comparative-analysis-49d">dev.to</a> · <time datetime="2024-08-27">August 27, 2024</time></p>
+</div><div class="visual"><section><strong>Bluesky</strong><code>at://alice.com/app.bsky.feed.post/1234</code></section><section><strong>Web5</strong><code>https://dweb/${did}/read/records/${recordId}</code></section></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/814b54ee57e7c48cb47a.png" alt="How Web5 and Bluesky are Building the Next Layer of the Web - A Comparative Analysis">
+
+<p>As companies increasingly commodify our personal data and privacy breaches make headlines, many technologists are creating user-centered frameworks that empower individuals to control their digital identities and personal information. This concept, known as Self-Sovereign Identity (SSI), enables users to decide what data they share and with whom. While blockchain technology is a popular choice for implementing SSI, companies like <a href="https://github.com/TBD54566975/developer.tbd.website" rel="noopener noreferrer" target="_blank">TBD</a> are exploring (and even creating) alternative technologies to achieve these goals.</p>
+<h2>
+<a href="#my-perspective-on-the-state-of-ssi" name="my-perspective-on-the-state-of-ssi">
+</a>
+  My Perspective on the State of SSI
+</h2>
+<p>Our efforts at TBD are part of a larger movement. In fact, there’s a consortium of tech giants and startups working together through the <a href="https://identity.foundation/" rel="noopener noreferrer" target="_blank">Decentralized Identity Foundation</a> to establish open standards and best practices for SSI, focusing on:</p>
+<ul>
+<li>Digital Identity</li>
+<li>Interoperability</li>
+<li>Data Ownership</li>
+<li>Reliable digital verification methods</li>
+</ul>
+<p>The SSI industry is making tangible progress, especially in government sectors, as our technological solutions support the advent of Mobile Driver's Licenses.</p>
+<p>However, one of my concerns with our industry is every company is implementing varied proprietary methods. Despite aiming to solve similar problems, companies are developing their own unique DID methods, wallets, and tooling. This fragmentation raises questions for me: </p>
+<ul>
+<li>Can we achieve widespread adoption with disparate systems? </li>
+<li>Will the multitude of competing mechanisms overwhelm both users and developers? </li>
+<li>Will our various systems eventually work in tandem?</li>
+</ul>
+<p>In November 2023, I began investigating the answers to these questions through a livestream series where I interviewed SSI experts from different companies. After conducting approximately 30 interviews, these questions remain unanswered. However, I’ve gained more in-depth knowledge about:</p>
+<ul>
+<li>Key players in the SSI space</li>
+<li>Various technical approaches to implementing SSI</li>
+<li>Real-world applications of SSI</li>
+</ul>
+<h2>
+<a href="#interviewing-bluesky" name="interviewing-bluesky">
+</a>
+  Interviewing Bluesky
+</h2>
+<p>I most recently interviewed <a href="https://x.com/dan_abramov2" rel="noopener noreferrer" target="_blank">Dan Abramov</a>, creator of <a href="https://redux.js.org/" rel="noopener noreferrer" target="_blank">Redux</a> and <a href="https://react.dev/community/team" rel="noopener noreferrer" target="_blank">React core team member</a>, about his work at <a href="https://bsky.app/" rel="noopener noreferrer" target="_blank">Bluesky</a> and the development of Bluesky's underlying technology – <a href="https://atproto.com/" rel="noopener noreferrer" target="_blank">Authenticated Transfer Protocol</a>, or AT Proto for short. I learned that while TBD’s <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2022-07-01-what-is-web5.md" rel="noopener noreferrer" target="_blank">Web5</a> and Bluesky’s AT Proto share the vision of a decentralized and user-centric web, their approaches and underlying technologies offer a fascinating contrast.  I'll examine these parallel approaches in hopes that TBD, Bluesky, and the broader community can gain valuable insights into building infrastructure for the decentralized web.</p>
+<h2>
+<a href="#building-the-next-layer-of-the-web" name="building-the-next-layer-of-the-web">
+</a>
+  Building the Next Layer of the Web
+</h2>
+<h3>
+<a href="#similarities" name="similarities">
+</a>
+  Similarities
+</h3>
+<p>The web as we know it today consists of physical, network, transport, application, and data layers. Instead of replacing the existing architecture altogether, AT Proto and Web5 aim to add a new layer enabling data to exist beyond individual applications. Both provide tools for developers to build apps within their respective ecosystems.</p>
+<p>Bluesky actually serves as a reference implementation to inspire developers and showcase AT Proto's potential.</p>
+<h3>
+<a href="#differences" name="differences">
+</a>
+  Differences
+</h3>
+<p>AT Proto focuses on decentralized social media, while Web5 enables developers to build any type of application, from financial tools to social media to health management. For example, I developed a fertility tracking app during a hackathon to demonstrate personal health data ownership. Additionally, at TBD, we use components of the Web5 SDK to build the tbDEX SDK, an open financial protocol that can move value anywhere around the world more efficiently and cost-effectively than traditional financial systems. </p>
+<h2>
+<a href="#data-portability" name="data-portability">
+</a>
+  Data Portability
+</h2>
+<h3>
+<a href="#similarities" name="similarities">
+</a>
+  Similarities
+</h3>
+<p>A common frustration with traditional web applications is that users often lose access to their data when a platform shuts down. Even if a user can export their data—say as a CSV file—it becomes static, no longer live or interactive.This data is essentially lost for most users, especially non-technical ones, as it's difficult to rebuild the ecosystem that once surrounded it. For example, moving from one social media app to another means users lose their followers, viral posts, and reputation and have to start from scratch. </p>
+<p>Web5 and AT Proto enable users to take their data from one application to another. For example, if a user leaves Bluesky, which operates on AT Proto, they can migrate their data to another AT Proto-compatible app without losing their social connections or posts. Similarly, if an app built with Web5 were to shut down, a user could bring their data to another Web5 app. </p>
+<h3>
+<a href="#differences" name="differences">
+</a>
+  Differences
+</h3>
+<p>Data portability on these platforms varies due to different data management approaches. AT Proto uses a federated model where each app operates a Personal Data Server (PDS). The PDS, typically managed by the app provider, stores all user data in a repository tied to the user’s identity. Users can move their repository—containing posts, social graphs, and more—between apps within the AT Proto ecosystem by connecting it to another PDS.</p>
+<p>In contrast, Web5 depends on<a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-web-nodes/what-are-dwns.md" rel="noopener noreferrer" target="_blank"> Decentralized Web Nodes (DWNs)</a>, which are personal data stores fully controlled by the user. To switch apps, users point the new application to their DWN and specify the types of data users of the app can access.</p>
+<h2>
+<a href="#use-of-w3c-standards-for-authentication" name="use-of-w3c-standards-for-authentication">
+</a>
+  Use of W3C Standards for Authentication
+</h2>
+<h3>
+<a href="#similarities" name="similarities">
+</a>
+  Similarities
+</h3>
+<p>Both AT Proto and Web5 leverage the W3C standard called <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-identifiers/what-are-dids.md" rel="noopener noreferrer" target="_blank">Decentralized Identifiers (DIDs)</a>, which are globally unique alphanumeric identifiers that can move with you across different applications. This enables users to maintain their identities consistently across platforms. </p>
+<p>While DIDs are often associated with blockchain technology, both Web5 and AT Proto implement a blockchain-less approach. For instance, Bluesky uses a custom DID method called <code>did:plc</code> (DID Placeholder), while Web5 employs <code>did:dht</code> (DID Distributed Hash Table), which anchors DIDs on BitTorrent instead of a blockchain. Learn more about TBD’s DID method <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2024-04-08-did-dht.md" rel="noopener noreferrer" target="_blank">here</a>. </p>
+<h3>
+<a href="#differences" name="differences">
+</a>
+  Differences
+</h3>
+<p>Many developers have told me that the way AT Proto handles authentication is what attracted them to the Bluesky, but many of them don’t even realize that they’re using DIDs under the hood. On Bluesky, users can use one of their existing domain names as their username. Bluesky verifies ownership by performing a DNS lookup to make sure the domain belongs to the user. Once verified, the domain is linked to a DID, and the user is marked as verified on their account.</p>
+<p>Web5 also uses <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2023-07-13-authentication-with-web5.md" rel="noopener noreferrer" target="_blank">DIDs for authentication</a> but in a different way. DIDs eliminate the need for usernames and passwords. Instead, you can log in directly with your DID. This is possible because, in the Web5 ecosystem, every DID has cryptographic keys that securely prove ownership.</p>
+<h2>
+<a href="#permission-management" name="permission-management">
+</a>
+  Permission Management
+</h2>
+<h3>
+<a href="#similarities" name="similarities">
+</a>
+  Similarities
+</h3>
+<p>Both AT Proto and Web5 offer permission management systems, but there are key differences in who can manage these permissions. </p>
+<h3>
+<a href="#differences" name="differences">
+</a>
+  Differences
+</h3>
+<p>AT Proto takes an application-centric approach to permission management. Permissions are defined by applications using schemas called lexicons, which dictate the rules that the PDS follows. As a result, the extent of control users have over their data depends on the permissions set by the application.</p>
+<p>Permission management is where Web5 shines. Users define access controls through JSON schemas called <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/decentralized-web-nodes/what-are-protocols.mdx" rel="noopener noreferrer" target="_blank">Protocols</a>, specifying who can access specific data stored in their DWN. This is why building a fertility tracking app with Web5 was ideal for me: I could explicitly deny social media apps, marketing platforms, and retailers access to my personal health data, while allowing only my healthcare provider and partner to access it.</p>
+<h2>
+<a href="#special-urls-for-data-access" name="special-urls-for-data-access">
+</a>
+  Special URLs for Data Access
+</h2>
+<h3>
+<a href="#similarities" name="similarities">
+</a>
+  Similarities
+</h3>
+<p>Most web users are familiar with URLs, which serve as web addresses to retrieve data online. Similarly, AT Proto and Web5 use their specialized URLs to access data within their ecosystems.</p>
+<h3>
+<a href="#differences" name="differences">
+</a>
+  Differences
+</h3>
+<p>In AT Proto, special URLs start with the prefix <code>at://</code> and point to data in a user's PDS.</p>
+<p><strong>Example:</strong> <code>at://alice.com/app.bsky.feed.post/1234</code> might reference a specific post in a user's social media feed.</p>
+<p>In Web5, Decentralized Resource Locators (DRLs) start with the prefix <code>https://dweb</code> and link to data stored in a DWN.</p>
+<p><strong>Example</strong>: <code>https://dweb/${did}/read/records/${recordId}</code> allows a user to fetch a specific record from a DWN.</p>
+<h2>
+<a href="#learn-more" name="learn-more">
+</a>
+  Learn More
+</h2>
+<p>While I've described some core differences between Web5 and AT Proto, there are more interesting features to explore, including how Bluesky implements algorithmic choice, how Web5 uses W3C's Verifiable Credentials to prove digital identity, and how both platforms refer to individual data pieces as "records." These topics deserve their own deep dives. For now, I encourage you to continue exploring via:</p>
+<p>🎥 <strong>Watch</strong>: My <a href="https://www.youtube.com/watch?v=D5WVK7KfTAk" rel="noopener noreferrer" target="_blank">interview</a> with Dan Abramov explaining Bluesky’s implementation</p>
+<p> <button class="watch-original" data-clip="D5WVK7KfTAk" data-start="0" aria-label="Play Building the Social Internet with Bluesky&#x27;s AT Protocol"><img alt="" loading="lazy" src="../_assets/video-covers/D5WVK7KfTAk.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=D5WVK7KfTAk" aria-label="YouTube · Building the Social Internet with Bluesky&#x27;s AT Protocol ↗"></a>
+</p>
+<p>📚 <strong>Learn</strong>: Check out my SSI expert interview series called <a href="https://www.youtube.com/watch?v=D5WVK7KfTAk&amp;list=PLVDXxkJvk9Op3zuWksUfd19SPO2hH2Aen" rel="noopener noreferrer" target="_blank">tbdTV</a></p>
+<p>🤝 Join: Build with us and join our discussions on <a href="https://discord.gg/tbd" rel="noopener noreferrer" target="_blank">Discord</a>.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

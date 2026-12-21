@@ -1,3 +1,4 @@
+import { archive, articles, matLeave } from "./articles";
 export type ContentItem = {
   title: string;
   href: string;
@@ -13,9 +14,9 @@ export type ContentGroup = {
 };
 
 export const contact = {
-  email: "rizel.bobbsemple137@gmail.com",
-  phoneDisplay: "857-261-1633",
-  phoneHref: "tel:+18572611633",
+  threads: "https://www.threads.com/@blackgirlbytes",
+  bluesky: "https://bsky.app/profile/blackgirlbytes.bsky.social",
+  linkedin: "https://www.linkedin.com/in/rizel-bobb-semple/",
   siteLabel: "blackgirlbytes.dev",
   siteHref: "https://www.blackgirlbytes.dev",
   githubLabel: "github.com/blackgirlbytes",
@@ -27,6 +28,12 @@ const NEWSLETTER = "The Agent Whisperer";
 
 // Display order is intentional, so posts are not grouped by publication.
 const writingInOrder: (ContentItem & { source: string })[] = [
+  {
+    source: NEWSLETTER,
+    title: "Voice AI Beyond Conversations: Building a Real-Time Dubber",
+    href: "https://www.linkedin.com/pulse/voice-ai-beyond-conversations-building-real-time-dubber-scarlett-zlz9c",
+    year: "2026",
+  },
   {
     source: NEWSLETTER,
     title: "Building a Baby Registry with My Voice",
@@ -258,7 +265,24 @@ const allWriting: (ContentItem & { source: string })[] = [
   ...moreDevtoPosts.map(([title, path, year]) => ({ source: "dev.to", title, href: `https://dev.to/${path}`, year })),
 ];
 
-export const writing: ContentGroup[] = allWriting.map(({ source, ...item }) => ({ label: source, items: [item] }));
+const nativeBySource = new Map(archive.map((post) => [post.source, post]));
+
+function nativeArticle(item: ContentItem): ContentItem {
+  const post = nativeBySource.get(item.href);
+  return post
+    ? { ...item, title: post.title, href: post.href, image: post.image, year: post.date.slice(0, 4) }
+    : item;
+}
+
+export const writing: ContentGroup[] = [
+  {
+    label: "Blackgirlbytes",
+    items: articles.map(({ title, href, slug, cover, year }) => ({
+      title, href, year, image: `./writing/${slug}/${cover}`,
+    })),
+  },
+  ...allWriting.map(({ source, ...item }) => ({ label: source, items: [nativeArticle(item)] })),
+];
 
 export const speaking: ContentGroup[] = [
   {
@@ -735,6 +759,9 @@ export const entireContributions: ContentItem[] = (
 }));
 
 export const thoughtLeadership: ContentItem[] = [
+  ...[...matLeave].reverse().map(({ title, source }) => ({
+    title, href: source, meta: "The MAT Leave Changelog",
+  })),
   {
     title: "How to Lead DevRel in the AI Boom: Stop Playing It Safe",
     href: "https://www.linkedin.com/pulse/how-lead-devrel-ai-boom-stop-playing-safe-rizel-scarlett-lnppc",
@@ -875,7 +902,7 @@ function withoutGenericMeta(groups: ContentGroup[]): ContentGroup[] {
 export const workTabs: WorkTab[] = [
   {
     id: "writing",
-    label: "Writing",
+    label: "Technical articles",
     groups: writing,
   },
   {
@@ -918,6 +945,6 @@ export const workTabs: WorkTab[] = [
   {
     id: "devrel",
     label: "Essays",
-    groups: thoughtLeadership.map((item) => ({ label: item.meta ?? "Essay", items: [{ ...item, meta: undefined }] })),
+    groups: thoughtLeadership.map(nativeArticle).map((item) => ({ label: item.meta ?? "Essay", items: [{ ...item, meta: undefined }] })),
   },
 ];

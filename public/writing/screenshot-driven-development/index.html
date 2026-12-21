@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot-Driven Development · Rizel Scarlett</title>
+<meta name="description" content="I&#x27;m a developer at heart, so when I&#x27;m working on a personal project, the hardest part isn&#x27;t writing code—it&#x27;s making design decisions. I recently built a…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/screenshot-driven-development/index.html">
+<meta property="og:title" content="Screenshot-Driven Development">
+<meta property="og:description" content="I&#x27;m a developer at heart, so when I&#x27;m working on a personal project, the hardest part isn&#x27;t writing code—it&#x27;s making design decisions. I recently built a…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-11-22">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/screenshot-driven-development/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/screenshot-driven-development/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/syne.woff2);font-display:swap}
+body{--bg:#efe6fb;--ink:#3b255a;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#dfbfff;--fg:#382257}
+.mast{background:#f6ebfa;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.mast{background-image:radial-gradient(#84579633 1px,transparent 1px);background-size:16px 16px}.scene img{border-radius:18px}.switch button{background:white}.copy img{border-radius:18px}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="42"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>Screenshot-Driven Development</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2024/11/22/screenshot-driven-development/">Block · goose blog</a> · <time datetime="2024-11-22">November 22, 2024</time></p>
+</div>
+<div class="scene"><div class="panel" ><img src="../_assets/d110acb0cbbeedc0f890.png" alt="Original"></div><div class="panel" hidden><img src="../_assets/d395991c9f51206344f3.png" alt="Glass"></div><div class="panel" hidden><img src="../_assets/38635ab3514b9e6a6760.png" alt="Neumorphism"></div><div class="panel" hidden><img src="../_assets/ee0b423a4bd27191d659.png" alt="Clay"></div><div class="panel" hidden><img src="../_assets/d1d5b7f4585d6cf464b3.png" alt="Brutalism"></div><div class="switch"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Glass</button><button type="button" aria-pressed="false">Neumorphism</button><button type="button" aria-pressed="false">Clay</button><button type="button" aria-pressed="false">Brutalism</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy">
+<p><img alt="calendar" class="img_ev3q" decoding="async" height="420" loading="lazy" src="../_assets/c49fa0885ddffecb0776.png" width="1000"/></p>
+<p>I'm a developer at heart, so when I'm working on a personal project, the hardest part isn't writing code—it's making design decisions. I recently built a calendar user interface. I wanted to enhance its visual appeal, so I researched UI design trends like "glassmorphism" and "claymorphism."</p>
+<p>However, I didn't want to spend hours implementing the CSS for each design trend, so I developed a faster approach: screenshot-driven development. I used an open source developer agent called <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose</a> to transform my user interfaces quickly.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>goose Beta Version</div><div class="admonitionContent_BuS1"><p>This post was written about a beta version of goose and the commands and flow may have changed.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="my-original-calendar">My original calendar:</h3>
+<p><img data-capture="" alt="calendar" class="img_ev3q" decoding="async" height="1616" loading="lazy" src="../_assets/d110acb0cbbeedc0f890.png" width="1434"/></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="goose-prototyped-the-designs-below">goose prototyped the designs below:</h3>
+<p><img data-capture="" alt="goose prototypes" class="img_ev3q" decoding="async" height="1354" loading="lazy" src="../_assets/c58a6033a5625761cc6a.png" width="1364"/></p>
+<p>In this blog post, I'll show you how to quickly prototype design styles by letting goose handle the CSS for you.</p>
+<blockquote>
+<p>💡 Note: Your results might look different from my examples - that's part of the fun of generative AI! Each run can produce unique variations of these design trends.</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="get-started-with-screenshot-driven-development">Get Started with Screenshot-Driven Development</h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1-create-your-ui">Step 1: Create your UI</h3>
+<p>Let's create a basic UI to experiment with. Create an index.html file with the code below:</p>
+<details class="details_lb9f alert alert--info details_b_Ee" data-collapsed="true"><summary>Create an index.html file with the code below</summary><div><div class="collapsibleContent_i85q"><div class="language-html codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;style&gt;
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(45deg, #6e48aa, #9c27b0);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .calendar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 400px;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .month {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .days-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .days-header span {
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .day:hover {
+            background: #f0f0f0;
+        }
+
+        .day.today {
+            background: #9c27b0;
+            color: white;
+        }
+
+        .day.inactive {
+            color: #ccc;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="calendar"&gt;
+        &lt;div class="header"&gt;
+            &lt;div class="month"&gt;November 2024&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="days-header"&gt;
+            &lt;span&gt;Sun&lt;/span&gt;
+            &lt;span&gt;Mon&lt;/span&gt;
+            &lt;span&gt;Tue&lt;/span&gt;
+            &lt;span&gt;Wed&lt;/span&gt;
+            &lt;span&gt;Thu&lt;/span&gt;
+            &lt;span&gt;Fri&lt;/span&gt;
+            &lt;span&gt;Sat&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="days"&gt;
+            &lt;div class="day inactive"&gt;27&lt;/div&gt;
+            &lt;div class="day inactive"&gt;28&lt;/div&gt;
+            &lt;div class="day inactive"&gt;29&lt;/div&gt;
+            &lt;div class="day inactive"&gt;30&lt;/div&gt;
+            &lt;div class="day inactive"&gt;31&lt;/div&gt;
+            &lt;div class="day"&gt;1&lt;/div&gt;
+            &lt;div class="day"&gt;2&lt;/div&gt;
+            &lt;div class="day"&gt;3&lt;/div&gt;
+            &lt;div class="day"&gt;4&lt;/div&gt;
+            &lt;div class="day"&gt;5&lt;/div&gt;
+            &lt;div class="day"&gt;6&lt;/div&gt;
+            &lt;div class="day"&gt;7&lt;/div&gt;
+            &lt;div class="day"&gt;8&lt;/div&gt;
+            &lt;div class="day"&gt;9&lt;/div&gt;
+            &lt;div class="day"&gt;10&lt;/div&gt;
+            &lt;div class="day"&gt;11&lt;/div&gt;
+            &lt;div class="day"&gt;12&lt;/div&gt;
+            &lt;div class="day"&gt;13&lt;/div&gt;
+            &lt;div class="day today"&gt;14&lt;/div&gt;
+            &lt;div class="day"&gt;15&lt;/div&gt;
+            &lt;div class="day"&gt;16&lt;/div&gt;
+            &lt;div class="day"&gt;17&lt;/div&gt;
+            &lt;div class="day"&gt;18&lt;/div&gt;
+            &lt;div class="day"&gt;19&lt;/div&gt;
+            &lt;div class="day"&gt;20&lt;/div&gt;
+            &lt;div class="day"&gt;21&lt;/div&gt;
+            &lt;div class="day"&gt;22&lt;/div&gt;
+            &lt;div class="day"&gt;23&lt;/div&gt;
+            &lt;div class="day"&gt;24&lt;/div&gt;
+            &lt;div class="day"&gt;25&lt;/div&gt;
+            &lt;div class="day"&gt;26&lt;/div&gt;
+            &lt;div class="day"&gt;27&lt;/div&gt;
+            &lt;div class="day"&gt;28&lt;/div&gt;
+            &lt;div class="day"&gt;29&lt;/div&gt;
+            &lt;div class="day"&gt;30&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></div></div></details>
+<p>Once saved, open the file in your browser. You should see a calendar!</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2-install-goose">Step 2: Install goose</h3>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">brew install pipx
+pipx ensurepath
+pipx install goose-ai</code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3-start-a-session">Step 3: Start a session</h3>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">goose session start</code></pre></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="bring-your-own-llm">Bring your own LLM</h4>
+<blockquote>
+<p>goose will prompt you to set up your API key when you first run this command. You can use various LLM providers like OpenAI or Anthropic</p>
+</blockquote>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">export OPENAI_API_KEY=your_api_key
+# Or for other providers:
+export ANTHROPIC_API_KEY=your_api_key</code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4-enable-the-screen-toolkit">Step 4: Enable the Screen toolkit</h3>
+<p>goose uses <a class="" href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/plugins/plugins.md" rel="noopener noreferrer" target="_blank">toolkits</a> to extend its capabilities. The <a class="" href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/plugins/available-toolkits.md#6-screen-toolkit" rel="noopener noreferrer" target="_blank">screen</a> toolkit lets goose take and analyze screenshots.</p>
+<p>To enable the Screen toolkit, add it to your goose profile at ~/.config/goose/profiles.yaml.</p>
+<blockquote>
+<p>Your configuration might look slightly different depending on your LLM provider preferences.</p>
+</blockquote>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-yaml">default:
+  provider: openai
+  processor: gpt-4o
+  accelerator: gpt-4o-mini
+  moderator: truncate
+  toolkits:
+  - name: developer
+    requires: {}
+  - name: screen
+    requires: {}</code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-5-prompt-goose-to-screenshot-your-ui">Step 5: Prompt goose to screenshot your UI</h3>
+<p>goose analyzes your UI through screenshots to understand its structure and elements. In your gooses session, prompt goose to take a screenshot by specifying which display your UI is on:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">Take a screenshot of display(1)  </code></pre></div></div>
+<blockquote>
+<p>The display number is required - use display(1) for your main monitor or display(2) for a secondary monitor.</p>
+</blockquote>
+<p>Upon success, goose will run a <code>screencapture</code> command and save it as a temporary file.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-6-prompt-goose-to-transform-your-ui">Step 6: Prompt goose to transform your UI</h3>
+<p>Now, you can ask goose to apply different design styles. Here are some of the prompts I gave goose and the results it produced:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="glassmorphism">Glassmorphism</h4>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">Apply a glassmorphic effect to my UI</code></pre></div></div>
+<p><img data-capture="" alt="glassmorphism" class="img_ev3q" decoding="async" height="1414" loading="lazy" src="../_assets/d395991c9f51206344f3.png" width="1428"/></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="neumorphism">Neumorphism</h4>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">Apply neumorphic effects to my calendar and the dates</code></pre></div></div>
+<p><img data-capture="" alt="neumorphism" class="img_ev3q" decoding="async" height="1332" loading="lazy" src="../_assets/38635ab3514b9e6a6760.png" width="1434"/></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="claymorphism">Claymorphism</h4>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">Please replace with a claymorphic effect</code></pre></div></div>
+<p><img data-capture="" alt="claymorphism" class="img_ev3q" decoding="async" height="1400" loading="lazy" src="../_assets/ee0b423a4bd27191d659.png" width="1432"/></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="brutalism">Brutalism</h4>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-bash">Apply a brutalist effect please</code></pre></div></div>
+<p><img data-capture="" alt="brutalism" class="img_ev3q" decoding="async" height="1344" loading="lazy" src="../_assets/d1d5b7f4585d6cf464b3.png" width="1358"/></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="learn-more">Learn More</h2>
+<p>Developing user interfaces is a blend of creativity and problem-solving. And I love that using goose gives me more time to focus on creativity rather than wrestling with CSS for hours.</p>
+<p>Beyond prototyping, goose's ability to analyze screenshots can help developers identify and resolve UI bugs.</p>
+<p>If you're interested in learning more, check out the <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose repo</a> and join our <a class="" href="https://discord.gg/n8R5VaWDAn" rel="noopener noreferrer" target="_blank">Discord community</a>.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,15 @@
+@font-face{font-family:Heard;src:url(../_assets/manrope.woff2);font-weight:400 800;font-display:swap}
+body{--paper:#0e0e13;--bg:#1a1a23;--ink:#efeff5;--spot:#f5b83d;--face:Heard;--spacing:-.045em;--weight:800;color:var(--ink)}
+body[data-edition=voice]{--sheet:var(--paper);--mark:var(--spot);--terminal:#08080b}
+.mast{background:#08080b;border-bottom:1px solid #262632}
+nav{border-bottom:1px solid #262632}
+.spread{grid-template-columns:1fr 1.08fr;gap:5%}
+.spread h1{font-size:clamp(34px,4.15vw,66px)}
+.spread h1 span,.pageset .copy a,.origin a,.engraving,.chapters a[aria-current]{color:#ffcd62}
+.origin{color:#b6b6c6}
+video{display:block;width:100%;border-radius:13px;outline:1px solid #383846;box-shadow:0 16px 44px #0004}
+.spread video{aspect-ratio:16/9}
+.engraving svg{stroke-width:3.5px}
+.pageset .copy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.copy figure img{display:block;margin:auto;border-radius:12px}
+@media(max-width:760px){.spread{grid-template-columns:100%}}

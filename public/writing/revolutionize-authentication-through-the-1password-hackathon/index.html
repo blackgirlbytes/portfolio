@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revolutionize authentication through the 1Password Hackathon · Rizèl Scarlett</title>
+<meta name="description" content="On June 4th, 1999, Niels Provos from OpenBSD organized the inaugural modern hackathon, marking the beginning of a rising trend. Over time, hackathons…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/revolutionize-authentication-through-the-1password-hackathon/index.html">
+<meta property="og:title" content="Revolutionize authentication through the 1Password Hackathon">
+<meta property="og:description" content="On June 4th, 1999, Niels Provos from OpenBSD organized the inaugural modern hackathon, marking the beginning of a rising trend. Over time, hackathons…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-06-26">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/revolutionize-authentication-through-the-1password-hackathon/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/revolutionize-authentication-through-the-1password-hackathon/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:white;padding:6%;border-radius:25px;box-shadow:0 12px var(--tone)}.visual div{width:78px;height:78px;border-radius:100%;background:#1360cd;display:grid;place-items:center;margin-bottom:24px}.visual div:after{content:"";display:block;width:16px;height:40px;background:white;clip-path:polygon(0% 0%,100% 0%,100% 70%,70% 78%,100% 86%,100% 100%,0% 100%,0% 30%,30% 20%,0% 11%)}.visual>a{font-weight:bold;border-color:#bedbff}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="passes" data-post="82"></script>
+</head>
+<body style="--bg:#ddedff;--ink:#062956;--tone:#a7d3ff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Revolutionize authentication through the 1Password Hackathon</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/revolutionize-authentication-through-the-1password-hackathon-lo4">dev.to</a> · <time datetime="2023-06-26">June 26, 2023</time></p>
+</div><div class="visual"><div aria-hidden="true"></div><a href="#prizes">Prizes ↘</a><a href="#how-to-participate">How to Participate ↘</a><a href="#who-should-join">Who should join ↘</a></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/e8b811b9fe734a4ad961.png" alt="Revolutionize authentication through the 1Password Hackathon">
+
+<p>On June 4th, 1999, Niels Provos from OpenBSD organized the inaugural modern hackathon, marking the beginning of a rising trend. Over time, hackathons gained immense popularity within colleges, corporations, and developer communities. These events provide a platform for technologists worldwide to engage in brainstorming, collaboration, and innovation. Notably, several hackathons played a significant role in developing today's most popular products, including Twitter, GroupMe, and 1Password. Recognizing the pivotal role hackathons play in the developer ecosystem, the team at 1Password is currently hosting a virtual hackathon through Hashnode. Let's take a look at how you can participate in the 1Password Hackathon.</p>
+<h2>
+<a href="#what-is-1password" name="what-is-1password">
+</a>
+  What is 1Password?
+</h2>
+<p>1Password is a password manager used to generate, store, and autofill passwords for all your online accounts, on all your devices. In addition to protecting your personal and business credentials, 1Password streamlines how you manage SSH keys, API tokens, and other infrastructure secrets throughout the entire software development life cycle.</p>
+<p>To support protecting infrastructure secrets, 1Password features an array of tools including:</p>
+<ul>
+<li>
+<strong>1Password Shell Plugins</strong> - Eliminate API keys stored on disk or in shell profiles. Use your fingerprint to automatically authenticate popular CLIs.</li>
+<li>
+<strong>1Password CLI</strong> - Get the power of 1Password at your fingertips with the command-line tool. Load secrets into scripts, automate administrative tasks, and more.</li>
+<li>
+<strong>Passage by 1Password</strong> - The easiest way to implement passwordless authentication in your app or website.</li>
+</ul>
+<h2>
+<a href="#why-participate" name="why-participate">
+</a>
+  Why Participate?
+</h2>
+<h3>
+<a href="#prizes" name="prizes">
+</a>
+  Prizes
+</h3>
+<p>Each participant has the chance to win a prize from the following categories:</p>
+<ul>
+<li>
+<strong>Innovation Award</strong> -his is the grand prize. For $5,000, surprise the judges by using their products and your imagination to create a project that stands out.</li>
+<li>
+<strong>Most 1Password Shell Plugins contributed</strong> - Earn $1,000 for contributing the most 1Password Shell Plugins. </li>
+<li>
+<strong>Most inventive use of the 1Password CLI</strong> - Earn $1,000 for contributing the most innovative use of the 1Password CLI.</li>
+<li>
+<strong>Best use of Passage</strong> - Win $1,000 if you submit the most resourceful use of 1Password’s Passage. Submissions get bonus points for creating a multi-platform app/service using Passage or extending Passage to popular tools such as Supabase.</li>
+<li>
+<strong>Best entry that delights developers</strong> - Exemplify how devs can use your project to improve their workflows for $1,000.</li>
+<li>
+<strong>People’s Choice</strong> - This $1,000 prize goes to the entry that receives the most votes from the community that didn't receive any other awards.</li>
+</ul>
+<h3>
+<a href="#general-benefits" name="general-benefits">
+</a>
+  General Benefits
+</h3>
+<p>Outside of monetary prizes, here are some general benefits that technologists gain from participating in a hackathon:</p>
+<ul>
+<li>
+<strong>Boost your portfolio</strong> - Whether you graduated from a coding bootcamp or college, it’s sometimes hard to stand out among the competition. Unique projects, like your future submission, may catch a hiring manager’s eye! </li>
+<li>
+<strong>Networking</strong> - Hackathons are a great way to meet like-minded individuals and technologists that complement your skills. Because this is a virtual conference, you’ll get the chance to interact with developers globally.</li>
+<li>
+<strong>Skill development</strong> - Never built a tool relating to authentication or the CLI before? No problem. Use this hackathon as an opportunity to gain skills and experience in that domain. </li>
+<li>
+<strong>Your next company</strong> - As I mentioned earlier, developers created or gained inspiration to create some of today’s most popular products at hackathons. This hackathon could be your chance to build the next big thing. </li>
+<li>
+<strong>Just for fun</strong> - Many times developers like to code for fun. If you’re passionate about passwordless experiences and revolutionizing authentication, investing in this hackathon is worth your time!</li>
+</ul>
+<h2>
+<a href="#how-to-participate" name="how-to-participate">
+</a>
+  How to Participate
+</h2>
+<p>The hackathon runs from <strong>June 1st - June 30th</strong>. In order to participate, you need a <a href="https://hashnode.com/" rel="noopener noreferrer" target="_blank">Hashnode</a> account and a <a href="https://github.com/" rel="noopener noreferrer" target="_blank">GitHub</a> account. Each entry requires you to submit code on GitHub and a blog post describing your project on Hashnode. See below for details:</p>
+<ul>
+<li>For Shell Plugins: Write an article on Hashnode.com and submit a <a href="https://hshno.de/Fr26emx" rel="noopener noreferrer" target="_blank">Pull Request </a>according to this <a href="https://hshno.de/3SRxQHy" rel="noopener noreferrer" target="_blank">Contributing guide</a>.</li>
+<li>Passage: Write an article on Hashnode and publish your public GitHub Repo with your app or extension.</li>
+<li>CLI Integration: Write an article on Hashnode and publish your public GitHub repo with your integration with your application or service.</li>
+</ul>
+<p>Read the 1Password Hackathon <a href="https://hashnode.com/hackathons/1password#participate" rel="noopener noreferrer" target="_blank">participation guidelines</a> carefully to ensure your submission is eligible for participation.</p>
+<h3>
+<a href="#who-should-join" name="who-should-join">
+</a>
+  Who should join
+</h3>
+<p>Do you need to be a tech wizard to join the Hackathon? No! This hackathon is for beginners and seasoned professionals alike. We recognize that sometimes everyone needs help regardless of skill level, so we’re providing support through the following methods:</p>
+<ul>
+<li><a href="https://discord.gg/hashnode" rel="noopener noreferrer" target="_blank">The Hashnode Discord server via the hackathon channel</a></li>
+<li><a href="https://hshno.de/U8BZeud" rel="noopener noreferrer" target="_blank">The 1Password Community Slack</a></li>
+<li><a href="https://developer.1password.com/" rel="noopener noreferrer" target="_blank">1Password Documentation</a></li>
+</ul>
+<p>Don’t be shy!</p>
+<h3>
+<a href="#learn-more" name="learn-more">
+</a>
+  Learn more
+</h3>
+<p>Get more details about the Hackathon, evaluation criteria, app ideas by reading the <a href="https://hashnode.com/hackathons/1password" rel="noopener noreferrer" target="_blank">participation guidelines</a>.</p>
+<p>Your submission could be the start of your new company, a new job, a new friendship, or a new skill. I can’t wait to see what you create!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

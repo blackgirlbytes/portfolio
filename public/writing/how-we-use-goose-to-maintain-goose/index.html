@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How We Use goose to Maintain goose · Rizel Scarlett, Tyler Longwell</title>
+<meta name="description" content="As AI agents grow in capability, more people feel empowered to code and contribute to open source. The ceiling feels higher than ever. That is a net…">
+<meta name="author" content="Rizel Scarlett, Tyler Longwell">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-we-use-goose-to-maintain-goose/index.html">
+<meta property="og:title" content="How We Use goose to Maintain goose">
+<meta property="og:description" content="As AI agents grow in capability, more people feel empowered to code and contribute to open source. The ceiling feels higher than ever. That is a net…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-12-28">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-we-use-goose-to-maintain-goose/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-we-use-goose-to-maintain-goose/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#e8f0fc;--ink:#14233a;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#b0ddff;--fg:#1f2328}
+.mast{background:#f6f8fa;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.tickets{background:white;border:1px solid #cccfd4;border-radius:12px;padding:0 5%}.tickets div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:28px 0}.tickets div+div{border-top:1px solid #ddd}.tickets a{text-decoration:none;font-weight:700;color:#06734c}.tickets a:last-child{color:#7433c2}.copy h2{padding-bottom:.4em;border-bottom:1px solid #dadce1}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="9"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>How We Use goose to Maintain goose</h1>
+<p class="by">Rizel Scarlett, Tyler Longwell</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/12/28/goose-maintains-goose/">Block · goose blog</a> · <time datetime="2025-12-28">December 28, 2025</time></p>
+</div>
+<div class="scene"><div class="tickets"><div><a href="https://github.com/aaif-goose/goose/issues/6117">◉ &nbsp; Issue #6117</a><span>→</span><a href="https://github.com/aaif-goose/goose/pull/6118">⑂ &nbsp; PR #6118</a></div><div><a href="https://github.com/aaif-goose/goose/issues/6066">◉ &nbsp; Issue #6066</a><span>→</span><a href="https://github.com/aaif-goose/goose/pull/6101">⑂ &nbsp; PR #6101</a></div></div></div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1080" loading="lazy" src="../_assets/d81a51ccaba2292fae71.png" width="1920"/></p>
+<p>As AI agents grow in capability, more people feel empowered to code and contribute to open source. The ceiling feels higher than ever. That is a net positive for the ecosystem, but it also changes the day-to-day reality for maintainers. Maintainers like the <a class="" href="https://goose-docs.ai/">goose</a> team face a growing volume of pull requests and issues, often faster than they can realistically process.</p>
+<p>We embraced this reality and put goose to work on its own backlog.</p>
+<p>We actually used goose pre-1.0 to help us build goose 1.0. The original goose was a Python CLI, but we needed to move quickly to Rust, Electron, and an <a class="" href="https://modelcontextprotocol.io" rel="noopener noreferrer" target="_blank">MCP-native</a> architecture. goose helped us make that transition. Using it to triage issues and review changes felt like a natural extension, so we embedded goose directly into a <a class="" href="https://github.com/aaif-goose/goose/blob/c525364c33753ce6e077a33da1e2bd738a7e653c/.github/workflows/goose-issue-solver.yml" rel="noopener noreferrer" target="_blank">GitHub Action</a>.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>Credit</div><div class="admonitionContent_BuS1"><p>That GitHub Action workflow was built by <a class="" href="https://github.com/tlongwell-block" rel="noopener noreferrer" target="_blank">Tyler Longwell</a>, who took an idea we had been exploring manually and turned it into something any maintainer could trigger with a single comment.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="before-the-github-action">Before the GitHub Action</h2>
+<p>Before the GitHub Action existed, the goose team was already using goose to accelerate our issue workflow. Here's a real example.</p>
+<p>A user reached out on Discord asking why an Ollama model was throwing an error in chat mode. Rather than digging through the codebase myself, I asked goose to explore the code, identify the root cause, and explain it back to me. Then, I asked goose to use the GitHub CLI to open an <a class="" href="https://github.com/aaif-goose/goose/issues/6117" rel="noopener noreferrer" target="_blank">issue</a>.</p>
+<p>During that same session, goose mentioned it had 95% confidence it knew how to fix the problem. The change was small, so I asked goose to open a <a class="" href="https://github.com/aaif-goose/goose/pull/6118" rel="noopener noreferrer" target="_blank">PR</a>. It was merged the same day.</p>
+<p>This kind of workflow has changed how I operate as a Developer Advocate. Before goose, when a user reported a problem, the process unfolded in fragments. I would ask clarifying questions, check GitHub for related issues, pull the latest code, grep through files, read the logic, and try to form a hypothesis about what was going wrong.</p>
+<p>If I figured it out, I had two options:</p>
+<ol>
+<li class="">I could write up a detailed issue and add it to a developer's backlog, which meant someone else had to context-switch into the problem later.</li>
+<li class="">Or I could attempt the fix myself, which often led to more time spent and more back-and-forth during code review if I got something wrong.</li>
+</ol>
+<p>Either way, the process stretched across hours or days. And if the problem wasn't high priority, it sometimes slipped through the cracks. The report would sit in Discord or a GitHub comment until it scrolled out of view, and the user would assume nobody was listening.</p>
+<p>With goose, that entire process collapsed into a single conversation.</p>
+<p>The local workflow works. But when I solve an issue locally with goose, I'm still the one driving. I stop what I'm doing, open a session, paste the issue context, guide goose through the fix, run the tests, and open the PR.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="scaling-with-a-github-action">Scaling with a GitHub Action</h2>
+<p>The GitHub Action compresses that entire sequence into a single comment. A team member sees an issue, comments <code>/goose</code>, and moves on. goose spins up in a container, reads the issue, explores the codebase, runs verification, and opens a draft PR. The maintainer returns to a proposed solution rather than a blank slate.</p>
+<p>We saw this play out with <a class="" href="https://github.com/aaif-goose/goose/issues/6066" rel="noopener noreferrer" target="_blank">issue #6066</a>. Users reported that goose kept defaulting to 2024 even though the correct datetime was in the context. The issue sat for two days. Then Tyler saw it, commented <code>/goose solve this minimally</code> at 1:59 AM, and went back to whatever he was doing (presumably sleeping). Fourteen minutes later, goose opened <a class="" href="https://github.com/aaif-goose/goose/pull/6101" rel="noopener noreferrer" target="_blank">PR #6101</a>.</p>
+<p>The maintainer's role shifts from implementing to reviewing. The bottleneck in open source is rarely "can someone write this code." It's "can someone with enough context find the time to write this code." The GitHub Action decouples those two constraints. Any maintainer can trigger a fix attempt without deep familiarity with that part of the codebase.</p>
+<p>This scales in a way manual triage cannot. A backlog contains feature requests, complex bugs, and quick fixes in equal measure. The Action lets you point at an issue and say "try this one" without committing your afternoon. If goose fails, you lose minutes of compute. If it succeeds, you save hours.</p>
+<p>For contributors, responsiveness changes everything. When a user filed <a class="" href="https://github.com/aaif-goose/goose/issues/6232" rel="noopener noreferrer" target="_blank">issue #6232</a> about slash commands not handling optional parameters, a maintainer quickly commented <code>/goose can you fix this</code>, and within the hour there was a draft PR with the fix and four new tests. Even if the PR is not perfect and needs adjustments, contributors see momentum.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="under-the-hood">Under the Hood</h2>
+<p>Maintainers summon goose with <code>/goose</code> followed by a prompt as a comment on an issue. GitHub Actions spins up a container with goose installed, passes in the issue metadata, and lets goose work. If goose produces changes and verification passes, the workflow opens a <strong>draft</strong> pull request.</p>
+<p>But there's more happening under the hood than a simple prompt like "/goose fix this."</p>
+<p>The workflow uses a <a class="" href="https://github.com/aaif-goose/goose/blob/c525364c33753ce6e077a33da1e2bd738a7e653c/.github/workflows/goose-issue-solver.yml#L14-L78" rel="noopener noreferrer" target="_blank">recipe</a> that defines phases to ensure goose actually accomplishes the job and doesn't do more than we ask it to.</p>
+<table tabindex="0"><thead><tr><th>Phase</th><th>What goose does</th><th>Why it matters</th></tr></thead><tbody><tr><td>Understand</td><td>Read the issue and extract all requirements to a file</td><td>Forces the AI to identify what "done" looks like before writing code</td></tr><tr><td>Research</td><td>Explore the codebase with search and analysis tools</td><td>Prevents blind edits to unfamiliar code</td></tr><tr><td>Plan</td><td>Decide on an approach</td><td>Catches architectural mistakes before implementation</td></tr><tr><td>Implement</td><td>Make minimal changes per the requirements</td><td>"Is this in the requirements? If not, don't add it"</td></tr><tr><td>Verify</td><td>Run tests and linters</td><td>Catches obvious failures before a human sees the PR</td></tr><tr><td>Confirm</td><td>Reread the original issue and requirements</td><td>Prevents the AI from declaring victory while forgetting half the task</td></tr></tbody></table>
+<p>The <a class="" href="https://github.com/aaif-goose/goose/blob/c525364c33753ce6e077a33da1e2bd738a7e653c/.github/workflows/goose-issue-solver.yml" rel="noopener noreferrer" target="_blank">recipe</a> also gives goose access to the <a class="" href="https://goose-docs.ai/docs/mcp/todo-mcp">TODO extension</a>, a built-in tool that acts as external memory. The phases tell goose <em>what</em> to do. The TODO helps goose <em>remember</em> what it's doing. As goose reads through the codebase and builds a solution, its context window fills up and earlier instructions can be compressed or lost. The TODO persists, so goose can always check what it's done and what's left.</p>
+<p>The workflow also enforces guardrails around who can invoke <code>/goose</code>, which files it's allowed to touch, and the requirement that a maintainer review and approve every PR.</p>
+<p>There's something strange about using goose to maintain goose. But it keeps us honest. We're our own first customer, and if the agent can't produce mergeable PRs here, we feel it immediately.</p>
+<p>The future we're aiming for isn't one where AI replaces maintainers. It's one where a maintainer can point at a problem, say "try this," and come back to a concrete proposal instead of a blank editor.</p>
+<p>If that becomes the norm, open source scales differently.</p>
+<p>The <a class="" href="https://github.com/aaif-goose/goose/blob/c525364c33753ce6e077a33da1e2bd738a7e653c/.github/workflows/goose-issue-solver.yml" rel="noopener noreferrer" target="_blank">GitHub Action workflow</a> is public for anyone who wants to explore this pattern in their own CI pipeline.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

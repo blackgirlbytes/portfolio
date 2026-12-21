@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Put My Agent in CI to Automate Release Notes · Rizel Scarlett</title>
+<meta name="description" content="When I joined Entire, I noticed my boss spending a chunk of time every week writing detailed release notes, called Dispatches at Entire. It looked like a…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-put-my-agent-in-ci-to-automate-release-notes/index.html">
+<meta property="og:title" content="How I Put My Agent in CI to Automate Release Notes">
+<meta property="og:description" content="When I joined Entire, I noticed my boss spending a chunk of time every week writing detailed release notes, called Dispatches at Entire. It looked like a…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-08-02">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-put-my-agent-in-ci-to-automate-release-notes/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-put-my-agent-in-ci-to-automate-release-notes/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="20"></script>
+</head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>How I Put My Agent in CI to Automate Release Notes</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://www.linkedin.com/pulse/how-i-put-my-agent-ci-automate-release-notes-rizel-scarlett-pgrwc">LinkedIn</a> · <time datetime="2026-08-02">August 2, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Entire Dispatch"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/f54b3b6eb0dafbd640bd.png" alt="How I Put My Agent in CI to Automate Release Notes">
+
+<p>
+When I joined Entire, I noticed my boss spending a chunk of time every week writing detailed release notes, called Dispatches at Entire. It looked like a painful process. Each Dispatch had to cover changes across several repositories, explain why those changes mattered, credit external contributors, and carefully avoid leaking anything that was not public yet.
+</p>
+<p>
+I offered to take it over. I had solved a similar problem before, so I figured it would be an easy win.
+</p>
+<h3>The release notes generator I built at Block</h3>
+<p>
+While I was at Block, I built a <a href="https://github.com/aaif-goose/goose/blob/main/.github/workflows/goose-release-notes.yml?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">release notes generator for goose</a>. It ran in GitHub Actions after a release workflow completed, checked out the new tag, compared it against the previous one, and handed goose a recipe to inspect the commit diff.
+</p>
+<p>
+Goose organized those commits into features, bug fixes, improvements, and documentation. Each entry got a short description and a PR link. The workflow then updated the GitHub release and posted the announcement to Discord, opening a thread if the notes exceeded the message limit.
+</p>
+<p>
+It was clean and effective, but it solved a very clean problem: one repository, one new release tag, public commit history, and concise output. So when I looked at Entire’s Dispatches, I assumed I could reuse the same playbook. Gather changes, run goose, post the draft. That assumption did not survive contact with reality.
+</p>
+<h3>A Dispatch is not a list of commits</h3>
+<p>
+A Dispatch spans multiple projects: the Entire CLI, <a href="http://entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">entire.io</a>, EntireDB, external agent integrations, and open source libraries like go-git, go-nuts, git-sync, and ForgeMark. Every project also ships on a different cadence. Some push to main and deploy continuously. Others bundle work into scheduled releases. The CLI maintains separate stable and nightly channels, which means a feature can be available to testers without being part of the latest stable tag.
+</p>
+<p>
+Then there are feature flags. Finding changes was not the hard part because GitHub APIs handle that easily. The hard part was figuring out which changes were safe to announce. A private repository might contain code for a feature that has already launched publicly, while a merged public PR might still be hidden behind a flag. Repository visibility tells you very little about feature visibility.
+</p>
+<p>
+The pipeline could not just answer “What changed?” It also needed to answer:
+</p>
+<p>
+<ul>
+<li>Has this actually shipped?</li>
+<li>Is it live for everyone or gated behind a flag?</li>
+<li>Is it stable or nightly?</li>
+<li>Does it matter to a reader?</li>
+<li>Did a community contributor help build it?</li>
+<li>Is there anything sensitive here that should not be shared?</li>
+</ul>
+</p>
+<p>
+A script could pull the raw data, but those decisions required more context.
+</p>
+<h3>The first workflow and all its bad assumptions</h3>
+<p>
+My first GitHub Actions workflow for Entire was called Release Notes to Slack. It mirrored my setup at Block: monitor repositories for new releases, pull the diffs, and run goose inside the runner with a recipe that inspected tags and formatted notes for Slack. It made one major assumption: a release tag was the main unit of work. That worked for tagged repositories and failed for a weekly Dispatch trying to cover projects with different deployment processes.
+</p>
+<p>
+The commit history from the first day reads like a real-time record of my assumptions falling apart. First, I tried running the workflow across every repository and aggregating the Slack output. Then I stopped relying only on release tags and used the previous Dispatch publication date as the start of the reporting window so the same work would not appear twice. Next, I added another goose recipe to turn those raw notes into a full Dispatch draft written in Marvin’s voice.
+</p>
+<p>
+Then came the deployment edge cases. Merged code does not always mean public code. I updated the filtering so drafts only included work that was public, while keeping nightly changes clearly labeled. For <a href="http://entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">entire.io</a>, which uses continuous delivery and feature flags, I added PostHog checks so the workflow could see whether a flag was active before treating a merged PR as public.
+</p>
+<p>
+Contributor attribution came next, followed by several experiments with the output: Slack messages, thread replies, Markdown tables, generated PDFs, and eventually a return to plain Markdown. The history was just me learning that “writing release notes” was several smaller problems stacked together.
+</p>
+<p>
+The workflow eventually needed different goose recipes for different types of repositories. <a href="http://Entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Entire.io</a> needed rules for continuous delivery and feature flags. Tagged projects needed rules for stable releases, nightlies, and unreleased merges. Go-git needed specific community attribution rules because it is an external open source project. It worked, but the workflow became difficult to maintain. Data collection, release checks, contributor matching, writing style, and output formatting were all tangled together.
+</p>
+<p>
+The problem was not running goose in CI. Goose had been running there from the beginning. The problem was deciding what context goose should receive and where each rule belonged.
+</p>
+<h3>Building V2 around structured collection</h3>
+<p>
+The second iteration, Release Summary to Slack V2, separated data collection from writing. Instead of asking goose to wander through repository directories and figure out what happened, the workflow gathers the facts first.
+</p>
+<p>
+It starts by finding the date of the last published Dispatch and using that as the beginning of the reporting window. A matrix job then runs across every repository to collect releases, merged PRs, titles, descriptions, labels, authors, links, feature flag definitions, current PostHog status, commit authors, and organization membership data.
+</p>
+<p>
+The first version of V2 also ran an entire dispatch command for every repository. I later removed that step and kept the factual collection inside the workflow. This made the inputs easier to inspect because goose received the underlying release and PR data instead of a mixture of raw facts and an earlier generated summary.
+</p>
+<p>
+Before goose runs, the workflow turns those inputs into two files. The first is the <strong>Source Brief</strong>, which contains the releases, PRs, links, labels, feature flags, and repository metadata goose is allowed to use as facts. The second is the <strong>Style Reference</strong>, which contains excerpts from the three most recent Dispatches as examples of tone, structure, and length.
+</p>
+<p>
+The recipe makes the boundary explicit. Previous Dispatches are for style only, so goose cannot pull an old change into the new draft simply because it appeared in an example. The recipe also defines a JSON response schema. Goose must return a payload containing the Markdown draft, and the workflow validates it before extracting the text. If goose returns a conversational preamble, malformed JSON, or an empty response, the build fails instead of posting a broken draft to Slack.
+</p>
+<h3>Why the workflow uses both a recipe and a skill</h3>
+<p>
+The system now relies on two pieces: a goose recipe and a <a href="https://github.com/blackgirlbytes/cli/blob/codex/dispatch-writer-skill/.agents/skills/entire-dispatch-writer/SKILL.md?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Dispatch skill</a>. The recipe controls the run. It tells goose which files to read, which sources it can trust, which tools are available, and what format to return.
+</p>
+<p>
+The skill contains the reusable editorial rules, including which projects belong in each section, how to filter private or flagged work, how to separate nightly features from stable releases, how to explain the value of a change instead of repeating a commit message, and how to capture Marvin’s tone without recycling the same introduction every week.
+</p>
+<p>
+The way I made that skill is a little recursive. I also created Entire’s session-to-skill skill, which came from <a href="https://github.com/entireio/skills/pull/10?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">a pull request I opened in the Entire skills repository</a>. It searches Entire-tracked sessions and checkpoints for a repeated workflow, then turns the useful parts into instructions another agent can follow. It is not meant to copy a transcript into a Markdown file. It pulls out the decisions, corrections, commands, checks, and preferences that are worth repeating.
+</p>
+<p>
+I used session-to-skill on the sessions where I wrote and revised previous Dispatches. Those sessions captured the parts that a finished blog post does not show: asking for every bullet to explain the benefit, rejecting intros that sounded corny, correcting project coverage, checking contributor credits, and removing work that was not public. That editing history became the source material for the Dispatch skill, so the workflow now benefits from decisions I had already made while doing the work manually.
+</p>
+<p>
+The division now looks like this:
+</p>
+<p>
+<ul>
+<li><strong>GitHub Actions</strong> gathers and organizes the facts.</li>
+<li><strong>The goose recipe</strong> controls the drafting run.</li>
+<li><strong>The Dispatch skill</strong> contains the editorial and writing rules.</li>
+</ul>
+</p>
+<h3>Privacy still needs a person</h3>
+<p>
+The workflow can collect evidence, but it should not make the final privacy decision on its own. For <a href="http://entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">entire.io</a>, it checks feature flag states in PostHog. If a flag is disabled, internal-only, or in the middle of a rollout, the recipe tells goose to leave that work out. For other projects, if the workflow cannot confirm that something is public, the safest choice is to omit it and review it manually.
+</p>
+<p>
+This is why I do not automatically publish the result. An awkward sentence is easy to fix. Accidentally announcing an unreleased feature or crediting the wrong contributor damages trust. The generated Markdown goes to Slack for review first.
+</p>
+<p>
+The current workflow looks like this:
+</p>
+<p>
+<ol>
+<li>GitHub Actions finds the last published Dispatch date.</li>
+<li>A matrix job collects activity, feature flags, and contributor metadata across the repositories.</li>
+<li>The workflow compiles a single Source Brief.</li>
+<li>It adds the latest Dispatches as Style References and loads the Dispatch skill.</li>
+<li>Goose runs with the recipe and generates the Markdown draft.</li>
+<li>The workflow validates the JSON response and uploads the draft to Slack.</li>
+<li>I review, edit, and publish.</li>
+</ol>
+</p>
+<p>
+The workflow handles the part that used to take the longest: cross-referencing activity across projects and tracking down context. I can spend that time choosing the headline, refining the narrative, checking anything that might still be private, and cleaning up sentences that sound too much like pull request titles.
+</p>
+<h3>What actually got automated</h3>
+<p>
+When I built the goose workflow at Block, I thought release note generation was mostly a matter of diffing tags. That works when the boundaries are clear: one repository, public commits, and short output. The Entire Dispatch forced me to handle messier boundaries, including several repositories, different release schedules, feature flags, private work, and a distinct voice.
+</p>
+<p>
+I did not automate editorial judgment. I automated the research, data collection, recurring checks, and first draft. Before this workflow, writing a Dispatch meant spending hours opening tabs, reading PRs, and reconstructing the week from scratch. Now goose brings the source material together, applies the editorial rules, and gives me a draft to polish.
+</p>
+<p>
+<strong>Please note</strong>: that I did use AI to generate this newsletter edition. I'm usually more personal, but did not take that route this time. I had my agent analyze my past Entire sessions to look for patterns, decisions, and reasoning and then write a blog post. I haven't written a post in so long because I am less than a month away from having my second baby. However, the problem solved and decisions made were all real and made by me!
+</p>
+<p>
+<br/>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

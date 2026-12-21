@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the difference between a message broker and a message queue? · Rizèl Scarlett</title>
+<meta name="description" content="🌶 Spicy take: “Start with a microservice architecture. Never start with a monolith. There’s a tendency to want to start with a monolithic project because…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/what-is-the-difference-between-a-message-broker-and-a-message-queue/index.html">
+<meta property="og:title" content="What is the difference between a message broker and a message queue?">
+<meta property="og:description" content="🌶 Spicy take: “Start with a microservice architecture. Never start with a monolith. There’s a tendency to want to start with a monolithic project because…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-09-04">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/what-is-the-difference-between-a-message-broker-and-a-message-queue/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/what-is-the-difference-between-a-message-broker-and-a-message-queue/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#191327;--type:#fbf7ff;--spot:#7de7e3;--face:Manrope;--weight:700}.demo button{background:#352963;color:#fff}.demo button:hover{color:#172436}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="93"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Message broker / FIFO</div>
+<h1>What is the difference between a message broker and a message queue?</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/memphis_dev/what-is-the-difference-between-a-message-broker-and-a-message-queue-4dlf">dev.to</a> · <time datetime="2022-09-04">September 4, 2022</time></p>
+</div><div class="visual"><aside class="demo" aria-label="Interactive first-in, first-out queue">
+<svg viewBox="0 0 396 85" aria-hidden="true">
+<path d="M18 12H378M18 68H378" stroke="currentColor" stroke-width="2"/>
+<g id="messages"></g>
+</svg>
+<div class="actions"><button id="send">Enqueue →</button><button id="receive">Dequeue →</button></div>
+<p aria-live="polite" id="summary"></p>
+<script>
+const queue = [1,2,3];
+let next = 4;
+const add = document.querySelector('#send'), take = document.querySelector('#receive');
+function draw() {
+  document.querySelector('#messages').innerHTML = queue.map((n,i) =>
+    `<circle cx="${352-i*61}" cy="40" r="22" fill="var(--ink)"/><text x="${352-i*61}" y="46" text-anchor="middle" fill="white">${n}</text>`).join('');
+  document.querySelector('#summary').textContent = queue.length ? 'First in, first out · Next message is ' + queue[0] : 'Queue empty';
+  add.disabled = queue.length >= 6;
+  take.disabled = !queue.length;
+}
+add.onclick = () => { queue.push(next++); draw(); };
+take.onclick = () => { queue.shift(); draw(); };
+draw();
+</script>
+</aside></div></div>
+</header>
+
+
+<article id="article" class="copy"><img class="original" src="../_assets/c5ac97620a7528f159e5.png" alt="What is the difference between a message broker and a message queue?">
+
+<p>🌶 Spicy take: <em>“Start with a microservice architecture. Never start with a monolith. There’s a tendency to want to start with a monolithic project because it makes for a great proof of concept. However, scaling it is nearly impossible, and refactoring your monolith to a microservice can take years or at least months.”</em> - Yaniv Ben Hemo</p>
+<p>When I asked <a href="https://github.com/yanivbh1" rel="noopener noreferrer" target="_blank">Yaniv Ben Hemo</a> how people should decide whether to build a monolithic or microservice architecture project, he gave me the above advice. Yaniv’s advice stemmed from his prior experiences building a monolith and struggling to scale it. Also, please note that Yaniv is often building data intensive apps that he feels scale better in a microservice architecture. Eventually, these experiences inspired him to build <a href="https://github.com/memphisdev/memphis" rel="noopener noreferrer" target="_blank">Memphis</a>, a message broker that enables developers to build microservices easily. You can read more about his passion for building microservices and how to get started <a href="https://dev.to/memphis_dev/here-is-why-you-need-a-message-broker-31g0" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h2>
+<a href="#microservices-vs-monoliths" name="microservices-vs-monoliths">
+</a>
+  Microservices vs. Monoliths
+</h2>
+<p>Before I go any further, let’s start by differentiating a monolithic architecture versus a microservices architecture. In a monolithic project, all functions and processes run in a single service. However, as with any project, open source or proprietary, you add more features to the project. This can create bloat and unnecessary complexity. In a microservice architecture, you have multiple, independent components that communicate with each other to run an application. Each microservice is responsible for a single function.</p>
+<h2>
+<a href="#is-twitter-built-on-a-microservice-architecture-probably" name="is-twitter-built-on-a-microservice-architecture-probably">
+</a>
+  Is Twitter built on a Microservice architecture? Probably!
+</h2>
+<p>Here’s an illustration. Although I don’t know the intricacies of Twitter’s design system, I do know that it has multiple features and services. The multi-feature offerings are one of the reasons I enjoy using Twitter. I normally use Twitter to read my timeline, participate in Spaces, interact with tweets, update my profile, subscribe to newsletters, search for past tweets, and view analytics. This doesn’t even scratch the surface of all the features within Twitter. I imagine if Twitter is a monolith, the Twitter engineers are probably stressed! If I were to create a Twitter clone or my own version of Twitter(even to handle the few features I listed), I would build a microservice for each of the following components:</p>
+<ul>
+<li>Analytics Service - This service reports the analytics for each Twitter account</li>
+<li>Search Service - This service allows you to search for tweets and keywords on Twitter.</li>
+<li>Profile Service - This service serves as a profile for each account showing their profile picture, bio, and recent tweet interactions. </li>
+<li>Spaces Service - This service allows you to host, listen, and participate in Twitter Spaces.</li>
+<li>Home Timeline Service - This service allows you to read your timeline.</li>
+<li>Newsletter Service - This service allows you to create and subscribe to newsletters via Revue.</li>
+<li>Tweet Interaction Service - This service allows you to like, retweet, and post tweets. </li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fcfo7lgkwk5w5uz4budh7.png"><img data-capture="" alt=" " height="529" loading="lazy" src="../_assets/6b593d2d090bc9eea19e.png" width="800"/></a></p>
+<p><em>An image of what Twitter analytics looks like</em></p>
+<p>Each microservice can live in its own repository. This structure allows me to add more features without disrupting the existing features. Also, if a microservice is down, it shouldn’t affect the entire application. If Spaces didn’t work due to a bug, users could still create tweets, read tweets, subscribe to newsletters, search for tweets, and update their profiles. </p>
+<h2>
+<a href="#microservices-use-message-brokers-to-communicate" name="microservices-use-message-brokers-to-communicate">
+</a>
+  Microservices use message brokers to communicate
+</h2>
+<p>Although microservices work independently, they share data. Let’s use the example of a Twitter Clone microservice. My Tweet Interaction service needs to communicate with the Profile service to know what tweets I liked, retweeted, or responded to, so that it can reflect my likes, retweets, and replies on my profile page. To communicate, microservices use message brokers.</p>
+<p>I’ve worked with microservices in the past, but I had many questions about the terminology. The concept of message brokers, message queues, producers, and consumers seemed foreign to me, so I’ll use the rest of this blog post to define these words in layman’s terms. </p>
+<h3>
+<a href="#what-is-a-message-queue" name="what-is-a-message-queue">
+</a>
+  What is a message queue?
+</h3>
+<p>If you took formal Computer Science school, you might’ve heard of the term queue. If not, I’m happy to explain it to you! A queue is similar to a line in real life (like one at a cash register or a line of cars in traffic). Whoever stood in the line first, gets to leave first! This data structure follows a FIFO order, which stands for first in, first out! The first item added to the queue is the first item to leave the queue. Similarly, a message queue contains messages with data about events that follow the FIFO order. </p>
+<h3>
+<a href="#what-is-a-message-broker" name="what-is-a-message-broker">
+</a>
+  What is a message broker?
+</h3>
+<p>When an event occurs, a message with data joins the message queue or “line,” then a message broker, appropriately nicknamed a service bus translates and transports the message to the appropriate service. Message brokers are responsible for managing the transportation and translation of all messages from one microservice to another.</p>
+<h3>
+<a href="#what-is-a-producer" name="what-is-a-producer">
+</a>
+  What is a producer?
+</h3>
+<p>As the name suggests, producers create and send the data from one microservice to another. </p>
+<h3>
+<a href="#what-is-a-consumer" name="what-is-a-consumer">
+</a>
+  What is a consumer?
+</h3>
+<p>Similarly, consumers receive data from a microservice and perform operations based on the data received.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F4pcta2xplr7f6ejvyqzd.png"><img data-capture="" alt=" " height="163" loading="lazy" src="../_assets/0cde72668ff726bb126a.png" width="800"/></a><br/>
+<em>An image of a producer and consumer in Memphis</em></p>
+<h3>
+<a href="#what-is-a-station" name="what-is-a-station">
+</a>
+  What is a station?
+</h3>
+<p>A station is a term unique to Memphis’ platform. If you’re familiar with Kafka or RabbitMQ, a station is the equivalent of a topic or queue. Stations provide a powerful yet easy-to-use messaging queue for apps.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ffv47kcgy95x0auk76ij1.png"><img data-capture="" alt=" " height="568" loading="lazy" src="../_assets/173bf0c8e37960924032.png" width="800"/></a><br/>
+<em>An image of a station in Memphis' platform</em></p>
+<h3>
+<a href="#what-is-a-factory" name="what-is-a-factory">
+</a>
+  What is a factory?
+</h3>
+<p>This is a term that’s unique to the Memphis platform. A factory presents the application/use case that the user requires to build, and, within it, all the stations (queues) that establish the use case. </p>
+<p><em>If you’re interested in better understanding microservices, data, or message brokers, follow Memphis on <a href="https://dev.to/memphis_dev">DEV</a> for more content!</em></p>
+<p><em>Check out the Memphis <a href="https://github.com/memphisdev/memphis" rel="noopener noreferrer" target="_blank">repository</a> and give them a star!</em> 🌟</p>
+<p> <button class="watch-original" data-clip="iypSrShCBLM" data-start="0" aria-label="Play What is a message broker anyways?"><img alt="" loading="lazy" src="../_assets/video-covers/iypSrShCBLM.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=iypSrShCBLM" aria-label="YouTube · What is a message broker anyways? ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

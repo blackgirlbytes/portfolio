@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your locally hosted web app using Codespaces · Rizèl Scarlett</title>
+<meta name="description" content="One of my favorite things about GitHub Codespaces is that it makes pair programming easier. As the software engineering industry shifted from in-person to…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/share-your-locally-hosted-web-app-using-codespaces/index.html">
+<meta property="og:title" content="Share your locally hosted web app using Codespaces">
+<meta property="og:description" content="One of my favorite things about GitHub Codespaces is that it makes pair programming easier. As the software engineering industry shifted from in-person to…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-01-13">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/share-your-locally-hosted-web-app-using-codespaces/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/share-your-locally-hosted-web-app-using-codespaces/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="90"></script>
+</head>
+<body class="port">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Share your locally hosted web app using Codespaces</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/share-your-locally-hosted-web-app-using-codespaces-276k">dev.to</a> · <time datetime="2023-01-13">January 13, 2023</time></p>
+</div><div class="counter"><button>Clicks: 0</button></div>
+<script>
+let count = 0;
+document.querySelector('.counter button').onclick = e => e.target.textContent = 'Clicks: ' + ++count;
+</script></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/4d12f358084658257849.png" alt="Share your locally hosted web app using Codespaces">
+
+<p>One of my favorite things about GitHub Codespaces is that it makes pair programming easier. As the software engineering industry shifted from in-person to remote work, we've learned how to prioritize a seamless developer experience for virtual collaboration.</p>
+<p>When I worked in a physical office, pair programming consisted of sitting next to a fellow software engineer and staring at a computer screen together. We could look at the code editor, console, and browser to debug. Virtual work presented a challenge: how do we share screens and keyboards (typing) even though we weren't in the same room? Fortunately, products like Zoom, Slack, and the Visual Studio Code Live Share extension improved, enabling us to code better together. </p>
+<p>For many reasons, GitHub Codespaces quickly made its way to my list of helpful tools for remote code collaboration. One of the many reasons is that it enables developers to share their locally hosted web applications through port forwarding.</p>
+<p>In this post, I'll walk you through how to share your locally hosted web app using GitHub Codespaces. </p>
+<h2>
+<a href="#what-is-github-codespaces" name="what-is-github-codespaces">
+</a>
+  What is GitHub Codespaces?
+</h2>
+<p>GitHub Codespaces is a cloud-based development environment that enables developers to code from anywhere, a.k.a. you can use GitHub Codespaces to code in your browser. It's a fully-decked-out code editor in your browser. As long as you have internet, you can write and read code from any device, including an iPad. </p>
+<h2>
+<a href="#who-has-access-to-github-codespaces" name="who-has-access-to-github-codespaces">
+</a>
+  Who has access to GitHub Codespaces?
+</h2>
+<p>Every GitHub users have free access to 60 hours of GitHub Codespaces a month, and you can upgrade to a paid plan if you need more hours.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fwfj5s177t9dj35c53v71.jpeg"><img alt="Codespaces available for all users. 60 hours of free usage every month" height="457" loading="lazy" src="../_assets/deb71ab22b526aa7780d.jpeg" width="799"/></a></p>
+<h2>
+<a href="#what-is-port-forwarding" name="what-is-port-forwarding">
+</a>
+  What is port forwarding?
+</h2>
+<p>Port forwarding redirects network traffic from one port to another port that lives on the same computer or a different computer. In Codespaces, you can run a web app on a particular port, then forward the port to your local machine so you can test and debug. The best part is you can share your port with necessary teammates and collaborators so that they can view your locally hosted web application. </p>
+<h2>
+<a href="#how-to-share-your-locally-hosted-web-app-using-github-codespaces" name="how-to-share-your-locally-hosted-web-app-using-github-codespaces">
+</a>
+  How to share your locally hosted web app using GitHub Codespaces
+</h2>
+<p>Let's try out sharing a locally hosted web app using GitHub Codespaces! </p>
+<h3>
+<a href="#step-1-create-a-codespaces-instance-or-a-codespaces-template" name="step-1-create-a-codespaces-instance-or-a-codespaces-template">
+</a>
+  Step 1: Create a Codespaces instance (or a Codespaces template)
+</h3>
+<p>You can start a new Codespaces instance by creating a GitHub repository, choosing the Codespaces tab, and clicking the "New codespace" button. Then you can add a few lines of code that you'd like to run. OR, you can use a Codespaces template, which is faster, more exciting, and includes an already-running web app.</p>
+<h4>
+<a href="#create-a-codespaces-template" name="create-a-codespaces-template">
+</a>
+  Create a Codespaces template
+</h4>
+<p>If you navigate to the URL <a href="https://github.com/codespaces/templates" rel="noopener noreferrer" target="_blank">https://github.com/codespaces/templates</a>, you'll see a list of templates. You can choose a template that you'd like to use. For this example, I'll use the Next.js template. We'll see a few files inside this template, including a .devcontainer.json, components, and CSS. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F26xv6rdk5qhyvwfp1cbe.png"><img data-capture="" alt="a tiled list of Codespaces templates including Jupyter notebook, React, and Next.js" height="536" loading="lazy" src="../_assets/3975f390db7561994301.png" width="800"/></a></p>
+<h3>
+<a href="#step-2-check-out-the-devcontainerjson-file" name="step-2-check-out-the-devcontainerjson-file">
+</a>
+  Step 2: Check out the .devcontainer.json file
+</h3>
+<p>As soon as you open the Next.js template, a browser tab opens up with a Next.js app. The devcontainer.json contains configurations that help us to immediately run the web app as soon as the Codespace builds.</p>
+<p>In the devcontainer.json file, you'll see the following properties and commands that help the Codespaces instance run the web app immediately:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>  "updateContentCommand": "npm install &amp;&amp; npm run build",
+  "postCreateCommand":"  ",
+  "postAttachCommand": {
+    "server": "npm run dev"
+    }
+</code></pre>
+</div>
+<p>These properties state that during and after the Codespaces build, it should run the above commands to install dependencies and run the web app.</p>
+<p>The devcontainer.json file also contains a <code>forwardedPorts</code> property, which takes an array of ports that you'd like to forward. In the template, we're already forwarding port 3000. This tells Codespaces that we want to forward port 3000 to our local machine.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>"forwardedPorts": [
+    3000
+  ]
+</code></pre>
+</div>
+<h3>
+<a href="#step-3-check-out-the-simple-browser-tab" name="step-3-check-out-the-simple-browser-tab">
+</a>
+  Step 3: Check out the Simple Browser Tab
+</h3>
+<h4>
+<a href="#the-simple-browser-tab-already-renders-some-code" name="the-simple-browser-tab-already-renders-some-code">
+</a>
+  The simple browser tab already renders some code!
+</h4>
+<p>This template contains configurations to open a browser tab that renders our code. If you click on the Simple Browser tab, you'll see a Next.js app. You can make and view changes to the code in the <code>pages/index.js</code> file. Try changing the <code>&lt;h1&gt;&lt;/h1&gt;</code> element on line 31 to say, "Codespaces Port Forwarding Is Where It's At!" You will see the changes immediately reflected in the Simple Browser tab.  </p>
+<h4>
+<a href="#the-simple-browser-tab-is-already-port-forwarded" name="the-simple-browser-tab-is-already-port-forwarded">
+</a>
+  The simple browser tab is already port forwarded!
+</h4>
+<p>You'll see a browser address bar with a URL in the Simple Browser tab. The URL will vary per person and project, but the general format is <code>https://&lt;your-github-handle&gt;-&lt;a-codespaces-id-which-combines-a-words-and-random-characters&gt;-&lt;your-port-number&gt;.preview.app.github.dev/</code>. For example, the URL could like <code>https://blackgirlbytes-unicorn-poop-5v123456789qvv-3000.preview.app.github.dev/</code>.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjqmdce1yf8jcjikgaxff.png"><img data-capture="" alt="" height="412" loading="lazy" src="../_assets/be1a0352588bce8bb81e.png" width="800"/></a></p>
+<p>Codespaces forwarded port 3000 to this URL, so you can view your web app in the Simple Browser tab. You'll see the same web app if you go to the URL in a new tab (outside of Codespaces).</p>
+<h3>
+<a href="#step-4-share-the-url" name="step-4-share-the-url">
+</a>
+  Step 4: Share the URL
+</h3>
+<p>You can now share your URL and make it available to your teammates or collaborators. Navigate to the ports tab (where your terminal typically lives), and you'll see a list of ports that you are forwarding. For each port, there is a:</p>
+<ul>
+<li>label column, </li>
+<li>a local address column</li>
+<li>a running processes column</li>
+<li>a visibility column</li>
+<li>and an origin column</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fo1eckxdr2f3uhwoa1v9m.png"><img data-capture="" alt="listed ports with label column, local address, a running process, visibility, and origin column" height="112" loading="lazy" src="../_assets/f0fa0f7f3568a565f8c7.png" width="800"/></a></p>
+<p>If you right-click on the port you'd like to share, you'll see the option to switch the port visibility from "Private" to "Public." You can now copy the value in the local address and share it with necessary collaborators. Now, they can view your locally hosted web app and make more informed changes to the code. </p>
+<p>Bonus tip: if you create this Codespace instance under an organization, you can see three options for port visibility: "Private," "Public," and "Private to Organization." This is a great way to securely share your local web app, specifically with members of your organization.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fv7im8g7113kjjb0svb6a.png"><img data-capture="" alt="shows the option to make your port public" height="335" loading="lazy" src="../_assets/9df5d8c9bbe174e1a4e6.png" width="775"/></a></p>
+<h4>
+<a href="#labeling-the-port" name="labeling-the-port">
+</a>
+  Labeling the port
+</h4>
+<p>If you have multiple ports running, it's helpful to label the port so that you can determine the difference between each port. To label a port, right-click on the port, and select "Label Port." Then, you can give the port a name that you can quickly identify.  </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqczvgs1ffd8gigpy4zty.png"><img data-capture="" alt="shows developer labeling a port" height="154" loading="lazy" src="../_assets/c9345839c14936a16d0c.png" width="648"/></a></p>
+<p><strong>- If you're interested in learning more about GitHub Codespaces, check out the <a href="https://docs.github.com/en/codespaces" rel="noopener noreferrer" target="_blank">GitHub Codespaces documentation</a>.</strong></p>
+<p><strong>- Follow <a href="https://dev.to/blackgirlbytes">me</a> and <a href="https://dev.to/github">GitHub</a> on Dev.to for more GitHub Codespaces tips and tricks!</strong> </p>
+<p><strong>- You can also check out my <a href="https://github.com/blackgirlbytes/codespaces-forward-port" rel="noopener noreferrer" target="_blank">repository</a> for reference.</strong></p>
+<p><em>Thanks for reading!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

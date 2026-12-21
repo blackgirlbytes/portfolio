@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Query a Railway SQLite Database from GitHub Actions · Rizèl Scarlett</title>
+<meta name="description" content="I have an app on Railway that uses SQLite, and for a while I was manually SSHing into my project to query data whenever I needed it locally. What started…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-query-a-railway-sqlite-database-from-github-actions/index.html">
+<meta property="og:title" content="How to Query a Railway SQLite Database from GitHub Actions">
+<meta property="og:description" content="I have an app on Railway that uses SQLite, and for a while I was manually SSHing into my project to query data whenever I needed it locally. What started…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-12-03">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-query-a-railway-sqlite-database-from-github-actions/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-query-a-railway-sqlite-database-from-github-actions/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:var(--ink);color:white;padding:6%;border-radius:16px;box-shadow:0 14px 0 var(--tone)}.visual strong{font:600 .9em monospace;color:var(--tone);border-bottom:1px solid #ffffff42;padding-bottom:14px}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="57"></script>
+</head>
+<body style="--bg:#efe9ff;--ink:#261441;--tone:#d4acff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How to Query a Railway SQLite Database from GitHub Actions</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/how-to-query-a-railway-sqlite-database-from-github-actions-376j">dev.to</a> · <time datetime="2025-12-03">December 3, 2025</time></p>
+</div><div class="visual"><strong>GitHub Actions / Railway</strong><pre>- name: Query db
+  env:
+    RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+    RAILWAY_SERVICE_NAME: my-app-service
+    RAILWAY_ENVIRONMENT: production
+  run: npx tsx scripts/my-script.ts
+</pre></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/84c09a54ff1b1ac5f307.png" alt="How to Query a Railway SQLite Database from GitHub Actions">
+
+<p>I have an app on Railway that uses SQLite, and for a while I was manually SSHing into my project to query data whenever I needed it locally. What started as occasional checks became a daily interruption.</p>
+<p>When I decided to automate this with GitHub Actions, I expected a quick win, but I discovered that what worked on my local machine failed in CI. Even my favorite AI tools, goose and Claude Code, couldn't quite figure it out. They claimed the issues I encountered were underdocumented. After more time than I'd like to admit, here's what I learned.</p>
+<h2>
+<a href="#why-ssh" name="why-ssh">
+</a>
+  Why SSH?
+</h2>
+<p>I chose SQLite because it was lightweight and I only needed it temporarily, but Railway doesn't expose SQLite databases to the internet (which is good). Unlike Postgres or MySQL, there's no connection string or public endpoint, so the database file lives on disk inside the deployed container and SSH is the only way in.</p>
+<p>This worked fine locally:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>railway ssh <span class="s2">"node -e </span><span class="se">\"</span><span class="s2">const db = require('better-sqlite3')('./data/my-demo.db'); const all = db.prepare('SELECT * FROM signups ORDER BY created_at DESC').all(); console.log(JSON.stringify(all)); db.close();</span><span class="se">\"</span><span class="s2">"</span>
+</code></pre>
+</div>
+<p>In GitHub Actions, it failed with authentication errors, quote escaping problems, and silent failures.</p>
+<h2>
+<a href="#problem-1-getting-the-right-token" name="problem-1-getting-the-right-token">
+</a>
+  Problem 1: Getting the Right Token
+</h2>
+<p>I needed a <code>RAILWAY_TOKEN</code> for authentication, so I found a token in my Railway account settings and assumed that was it, but I kept getting "Project Token not found."</p>
+<p>That was an account token, and you actually need a project token:</p>
+<ol>
+<li>Go to your Railway project dashboard</li>
+<li>Navigate to Settings</li>
+<li>Scroll to Tokens and click Generate Token</li>
+<li>Add it as a GitHub Actions secret: <code>RAILWAY_TOKEN</code>
+</li>
+</ol>
+<h2>
+<a href="#problem-2-interactive-login-doesnt-work-in-ci" name="problem-2-interactive-login-doesnt-work-in-ci">
+</a>
+  Problem 2: Interactive Login Doesn't Work in CI
+</h2>
+<p>Because I was struggling with auth errors, I thought maybe I needed to explicitly log in:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>railway login <span class="nt">--browserless</span>
+</code></pre>
+</div>
+<p>This failed with "Cannot login in non-interactive mode" because the <code>--browserless</code> flag still requires manually pasting a token, which isn't possible in CI.</p>
+<p>The fix is to remove any login commands entirely since the Railway CLI automatically uses the <code>RAILWAY_TOKEN</code> environment variable when set.</p>
+<h2>
+<a href="#problem-3-service-name-vs-service-id" name="problem-3-service-name-vs-service-id">
+</a>
+  Problem 3: Service Name vs. Service ID
+</h2>
+<p>Even with the correct token, I was getting auth errors, and I found examples using <code>--service</code> and <code>--project</code> together, passing a service ID.</p>
+<p>This was wrong for my use case. I'm not entirely sure why, but when you specify <code>--project</code> or use a service ID in CI, the CLI seems to ignore <code>RAILWAY_TOKEN</code> and falls back to expecting interactive login.</p>
+<p>The solution is to use just the service name (the friendly name on your service card in the dashboard) with <code>--service</code>, and omit <code>--project</code> so the project token handles scoping.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>railway ssh <span class="nt">--service</span> your-service-name <span class="nt">--environment</span> production <span class="se">\</span>
+  <span class="s2">"node -e </span><span class="se">\"</span><span class="s2">const db = require('better-sqlite3')('./path/to/database.db'); const rows = db.prepare('SELECT * FROM your_table').all(); console.log(JSON.stringify(rows)); db.close();</span><span class="se">\"</span><span class="s2">"</span>
+</code></pre>
+</div>
+<h2>
+<a href="#problem-4-escaping-quotes" name="problem-4-escaping-quotes">
+</a>
+  Problem 4: Escaping Quotes
+</h2>
+<p>After fixing auth, I hit "Syntax error: '(' unexpected" because the command reached the container but the remote shell choked on the quotes.</p>
+<p>The culprits are the shell, GitHub Actions, and YAML, which all have their own quoting rules, so by the time the command reached the container, the quotes had been stripped or misinterpreted.</p>
+<h2>
+<a href="#solution-move-logic-to-a-separate-script" name="solution-move-logic-to-a-separate-script">
+</a>
+  Solution: Move Logic to a Separate Script
+</h2>
+<p>Instead of fighting four layers of quote interpretation, I moved everything to a TypeScript file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight typescript" tabindex="0"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">execSync</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">child_process</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kr">interface</span> <span class="nb">Record</span> <span class="p">{</span>
+  <span class="nl">id</span><span class="p">:</span> <span class="kr">number</span><span class="p">;</span>
+  <span class="nl">email</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+  <span class="nl">created_at</span><span class="p">:</span> <span class="kr">string</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">queryRailway</span><span class="p">():</span> <span class="nb">Record</span><span class="p">[]</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="nx">serviceName</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">RAILWAY_SERVICE_NAME</span> <span class="o">||</span> <span class="dl">'</span><span class="s1">my-app-service</span><span class="dl">'</span><span class="p">;</span>
+  <span class="kd">const</span> <span class="nx">environment</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">RAILWAY_ENVIRONMENT</span> <span class="o">||</span> <span class="dl">'</span><span class="s1">production</span><span class="dl">'</span><span class="p">;</span>
+  <span class="kd">const</span> <span class="nx">token</span> <span class="o">=</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">RAILWAY_TOKEN</span><span class="p">;</span>
+
+  <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">token</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="dl">'</span><span class="s1">RAILWAY_TOKEN not set</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">process</span><span class="p">.</span><span class="nf">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+  <span class="p">}</span>
+
+  <span class="kd">const</span> <span class="nx">command</span> <span class="o">=</span> <span class="s2">`railway ssh --service </span><span class="p">${</span><span class="nx">serviceName</span><span class="p">}</span><span class="s2"> --environment </span><span class="p">${</span><span class="nx">environment</span><span class="p">}</span><span class="s2"> "node -e </span><span class="se">\\</span><span class="s2">"const db = require('better-sqlite3')('./data/database.db'); const rows = db.prepare('SELECT * FROM users').all(); console.log(JSON.stringify(rows)); db.close();</span><span class="se">\\</span><span class="s2">""`</span><span class="p">;</span> 
+
+  <span class="k">try</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">output</span> <span class="o">=</span> <span class="nf">execSync</span><span class="p">(</span><span class="nx">command</span><span class="p">,</span> <span class="p">{</span> <span class="na">encoding</span><span class="p">:</span> <span class="dl">'</span><span class="s1">utf-8</span><span class="dl">'</span> <span class="p">});</span>
+    <span class="kd">const</span> <span class="nx">lines</span> <span class="o">=</span> <span class="nx">output</span><span class="p">.</span><span class="nf">trim</span><span class="p">().</span><span class="nf">split</span><span class="p">(</span><span class="dl">'</span><span class="se">\n</span><span class="dl">'</span><span class="p">);</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">line</span> <span class="k">of</span> <span class="nx">lines</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">if </span><span class="p">(</span><span class="nx">line</span><span class="p">.</span><span class="nf">trim</span><span class="p">().</span><span class="nf">startsWith</span><span class="p">(</span><span class="dl">'</span><span class="s1">[</span><span class="dl">'</span><span class="p">)</span> <span class="o">||</span> <span class="nx">line</span><span class="p">.</span><span class="nf">trim</span><span class="p">().</span><span class="nf">startsWith</span><span class="p">(</span><span class="dl">'</span><span class="s1">{</span><span class="dl">'</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nx">line</span><span class="p">.</span><span class="nf">trim</span><span class="p">());</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="dl">'</span><span class="s1">Output from Railway:</span><span class="dl">'</span><span class="p">,</span> <span class="nx">output</span><span class="p">);</span>
+    <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="dl">'</span><span class="s1">Could not find JSON output from Railway</span><span class="dl">'</span><span class="p">);</span>
+  <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="dl">'</span><span class="s1">Failed to query Railway:</span><span class="dl">'</span><span class="p">,</span> <span class="nx">error</span><span class="p">);</span>
+    <span class="nx">process</span><span class="p">.</span><span class="nf">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">records</span> <span class="o">=</span> <span class="nf">queryRailway</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Successfully fetched </span><span class="p">${</span><span class="nx">records</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span><span class="s2"> records`</span><span class="p">);</span>
+</code></pre>
+</div>
+<p>Now my workflow step is clean:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Query db</span>
+  <span class="na">env</span><span class="pi">:</span>
+    <span class="na">RAILWAY_TOKEN</span><span class="pi">:</span> <span class="s">${{ secrets.RAILWAY_TOKEN }}</span>
+    <span class="na">RAILWAY_SERVICE_NAME</span><span class="pi">:</span> <span class="s">my-app-service</span>
+    <span class="na">RAILWAY_ENVIRONMENT</span><span class="pi">:</span> <span class="s">production</span>
+  <span class="na">run</span><span class="pi">:</span> <span class="s">npx tsx scripts/my-script.ts</span>
+</code></pre>
+</div>
+<p>Building the command in TypeScript means one layer of escaping instead of four, plus proper error handling and local testability.</p>
+<p><strong>Complete Workflow</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">name</span><span class="pi">:</span> <span class="s">My workflow</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span>
+  <span class="na">schedule</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">cron</span><span class="pi">:</span> <span class="s1">'</span><span class="s">0</span><span class="nv"> </span><span class="s">*/6</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*'</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">sync</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v4</span>
+
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Setup Node.js</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/setup-node@v4</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">node-version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">20'</span>
+
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install dependencies</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">npm ci</span>
+
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Install Railway CLI</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">npm install -g @railway/cli</span>
+
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Query db</span>
+        <span class="na">env</span><span class="pi">:</span>
+          <span class="na">RAILWAY_TOKEN</span><span class="pi">:</span> <span class="s">${{ secrets.RAILWAY_TOKEN }}</span>
+          <span class="na">RAILWAY_SERVICE_NAME</span><span class="pi">:</span> <span class="s">my-app-service</span>
+          <span class="na">RAILWAY_ENVIRONMENT</span><span class="pi">:</span> <span class="s">production</span>
+        <span class="na">run</span><span class="pi">:</span> <span class="s">npx tsx scripts/my-script.ts</span>
+</code></pre>
+</div>
+<p>Hopefully this saves you some time, and hopefully, it saves my future self some time. </p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

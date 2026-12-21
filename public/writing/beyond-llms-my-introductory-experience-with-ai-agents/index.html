@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond LLMs: My Introductory Experience with AI Agents · Rizèl Scarlett</title>
+<meta name="description" content="If you ask ten developers to define an &#x27;AI agent,&#x27; you&#x27;ll get fifteen different answers. And if you ask a senior developer, they will say, &quot;It depends.&quot;…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/beyond-llms-my-introductory-experience-with-ai-agents/index.html">
+<meta property="og:title" content="Beyond LLMs: My Introductory Experience with AI Agents">
+<meta property="og:description" content="If you ask ten developers to define an &#x27;AI agent,&#x27; you&#x27;ll get fifteen different answers. And if you ask a senior developer, they will say, &quot;It depends.&quot;…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-10-30">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/beyond-llms-my-introductory-experience-with-ai-agents/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/beyond-llms-my-introductory-experience-with-ai-agents/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:var(--ink);color:white;padding:6%;border-radius:16px;box-shadow:0 14px 0 var(--tone)}.visual strong{font:600 .9em monospace;color:var(--tone);border-bottom:1px solid #ffffff42;padding-bottom:14px}.visual div{font-size:.9em;padding:8px 0}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="64"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body style="--bg:#e7edff;--ink:#232952;--tone:#b0e3fe;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>Beyond LLMs: My Introductory Experience with AI Agents</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/beyond-llms-my-introductory-experience-with-ai-agents-1fjb">dev.to</a> · <time datetime="2024-10-30">October 30, 2024</time></p>
+</div><div class="visual"><strong>goose session start --plan</strong><pre>tasks:
+</pre><div>↳ Backup the current database</div><div>↳ Set up the new database environment</div><div>↳ Export data from the legacy database</div><div>↳ Transfer data files to the new system</div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/224d82980ccd3ce5423b.png" alt="Beyond LLMs: My Introductory Experience with AI Agents">
+
+<p>If you ask ten developers to define an 'AI agent,' you'll get fifteen different answers. And if you ask a senior developer, they will say, "It depends." </p>
+<p>However, the definition problem goes deeper than that of developer pedantry. Our industry shifted rapidly from rule-based systems to machine learning to large language models before we could agree on standard definitions. For example, in my <a href="https://dev.to/blackgirlbytes/should-we-open-source-ai-hed">last blog post</a>, I wrote about our struggle to define 'Open Source AI.' We seem to face a similar challenge with autonomous agents.</p>
+<p>Many of our AI definitions came from theory. Since the 1950s, academia was forward looking. They defined terms for AI systems that people weren't using yet. Today, these systems are real and practical, but reality doesn't match our theoretical frameworks. I noticed the term "agent" is applied to everything from workflows to Large Language Models (LLMs), so <a href="https://www.linkedin.com/posts/rizel-bobb-semple_theres-so-many-conflicting-definitions-of-activity-7254201018647769090-WaNI?utm_source=share&amp;utm_medium=member_desktop" rel="noopener noreferrer" target="_blank">I asked my community</a> for clarity. Kurt Kemple ( <a class="mentioned-user" href="https://dev.to/theworstdev">@theworstdev</a> ) , a Senior Director of Developer Relations at Slack, shared a perspective that resonates with me: </p>
+<blockquote>
+<p>"This is a pretty big issue honestly! For me, autonomous agents are those that can take actions (with or without human interaction) as part of their response. Like a genAI app can generate text based on a question, an autonomous agent could also run code, kick off workflows, make API calls, etc. as part of the response to an event or interaction."</p>
+</blockquote>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F0lny68npmis3dkqsgeiv.png"><img data-capture="" alt="This is a pretty big issue honestly! For me, autonomous agents are those that can take actions (with or without human interaction) as part of their response. Like a genAI app can generate text based on a question, an autonomous agent could also run code, kick off workflows, make API calls, etc. as part of the response to an event or interaction." height="1006" loading="lazy" src="../_assets/4f2e8775e3bcd0a3cef1.png" width="800"/></a></p>
+<p>I also appreciated my coworker Max Novich's definition, which he describes in the video below.</p>
+<p><button class="watch-original" data-clip="WrIMEjJ8nHM" data-start="0" aria-label="Play Defining autonomous agents"><img alt="" loading="lazy" src="../_assets/video-covers/WrIMEjJ8nHM.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=WrIMEjJ8nHM" aria-label="YouTube · Defining autonomous agents ↗"></a>
+</p>
+<p>Max says, </p>
+<blockquote>
+<p>"So to me, autonomous, an agent is some form of software, not specifically AI, that can execute actions on your behalf, from a simple request to a more complex action. So, like, you don't have to hold its hand allough, like, every step of the way. Like, you know, you don't have to go, go open that, click that, go there. Like, okay, I need to log in into GitHub. Just go do right. And like, it can extrapolate what actions need to be taken, and it can actually take those actions."</p>
+</blockquote>
+<p>To maintain clarity throughout this post, I'll define an autonomous agent as a tool that can execute operations without human intervention.</p>
+<h2>
+<a href="#introducing-goose" name="introducing-goose">
+</a>
+  Introducing Goose
+</h2>
+<p>I'm experimenting with an AI developer agent called <a href="https://github.com/block/goose" rel="noopener noreferrer" target="_blank">Goose</a>. Many AI programming tools increase development speed, but Goose is unique because it's semi-autonomous. This means it independently executes tasks from start to finish but knows when to ask for human assistance.</p>
+<p>You can tell Goose once to develop a web application, perform a migration, or create a test suite, and it will handle everything else—from planning to execution—without needing more input from you.</p>
+<p>By default, Goose:</p>
+<ol>
+<li>Creates a plan</li>
+<li>It shows you the plan</li>
+<li>Executes the plan</li>
+</ol>
+<p>In this context, a plan is your prompt broken down into a series of concrete steps. I think it’s particularly cool that Goose can retry steps or update its plan when a step in the plan fails. </p>
+<p>Here's video example of Goose creating an executing a plan:</p>
+<p><button class="watch-original" data-clip="FtKcA6A-A90" data-start="0" aria-label="Play goose creating a plan"><img alt="" loading="lazy" src="../_assets/video-covers/FtKcA6A-A90.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=FtKcA6A-A90" aria-label="YouTube · goose creating a plan ↗"></a>
+</p>
+<p>In a more advanced example, Max prompts Goose to browse the internet for him and do a little online shopping: </p>
+<p><button class="watch-original" data-clip="5JoF5vp1iq4" data-start="0" aria-label="Play goose searches the web"><img alt="" loading="lazy" src="../_assets/video-covers/5JoF5vp1iq4.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=5JoF5vp1iq4" aria-label="YouTube · goose searches the web ↗"></a>
+</p>
+<h2>
+<a href="#the-logic-that-makes-goose-semiautonomous" name="the-logic-that-makes-goose-semiautonomous">
+</a>
+  The Logic that Makes Goose Semi-Autonomous
+</h2>
+<p>Since Goose is open source, we can examine the <a href="https://github.com/block/goose" rel="noopener noreferrer" target="_blank">repository</a> to better understand its planning and execution capabilities. <em>Please note that what I describe below is subject to change as Goose is still in its early stages.</em></p>
+<p>Goose adopts a “Bring Your Own LLM” approach, meaning you select and connect it to any of LLM <a href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/plugins/providers.md" rel="noopener noreferrer" target="_blank">providers</a> below: </p>
+<ul>
+<li>Anthropic</li>
+<li>Azure</li>
+<li>Bedrock</li>
+<li>Databricks</li>
+<li>Google</li>
+<li>Ollama</li>
+<li>OpenAI</li>
+</ul>
+<p>This flexibility allows developers to experiment with different models. To connect Goose to an LLM, you’ll need your personal API key, and you will need to configure a <code>profile.yaml</code> file. </p>
+<p>If you wanted to use OpenAI’s GPT-4 mini, you might configure your <code>profile.yaml</code> to look like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>
+<span class="na">default</span><span class="pi">:</span>
+
+  <span class="na">provider</span><span class="pi">:</span> <span class="s">openai</span>
+
+  <span class="na">processor</span><span class="pi">:</span> <span class="s">gpt-4o</span>
+
+  <span class="na">accelerator</span><span class="pi">:</span> <span class="s">gpt-4o-mini</span>
+
+  <span class="na">moderator</span><span class="pi">:</span> <span class="s">truncate</span>
+
+  <span class="na">toolkits</span><span class="pi">:</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">developer</span>
+
+      <span class="na">requires</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre>
+</div>
+<p>Goose connects to the LLM through a class called <a href="https://github.com/block/goose/blob/c75917cf371158a6b58a848d3baba2b4f15aa8ab/packages/exchange/src/exchange/exchange.py#L29" rel="noopener noreferrer" target="_blank">Exchange</a>, which handles communication with the AI model. When you prompt Goose, Goose uses the <a href="https://github.com/block/goose/blob/c75917cf371158a6b58a848d3baba2b4f15aa8ab/src/goose/utils/ask.py#L4" rel="noopener noreferrer" target="_blank">ask_an_ai</a> method to consult the LLM and create a plan. Goose then follows the plan by executing a set of shell commands.</p>
+<p>Here's the flow: User writes prompt → Goose communicates goal with LLM → LLM and Goose work together to create a plan. → Goose executes the plan via shell commands.</p>
+<p>When a step fails, Goose may decide to:</p>
+<ol>
+<li>Tell the LLM about failures and ask for an updated plan</li>
+<li>Let you know if commands run too long</li>
+<li>Alert you when it can’t run certain commands because it needs elevated permissions</li>
+</ol>
+<p>This process is what makes Goose semi-autonomous because it works independently but knows when to ask for help. </p>
+<h2>
+<a href="#building-trust-and-maintaining-control" name="building-trust-and-maintaining-control">
+</a>
+  Building Trust and Maintaining Control
+</h2>
+<p>For me, as a developer, at first I had a few trust issues with it. I’m more accustomed to working with AI tools where I can check the work each step of the way, so this was a workflow shift for me. I always believe in checking the work of an AI first before you commit the code, which I still continue to do with Goose. I already double check my code and my coworkers' code, so AI is not an exception. </p>
+<h3>
+<a href="#creating-usergenerated-plans" name="creating-usergenerated-plans">
+</a>
+  Creating User-Generated Plans
+</h3>
+<p>One option that provided control for me is that I could create a custom <a href="https://github.com/aaif-goose/goose/blob/64b6ad0db869616a29c1a5ea294ce5666e2fdbda/docs/guidance/getting-started.md#plans" rel="noopener noreferrer" target="_blank">plan</a> for Goose to follow instead of relying on Goose to create a plan. This works great when I know what needs to happen but don't want to do it all manually.</p>
+<p>You can create a plan in a markdown or yaml file. User-generated plans start with a kickoff message to provide Goose with some initial context. </p>
+<p><strong>Here’s an example kickoff message to guide a database migration:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="s">kickoff_message:We're initiating a database migration to transfer data from the legacy database system to the new architecture. This migration requires us to ensure data integrity, minimize downtime, and verify successful migration at various stages.</span>
+</code></pre>
+</div>
+<p>Then, you can list concrete steps for the plan delineated by dashes <code>-</code>:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">tasks</span><span class="pi">:</span>
+ <span class="pi">-</span> <span class="na">Backup the current database</span><span class="pi">:</span> <span class="s">Ensure all data is backed up to a secure location before starting the migration process.</span>                                         
+
+ <span class="pi">-</span> <span class="na">Set up the new database environment</span><span class="pi">:</span> <span class="s">Deploy the necessary infrastructure and configurations for the new database system.</span>                                    
+
+ <span class="pi">-</span> <span class="na">Export data from the legacy database</span><span class="pi">:</span> <span class="s">Use database export tools to create data dump files.</span>                                                                    
+
+ <span class="pi">-</span> <span class="na">Transfer data files to the new system</span><span class="pi">:</span> <span class="s">Securely copy the data dump files to the environment of the new database.</span>                                           
+
+ <span class="pi">-</span> <span class="na">Import data into the new database</span><span class="pi">:</span> <span class="s">Utilize database import tools to load the data into the new database structure.</span>                                          
+
+ <span class="pi">-</span> <span class="na">Validate data integrity</span><span class="pi">:</span> <span class="s">Run checks to compare and verify that data in the new database matches the legacy database.</span>                                          
+
+ <span class="pi">-</span> <span class="na">Update database connections in application</span><span class="pi">:</span> <span class="s">Modify application settings topoint to the new database.</span>                                                     
+
+ <span class="pi">-</span> <span class="na">Monitor performance</span><span class="pi">:</span> <span class="s">Observe the new database's performance and configuration for any anomalies post-migration.</span>                                              
+
+ <span class="pi">-</span> <span class="na">Document the migration process</span><span class="pi">:</span> <span class="s">Record detailed steps taken during the migration for future reference.</span>   
+</code></pre>
+</div>
+<p>After you save the plan in a file, you can run it using the following command:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>goose session start <span class="nt">--plan</span> path/to/the/file/with/your/plan
+
+</code></pre>
+</div>
+<h2>
+<a href="#the-dawn-of-agents" name="the-dawn-of-agents">
+</a>
+  The Dawn of Agents
+</h2>
+<p>LLMs changed the way we work, but they only scratch the surface of what’s possible. Technologists are pushing the boundaries and automating our workflows via agents.</p>
+<p>Some people may not like AI, but I appreciate that AI has helped move my programming career forward. As a neurodivergent developer, AI developer tools like Goose help me stay focused and productive despite my ADHD. There's so much more that we can do to use AI to build AI tools that make coding more accessible!</p>
+<p>I hope the open source nature of tools like Goose empowers developers to make coding more accessible. For example, my coworker, Max Novich developed “<a href="https://github.com/Kvadratni/goose-talk-to-me" rel="noopener noreferrer" target="_blank">Goose Talk to Me</a>”, which lets developers use voice commands to work with code. This lowers the barrier for developers with visual impairments or limited mobility. </p>
+<p>As we push the boundaries of what agents can do, we need to prioritize ethics and accessibility.  And I invite you to get involved in the movement. </p>
+<h2>
+<a href="#get-involved" name="get-involved">
+</a>
+  Get involved
+</h2>
+<p>Goose is still in its infancy, so there’s many opportunities for you to help us improve it! (I also think it's cool to get involved with a  project at the ground level).</p>
+<h3>
+<a href="#help-build-goose-with-python" name="help-build-goose-with-python">
+</a>
+  Help build Goose (with Python)
+</h3>
+<p><a href="https://github.com/block/goose/issues" rel="noopener noreferrer" target="_blank">https://github.com/block/goose/issues</a></p>
+<h3>
+<a href="#help-goose-talk-to-developers" name="help-goose-talk-to-developers">
+</a>
+  Help Goose talk to developers!
+</h3>
+<div class="ltag-github-readme-tag">
+<div class="readme-overview">
+<h2>
+<img alt="GitHub logo" loading="lazy" src="../_assets/b717c2a00d54372aafb1.svg"/>
+<a href="https://github.com/Kvadratni" rel="noopener noreferrer" target="_blank">
+        Kvadratni
+      </a> / <a href="https://github.com/Kvadratni/goose-talk-to-me" rel="noopener noreferrer" style="font-weight: 600;" target="_blank">
+        goose-talk-to-me
+      </a>
+</h2>
+<h3>
+</h3>
+</div>
+<div class="ltag-github-body">
+<div class="md" data-path="README.md" id="readme"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto">
+<h1 class="heading-element" dir="auto">Goose-Talk-To-Me</h1>
+</div>
+<p dir="auto">A voice interaction plugin for your <a href="https://github.com/square/goose/tree/main" rel="noopener noreferrer" target="_blank">goose</a>. This project
+leverages a local copy of Whisper for voice interaction and transcription.</p>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Project Description</h2>
+</div>
+<p dir="auto">Goose-Talk-To-Me is a project dedicated to enabling voice interactions using state-of-the-art AI
+technologies. It uses tools and libraries like <code>goose-ai</code>, <code>openai-whisper</code>, <code>sounddevice</code>, and
+others to provide seamless voice processing capabilities.</p>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Features</h2>
+</div>
+<ul dir="auto">
+<li>Voice Interaction using <code>goose-ai</code>
+</li>
+<li>Voice to text transcription</li>
+<li>Real-time voice processing</li>
+<li>Text to speech using <code>pyttsx4</code>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Requirements</h2>
+</div>
+<ul dir="auto">
+<li>Python &gt;= 3.12</li>
+<li><code>goose-ai</code></li>
+<li><code>openai-whisper</code></li>
+<li><code>sounddevice</code></li>
+<li><code>soundfile</code></li>
+<li><code>numpy</code></li>
+<li><code>scipy</code></li>
+<li><code>torch</code></li>
+<li><code>numba</code></li>
+<li><code>more-itertools</code></li>
+<li><code>ffmpeg</code></li>
+<li><code>pyttsx4</code></li>
+</ul>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Installation</h2>
+</div>
+<p dir="auto">Install the dependencies and prepare your environment:</p>
+<div class="markdown-heading" dir="auto">
+<h3 class="heading-element" dir="auto">Linux</h3>
+</div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto js-code-highlight" data-snippet-clipboard-copy-content="sudo apt update &amp;&amp; sudo apt install espeak ffmpeg libespeak1 portaudio19-dev
+pipx install goose &amp; install goose-talk-to-me
+
+### MacOS
+```bash
+brew install ffmpeg
+brew install portaudio
+pipx install goose-ai --preinstall goose-talk-to-me" dir="auto">
+<pre tabindex="0">sudo apt update <span class="pl-k">&amp;&amp;</span> sudo apt install espeak ffmpeg libespeak1 portaudio19-dev
+pipx install goose <span class="pl-k">&amp;</span> install goose-talk-to-me
+
+<span class="pl-c"><span class="pl-c">#</span>## MacOS</span>
+<span class="pl-s"><span class="pl-pds">`</span><span class="pl-pds">`</span><span class="pl-pds">`</span>bash</span>
+<span class="pl-s">brew install ffmpeg</span>
+<span class="pl-s">brew install portaudio</span>
+<span class="pl-s">pipx install goose-ai --preinstall goose-talk-to-me</span></pre>
+</div>
+<div class="markdown-heading" dir="auto">
+<h2 class="heading-element" dir="auto">Usage</h2>
+</div>
+<p dir="auto">To use <code>goose-talk-to-me</code>, follow these steps:</p>
+<ol dir="auto">
+<li>add talk-to-me toolkit to a profile <code>~/.config/goose/profiles.yaml</code>
+</li>
+<li>start a…</li>
+</ol></article></div>
+</div>
+<div class="gh-btn-container"><a class="gh-btn" href="https://github.com/Kvadratni/goose-talk-to-me" rel="noopener noreferrer" target="_blank">View on GitHub</a></div>
+</div>
+<h3>
+<a href="#create-blog-posts-or-youtube-shorts-as-you-use-and-experiment-with-goose" name="create-blog-posts-or-youtube-shorts-as-you-use-and-experiment-with-goose">
+</a>
+  Create blog posts or YouTube shorts as you use and experiment with Goose
+</h3>
+<div class="ltag_github-liquid-tag">
+<h1>
+<a href="https://github.com/block-open-source/goose-plugins/issues/32" rel="noopener noreferrer" target="_blank">
+<img alt="GitHub logo" class="github-logo" loading="lazy" src="../_assets/b717c2a00d54372aafb1.svg"/>
+<span class="issue-title">
+        Goose Content Creation Hub 🦢 
+      </span>
+<span class="issue-number">#32</span>
+</a>
+</h1>
+<div class="github-thread">
+<div class="timeline-comment-header">
+<a href="https://github.com/blackgirlbytes" rel="noopener noreferrer" target="_blank">
+<img alt="blackgirlbytes avatar" class="github-liquid-tag-img" loading="lazy" src="../_assets/5d4bcf9068c5ac674e1f.png"/>
+</a>
+<div class="timeline-comment-header-text">
+<strong>
+<a href="https://github.com/blackgirlbytes" rel="noopener noreferrer" target="_blank">blackgirlbytes</a>
+</strong> posted on <a href="https://github.com/block-open-source/goose-plugins/issues/32" rel="noopener noreferrer" target="_blank"><time datetime="2024-10-29T11:15:05Z">Oct 29, 2024</time></a>
+</div>
+</div>
+<div class="ltag-github-body">
+<div class="markdown-heading" id="-goose-content-creation-hub">
+<h1 class="heading-element">📦 Goose Content Creation Hub</h1>
+<a aria-label="Permalink: 📦 Goose Content Creation Hub" class="anchor" href="#-goose-content-creation-hub" id="user-content--goose-content-creation-hub"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<div class="markdown-heading" id="-goal">
+<h2 class="heading-element">🚀 Goal</h2>
+<a aria-label="Permalink: 🚀 Goal" class="anchor" href="#-goal" id="user-content--goal"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<p><a href="https://github.com/block-open-source/goose-plugins" rel="noopener noreferrer" target="_blank">block-open-source.github.io/goose-plugins</a> is our community content showcase for Goose. We've created this hub of content creation tasks for the community to share their experiences and help others learn about Goose.</p>
+<div class="markdown-heading" id="-pick-one-of-the-following-issues-to-contribute-to-this-project">
+<h2 class="heading-element">🤝 Pick <em>ONE</em> of the following issues to contribute to this project</h2>
+<a aria-label="Permalink: 🤝 Pick ONE of the following issues to contribute to this project" class="anchor" href="#-pick-one-of-the-following-issues-to-contribute-to-this-project" id="user-content--pick-one-of-the-following-issues-to-contribute-to-this-project"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<div class="markdown-heading" id="you-must-only-assign-yourself-one-task-at-a-time-to-give-everyone-a-chance-to-participate">
+<h2 class="heading-element"><strong>❗You must only assign yourself one task at a time to give everyone a chance to participate.❗</strong></h2>
+<a aria-label="Permalink: ❗You must only assign yourself one task at a time to give everyone a chance to participate.❗" class="anchor" href="#you-must-only-assign-yourself-one-task-at-a-time-to-give-everyone-a-chance-to-participate" id="user-content-you-must-only-assign-yourself-one-task-at-a-time-to-give-everyone-a-chance-to-participate"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<p>You may assign yourself your next task after your current task is reviewed &amp; accepted.</p>
+<div class="markdown-heading" id="-you-must-not-steal-an-issue-assigned-to-another-person-if-you-submit-a-pr-for-an-issue-not-assigned-to-you-you-will-not-receive-points-">
+<h2 class="heading-element">🚫 You must not steal an issue assigned to another person. If you submit a PR for an issue not assigned to you, you will not receive points. 🚫</h2>
+<a aria-label="Permalink: 🚫 You must not steal an issue assigned to another person. If you submit a PR for an issue not assigned to you, you will not receive points. 🚫" class="anchor" href="#-you-must-not-steal-an-issue-assigned-to-another-person-if-you-submit-a-pr-for-an-issue-not-assigned-to-you-you-will-not-receive-points-" id="user-content--you-must-not-steal-an-issue-assigned-to-another-person-if-you-submit-a-pr-for-an-issue-not-assigned-to-you-you-will-not-receive-points-"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<div class="markdown-heading" id="-blog-posts">
+<h3 class="heading-element">📝 Blog Posts</h3>
+<a aria-label="Permalink: 📝 Blog Posts" class="anchor" href="#-blog-posts" id="user-content--blog-posts"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<ul>
+<li>[ ] #24</li>
+<li>[ ] #28</li>
+<li>[ ] #31</li>
+<li>[ ] #20</li>
+<li>[ ] #37</li>
+<li>[ ] #41</li>
+</ul>
+<div class="markdown-heading" id="-short-form-videos">
+<h3 class="heading-element">📱 Short-form Videos</h3>
+<a aria-label="Permalink: 📱 Short-form Videos" class="anchor" href="#-short-form-videos" id="user-content--short-form-videos"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<ul>
+<li>[ ] #27</li>
+<li>[ ] #30</li>
+<li>[ ] #23</li>
+<li>[ ] #35</li>
+<li>[ ] #39</li>
+<li>[ ] #43</li>
+</ul>
+<div class="markdown-heading" id="-videos">
+<h3 class="heading-element">🎥 Videos</h3>
+<a aria-label="Permalink: 🎥 Videos" class="anchor" href="#-videos" id="user-content--videos"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<ul>
+<li>[ ] #25</li>
+<li>[ ] #29</li>
+<li>[ ] #22</li>
+<li>[ ] #34</li>
+<li>[ ] #38</li>
+<li>[ ] #42</li>
+</ul>
+<div class="markdown-heading" id="-social-posts">
+<h3 class="heading-element">🌐 Social Posts</h3>
+<a aria-label="Permalink: 🌐 Social Posts" class="anchor" href="#-social-posts" id="user-content--social-posts"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<ul>
+<li>[ ] #26</li>
+<li>[ ] #21</li>
+<li>[ ] #33</li>
+<li>[ ] #36</li>
+<li>[ ] #44</li>
+<li>[ ] #40</li>
+</ul>
+<div class="markdown-heading" id="examples">
+<h2 class="heading-element">Examples</h2>
+<a aria-label="Permalink: Examples" class="anchor" href="#examples" id="user-content-examples"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<p><a href="https://github.com/user-attachments/assets/0217fc29-3b0b-4ab5-8a60-2dc53eb2b293" rel="noopener noreferrer" target="_blank">https://github.com/user-attachments/assets/0217fc29-3b0b-4ab5-8a60-2dc53eb2b293</a></p>
+<p><a href="https://github.com/user-attachments/assets/5497112f-7ebb-4e73-9611-191be6d1934f" rel="noopener noreferrer" target="_blank">https://github.com/user-attachments/assets/5497112f-7ebb-4e73-9611-191be6d1934f</a></p>
+<div class="markdown-heading" id="full-episodes-on-goose-to-understand-more">
+<h2 class="heading-element">Full episodes on Goose to understand more</h2>
+<a aria-label="Permalink: Full episodes on Goose to understand more" class="anchor" href="#full-episodes-on-goose-to-understand-more" id="user-content-full-episodes-on-goose-to-understand-more"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<p><a href="https://www.youtube.com/watch?v=lppDgrHY88Y" rel="noopener noreferrer" target="_blank"><img alt="How to Build an AI-Powered GitHub Action" data-canonical-src="https://img.youtube.com/vi/lppDgrHY88Y/0.jpg" loading="lazy" src="../_assets/680f035a78cf9ac94bc3.jpeg" style="max-width: 100%;"/></a></p>
+<p><a href="https://www.youtube.com/watch?v=Z4jF4SrbY2c" rel="noopener noreferrer" target="_blank"><img alt="Upgrade U: Supercharging IntelliJ with an Open Source AI Agent" data-canonical-src="https://img.youtube.com/vi/Z4jF4SrbY2c/0.jpg" loading="lazy" src="../_assets/0ca542295cfd18c51ada.jpeg" style="max-width: 100%;"/></a></p>
+<div class="markdown-heading" id="getting-started">
+<h2 class="heading-element">Getting Started</h2>
+<a aria-label="Permalink: Getting Started" class="anchor" href="#getting-started" id="user-content-getting-started"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<ol>
+<li>Choose a content task from the list above</li>
+<li>Comment ".take" on the corresponding issue to get assigned</li>
+<li>Fork the repository and create a new branch</li>
+<li>Create your content</li>
+<li>Submit a PR to add your content to the showcase</li>
+<li>Wait for review and address any feedback</li>
+</ol>
+<div class="markdown-heading" id="questions">
+<h2 class="heading-element">Questions?</h2>
+<a aria-label="Permalink: Questions?" class="anchor" href="#questions" id="user-content-questions"><span aria-hidden="true" class="octicon octicon-link"></span></a>
+</div>
+<p>If you have any questions or need clarification, please comment on the specific issue!</p>
+<p>Happy creating! 🦢</p>
+</div>
+<div class="gh-btn-container"><a class="gh-btn" href="https://github.com/block-open-source/goose-plugins/issues/32" rel="noopener noreferrer" target="_blank">View on GitHub</a></div>
+</div>
+</div>
+<h3>
+<a href="#hang-out-with-us-in-discord" name="hang-out-with-us-in-discord">
+</a>
+  Hang out with us in Discord
+</h3>
+<p><a href="https://discord.gg/DCAZKnGZFa" rel="noopener noreferrer" target="_blank">https://discord.gg/DCAZKnGZFa</a></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

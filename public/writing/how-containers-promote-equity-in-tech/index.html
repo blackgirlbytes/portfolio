@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How containers promote equity in tech · Rizèl Scarlett</title>
+<meta name="description" content="In the tech industry, we often talk a lot about diversity, equity, and inclusion. Sometimes, we mention belonging. But, if we’re being honest very little…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-containers-promote-equity-in-tech/index.html">
+<meta property="og:title" content="How containers promote equity in tech">
+<meta property="og:description" content="In the tech industry, we often talk a lot about diversity, equity, and inclusion. Sometimes, we mention belonging. But, if we’re being honest very little…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-08-05">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-containers-promote-equity-in-tech/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-containers-promote-equity-in-tech/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:var(--ink);color:white;padding:6%;border-radius:16px;box-shadow:0 14px 0 var(--tone)}.visual strong{font:600 .9em monospace;color:var(--tone);border-bottom:1px solid #ffffff42;padding-bottom:14px}.visual{box-shadow:8px 8px #5095cd,16px 16px var(--tone)}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="80"></script>
+</head>
+<body style="--bg:#e6f2ff;--ink:#063d75;--tone:#abdaff;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How containers promote equity in tech</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-containerization-promotes-equity-in-tech-54h5">dev.to</a> · <time datetime="2023-08-05">August 5, 2023</time></p>
+</div><div class="visual"><strong>devcontainer.json</strong><pre>&quot;portsAttributes&quot;: {
+        &quot;3000&quot;: {
+            &quot;label&quot;: &quot;Application&quot;,
+            &quot;onAutoForward&quot;: &quot;openPreview&quot;
+        }
+    },
+    &quot;forwardPorts&quot;: [3000]
+</pre></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/f922650db30268e88af5.png" alt="How containers promote equity in tech">
+
+<p>In the tech industry, we often talk a lot about diversity, equity, and inclusion. Sometimes, we mention belonging. But, if we’re being honest very little improvements have been made to the <a href="https://builtin.com/diversity-inclusion/state-of-dei-in-tech-2022-results" rel="noopener noreferrer" target="_blank">state of diversity</a> in our field. During the peak of the Black Lives Matter movement, companies made commitments to amplify diversity. Initiatives like renaming default branches from <code>master</code> to <code>main</code> were undertaken, but their true impact warrants scrutiny. The insights from <a href="https://builtin.com/diversity-inclusion/state-of-dei-in-tech-2022-results" rel="noopener noreferrer" target="_blank">Built In's State of Diversity 2022 Report</a> illustrate my point: ¼ of the surveyed companies were over 70 percent white, with 73 percent acknowledging the absence of Black leaders in executive positions. Additionally, the report highlighted that 39 percent of women and BIPOC employees felt their voices and perspectives were ignored in the decision-making process.  Today, we’re also seeing that <a href="https://www.shrm.org/resourcesandtools/hr-topics/behavioral-competencies/global-and-cultural-effectiveness/pages/why-are-dei-roles-disappearing-.aspx" rel="noopener noreferrer" target="_blank">DEI roles are slowly disappearing</a>. </p>
+<p>Part of the issue is that we’re laser-focused on the wrong things. We often build products and companies that fine-tune the lives of those who already have a head start. For example: we have multiple platforms that make sharing documents easier or share code. We’re using artificial intelligence to accelerate developer productivity. However, we are missing technological breakthroughs that address fundamental human predicaments such as hunger, homelessness, and the glaring lack of diversity in the tech sphere. I’m not naive. I acknowledge that this is because these problems take more effort to solve. Perhap, it doesn’t have to be such a heavy lift. The tools we’ve developed to solve first-world problems have the potential to uplift those marginalized by circumstance. Specifically, I believe that while container technology streamlines software deployment, it also shatters barriers, paving the way for a more equitable landscape. In this blog post, we’ll explore the powerful synergy between containerization and equity in the tech industry.</p>
+<p>We’ll break this down by understanding the definitions of:</p>
+<ul>
+<li>Privilege</li>
+<li>Equality</li>
+<li>Equity</li>
+</ul>
+<p>Then, we will take a look at:</p>
+<ul>
+<li>Why we use containers</li>
+<li>The history of container technology</li>
+<li>And how they promote equity in our industry</li>
+</ul>
+<h2>
+<a href="#privilege" name="privilege">
+</a>
+  Privilege
+</h2>
+<p>Privilege is a good thing, but the word can sometimes evoke unintended negative reactions. The term “privilege” is often misconstrued as “you didn’t work for your achievements.” However, privilege refers to the fact that you have access to something that other people may not have. It's a universal truth: everyone holds some form of privilege. There are different types of privilege including, but not limited to: race, education, sexuality, gender, class, language, ethnicity, ability, and age.</p>
+<p>A prime example of someone who doesn’t always acknowledge his privilege is Drake. <br/>
+<a class="article-body-image-wrapper" href="https://i.giphy.com/media/TGamxxMMiaWw8/giphy.gif"><img alt="" data-animated="true" height="281" loading="lazy" src="../_assets/730d04d8e7c183ccf0d4.gif" width="500"/></a></p>
+<p>While his song "Started from the Bottom" chronicles his path to stardom, it sometimes obscures the fact that he had a head start due to his acting career as a child star on Degrassi: The Next Generation. Since becoming a rapper, he’s amassed over:</p>
+<ul>
+<li>5 Grammys</li>
+<li>7 studio albums</li>
+<li>3 compilation albums</li>
+<li>4 extended plays</li>
+<li>7 mixtapes</li>
+<li>140 singles</li>
+<li>84 music videos</li>
+</ul>
+<p>This is not to diminish his accomplishments, but rather to highlight how privilege plays a role. He worked hard to be one of the few Canadian rappers who are popular in the United States.</p>
+<p>On a more personal note, my own life is full of disadvantages—living in homeless shelters, being an immigrant, a woman, and Black. But amid these experiences, I acknowledge the privileges I hold— a supportive family, access to education, a role at GitHub, and a public platform as a Developer Advocate.</p>
+<p>The important thing is that we use our privileges to uplift others.</p>
+<h2>
+<a href="#equity-vs-equality" name="equity-vs-equality">
+</a>
+  Equity vs. Equality
+</h2>
+<p>Equity and equality are terms that are often used interchangeably, but they have different meanings. </p>
+<p>Equality means each individual or group of people is given the same resources or opportunities. Equity recognizes that each person has different circumstances and allocates the exact resources and opportunities needed to reach an equal outcome.</p>
+<h2>
+<a href="#what-is-a-container" name="what-is-a-container">
+</a>
+  What is a container?
+</h2>
+<p>According to the official Docker website, “A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another”</p>
+<p>The way I think of it is: a container holds code for the app, other tools that it depends on, and settings that make sure it works consistently across different computers. In this way, the application will behave the same regardless of whether it resides on your computer, production, or your uncle's 2015 Dell machine. Containers enable software engineers to program in a consistent environment. Your dev environment mirrors production with the same operating system, configurations, and dependencies. This ensures bugs and features behave the same across all environments.</p>
+<h2>
+<a href="#why-containers" name="why-containers">
+</a>
+  Why containers?
+</h2>
+<p>If you’re a developer, and you’ve ever said the words, “It works on my machine”, you know the pain and embarrassment of working tirelessly on a project, but you’re unable to show the fruit of your labor to your coworkers because it doesn’t work on their computers or on a different environment. Because of this, the software industry has spent years in pursuit of a solution to running and shipping software automatically and reliably from one environment to another.</p>
+<p>It was an incremental climb to developing a solution. </p>
+<h2>
+<a href="#a-brief-history-on-container-technology" name="a-brief-history-on-container-technology">
+</a>
+  A brief history on container technology
+</h2>
+<h3>
+<a href="#chroot" name="chroot">
+</a>
+  Chroot
+</h3>
+<p>We started trying to solve this problem in the 1970s with <code>chroot</code>, which stands for “Change root.” It allows developers to change the root directory for a running process and its children. Developers can use chroot to create a new isolated environment with its own root directory. Creating isolated environments to build and test software helps developers ensure that software can run in specific environments and avoids potential conflicts with system libraries and dependencies.</p>
+<h3>
+<a href="#cgroups" name="cgroups">
+</a>
+  Cgroups
+</h3>
+<p>In the 2000s, the industry created Cgroups, also known as control groups. They fairly manage and divide resources like CPU, memory, and storage among processes or groups of processes. This way each application isn’t fighting for resources. Cgroups are one of the building blocks of containerization because they help containers ensure they are receiving a fair share of resources. </p>
+<h3>
+<a href="#docker" name="docker">
+</a>
+  Docker
+</h3>
+<p>Then, in March 2013, folks like Solomon Hykes popularized the use of containers. Docker, an open source platform, introduced a suite of management and packaging tools for containerization. It enables developers to create, deploy, and manage applications within containers. Overall, it made containers more accessible for technologists.</p>
+<h2>
+<a href="#how-container-technology-promotes-equity" name="how-container-technology-promotes-equity">
+</a>
+  How container technology promotes equity
+</h2>
+<p>The reason that software development teams are not diverse is not because of a lack of interest from people of diverse and even underprivileged backgrounds. Common factors for a lack of diversity at a tech company are:</p>
+<ul>
+<li>Barriers to Entry: Many potential talents face difficulties accessing the field in the first place.</li>
+<li>Stunted Growth and Inclusivity: Even when they manage to enter, they often encounter challenges in advancing and feeling valued and included within their teams. After years of feeling stuck or excluded, disenfranchised people may feel more tempted to quit.</li>
+</ul>
+<p>Barriers to entry exist for many reasons, including the following:</p>
+<ul>
+<li>Limited access to computers or limited access to devices with strong computing power</li>
+<li>Lack of knowledge on how to initiate their journey into software development.</li>
+</ul>
+<h3>
+<a href="#access" name="access">
+</a>
+  Access
+</h3>
+<p>Container technology ushered in the emergence of other tools like Replit, GitPod, and GitHub Codespaces, which empower people with low computing power or limited computing resources to code even on devices like their phones or iPads. These tools run in your browser, which means that you consume less of your machine's resources, so you don’t need heavy computing power.</p>
+<h3>
+<a href="#timetostart" name="timetostart">
+</a>
+  Time-to-start
+</h3>
+<p>Whether you are joining a team, contributing to an open source, or you’re just trying to learn how to code, setting up your environment as a new developer is an overwhelming task. For companies, project configurations can be automated, ensuring that any developer contributing to the codebase can effortlessly set up and run projects. If you’re a single developer, trying to learn a new programming language or framework, you can leverage <a href="https://github.com/codespaces/templates" rel="noopener noreferrer" target="_blank">GitHub Codespace Templates</a>. We have templates for frameworks and languages like, Next.js, Ruby, Django with boilerplate code. This immediate access circumvents the time-consuming setup phase.</p>
+<h3>
+<a href="#stunted-growth-and-inclusivity" name="stunted-growth-and-inclusivity">
+</a>
+  Stunted Growth and Inclusivity
+</h3>
+<p>From onboarding to deployment, minorities don’t always get the mentorship and sponsorship they deserve, which can lead to feeling stuck in your career and excluded. </p>
+<h4>
+<a href="#onboarding" name="onboarding">
+</a>
+  Onboarding
+</h4>
+<p>Navigating outdated documentation during onboarding can be frustrating, underscoring the value of tools like GitHub Codespaces.</p>
+<h4>
+<a href="#getting-help" name="getting-help">
+</a>
+  Getting help
+</h4>
+<p>Collaborating on remote teams can pose challenges in sharing local environments with coworkers. GitHub Codespaces provides solutions through features like port forwarding and liveshare, facilitating seamless collaboration and troubleshooting.</p>
+<h4>
+<a href="#deployment" name="deployment">
+</a>
+  Deployment
+</h4>
+<p>Leveraging container technology like GitHub Codespaces minimizes the risk of discrepancies between local, staging, and production environments. This ensures a more consistent and reliable development experience.</p>
+<h2>
+<a href="#the-hard-part" name="the-hard-part">
+</a>
+  The hard part
+</h2>
+<p>I work at GitHub, so I’ll focus on one tool I know most intimately: GitHub Codespaces. Although GitHub Codespaces streamlines the onboarding process, it uses configuration-as-code to establish a consistent development environment.</p>
+<p>In some of my past blog posts, I outline how to set up a development container in GitHub Codespaces for a:</p>
+<ul>
+<li><a href="https://dev.to/github/how-to-set-up-a-dev-container-for-a-nextjstypescript-app-2jd">Next.js/Typescript project</a></li>
+<li><a href="https://dev.to/github/chatgpt-meets-github-codespaces-how-im-optimizing-chatgpt-quickstart-plugins-for-remote-development-5bc8">Python project</a></li>
+</ul>
+<p>The TLDR, to make GitHub Codespaces install and run your project, you should provide your devcontainer with the following:</p>
+<ul>
+<li>Installation commands like <code>npm install</code>
+</li>
+<li>Execution commands <code>npm run dev</code>
+</li>
+<li>The port you want the project to run on like <code>[forwardPort: 3000]</code>
+</li>
+<li>And Codespace lifecycle properties like <code>[postCreateCommand]</code> - These control when the commands you provided should run. </li>
+</ul>
+<p>Below are examples of two devcontainer.json files that I created for specific projects.</p>
+<h3>
+<a href="#python" name="python">
+</a>
+  Python
+</h3>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+</span><span class="err">    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+</span><span class="err">  </span><span class="p">}</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">],</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">".devcontainer/addcodespacename.sh &amp;&amp; python main.py"</span><span class="p">,</span><span class="w">
+
+</span><span class="err"> //</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+</span><span class="err">  </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"codespaces"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+            </span><span class="nl">"openFiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+                </span><span class="s2">".well-known/ai-plugin.json"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"openapi.yaml"</span><span class="w">
+
+            </span><span class="p">]</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+</span><span class="err">  //</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h3>
+<a href="#nextjstypescript" name="nextjstypescript">
+</a>
+  Next.js/TypeScript
+</h3>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/typescript-node</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Node.js &amp; TypeScript"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/typescript-node:0-18"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"waitFor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"onCreateCommand"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updateContentCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm install"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pnpm dev"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"vscode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="s2">"streetsidesoftware.code-spell-checker"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"dbaeumer.vscode-eslint"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"esbenp.prettier-vscode"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"DavidAnson.vscode-markdownlint"</span><span class="p">,</span><span class="w">
+                </span><span class="s2">"ms-vscode-remote.remote-containers"</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"portsAttributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"3000"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Application"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"onAutoForward"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openPreview"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3000</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<h2>
+<a href="#this-is-only-a-start" name="this-is-only-a-start">
+</a>
+  This is only a start
+</h2>
+<p>Containers help you standardize environments and use less of your local machine's resources. This lowers the barriers for folks with:</p>
+<ul>
+<li>Low computing power </li>
+<li>Low access to coding education</li>
+<li>A tough onboarding process</li>
+</ul>
+<p>Looking forward, I hope that we can invest more time and effort into the following technological advancements: </p>
+<ul>
+<li>Bridging the digital divide by improving internet access for folks in more underdeveloped countries or rural areas</li>
+<li>Introduce coding to underrepresented folks at an early stage</li>
+<li>Prioritize accessibility for developers with visible and non-visible disabilities</li>
+</ul>
+<p><em>I’ll leave you with these thoughts: rather than ignoring the value of DEI, how can our industry build upon already existing technologies to drive impactful change for DEI? And what issues do you hope our industry addresses in the near future?</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

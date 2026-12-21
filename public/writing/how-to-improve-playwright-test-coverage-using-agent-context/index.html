@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Improve Playwright Test Coverage Using Agent Context · Rizel Scarlett</title>
+<meta name="description" content="I don’t know how to play an instrument, so obviously I built one as an app. Literally, everyone in my family can sign or play an instrument, and I’m the…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-improve-playwright-test-coverage-using-agent-context/index.html">
+<meta property="og:title" content="How to Improve Playwright Test Coverage Using Agent Context">
+<meta property="og:description" content="I don’t know how to play an instrument, so obviously I built one as an app. Literally, everyone in my family can sign or play an instrument, and I’m the…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-08-18">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-improve-playwright-test-coverage-using-agent-context/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-improve-playwright-test-coverage-using-agent-context/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="air.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="19"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="air">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How to Improve Playwright Test Coverage Using Agent Context</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://www.linkedin.com/pulse/how-improve-playwright-test-coverage-using-agent-context-scarlett-q4tyc">LinkedIn</a> · <time datetime="2026-08-18">August 18, 2026</time></p>
+</div><section class="instrument" aria-label="Play Air Jam">
+<div>Air Jam <span>Play a note</span></div>
+<div class="rail"><button aria-label="Play C4"><span>C<small>4</small></span></button><button aria-label="Play D4"><span>D<small>4</small></span></button><button aria-label="Play E4"><span>E<small>4</small></span></button><button aria-label="Play G4"><span>G<small>4</small></span></button><button aria-label="Play A4"><span>A<small>4</small></span></button><button aria-label="Play C5"><span>C<small>5</small></span></button><button aria-label="Play D5"><span>D<small>5</small></span></button><button aria-label="Play E5"><span>E<small>5</small></span></button></div></section><script src="air.js" defer></script></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/0331d2515247810816c9.jpeg" alt="How to Improve Playwright Test Coverage Using Agent Context">
+<figure>
+<div>
+<div>
+<video controls="" playsinline="" poster="../_assets/0331d2515247810816c9.jpeg" preload="none" src="../_assets/10fb774a18d992b2c809.mp4">
+</video>
+</div>
+</div>
+</figure>
+<p>
+I don’t know how to play an instrument, so obviously I built one as an app. Literally, everyone in my family can sign or play an instrument, and I’m the odd one out.
+</p>
+<figure>
+<div>
+<video controls="" playsinline="" poster="../_assets/a57f0e15fa18d4411814.jpeg" preload="none" src="../_assets/0c70c248ca5c720bf6aa.mp4">
+</video>
+</div>
+<figcaption>
+</figcaption>
+</figure>
+<p>
+And I know what you’re thinking, “Who cares? With AI, you can build almost anything.” I’m more excited about the technique I chose to build the app with my agent. Specifically, I used context from the agent session that built the app to find and fix the most important gap in its Playwright tests.
+</p>
+<p>
+Here’s how I did it.
+</p>
+<h3>Step 1: Install Entire</h3>
+<p>
+Entire captures the prompts, transcripts, tool calls, and decisions behind agent-generated code, seamlessly connecting that underlying context to your Git commits through lightweight checkpoints.
+</p>
+<p>
+<strong>On macOS:</strong>
+</p>
+<pre tabindex="0">brew tap entireio/tap
+brew install --cask entire        </pre>
+<p>
+Check out these <a href="https://docs.entire.io/installation?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">instructions</a> to install on your operating system.
+</p>
+<h3>Step 2: Create the project</h3>
+<p>
+I created an empty directory (or you can ask your agent to do this)
+</p>
+<pre tabindex="0">mkdir music-app
+cd music-app        </pre>
+<h3>Step 3: Enable Entire</h3>
+<p>
+Before handing off any work to the agent, I initialized Entire directly within the repository because I wanted to capture my agent sessions:
+</p>
+<pre tabindex="0">entire enable -y        </pre>
+<p>
+You can also target a specific agent (I personally use Codex):
+</p>
+<pre tabindex="0">entire enable -y --agent codex        </pre>
+<p>
+This sets up the background hooks Entire relies on to capture agent activity, binding that session context directly to the commits generated along the way.
+</p>
+<div>
+<button class="watch-original" data-clip="oCtREIM95Rk" data-start="0" aria-label="Play How to Enable Entire in Your Repo | Entire 101 - Ep. 1"><img alt="" loading="lazy" src="../_assets/video-covers/oCtREIM95Rk.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=oCtREIM95Rk" aria-label="YouTube · How to Enable Entire in Your Repo | Entire 101 - Ep. 1 ↗"></a>
+</div>
+<h3>Step 4: Turn the vague idea into a plan</h3>
+<p>
+Rather than starting with a rigid technical spec, I simply shared my initial idea:
+</p>
+<blockquote>I'm not entirely sure about the app i want to build..but i want to build a music app that enables me to play instruments even though idk how..this should use computer vision and it should be able to work with real instruments or just like "air" instruments as in there's no instrument there..but i am moving fingers and sounds are being made..and it should like im making real music. idk if this should be sonic pi..but i know i should use media pipe for it. lets start working on a plan together</blockquote>
+<p>
+Working together, the agent helped refine this into an “Air Jam” concept: a browser app where MediaPipe tracks hand gestures, a custom gesture engine interprets them, and Tone.js handles the audio output.
+</p>
+<p>
+Wanting it to double as a learning tool, I followed up with:
+</p>
+<blockquote>can it still show keys and chords etc..like still be a learning tool in some way</blockquote>
+<p>
+That added a crucial new dimension. Beyond being a fun novelty, the app could now render notes, highlight active scales and chord tones, and eventually break down the music theory behind what was being played.
+</p>
+<p>
+To lock this down, I asked the agent to document everything:
+</p>
+<blockquote>ok lets put this plan into a markdown file</blockquote>
+<p>
+It generated PRODUCT_PLAN.md, detailing the vision, architecture, development stages, MVP targets, and explicit success criteria.
+</p>
+<p>
+Phase 1 focused on laying the foundation:
+</p>
+<p>
+<ul>
+<li>Bootstrap the browser application.</li>
+<li>Request camera access and show mirrored video.</li>
+<li>Integrate MediaPipe Hand Landmarker.</li>
+<li>Draw hand landmarks and confidence information.</li>
+<li>Define eight virtual strings.</li>
+<li>Detect a fingertip crossing one string.</li>
+<li>Trigger a basic synth note.</li>
+<li>Add filtering, hysteresis, and note cooldowns.</li>
+<li>Measure tracking rate and gesture-to-sound latency.</li>
+</ul>
+</p>
+<p>
+Most importantly, it defined a clear exit condition: <em>Deliberate movements reliably produce one corresponding sound with few false triggers.</em>
+</p>
+<h3>Step 5: Set up atomic agent commits</h3>
+<p>
+I prefer keeping commits bite-sized, which is especially helpful when an agent is touching multiple parts of a codebase. To enforce this, I added a repo rule:
+</p>
+<blockquote>also in an <a href="http://agents.md?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">agents.md</a> write a rule that says every time we make a change to a file, make a commit</blockquote>
+<p>
+Since I didn't want that configuration change committed just yet, I quickly clarified:
+</p>
+<blockquote>no dont make any commits..just add the note</blockquote>
+<p>
+From then on, the agent created neat, focused commits as features were built. And thanks to Entire, every single commit remained tied to the exact session context that created it.
+</p>
+<h3>Step 6: Build Phase 1</h3>
+<p>
+With the roadmap in place, we dove straight into implementation:
+</p>
+<blockquote>lets start with phase 1..gesture to sound experiment</blockquote>
+<p>
+The agent systematically assembled the foundation:
+</p>
+<p>
+<ul>
+<li>Webcam access</li>
+<li>MediaPipe hand tracking</li>
+<li>Eight virtual strings</li>
+<li>Gesture-to-note conversion</li>
+<li>Tone.js audio</li>
+<li>Velocity-sensitive notes</li>
+<li>Gesture smoothing and cooldowns</li>
+<li>Landmark and string visualizations</li>
+<li>Camera-free note buttons</li>
+<li>Live performance diagnostics</li>
+</ul>
+</p>
+<p>
+And just like that, it worked. I could wave a finger across a virtual string and play a fully functional air harp.
+</p>
+<h3>Step 7: Generate Playwright tests</h3>
+<p>
+Before expanding the app, I wanted a solid browser test suite to protect what we’d built. I kept my request broad:
+</p>
+<blockquote>write some playwright tests</blockquote>
+<p>
+The agent generated five passing Playwright tests covering:
+</p>
+<p>
+<ul>
+<li>The initial interface</li>
+<li>Camera-free note buttons</li>
+<li>Starting and stopping the synthetic camera</li>
+<li>Camera permission errors</li>
+<li>The mobile layout</li>
+</ul>
+</p>
+<p>
+On paper, everything was green. But a passing test suite doesn't automatically mean you're testing what actually matters. Because I hadn't written the code or designed the test architecture myself, I wasn't entirely convinced these five tests actually protected the core user experience.
+</p>
+<h3>Step 8: Start a new agent session</h3>
+<p>
+By this time, my original session had consumed roughly 87 percent of its context window.
+</p>
+<p>
+I generally avoid pushing agents when their context gets that crowded. It puts them right into what I call the "dumb zone." While the agent technically retains the conversation history, its ability to prioritize key details begins to degrade.
+</p>
+<p>
+My usual fix is to compact the history or spin up a fresh session. I opted for a fresh start here, not as a staged setup for this article, but as a natural next step after an extended session spent planning, building, debugging, and testing.
+</p>
+<h3>Step 9: Compare the tests with the original intent</h3>
+<p>
+While the new agent could easily read the code, I wanted it to evaluate the application using the rich context Entire had captured from our earlier planning, implementation, and testing sessions.
+</p>
+<p>
+I passed it this prompt:
+</p>
+<blockquote>look at the existing Playwright tests and compare to my entire sessions and checkpoints. Do they actually test the main user experience from beginning to end, or do they only test separate pieces of it? Tell me what important behavior is still untested, and show me what you found in the sessions that led you to that conclusion.</blockquote>
+<p>
+The agent pulled up the Playwright suite, cross-referencing it with our earlier Entire checkpoints. Codex summarized its findings:
+</p>
+<p>
+We tested the camera. We tested the notes. But we never tested that moving your hand actually plays a note.
+</p>
+<p>
+And there it was. It hadn't actually tested whether waving your hand played a note, which is the fundamental purpose of the app.
+</p>
+<p>
+Digging deeper into the suite revealed why:
+</p>
+<p>
+<ul>
+<li>The camera tests used synthetic video, but the MediaPipe mock always returned zero hands. It proved the video feed could toggle, but never actually passed hand data through the system.</li>
+<li>The note tests triggered audio by clicking UI buttons directly. They proved notes could sound, but skipped testing whether a tracked fingertip crossing a virtual string would trigger one.</li>
+</ul>
+</p>
+<p>
+Entire provided the agent with concrete historical context to back up this realization:
+</p>
+<p>
+<ul>
+<li>The original planning checkpoint explicitly required that deliberate movements produce exactly one sound.</li>
+<li>The implementation checkpoint defined the core feature around that full camera-to-gesture-to-note feedback loop.</li>
+<li>The test-writing checkpoint showed that the initial five tests were narrowly scoped to basic UI, buttons, camera toggles, errors, and layout.</li>
+</ul>
+</p>
+<h3>Step 10: Add the missing Playwright test</h3>
+<p>
+With the gap exposed, I gave a final instruction:
+</p>
+<blockquote>generate tests for the missing gap</blockquote>
+<p>
+The agent updated the MediaPipe mock to supply realistic 21-point hand coordinates, simulating an index fingertip sweeping across a virtual string.
+</p>
+<p>
+The new test verified that:
+</p>
+<p>
+<ul>
+<li>MediaPipe successfully returned a tracked hand.</li>
+<li>The fingertip crossed the target string.</li>
+<li>The corresponding C4 note activated.</li>
+<li>The note counter incremented exactly once.</li>
+<li>Settling after the gesture produced no duplicate triggers.</li>
+<li>No hidden browser errors occurred during the gesture loop.</li>
+</ul>
+</p>
+<p>
+That brought our suite from five tests to six. But more than just increasing the count, that sixth test mapped directly back to the success criteria we set during our very first planning session.
+</p>
+<h3>What makes this test genuinely better?</h3>
+<p>
+It’s easy to fake a bug or throw in a superficial assertion to craft a good story, but that wasn't the case here. This test is fundamentally better because it:
+</p>
+<p>
+<ul>
+<li>Protects the primary user journey.</li>
+<li>Exercises the full stack of components end-to-end instead of in isolation.</li>
+<li>Directly reflects our original definition of success.</li>
+<li>Uses deterministic synthetic landmarks so it can run reliably in CI without a physical webcam.</li>
+<li>Ensures strict reliability by validating that one gesture yields exactly one note.</li>
+</ul>
+</p>
+<p>
+To be clear, it doesn't guarantee that a real-world MediaPipe model will capture every single hand type or that audio physically plays through a user's speakers. Those require dedicated smoke runs or hardware testing. But it <em>does</em> prove that when realistic hand coordinates hit the app, the entire gesture-to-note pipeline executes flawlessly.
+</p>
+<p>
+I don’t use Entire to save my chat transcript and scroll through later on. Instead, I gave it to my agent to use as the historical evidence it needs to make better engineering decisions.
+</p>
+<blockquote>Please note that I wrote some of this by hand but for much of it I asked my agent to look at my session context and turn it into a blog. Because I have other work to do, and I'm trying to catch up, but I couldnt wait to share my little experiment!!</blockquote>
+<p>
+Also, I have a little surprise for you all!! 
+</p>
+<h3>🧑🏾💻 Upcoming AI Engineering Workshops</h3>
+<p>
+<strong>Sponsored:</strong> Packt has a few hands-on workshops coming up for engineers building with AI agents. If you've been wanting to go deeper than demos and actually understand how agentic systems are built, here are three worth checking out:
+</p>
+<p>
+<strong>Engineering Reliable Agentic AI Systems · August 29</strong> A hands-on workshop focused on taking agents from experiments to reliable systems. It covers system architecture, harness engineering, loop engineering, verification, context engineering, MCP, observability, and more.
+</p>
+<p>
+<a href="https://www.eventbrite.com/e/1992373400474?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Check out the workshop →</a>
+</p>
+<p>
+<strong>LangGraph Masterclass: From Beginner to Professional · September 5</strong> A six-hour live masterclass on building production-ready AI agents with LangGraph, LangChain, and LangSmith.
+</p>
+<p>
+<a href="https://www.eventbrite.com/e/1992773766981?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Check out the workshop →</a>
+</p>
+<p>
+<strong>10 Essential AI Agents Every Engineer Must Build · September 12</strong> Instead of just talking about agents, this workshop has you build them. You'll work through different agent patterns including tool use, RAG, multi-agent orchestration, data analysis, verification, and multimodal agents.
+</p>
+<p>
+<strong>My readers can also get a discount through my link.</strong>
+</p>
+<p>
+<a href="https://www.eventbrite.co.uk/e/10-essential-ai-agents-every-engineer-must-build-tickets-1992470369511?aff=theagentwhisperer&amp;discount=THEAGENT40&amp;trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Get the discount →</a>
+</p>
+<div rel="ugc">
+<figure>
+<img data-capture="" alt="Article content" loading="lazy" src="../_assets/fc9084935e42d5419a97.png"/>
+</figure>
+</div>
+<p>
+<em>Disclosure: These are affiliate links/paid promotions. I may earn a commission if you purchase a ticket through my link.</em>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Fuzzy Search to Your Web App with this Open Source Tool · Rizèl Scarlett</title>
+<meta name="description" content="As Developer Advocate, I’m not writing production code daily anymore, but I want to continue to code. My goal is to code at least twice a week. I’ve been…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/add-fuzzy-search-to-your-web-app-with-this-open-source-tool/index.html">
+<meta property="og:title" content="Add Fuzzy Search to Your Web App with this Open Source Tool">
+<meta property="og:description" content="As Developer Advocate, I’m not writing production code daily anymore, but I want to continue to code. My goal is to code at least twice a week. I’ve been…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2021-10-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/add-fuzzy-search-to-your-web-app-with-this-open-source-tool/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/add-fuzzy-search-to-your-web-app-with-this-open-source-tool/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="125"></script>
+</head>
+<body class="emoji">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">CuteMoji</div><h1>Add Fuzzy Search to Your Web App with this Open Source Tool</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/add-fuzzy-search-to-your-web-app-with-this-open-source-tool-22d7">dev.to</a> · <time datetime="2021-10-08">October 8, 2021</time></p>
+</div><img class="project-image" src="project.png" alt="CuteMoji mascot"></div>
+</header>
+
+<article id="article" class="copy">
+
+<p>As Developer Advocate, I’m not writing production code daily anymore, but I want to continue to code. My goal is to code at least twice a week. I’ve been able to remedy this issue by:</p>
+<ul>
+<li>Contributing to open source</li>
+<li>Completing freelance projects</li>
+</ul>
+<p>My manager suggested that I also create my own project, </p>
+<p>After brainstorming with my manager, I built CuteMoji, a static web application that allows you to search for GitHub Emojis. Since I've built a ton of static web applications before, I used technologies I had less experience with such as, Next.js, Tailwind CSS, SWR, and GitHub Actions. </p>
+<h2>
+<a href="#my-problem" name="my-problem">
+</a>
+  My problem
+</h2>
+<p>After a few hours, I had a static web page with a search bar, and if you searched for the exact word, an emoji would appear. However, I realized this was a bad user experience. What if the user misspells a word?</p>
+<p>I considered building my own algorithm to handle user errors. If I built an algorithm, I might spend more time maintaining and improving the algorithm than the actual web application, which was far from ideal since I plan to add more features to this project.</p>
+<p>I also looked at other tools to handle the search, such as ElasticSearch and Algolia, but the setup needed was beyond my use case.</p>
+<p>A day later, I came across the perfect, lightweight, open-source solution to implement fuzzy search: Fuse.js. It has zero dependencies, and it can work on the front end and back end.</p>
+<h2>
+<a href="#what-is-fuzzy-search" name="what-is-fuzzy-search">
+</a>
+  What is fuzzy search?
+</h2>
+<p>Fuzzy searching happens when you type in a search engine like Google, and the search engine dynamically provides suggested results as you type. It's an algorithm that implements approximate string matching, which means the algorithm will return results similar to your search, but they don't need to be an exact match.</p>
+<h2>
+<a href="#setting-up-my-components" name="setting-up-my-components">
+</a>
+  Setting up my components
+</h2>
+<p>I started with two empty components. </p>
+<ul>
+<li>
+<strong>SearchBar.js</strong> - This would act as a search bar where users would type in certain emojis they were looking for.
+</li>
+</ul>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchBar</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">p-8</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">bg-white flex items-center rounded-full shadow-xl</span><span class="dl">"</span><span class="o">&gt;</span>
+               <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">name</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+                   <span class="nx">type</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+                   <span class="nx">placeholder</span><span class="o">=</span><span class="dl">"</span><span class="s2">Search for an emoji. Ex: heart</span><span class="dl">"</span>
+                   <span class="nx">autoComplete</span><span class="o">=</span><span class="dl">"</span><span class="s2">off</span><span class="dl">"</span>
+                   <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">rounded-l-full w-full py-4 px-6 text-gray-700 leading-tight focus:outline-none</span><span class="dl">"</span>
+                   <span class="nx">id</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+               <span class="o">/&gt;</span>
+               <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">p-4</span><span class="dl">"</span><span class="o">&gt;</span>
+               <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>           <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchBar</span><span class="p">;</span>
+</code></pre>
+</div>
+<ul>
+<li>
+<strong>EmojiCards.js</strong> - This is where all returned emoji results would appear. I planned to limit the amount of emojis because the more results I showed, the less relevant it would be.
+</li>
+</ul>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">EmojiCards</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">EmojiCards</span><span class="p">;</span>
+</code></pre>
+</div>
+<p>I put both of these components in a parent component, which I unimaginatively named  <strong>SearchWithEmojiCards.js</strong>.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">SearchBar</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./SearchBar</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">EmojiCards</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./EmojiCards</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchWithEmojiCards</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">w-3/6</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">SearchBar</span> <span class="o">/&gt;</span>
+           <span class="o">&lt;</span><span class="nx">EmojiCards</span> <span class="o">/&gt;</span>
+       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchWithEmojiCards</span><span class="p">;</span>
+</code></pre>
+</div>
+<p>I chose to import and instantiate Fuse.js in the parent component and pass the necessary data I received from Fuse.js to EmojiCards.js and SearchBar.js as props.</p>
+<h2>
+<a href="#implementing-fusejs" name="implementing-fusejs">
+</a>
+  Implementing Fuse.js
+</h2>
+<p>The steps:</p>
+<p><strong>1.</strong> I installed the npm package.<br/>
+<code>npm install fuse.js</code><br/>
+<strong>2.</strong> I imported the Fusejs package into the SearchWithEmojiCards.js component.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">SearchBar</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./SearchBar</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">EmojiCards</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./EmojiCards</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">Fuse</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">fuse.js</span><span class="dl">'</span><span class="p">;</span>
+</code></pre>
+</div>
+<p><strong>3.</strong> My data set was initially an object, but Fuse.js expects an array of objects. I used the Object.entries method and map to produce the desired result. I also explicitly defined the names of each key as <code>emoji_name</code> and <code>emoji_url</code>.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">formattedData</span> <span class="o">=</span> <span class="nb">Object</span><span class="p">.</span><span class="nf">entries</span><span class="p">(</span><span class="nx">data</span><span class="p">).</span><span class="nf">map</span><span class="p">((</span><span class="nx">entry</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">({</span> <span class="na">emoji_name</span><span class="p">:</span> <span class="nx">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="na">emoji_url</span><span class="p">:</span> <span class="nx">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">}));</span>
+</code></pre>
+</div>
+<p><strong>Example of how my data originally looked:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="nl">"+1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png?v8"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"-1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44e.png?v8"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"100"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f4af.png?v8"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"1234"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f522.png?v8"</span><span class="p">,</span><span class="w">
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<p><strong>Example of the data after reformatting:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"emoji_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"+1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"emoji_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png?v8"</span><span class="p">,</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"emoji_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"emoji_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44e.png?v8"</span><span class="p">,</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre>
+</div>
+<p>**4.  **I passed the formatted API data into the SearchEmojiWithCards.js component. After that, I created a new fuse search instance at the top of my component. </p>
+<ul>
+<li>In the example below, I pass my newly formatted emoji API data into the Fuse instance, and I pass in an options object. </li>
+<li>The options object specifies the key I want users to search by <code>emoji_name</code>.</li>
+<li>The returned results get scored by relevance. <code>includeScore</code> indicates that the score will be included and returned in the data.
+</li>
+</ul>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">SearchBar</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./SearchBar</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">EmojiCards</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./EmojiCards</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">Fuse</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">fuse.js</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchWithEmojiCards</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">apiData</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="kd">const</span> <span class="nx">options</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="na">keys</span><span class="p">:</span> <span class="p">[</span>
+           <span class="dl">"</span><span class="s2">emoji_name</span><span class="dl">"</span><span class="p">,</span>
+       <span class="p">],</span>
+       <span class="na">includeScore</span><span class="p">:</span> <span class="kc">true</span>
+   <span class="p">};</span>
+   <span class="kd">const</span> <span class="nx">fuse</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Fuse</span><span class="p">(</span><span class="nx">apiData</span><span class="p">,</span> <span class="nx">options</span><span class="p">);</span>
+
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">w-3/6</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">SearchBar</span> <span class="o">/&gt;</span>
+           <span class="o">&lt;</span><span class="nx">EmojiCards</span> <span class="o">/&gt;</span>
+       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchWithEmojiCards</span><span class="p">;</span>
+
+</code></pre>
+</div>
+<p><strong>5.</strong> To perform a search, I added the fuse.search() method. The search method will search through my entire data collection and return a result based on the user's query. I  also leveraged the <code>useState</code> hook to capture the results of the user's query.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">SearchBar</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./SearchBar</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">EmojiCards</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./EmojiCards</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">Fuse</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">fuse.js</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchWithEmojiCards</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">apiData</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="kd">const</span> <span class="p">[</span><span class="nx">query</span><span class="p">,</span> <span class="nx">setQuery</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="dl">''</span><span class="p">)</span>
+   <span class="kd">const</span> <span class="nx">options</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="na">keys</span><span class="p">:</span> <span class="p">[</span>
+           <span class="dl">"</span><span class="s2">emoji_name</span><span class="dl">"</span><span class="p">,</span>
+       <span class="p">],</span>
+       <span class="na">includeScore</span><span class="p">:</span> <span class="kc">true</span>
+   <span class="p">};</span>
+   <span class="kd">const</span> <span class="nx">fuse</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Fuse</span><span class="p">(</span><span class="nx">apiData</span><span class="p">,</span> <span class="nx">options</span><span class="p">);</span>
+   <span class="kd">const</span> <span class="nx">results</span> <span class="o">=</span> <span class="nx">fuse</span><span class="p">.</span><span class="nf">search</span><span class="p">(</span><span class="nx">query</span><span class="p">);</span>
+
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">w-3/6</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">SearchBar</span> <span class="nx">query</span><span class="o">=</span><span class="p">{</span><span class="nx">query</span><span class="p">}</span> <span class="nx">setQuery</span><span class="o">=</span><span class="p">{</span><span class="nx">setQuery</span><span class="p">}</span><span class="sr">/</span><span class="err">&gt;
+</span>           <span class="o">&lt;</span><span class="nx">EmojiCards</span> <span class="o">/&gt;</span>
+       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchWithEmojiCards</span><span class="p">;</span>
+</code></pre>
+</div>
+<p><strong>6.</strong> In the SearchBar component, I set the state of the user's input with the setQuery()  function and set the state's input variable, <code>query</code>, to the value of the input.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchBar</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">setQuery</span><span class="p">,</span> <span class="nx">query</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="kd">function</span> <span class="nf">handleOnSearch</span><span class="p">({</span> <span class="nx">currentTarget</span> <span class="o">=</span> <span class="p">{}</span> <span class="p">})</span> <span class="p">{</span>
+       <span class="kd">const</span> <span class="p">{</span> <span class="nx">value</span> <span class="p">}</span> <span class="o">=</span> <span class="nx">currentTarget</span><span class="p">;</span>
+       <span class="nf">setQuery</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+   <span class="p">}</span>
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">p-8</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">bg-white flex items-center rounded-full shadow-xl</span><span class="dl">"</span><span class="o">&gt;</span>
+               <span class="o">&lt;</span><span class="nx">input</span> <span class="nx">name</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+                   <span class="nx">type</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+                   <span class="nx">placeholder</span><span class="o">=</span><span class="dl">"</span><span class="s2">Search for an emoji. Ex: heart</span><span class="dl">"</span>
+                   <span class="nx">autoComplete</span><span class="o">=</span><span class="dl">"</span><span class="s2">off</span><span class="dl">"</span>
+                   <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">rounded-l-full w-full py-4 px-6 text-gray-700 leading-tight focus:outline-none</span><span class="dl">"</span>
+                   <span class="nx">id</span><span class="o">=</span><span class="dl">"</span><span class="s2">search</span><span class="dl">"</span>
+                   <span class="nx">value</span><span class="o">=</span><span class="p">{</span><span class="nx">query</span><span class="p">}</span>
+                   <span class="nx">onChange</span><span class="o">=</span><span class="p">{</span><span class="nx">handleOnSearch</span><span class="p">}</span> <span class="sr">/</span><span class="err">&gt;
+</span>               <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">p-4</span><span class="dl">"</span><span class="o">&gt;</span>
+               <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>           <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchBar</span><span class="p">;</span>
+
+</code></pre>
+</div>
+<p>To see what the data output looked like, I printed the data as a <code>console.log()</code> each time a user searched for an emoji.</p>
+<p><strong>Here's an example of the output:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"item"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"emoji_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"+1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"emoji_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44d.png?v8"</span><span class="p">,</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"refIndex"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.03</span><span class="p">,</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"item"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"emoji_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"emoji_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.githubassets.com/images/icons/emoji/unicode/1f44e.png?v8"</span><span class="p">,</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"refIndex"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.04</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre>
+</div>
+<p><strong>7.</strong> I mapped through the array to retrieve the item objects. However, if the user didn't search, emoji results wouldn't show, and my page looked bare! I decided to write a conditional statement: if the user inputs a value into the search bar, then Fuse.js could deliver those specific search results, else show a few default emojis. I passed the data into my EmojiCards.js component so that I could further modify the data.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">SearchBar</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./SearchBar</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">Fuse</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">fuse.js</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">EmojiCards</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./EmojiCards</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">SearchWithEmojiCards</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">apiData</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="kd">const</span> <span class="p">[</span><span class="nx">query</span><span class="p">,</span> <span class="nx">setQuery</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="dl">''</span><span class="p">)</span>
+
+   <span class="kd">const</span> <span class="nx">options</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="na">keys</span><span class="p">:</span> <span class="p">[</span>
+           <span class="dl">"</span><span class="s2">emoji_name</span><span class="dl">"</span><span class="p">,</span>
+       <span class="p">],</span>
+       <span class="na">includeScore</span><span class="p">:</span> <span class="kc">true</span>
+   <span class="p">};</span>
+   <span class="kd">const</span> <span class="nx">fuse</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Fuse</span><span class="p">(</span><span class="nx">apiData</span><span class="p">,</span> <span class="nx">options</span><span class="p">);</span>
+   <span class="kd">const</span> <span class="nx">results</span> <span class="o">=</span> <span class="nx">fuse</span><span class="p">.</span><span class="nf">search</span><span class="p">(</span><span class="nx">query</span><span class="p">)</span>
+   <span class="kd">const</span> <span class="nx">emojiResult</span> <span class="o">=</span> <span class="nx">query</span> <span class="p">?</span> <span class="nx">results</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="nx">result</span> <span class="o">=&gt;</span> <span class="nx">result</span><span class="p">.</span><span class="nx">item</span><span class="p">)</span> <span class="p">:</span> <span class="nx">apiData</span><span class="p">;</span>
+
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">w-3/6</span><span class="dl">"</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">SearchBar</span> <span class="nx">query</span><span class="o">=</span><span class="p">{</span><span class="nx">query</span><span class="p">}</span> <span class="nx">setQuery</span><span class="o">=</span><span class="p">{</span><span class="nx">setQuery</span><span class="p">}</span> <span class="sr">/</span><span class="err">&gt;
+</span>           <span class="o">&lt;</span><span class="nx">EmojiCards</span> <span class="nx">emojiResult</span><span class="o">=</span><span class="p">{</span><span class="nx">emojiResult</span><span class="p">}</span> <span class="sr">/</span><span class="err">&gt;
+</span>       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">SearchWithEmojiCards</span><span class="p">;</span>
+</code></pre>
+</div>
+<p><strong>8.</strong> In the EmojiCards.js component, I mapped through the data and limited it to only the first six most relevant results. I styled the cards as desired.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">EmojiCards</span> <span class="o">=</span> <span class="p">({</span> <span class="nx">emojiResult</span> <span class="p">})</span> <span class="o">=&gt;</span> <span class="p">{</span>
+   <span class="k">return </span><span class="p">(</span>
+       <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+           <span class="o">&lt;</span><span class="nx">ol</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">flex row justify-center</span><span class="dl">"</span><span class="o">&gt;</span>
+               <span class="p">{</span><span class="nx">emojiResult</span><span class="p">.</span><span class="nf">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">).</span><span class="nf">map</span><span class="p">((</span><span class="nx">emoji</span><span class="p">,</span> <span class="nx">value</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">(</span>
+                   <span class="o">&lt;</span><span class="nx">li</span> <span class="nx">key</span><span class="o">=</span><span class="p">{</span><span class="nx">value</span><span class="p">}</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">p-4 rounded-md w-max my-8 mx-3 shadow-2xl text-center</span><span class="dl">"</span> <span class="o">&gt;</span>
+                       <span class="o">&lt;</span><span class="nx">img</span> <span class="nx">className</span><span class="o">=</span><span class="dl">"</span><span class="s2">m-auto w-16 h-16</span><span class="dl">"</span> <span class="nx">src</span><span class="o">=</span><span class="p">{</span><span class="nx">emoji</span><span class="p">.</span><span class="nx">emoji_url</span><span class="p">}</span> <span class="nx">alt</span><span class="o">=</span><span class="p">{</span><span class="nx">emoji</span><span class="p">.</span><span class="nx">emoji_name</span><span class="p">.</span><span class="nf">replaceAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">_</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1"> </span><span class="dl">'</span><span class="p">)}</span> <span class="sr">/</span><span class="err">&gt;
+</span>                       <span class="o">&lt;</span><span class="nx">span</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">emoji</span><span class="p">.</span><span class="nx">emoji_name</span><span class="p">.</span><span class="nf">replaceAll</span><span class="p">(</span><span class="dl">'</span><span class="s1">_</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1"> </span><span class="dl">'</span><span class="p">)}</span><span class="o">&lt;</span><span class="sr">/span</span><span class="err">&gt;
+</span>                   <span class="o">&lt;</span><span class="sr">/li</span><span class="err">&gt;
+</span>               <span class="p">))}</span>
+           <span class="o">&lt;</span><span class="sr">/ol</span><span class="err">&gt;
+</span>       <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>   <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">EmojiCards</span><span class="p">;</span>
+</code></pre>
+</div>
+<p><strong>Here’s a screenshot of the final result:</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9t49u3ykii7oz2fo1lu0.png"><img data-capture="" alt="Screen Shot 2021-10-07 at 11.01.14 PM.png" height="423" loading="lazy" src="../_assets/d4eeb7b7044e78844512.png" width="800"/></a></p>
+<p>The  <a href="https://github.com/blackgirlbytes/git-emojis/">site</a>  is hosted live on an AWS S3 Bucket via Pulumi. Feel free to try it out!</p>
+<p>Incorporate Fuse.js into your project by following the <a href="https://fusejs.io/" rel="noopener noreferrer" target="_blank">official documentation</a> .</p>
+<p>Hoping to contribute to Fuse.js? Check out the  <a href="https://github.com/krisk/fuse" rel="noopener noreferrer" target="_blank">repo</a> .</p>
+<p>You can also check out my <a href="http://github.com/blackgirlbytes/git-emojis/" rel="noopener noreferrer" target="_blank">repo</a>. Feel free to suggest improvements or features I can add to this web app. I’ll be adding more to this project and documenting my learnings as I go, so stay tuned!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why are people developing inside containers? · Rizèl Scarlett</title>
+<meta name="description" content="Nine years ago, in March 2013, Solomon Hykes and his cofounders revolutionized how we do software development with an open source platform called Docker.…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/why-are-people-developing-inside-containers/index.html">
+<meta property="og:title" content="Why are people developing inside containers?">
+<meta property="og:description" content="Nine years ago, in March 2013, Solomon Hykes and his cofounders revolutionized how we do software development with an open source platform called Docker.…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-09-09">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/why-are-people-developing-inside-containers/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/why-are-people-developing-inside-containers/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#e2f2fe;--type:#102b4c;--spot:#125893;--face:Space;--weight:700}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="92"></script>
+</head>
+<body class="reverse">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">GitHub Codespaces</div>
+<h1>Why are people developing inside containers?</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/why-are-people-developing-inside-containers-38o6">dev.to</a> · <time datetime="2022-09-09">September 9, 2022</time></p>
+</div><div class="visual"><div class="editor"><b>devcontainer.json</b><pre>{
+    &quot;name&quot;: &quot;Node.js&quot;,
+    &quot;build&quot;: {
+        &quot;dockerfile&quot;: &quot;Dockerfile&quot;,
+        // Update &#x27;VARIANT&#x27; to pick a Node version: 18, 16, 14.
+        // Append -bullseye or -buster to pin to an OS version.</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/37702a0f7ae32959f159.png" alt="Why are people developing inside containers?">
+
+<p>Nine years ago, in March 2013, Solomon Hykes and his cofounders revolutionized how we do software development with an open source platform called Docker. Although the creators of Docker didn't invent containers, they popularized them. Thanks to Docker, engineers can create tools, like GitHub Codespaces, that enable us to code in a development container hosted in the cloud. </p>
+<p>I’ll admit that when I first heard about development containers, I had two questions:</p>
+<ul>
+<li>Why are people developing inside containers?</li>
+<li>What are containers? </li>
+</ul>
+<p>If you have similar questions, this post is for you. </p>
+<p>In this blog post, I'll explain what containers are, how they benefit engineers, and how to setup devcontainers in GitHub Codespaces.</p>
+<h2>
+<a href="#what-does-it-mean-to-develop-inside-a-container" name="what-does-it-mean-to-develop-inside-a-container">
+</a>
+  What does it mean to develop inside a container?
+</h2>
+<p>Raise your hand if you’ve ever uttered the words, "It works on my machine." (Don’t worry; you're not alone)!<br/>
+<a class="article-body-image-wrapper" href="https://i.giphy.com/media/9uxjfkIHTOnpm/giphy.gif"><img alt="" data-animated="true" height="399" loading="lazy" src="../_assets/fb591e08f664f0c8dcbb.gif" width="500"/></a></p>
+<p>If you're not familiar with this phrase, it's a meme, but it's also a real phrase developers find themselves saying if they work in a codebase where the environments vary. Although working in varying environments is not ideal, it does happen. From my experience, situations like this occur when my local environment, my coworkers' local environments, staging, and production all have slight differences. Because the environments had slightly different configurations, bugs existed in one environment but didn’t exist in the other environment. It can feel so embarrassing and frustrating to build a feature or fix a bug that works locally but doesn't work in production or staging. </p>
+<p>However, containers solve the issue of inconsistent developer environments. Containers enable software engineers to program in a consistent environment. Now, your coding environment can mirror production by using the same operating system, configurations, and dependencies. This ensures bugs and features behave the same across all environments relieving developers from the embarrassment of saying, "It works on my machine."</p>
+<p>Now that we understand the purpose of containers, let’s explore how Codespaces leverages containers. </p>
+<h2>
+<a href="#github-codespaces-takes-software-and-cloud-development-to-the-next-level" name="github-codespaces-takes-software-and-cloud-development-to-the-next-level">
+</a>
+  GitHub Codespaces takes software and cloud development to the next level
+</h2>
+<p>GitHub Codespaces allows you to code in a container hosted in the cloud. In this context, the cloud is an environment that doesn't reside on your computer but rather on the internet. </p>
+<h3>
+<a href="#faster-onboarding" name="faster-onboarding">
+</a>
+  Faster onboarding
+</h3>
+<p>Typically, software engineers are responsible for setting up their local environment when they join a team.  Local environment setup includes installing the required dependencies, linters, environment variables, and more. Developers may spend up to a week configuring their environment, depending on the quality of the documentation. When I was purely a software engineer, it took me about 2 days to set up my environment, and the experience was painful because I wanted to start coding immediately. Instead, I had to seed my database and edit my <code>.zshrc</code> file.</p>
+<p>Fortunately, organizations can automate the onboarding process using GitHub Codespaces to configure a custom environment. When a new engineer joins the team, they can open a codespace and skip the local environment setup because the required extensions, dependencies, and environment variables exist within the codespace. </p>
+<h3>
+<a href="#code-from-anywhere" name="code-from-anywhere">
+</a>
+  Code from anywhere
+</h3>
+<p>With Codespaces, I can code anywhere that I have internet access. If I switch devices or forget my laptop at home, I can easily resume my work on an iPad while I’m on the plane without cloning a repository, downloading my preferred IDE, and setting up a local environment. This is possible because Codespaces opens a Visual Studio Code-like editor inside the browser. The best part is Codespaces can <a href="https://docs.github.com/en/codespaces/developing-in-codespaces/codespaces-lifecycle#saving-changes-in-a-codespace" rel="noopener noreferrer" target="_blank">autosave</a> my code even if I forget to push my changes to my repository. </p>
+<h3>
+<a href="#consistent-environments" name="consistent-environments">
+</a>
+  Consistent environments
+</h3>
+<p>As mentioned in the paragraphs above, containers allow you to work in a mirrored production environment. Because GitHub Codespaces uses containers, you can get the same results and developer experience in your local environment as you would in your production environment. </p>
+<p>Additionally, sometimes when changes happen to the codebase, such as infrastructure enhancements, local environments can break. When local environments break, it’s up to the developer to restore their developer environment. However, GitHub Codespaces use of containers brings uniformity to developer environments and reduces the chances of working in a broken environment. </p>
+<h2>
+<a href="#three-files-you-may-need-to-configure-a-codespace" name="three-files-you-may-need-to-configure-a-codespace">
+</a>
+  Three files you may need to configure a Codespace
+</h2>
+<p>You can leverage three files to make the Codespaces experience works for you and your teammates: the <code>devcontainer.json</code> file, the <code>Dockerfile</code>, and the <code>docker-compose.yml</code> file. Each of these files lives in the <code>.devcontainer</code> directory at the root of your repository.</p>
+<h3>
+<a href="#the-devcontainerjson-file" name="the-devcontainerjson-file">
+</a>
+  The devcontainer.json file
+</h3>
+<p>The devcontainer.json file is a configuration file that tells GitHub Codespaces how to configure a codespace. Inside a devcontainer file, you can configure the following:</p>
+<ul>
+<li>Extensions</li>
+<li>Environment variables</li>
+<li>Dockerfile</li>
+<li>Port forwarding</li>
+<li>Post-creation commands</li>
+<li>And more</li>
+</ul>
+<p>This means that whenever you or someone opens a codepspace, the extensions, environment variables, and other configurations you specify in the devcontainer.json file will automatically install when they open a codespace in the specified repository. For example, if I wanted folks to have the same linter and extensions as me, I could add the following to my devcontainer.json file:<br/>
+<code>devcontainer.json</code><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Node.js"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"dockerfile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dockerfile"</span><span class="p">,</span><span class="w">
+        </span><span class="err">//</span><span class="w"> </span><span class="err">Update</span><span class="w"> </span><span class="err">'VARIANT'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">pick</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Node</span><span class="w"> </span><span class="err">version:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="err">.</span><span class="w">
+        </span><span class="err">//</span><span class="w"> </span><span class="err">Append</span><span class="w"> </span><span class="err">-bullseye</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">-buster</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">pin</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">an</span><span class="w"> </span><span class="err">OS</span><span class="w"> </span><span class="err">version.</span><span class="w">
+        </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">-bullseye</span><span class="w"> </span><span class="err">variants</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">local</span><span class="w"> </span><span class="err">arm</span><span class="mi">64</span><span class="err">/Apple</span><span class="w"> </span><span class="err">Silicon.</span><span class="w">
+        </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"VARIANT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16-bullseye"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+    </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">properties</span><span class="w"> </span><span class="err">specific</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">VS</span><span class="w"> </span><span class="err">Code.</span><span class="w">
+        </span><span class="nl">"vscode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="err">//</span><span class="w"> </span><span class="err">Add</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">IDs</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">extensions</span><span class="w"> </span><span class="err">you</span><span class="w"> </span><span class="err">want</span><span class="w"> </span><span class="err">installed</span><span class="w"> </span><span class="err">when</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+            </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="s2">"dbaeumer.vscode-eslint"</span><span class="p">,</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">exentension</span><span class="w"> </span><span class="err">id</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">eslint</span><span class="w">
+                </span><span class="s2">"esbenp.prettier-vscode"</span><span class="p">,</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">extension</span><span class="w"> </span><span class="err">id</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">prettier</span><span class="w">
+                </span><span class="s2">"ms-vsliveshare.vsliveshare"</span><span class="p">,</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">extension</span><span class="w"> </span><span class="err">id</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">live</span><span class="w"> </span><span class="err">share</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+    </span><span class="err">//</span><span class="w"> </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yarn install"</span><span class="p">,</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Comment</span><span class="w"> </span><span class="err">out</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/vscode-remote/containers/non-root.</span><span class="w">
+    </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<p>You can learn more about the devcontainer.json file <a href="https://code.visualstudio.com/docs/remote/devcontainerjson-reference" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h3>
+<a href="#the-dockerfile" name="the-dockerfile">
+</a>
+  The Dockerfile
+</h3>
+<p>The Dockerfile is a configuration file that tells GitHub Codespaces how to build a container. It contains a list of commands that the Docker client calls while creating an image.  Dockerfiles are used to automate the installation and configuration of a container. For example, if I wanted to install Node.js in a container, I could add the following to my Dockerfile:<br/>
+<code>Dockerfile</code><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight docker" tabindex="0"><code><span class="k">FROM</span><span class="s"> node:16-bullseye</span>
+</code></pre>
+</div>
+<p>You can learn more about Dockerfiles <a href="https://docs.docker.com/engine/reference/builder/" rel="noopener noreferrer" target="_blank">here</a>, and you can learn more about setting up a node.js in Codespaces <a href="https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h3>
+<a href="#the-dockercomposeyml-file" name="the-dockercomposeyml-file">
+</a>
+  The docker-compose.yml file
+</h3>
+<p>You don't need a docker-compose.yml file in a Codespace, but it's useful if you want to run multiple containers. For example, if you want to run a database and a web server in a Codespace, you can use the docker-compose.yml file to run both containers. You can learn more about docker-compose.yml files <a href="https://docs.docker.com/compose/compose-file/" rel="noopener noreferrer" target="_blank">here</a>. Here's an example of what a docker-compose.yml file that's connecting to a database might look like:<br/>
+<code>docker-compose.yml</code><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code><span class="na">version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">3.8'</span>
+
+<span class="na">services</span><span class="pi">:</span>
+  <span class="na">app</span><span class="pi">:</span>
+    <span class="na">build</span><span class="pi">:</span>
+      <span class="na">context</span><span class="pi">:</span> <span class="s">..</span>
+      <span class="na">dockerfile</span><span class="pi">:</span> <span class="s">.devcontainer/Dockerfile</span>
+      <span class="na">args</span><span class="pi">:</span>
+        <span class="na">VARIANT</span><span class="pi">:</span> <span class="s2">"</span><span class="s">3"</span>
+        <span class="na">NODE_VERSION</span><span class="pi">:</span> <span class="s2">"</span><span class="s">none"</span>
+
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">..:/workspace:cached</span>
+
+    <span class="na">command</span><span class="pi">:</span> <span class="s">sleep infinity</span>
+
+    <span class="na">network_mode</span><span class="pi">:</span> <span class="s">service:db</span>
+
+  <span class="na">db</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">postgres:latest</span>
+    <span class="na">restart</span><span class="pi">:</span> <span class="s">unless-stopped</span>
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">postgres-data:/var/lib/postgresql/data</span>
+    <span class="na">hostname</span><span class="pi">:</span> <span class="s">postgres</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">POSTGRES_DB</span><span class="pi">:</span> <span class="s">my_media</span>
+      <span class="na">POSTGRES_USER</span><span class="pi">:</span> <span class="s">example</span>
+      <span class="na">POSTGRES_PASSWORD</span><span class="pi">:</span> <span class="s">pass</span>
+      <span class="na">POSTGRES_HOST_AUTH_METHOD</span><span class="pi">:</span> <span class="s">trust</span>
+    <span class="na">ports</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">5432:5432</span>
+
+<span class="na">volumes</span><span class="pi">:</span>
+  <span class="na">postgres-data</span><span class="pi">:</span> <span class="kc">null</span>
+</code></pre>
+</div>
+<h2>
+<a href="#codespaces-is-not-the-same-as-githubs-web-editor" name="codespaces-is-not-the-same-as-githubs-web-editor">
+</a>
+  Codespaces is not the same as GitHub’s web editor
+</h2>
+<p>GitHub Codespaces is not the same as GitHub’s web editor. The web editor is the editor that appears when you press "." in a repository. It is a lightweight editor that allows you to edit files in your repository. The web editor is great for making minor changes to a file, but it’s not ideal for writing and running full stack web applications. This is because the GitHub web editor does not have a terminal. However, Codespaces allows you to run a full-fledged IDE in the browser equipped with a terminal and more. </p>
+<p>See the below image to understand the differences between GitHub's web editor and GitHub Codespaces. This image is from the GitHub official documentation. You can read more details <a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor#codespaces-and-the-web-based-editor" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvgfy0xnbk6foa1zeaz94.png"><img data-capture="" alt="Both the web-based editor and GitHub Codespaces allow you to edit your code straight from your repository. However, both have slightly different benefits, depending on your use case" height="840" loading="lazy" src="../_assets/6dfb8f7c8f801ee76eb6.png" width="800"/></a></p>
+<p><em>P.S. I wrote this blog post with GitHub Copilot.</em> 😉 <em>(These are all my own words, thoughts, and frustrations, but Copilot helped unblock me when I couldn’t find the right phrases or motivation.)</em></p>
+<p>There's so much to learn about GitHub Codespaces. Comment below if you have any topics regarding GitHub Codespaces you'd like me to cover in future posts. Follow <a href="https://dev.to/blackgirlbytes">me</a> and <a href="https://dev.to/github">GitHub</a> on DEV if you want to see more content like this. Thanks for reading! 🙏🏿</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

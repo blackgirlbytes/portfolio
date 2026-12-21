@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I used dev containers to enable GitHub Codespaces for ChatGPT · Rizèl Scarlett</title>
+<meta name="description" content="OpenAI recently launched a beta feature called ChatGPT plugins. Essentially, this feature enables third-party tools to interact with the GPT model. To…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-dev-containers-to-enable-github-codespaces-for-chatgpt/index.html">
+<meta property="og:title" content="How I used dev containers to enable GitHub Codespaces for ChatGPT">
+<meta property="og:description" content="OpenAI recently launched a beta feature called ChatGPT plugins. Essentially, this feature enables third-party tools to interact with the GPT model. To…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-05-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-dev-containers-to-enable-github-codespaces-for-chatgpt/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-used-dev-containers-to-enable-github-codespaces-for-chatgpt/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#343541;--type:#ffffff;--spot:#93e6cf;--face:Sans;--weight:700}.mast{border-top:5px solid #10a37f}.visual img{border:1px solid #70717a}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="85"></script>
+</head>
+<body class="reverse">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">ChatGPT / Plugin store</div>
+<h1>How I used dev containers to enable GitHub Codespaces for ChatGPT</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/chatgpt-meets-github-codespaces-how-im-optimizing-chatgpt-quickstart-plugins-for-remote-development-5bc8">dev.to</a> · <time datetime="2023-05-08">May 8, 2023</time></p>
+</div><div class="visual"><img class="capture" src="../_assets/cfcafda574fe931aeff9.png" alt="ChatGPT plugin store"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/d8d0037f8451734598a3.png" alt="How I used dev containers to enable GitHub Codespaces for ChatGPT">
+
+<p>OpenAI recently launched a beta feature called ChatGPT plugins. Essentially, this feature enables third-party tools to interact with the GPT model. To assist developers in creating their own plugins for ChatGPT, OpenAI introduced a quickstart repository as a guide. To further enhance accessibility, OpenAI's Developer Advocate, Logan Kilpatrick, contacted technologists who work with browser-based or cloud-based Integrated Development Environments (IDEs). Logan's goal was to enable developers to use the quickstart repository locally or with browser-based IDEs like CodeSandbox and Replit. In doing so, developers could build and experiment with plugins directly in their browsers, eliminating the need to clone the repository. Fortunately, one of the cloud-based environments on the list was GitHub Codespaces. Logan reached out to me about his goal, and I was thrilled to accept the challenge.</p>
+<p>I had three main reasons for my excitement about adding GitHub Codespaces to the quickstart repository:</p>
+<ul>
+<li>I would gain access to ChatGPT plugins, which I imagine have a never-ending waitlist.</li>
+<li>I would gain experience configuring GitHub Codespaces in unfamiliar environments. My experience with GitHub Codespaces is limited to JavaScript-based projects.</li>
+<li>I'm a nerd.</li>
+</ul>
+<p>Last week, I officially submitted a pull request to enable GitHub Codespaces for the project. The Codespaces team has already reviewed it, and I'm now waiting for the OpenAI team to do the same. In the meantime, I'm sharing what I've learned throughout this experience in the hope that you can learn more about GitHub Codespaces too!</p>
+<h3>
+<a href="#prerequisites" name="prerequisites">
+</a>
+  Prerequisites:
+</h3>
+<p><em>This is not necessarily a tutorial that you should follow step by step, but if you did want to follow it, you would need access to the following tools.</em></p>
+<ul>
+<li>ChatGPT account</li>
+<li>ChatGPT plugins</li>
+<li>GitHub account </li>
+<li>It might be helpful to understand the purpose of GitHub Codespaces. You can learn about it from my previous <a href="https://dev.to/github/why-are-people-developing-inside-containers-38o6">blog post</a>. </li>
+</ul>
+<h3>
+<a href="#a-short-summary-of-github-codespaces" name="a-short-summary-of-github-codespaces">
+</a>
+  A short summary of GitHub Codespaces
+</h3>
+<p>GitHub Codespaces allows you to code in a container hosted in the cloud. This helps developers onboard faster, code on any device, and code in a consistent environment. The biggest benefit I see for this particular ChatGPT quickstart plugin repository is that developers can try out the plugin functionality without the hassle of cloning the project locally or running any setup scripts. They can try it out without context switching and leaving GitHub. And best of all, they won’t have to do any of the setup. Note: you can open any project in GitHub Codespaces. The UI for GitHub Codespaces can resemble your favorite IDE – like Visual Studio Code or JetBrains, but it’s just in your browser. You can also configure GitHub Codespaces to install all the dependencies and run the project to reduce the time it takes for developers to start working on a project.</p>
+<p>Here are the steps I took and the lessons I learned while setting up GitHub Codespaces for this project:</p>
+<h2>
+<a href="#step-1-get-the-project-working-locally" name="step-1-get-the-project-working-locally">
+</a>
+  Step 1: Get the project working locally
+</h2>
+<p>The first question I needed to answer before configuring GitHub Codespaces was: _how does this project work? What is the end result? _</p>
+<p>I found my answer by following the local setup instructions found in the repository’s README.md. The instructions were simple: install the required packages and then run the project. Subsequently, the server will run locally on <code>localhost:5003</code>.</p>
+<p>In ChatGPT, I chose the ‘develop your own plugin’ option.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbrbc6opkzec09whzvwkv.png"><img data-capture="" alt="ChatGPT plugin store" height="372" loading="lazy" src="../_assets/cfcafda574fe931aeff9.png" width="800"/></a></p>
+<p>As instructed, I provided ChatGPT with the local address that the server was running on – localhost:5003. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Feuinsd95tjlvjyfpkcim.png"><img data-capture="" alt="enter your website domain on ChatGPT’s interface" height="503" loading="lazy" src="../_assets/fd044058325239bc5be5.png" width="800"/></a></p>
+<p>After all that, I was able to leverage the plugin to create a simple to do list with ChatGPT.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fwwdjyuji5zwxv4u61ox0.png"><img data-capture="" alt="me creating a to do list with ChatGPT" height="600" loading="lazy" src="../_assets/86c84b2382ca5b26f3eb.png" width="800"/></a></p>
+<p>If you want to try it out, check out the README <a href="https://github.com/openai/plugins-quickstart#readme" rel="noopener noreferrer" target="_blank">here</a>. </p>
+<p>Throughout this process, I noted that there's no frontend for this project, so I only had one goal—when anyone opens this project in a codespace, the server should run.</p>
+<h2>
+<a href="#step-2-open-the-repository-in-github-codespaces" name="step-2-open-the-repository-in-github-codespaces">
+</a>
+  Step 2: Open the repository in GitHub Codespaces
+</h2>
+<p>This step ensures that any changes I make are actually compatible with GitHub Codespaces. The code from the repository will be accessible in GitHub Codespaces out of the box, but it won't start running my project or installing dependencies without configuration. So, the next step is to add a configuration file called a devcontainer.json.</p>
+<h2>
+<a href="#step-3-add-a-dev-container" name="step-3-add-a-dev-container">
+</a>
+  Step 3: Add a dev container
+</h2>
+<p>Development containers, fondly known as dev containers, are Docker containers that set up a customized environment for the project. I can use a dev container to automatically:</p>
+<ul>
+<li>Install the necessary extensions</li>
+<li>Reference environment variables</li>
+<li>Forward ports</li>
+<li>Install dependencies</li>
+<li>Run my project</li>
+<li>Run scripts</li>
+<li>And more </li>
+</ul>
+<p>You can add a default development container by opening the Visual Studio Code Command Palette. This default configuration file contains the basic items you need to get a project running. To open the Visual Studio Code Command Palette, use the following keyboard shortcuts: (Shift+Command+P / Ctrl+Shift+P). Then, search for the option to "Add dev container configuration files."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgtr1fl303hn5pamrsl6d.png"><img data-capture="" alt="Command Palette that says Add Dev container configuration files" height="123" loading="lazy" src="../_assets/7a17877532205a2a7013.png" width="800"/></a></p>
+<p>It will prompt you to specify your project's language because each development container is slightly different depending on the language, framework, version, and other environmental factors.  For this case, the project is Python-based, so we would choose Python.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpfge696zp3s3jk7wcpmg.png"><img data-capture="" alt="Command Palette suggesting a Python 3 devcontainer" height="370" loading="lazy" src="../_assets/b1be7392d3f796c05205.png" width="800"/></a></p>
+<p>Unfortunately, I did not follow the advice of adding a development container through the Command Palette. Instead, at the root of my project, I created a folder called .devcontainer. Inside that folder, I created a file called devcontainer.json. I copied and pasted a development container from a past Python project into the devcontainer.json. I did this because the example development container included examples of how to leverage the postAttachCommand and postCreateCommand. However, this was a big mistake that I don't recommend because I ended up copying and pasting different lines that I thought were arbitrary, but they impacted the project, and I had to delete those lines.</p>
+<p>My recommendation is to use the command palette to add a barebones development container, and then customize it from there.</p>
+<p>Here's what our boilerplate devcontainer.json file could look like:</p>
+<p>My recommendation is to use the command palette to add a barebones development container, and then customize it from there.</p>
+<p>Here’s what our boilerplate <code>devcontainer.json</code> file could look like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip3 install --user -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h2>
+<a href="#step-4-customize-the-dev-container" name="step-4-customize-the-dev-container">
+</a>
+  Step 4: Customize the dev container
+</h2>
+<p>At this point, the repository now has a development container, but it still doesn’t run or install anything because this development container is just boilerplate, and it has zero knowledge of what my project needs to run automatically.</p>
+<h3>
+<a href="#install-dependencies" name="install-dependencies">
+</a>
+  Install dependencies
+</h3>
+<p>Based on the local set up, one of the first steps for this project is to install dependencies by running this command:<br/>
+</p>
+<p><code>pip install -r requirements.txt</code><br/>
+</p>
+<p>I needed to make GitHub Codespaces run this command, so the developer wouldn’t have to manually run it. I added this line to the <code>postCreateCommand</code>. The <code>postCreateCommand</code> is responsible for running commands after the container is created. The line looked like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">postCreateCommand:</span><span class="w"> </span><span class="err">pip</span><span class="w"> </span><span class="err">install</span><span class="w"> </span><span class="err">-r</span><span class="w"> </span><span class="err">requirements.txt</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>So now, my development container looked like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h3>
+<a href="#port-forwarding" name="port-forwarding">
+</a>
+  Port Forwarding
+</h3>
+<p>In the dev container, there's an option to define a list of ports where the container is available locally. From the local setup, I saw that the preferred port is localhost:5003, so I added that to the array of forwardedPorts in my devcontainer.json file.</p>
+<p>Here’s what the line looked like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">]</span><span class="err">,</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>Here’s what my <code>devcontainer.json</code> file looked like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h3>
+<a href="#run-the-project" name="run-the-project">
+</a>
+  Run the project
+</h3>
+<p>To locally run the project, developers have to manually run: python main.py, but I wanted GitHub Codespaces to do this instead. I used the postAttachCommand property in my devcontainer.json file to run this command.</p>
+<p>The postAttachCommand enables scripts to run in the terminal after the client connects to the codespace. Here's the line I added:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="err">“python</span><span class="w"> </span><span class="err">main.py”</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>Here’s what my <code>devcontainer.json</code> file looked like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">“postAttachCommand”:</span><span class="w"> </span><span class="err">“python</span><span class="w"> </span><span class="err">main.py”</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h2>
+<a href="#step-5-test-by-rebuilding-the-container" name="step-5-test-by-rebuilding-the-container">
+</a>
+  Step 5: Test by rebuilding the container
+</h2>
+<p>I made all these changes to my development container, but I need to check if it actually works, so I rebuilt my container via the Visual Studio Code command palette and chose the option to "Rebuild container."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F3xy709fxi9z6fbkilnut.png"><img data-capture="" alt="Command Palette suggesting rebuild container" height="115" loading="lazy" src="../_assets/cfdd045713ee3f2328b8.png" width="798"/></a></p>
+<p>After the rebuild was completed, I saw that the Codespace automatically installed the required packages and ran the server on localhost:5003. It also forwarded the port for me to a randomly generated URL that looked like something like:</p>
+<p><code>https://USERNAME-CODESPACE-NAME-vrpqrxxrx7x2rxx-5003.preview.app.github.dev</code></p>
+<p>I copied and pasted the randomly generated URL into ChatGPT, but I received error messages that ChatGPT couldn't find the manifest files nor could it install the plugin.</p>
+<h2>
+<a href="#step-6-debugging" name="step-6-debugging">
+</a>
+  Step 6: Debugging
+</h2>
+<h3>
+<a href="#port-visibility" name="port-visibility">
+</a>
+  Port visibility
+</h3>
+<p>I learned that one reason ChatGPT couldn’t find the manifest was because my forwarded port was private, so ChatGPT didn’t have access to the code. Fortunately, I can manually change the port visibility by right clicking the port and switching the visibility from “private” to “public”. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fv7im8g7113kjjb0svb6a.png"><img data-capture="" alt="shows the option to make your port public" height="335" loading="lazy" src="../_assets/9df5d8c9bbe174e1a4e6.png" width="775"/></a></p>
+<p>I checked to see if there was a way to have GitHub Codespaces set this port to public automatically. However, after I spoke with the GitHub Codespaces, I learned there was no easy way to do this, and it could cause a potential security breach, so I decided users could manually do this. </p>
+<h3>
+<a href="#updating-the-files" name="updating-the-files">
+</a>
+  Updating the files
+</h3>
+<p>Another issue I came across was that there were two files that specified the URL localhost:5003. The names of the files were <code>openapi.yaml</code> and <code>.well-known/ai-plugin.json</code>. However, my new URL was different. It now resembled a randomly generated URL that looked like this: <code>https://USERNAME-CODESPACE-NAME-vrpqrxxrx7x2rxx-5003.preview.app.github.dev</code>.</p>
+<p>I felt like I was at an impasse and I had two options:</p>
+<ul>
+<li>I could make developers manually update those files to match their newly generated port. They would just have to follow the directions in the README.md. My problem with this option is that it makes GitHub Codespaces feel clunky. Users already have to update the port visibility and <em>now</em> they have to update the files. (Boo, tomato, tomato, tomato). I wanted to represent GitHub Codespaces in its best light.</li>
+<li>OR I could edit the source code, and replace the words localhost:5003 with something like <code>https://${CODESPACE_NAME}-5003.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}</code>. However, that would ruin the experience for developers who choose to still develop the plugin locally. </li>
+</ul>
+<p>I reached out to the Codespaces team for help. They advised me to write a script that dynamically updates the url in those particular files if the repository is opened in a Codespace. The script I wrote looks like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>
+<span class="c">#!/bin/bash</span>
+
+<span class="nb">set</span> <span class="nt">-e</span>
+
+<span class="c"># Determine the value of SITE_HOST based on whether the project is opened in a Codespace</span>
+
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$CODESPACE_NAME</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+
+        </span><span class="nv">SITE_HOST</span><span class="o">=</span><span class="s2">"https://</span><span class="k">${</span><span class="nv">CODESPACE_NAME</span><span class="k">}</span><span class="s2">-5003.</span><span class="k">${</span><span class="nv">GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN</span><span class="k">}</span><span class="s2">"</span>
+
+        <span class="c"># Replace "localhost:5003" with the value of SITE_HOST in the ai-plugin.json file</span>
+
+        <span class="nb">sed</span> <span class="nt">-i</span> <span class="s2">"s#http://localhost:5003#</span><span class="k">${</span><span class="nv">SITE_HOST</span><span class="k">}</span><span class="s2">#g"</span> .well-known/ai-plugin.json
+
+        <span class="c"># Replace "localhost:5003" with the value of SITE_HOST in the openapi.yaml file</span>
+
+        <span class="nb">sed</span> <span class="nt">-i</span> <span class="s2">"s#http://localhost:5003#</span><span class="k">${</span><span class="nv">SITE_HOST</span><span class="k">}</span><span class="s2">#g"</span> openapi.yaml
+
+<span class="k">fi</span>
+
+</code></pre>
+</div>
+<p>Instead of having the developer manually run this script, I made my codespace run it automatically by adding the following to my devcontainer.json file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">".devcontainer/addcodespacename.sh &amp;&amp; python main.py"</span><span class="err">,</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>Now, before the program runs, the codespace will run this shell script and update the files to use the correct URL.</p>
+<p>Here’s what my devcontainer.json looked like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">".devcontainer/addcodespacename.sh &amp;&amp; python main.py"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>I rebuilt the container for testing, and everything worked as expected!</p>
+<h2>
+<a href="#step-7-nicetohaves" name="step-7-nicetohaves">
+</a>
+  Step 7: Nice-to-haves
+</h2>
+<h3>
+<a href="#opening-important-files-postcodespace-creation" name="opening-important-files-postcodespace-creation">
+</a>
+  Opening important files post-Codespace creation
+</h3>
+<p>This is not required, but I thought it would be convenient to have the two most important files opened after the codespace is created. Because this is a new project and just a new concept, I wanted to make it easy for people to navigate the project. And I know there’s a property in a <code>devcontainer.json</code> called <code>openFiles</code> that handles that!</p>
+<p>Here are the lines I added:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+    </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"codespaces"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+            </span><span class="nl">"openFiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+                </span><span class="s2">".well-known/ai-plugin.json"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"openapi.yaml"</span><span class="w">
+
+            </span><span class="p">]</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<p>Here is what my <code>devcontainer.json</code> file looked like at this point:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">config</span><span class="w"> </span><span class="err">options,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w">
+
+</span><span class="err">//</span><span class="w"> </span><span class="err">README</span><span class="w"> </span><span class="err">at:</span><span class="w"> </span><span class="err">https://github.com/devcontainers/templates/tree/main/src/python</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Python 3"</span><span class="p">,</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+  </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11-bullseye"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"ghcr.io/devcontainers-contrib/features/coverage-py:2"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+
+  </span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Features</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">add</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dev</span><span class="w"> </span><span class="err">container.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/features.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+  </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5003</span><span class="p">],</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+  </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+  </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">".devcontainer/addcodespacename.sh &amp;&amp; python main.py"</span><span class="p">,</span><span class="w">
+
+ </span><span class="err">//</span><span class="w"> </span><span class="err">Configure</span><span class="w"> </span><span class="err">tool-specific</span><span class="w"> </span><span class="err">properties.</span><span class="w">
+
+  </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"codespaces"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+            </span><span class="nl">"openFiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+                </span><span class="s2">".well-known/ai-plugin.json"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"openapi.yaml"</span><span class="w">
+
+            </span><span class="p">]</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="err">Uncomment</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">connect</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">root</span><span class="w"> </span><span class="err">instead.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://aka.ms/dev-containers-non-root.</span><span class="w">
+
+  </span><span class="err">//</span><span class="w"> </span><span class="nl">"remoteUser"</span><span class="p">:</span><span class="w"> </span><span class="s2">"root"</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h2>
+<a href="#step-8-clean-up" name="step-8-clean-up">
+</a>
+  Step 8: Clean up
+</h2>
+<p>Everything is working exactly how I wanted, and now I just wanted to clean up any unused properties and confusing comments. </p>
+<p>Here’s what my final devcontainer.json file looks like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="w">
+</span><span class="err">//</span><span class="w"> </span><span class="err">For</span><span class="w"> </span><span class="err">format</span><span class="w"> </span><span class="err">details,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">https://aka.ms/devcontainer.json.</span><span class="w">
+
+</span><span class="p">{</span><span class="w">
+
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ChatGPT Quickstart Plugins"</span><span class="p">,</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Or</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Dockerfile</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">Docker</span><span class="w"> </span><span class="err">Compose</span><span class="w"> </span><span class="err">file.</span><span class="w"> </span><span class="err">More</span><span class="w"> </span><span class="err">info:</span><span class="w"> </span><span class="err">https://containers.dev/guide/dockerfile</span><span class="w">
+
+    </span><span class="nl">"image"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcr.microsoft.com/devcontainers/python:0-3.11"</span><span class="p">,</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'forwardPorts'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">make</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">ports</span><span class="w"> </span><span class="err">inside</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">available</span><span class="w"> </span><span class="err">locally.</span><span class="w">
+
+    </span><span class="nl">"forwardPorts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+        </span><span class="mi">5003</span><span class="w">
+
+    </span><span class="p">],</span><span class="w">
+
+    </span><span class="err">//</span><span class="w"> </span><span class="err">Use</span><span class="w"> </span><span class="err">'postCreateCommand'</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">run</span><span class="w"> </span><span class="err">commands</span><span class="w"> </span><span class="err">after</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">container</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">created.</span><span class="w">
+
+    </span><span class="nl">"postCreateCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pip install -r requirements.txt"</span><span class="p">,</span><span class="w">
+
+    </span><span class="nl">"postAttachCommand"</span><span class="p">:</span><span class="w"> </span><span class="s2">".devcontainer/addcodespacename.sh &amp;&amp; python main.py"</span><span class="p">,</span><span class="w">
+
+    </span><span class="nl">"customizations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+
+        </span><span class="nl">"codespaces"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">f</span><span class="w">
+
+            </span><span class="nl">"openFiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+                </span><span class="s2">".well-known/ai-plugin.json"</span><span class="p">,</span><span class="w">
+
+                </span><span class="s2">"openapi.yaml"</span><span class="w">
+
+            </span><span class="p">]</span><span class="w">
+
+        </span><span class="p">}</span><span class="w">
+
+    </span><span class="p">}</span><span class="w">
+
+</span><span class="p">}</span><span class="w">
+
+</span></code></pre>
+</div>
+<h2>
+<a href="#whats-next" name="whats-next">
+</a>
+  What’s next?
+</h2>
+<p>I’ll wait for the OpenAI team to either approve or suggest changes to my <a href="https://github.com/openai/plugins-quickstart/pull/14" rel="noopener noreferrer" target="_blank">pull request</a>. I’m looking forward to seeing it get merged! I'd love to contribute more dev containers to open source projects for folks who want to improve their projects' onboarding experience and enable them to work on their projects within GitHub Codespaces.</p>
+<p><em>If you have questions or any cool things you learned about development containers or GitHub Codespaces, comment below!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

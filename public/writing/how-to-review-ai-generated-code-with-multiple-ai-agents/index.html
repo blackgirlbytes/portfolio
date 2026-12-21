@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Review AI-Generated Code with Multiple AI Agents · Rizèl Scarlett</title>
+<meta name="description" content="Having one model review code written by a model from a different family is becoming increasingly popular. You might build a feature with Codex, then ask…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-review-ai-generated-code-with-multiple-ai-agents/index.html">
+<meta property="og:title" content="How to Review AI-Generated Code with Multiple AI Agents">
+<meta property="og:description" content="Having one model review code written by a model from a different family is becoming increasingly popular. You might build a feature with Codex, then ask…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-08-14">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-review-ai-generated-code-with-multiple-ai-agents/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-review-ai-generated-code-with-multiple-ai-agents/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="43"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>How to Review AI-Generated Code with Multiple AI Agents</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/how-to-review-ai-generated-code-with-multiple-ai-agents-gdc">dev.to</a> · <time datetime="2026-08-14">August 14, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Repository diff preview"></div>
+</header>
+
+<article id="article" class="copy">
+
+<div style="max-width: 315px; margin: 0 auto;">
+<button class="watch-original" data-clip="uB519dCwtc4" data-start="0" aria-label="Play Human code review is dying"><img alt="" loading="lazy" src="../_assets/video-covers/uB519dCwtc4.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=uB519dCwtc4" aria-label="YouTube · Human code review is dying ↗"></a>
+</div>
+<p>Having one model review code written by a model from a different family is becoming increasingly popular.</p>
+<p>You might build a feature with Codex, then ask Claude Code to review it. The idea is that each provider trains its models differently, so the reviewing model may catch problems the original model missed.</p>
+<p>That sounds useful, but it raises an important question: what information are we giving the reviewing model?</p>
+<h2>
+<a href="#is-reviewing-the-code-enough" name="is-reviewing-the-code-enough">
+</a>
+  Is reviewing the code enough?
+</h2>
+<p>A typical AI code review might include the final code, the diff, and the commit history.</p>
+<p>That tells the reviewer what changed, but not why it changed.</p>
+<p>In the era of coding agents, much of the reasoning behind an implementation lives inside the <a href="https://docs.entire.io/guides/sessions/overview" rel="noopener noreferrer" target="_blank">agent session</a>. That session can include:</p>
+<ul>
+<li>The original prompts</li>
+<li>The agent’s responses</li>
+<li>Tool calls and commands</li>
+<li>Files the agent inspected</li>
+<li>Constraints provided by the developer</li>
+<li>Decisions and alternatives considered along the way</li>
+</ul>
+<p>Without that context, a model can identify potential bugs, questionable patterns, or missing tests. What it cannot reliably determine is whether the final implementation matches what the developer actually requested.</p>
+<h2>
+<a href="#trying-an-adversarial-review-without-context" name="trying-an-adversarial-review-without-context">
+</a>
+  Trying an adversarial review without context
+</h2>
+<p>I built an Arcade feature with Codex, then asked Claude Code to review the result.</p>
+<p>The review produced reasonable feedback, but it felt incomplete and superficial. Claude could inspect the implementation, but it did not have the conversation that produced it.</p>
+<p>It could review the code as written. It could not compare that code against my original intent.</p>
+<p>This is the missing piece in many cross-agent reviews. The reviewing model sees the destination, but not the journey that led there.</p>
+<h2>
+<a href="#reviewing-with-the-full-agent-session" name="reviewing-with-the-full-agent-session">
+</a>
+  Reviewing with the full agent session
+</h2>
+<p><a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Entire</a> captures the context behind agent-assisted work and connects it to Git through <a href="https://docs.entire.io/guides/checkpoints/overview" rel="noopener noreferrer" target="_blank">checkpoints</a>.</p>
+<p>Instead of giving a reviewer only the final diff, Entire can provide the prompts, responses, tool activity, file changes, and decisions that produced it.</p>
+<p>From an Entire-enabled repository, either you or your coding agent can start a review by running:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire review
+</code></pre>
+</div>
+<p>On the first run, Entire guides you through creating a <a href="https://docs.entire.io/guides/configuration/review-profiles" rel="noopener noreferrer" target="_blank">review profile</a>. A review profile is a reusable configuration that defines what should be checked, which agents should perform the review, and which agent should consolidate the results.</p>
+<p>You can select multiple reviewers. Entire runs them in parallel, then sends their findings to a judge that combines them into one final report.</p>
+<p>The judge resolves contradictions, removes duplicate findings, and prioritizes issues supported by evidence.</p>
+<h2>
+<a href="#checking-the-code-against-the-original-prompt" name="checking-the-code-against-the-original-prompt">
+</a>
+  Checking the code against the original prompt
+</h2>
+<p>Because Entire stores the original prompts and agent responses, I could add another check to the review profile:</p>
+<blockquote>
+<p>Compare the final code against what I actually prompted for.</p>
+</blockquote>
+<p>To edit the checks in a review profile, run:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire review <span class="nt">--edit</span>
+</code></pre>
+</div>
+<p>This turns the original prompt into part of the review criteria.</p>
+<p>The reviewer is no longer limited to asking, “Is this code correct?”</p>
+<p>It can also ask:</p>
+<ul>
+<li>Did the agent build what was requested?</li>
+<li>Were any requirements missed?</li>
+<li>Did the implementation add behavior that was never requested?</li>
+<li>Did the agent drift away from the original intent?</li>
+</ul>
+<p>Once the profile is ready, start the configured review:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire review general
+</code></pre>
+</div>
+<p>The selected agents perform their reviews in parallel, and the judge produces a consolidated verdict. You can learn more about this workflow in the <a href="https://docs.entire.io/learn/review-and-recap-agent-work" rel="noopener noreferrer" target="_blank">cross-agent review tutorial</a>.</p>
+<h2>
+<a href="#catching-intent-drift" name="catching-intent-drift">
+</a>
+  Catching intent drift
+</h2>
+<p>In my Arcade example, I asked for two ad cards, one for each game.</p>
+<p>The agent built three.</p>
+<p>A traditional code review might not flag that. Three cards are not necessarily broken code. The implementation could be clean, tested, and technically correct.</p>
+<p>But it was not what I requested.</p>
+<p>Because Entire gave the reviewers access to the original prompt, the final report identified the extra card as intent drift. The implementation had drifted away from the stated requirement, even though the code itself appeared valid.</p>
+<p>That is the difference between reviewing only the output and reviewing the complete body of work.</p>
+<h2>
+<a href="#code-review-for-the-era-of-agents" name="code-review-for-the-era-of-agents">
+</a>
+  Code review for the era of agents
+</h2>
+<p>Cross-agent adversarial review is a useful start. Different models can notice different problems.</p>
+<p>But changing the reviewing model is only part of the solution. The reviewer also needs the context behind the implementation.</p>
+<p>When the review includes the prompts, responses, decisions, and final code, it can evaluate more than technical correctness. It can determine whether the agent understood the task and delivered what was actually requested.</p>
+<p>That is code review built for the era of agents.</p>
+<p><a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Try Entire today</a> or explore the <a href="https://docs.entire.io/cli-reference/review" rel="noopener noreferrer" target="_blank"><code>entire review</code> documentation</a>.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

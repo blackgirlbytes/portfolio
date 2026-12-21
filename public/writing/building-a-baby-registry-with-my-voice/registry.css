@@ -1,0 +1,47 @@
+@font-face{font-family:Literata;src:url(literata.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(hankengrotesk.woff2);font-weight:100 900;font-display:swap}
+.calm{--ink:#3a3150;--bg:#efebf8;--paper:white;--face:Literata;--spacing:-.032em;--weight:600;color:var(--ink);font-family:Hanken,system-ui,sans-serif}
+.calm nav{font-family:inherit;border-bottom:1px solid #3a31502e}
+.calm .mast{background:white;border-bottom:1px solid #3a31502e}
+.calm .spread{grid-template-columns:1.15fr 1fr;gap:6%;padding-block:4vw}
+.calm .spread h1{line-height:1.1;font-size:clamp(38px,5vw,76px)}
+.origin{color:#5c5470}
+.review{width:min(100%,440px);justify-self:center;text-align:left}
+.row,.actions{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.review h2,.review h3,#result{font:600 22px/1.25 Literata,Georgia,serif;margin:0;letter-spacing:-.03em}
+.review h3{margin-top:15px;font-size:26px}
+.review small,.review span{color:#5c5470;font-size:15px}
+.product img{display:block;width:100%;height:clamp(200px,21vw,300px);object-fit:contain;padding:6%;border-radius:18px;border:1px solid #3a31502e;margin-top:14px}
+.review button{font:600 16px Hanken,sans-serif;border:1px solid #3a31502e;background:white;border-radius:12px;flex:1;padding:13px 20px;color:inherit;margin-top:15px;cursor:pointer}
+.review button:hover{background:#efebf8}
+#keep,#again{background:#d2b2ec;border-color:transparent;color:#33294a}
+#keep:hover,#again:hover{filter:brightness(.95)}
+#result{background:#f8f6fc;padding:30px;margin-top:22px;border-radius:18px}
+.calm .copy pre{white-space:pre-wrap;background:#3a3150}
+@media(max-width:760px){.calm .spread{grid-template-columns:100%;gap:32px;padding-block:32px}.review{border-top:1px solid #3a31502e;padding-top:24px}.review h2{font-size:19px}}
+
+.calm .mast{background:#f1ecf9}
+.registry{min-width:0;width:100%;max-width:550px;justify-self:center}
+.snapshot{background:white;border-radius:26px;padding:4%;box-shadow:0 25px 52px -23px #7a68a858}
+.room{background:#ece6f8;border-radius:17px;padding:5% 6%}
+.wave{display:block;width:100%;fill:#e67595;margin:0 auto 4%}
+.wave rect:nth-child(3n+2){opacity:.5}
+@media(prefers-reduced-motion:no-preference){
+  .wave rect{transform-origin:center;animation:speak .86s ease-in-out 4 alternate}
+  .wave rect:nth-child(3n){animation-delay:.18s}
+  .wave rect:nth-child(4n+1){animation-delay:.35s}
+  .wave rect:nth-child(5n){animation-delay:.51s}
+}
+@keyframes speak{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.42)}75%{transform:scaleY(1.12)}}
+.prompt,.snapshot h2{font:600 clamp(17px,1.55vw,22px)/1.3 Literata,Georgia,serif;letter-spacing:-.025em}
+.prompt{display:flex;align-items:center;gap:4%}
+.prompt svg{background:#d2b2ec;width:13%;flex:none;border-radius:50%;padding:3.2%}
+.prompt small{display:block;color:#55486a;font:400 clamp(14px,1.12vw,16px)/1.35 Hanken,sans-serif;letter-spacing:0;margin-top:5px}
+.snapshot h2{margin:5% 0 3%}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;font:600 clamp(13px,1.1vw,16px)/1.2 Hanken,sans-serif}
+.tiles div{background:#e9e3f6;padding:8%;border-radius:14px}
+.tiles div:nth-child(2){background:#f6e2eb}
+.tiles div:last-child{background:#fbeacb}
+.tiles img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:white;padding:7%;border-radius:9px;margin-bottom:9%}
+.registry summary{cursor:pointer;font-size:16px;font-weight:600;padding:14px 0 0;text-align:center}
+.registry .review{background:white;padding:20px;border-radius:18px;margin:12px auto 0;border:0}

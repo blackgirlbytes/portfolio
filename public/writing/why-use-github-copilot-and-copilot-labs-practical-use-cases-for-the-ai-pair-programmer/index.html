@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Use GitHub Copilot And Copilot Labs: Practical Use Cases for the AI Pair Programmer · Rizèl Scarlett</title>
+<meta name="description" content="Introduction Even though I didn&#x27;t work at GitHub when they announced Copilot, I remember it piqued my interest. Perhaps, I was mostly excited because it…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/why-use-github-copilot-and-copilot-labs-practical-use-cases-for-the-ai-pair-programmer/index.html">
+<meta property="og:title" content="Why Use GitHub Copilot And Copilot Labs: Practical Use Cases for the AI Pair Programmer">
+<meta property="og:description" content="Introduction Even though I didn&#x27;t work at GitHub when they announced Copilot, I remember it piqued my interest. Perhaps, I was mostly excited because it…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-04-13">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/why-use-github-copilot-and-copilot-labs-practical-use-cases-for-the-ai-pair-programmer/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/why-use-github-copilot-and-copilot-labs-practical-use-cases-for-the-ai-pair-programmer/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#211d35;--type:#fbf7ff;--spot:#cdb3ff;--face:Space;--weight:700}.visual{background:#322849;border-radius:14px;padding:16px}.visual img{max-height:320px}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="source" data-post="105"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="reverse">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Copilot Labs</div>
+<h1>Why Use GitHub Copilot And Copilot Labs: Practical Use Cases for the AI Pair Programmer</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/why-use-github-copilot-and-copilot-labs-practical-use-cases-for-the-ai-pair-programmer-4hf4">dev.to</a> · <time datetime="2022-04-13">April 13, 2022</time></p>
+</div><div class="visual"><img class="capture" src="../_assets/55f35adea96760acd566.png" alt="Code example from the tutorial"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/5833a0527745f385bed4.png" alt="Why Use GitHub Copilot And Copilot Labs: Practical Use Cases for the AI Pair Programmer">
+
+<h2>
+<a href="#introduction" name="introduction">
+</a>
+  Introduction
+</h2>
+<p>Even though I didn't work at GitHub when they announced Copilot, I remember it piqued my interest. Perhaps, I was mostly excited because it was new and shiny. (Also, because I love predictive text in other environments like writing emails, why not in my code editor?) When I received access to the feature, I realized two things:</p>
+<ol>
+<li>It’s not magic. GitHub Copilot can’t read my mind, and it will not always spit out perfectly well-written, up-to-date code.</li>
+<li>Copilot increases my confidence and velocity as a programmer.</li>
+</ol>
+<p>For me, the value of Copilot is that I spend less time stressing over syntax, which leaves more time for solving problems.</p>
+<p>More recently, GitHub Next, a team exploring the future of technology and software beyond the adjacent-possible, released Copilot Labs. This experimental VS Code sidebar enables developers to translate their code from one programming language to another and explains code snippets in plain language.</p>
+<p>With Copilot and Copilot Labs, you can:</p>
+<ul>
+<li>Generate predictive lines of code from comments and existing patterns in your code</li>
+<li>Read an explanation of a code snippet</li>
+<li>Translate code from one programming language to another</li>
+</ul>
+<p>These sound super cool, but when would you use them?</p>
+<p>I share my favorite use cases of GitHub Copilot and GitHub Copilot Labs in this blog post.</p>
+<h2>
+<a href="#what-is-copilot" name="what-is-copilot">
+</a>
+  What is Copilot?
+</h2>
+<p>Before I go into how I've used Copilot, I'll explain the feature to those unfamiliar with it. </p>
+<p>GitHub Copilot is an AI pair programmer that helps you write code faster and with less work. GitHub Copilot draws context from comments and code, and suggests individual lines and whole functions instantly. GitHub Copilot is powered by OpenAI Codex, a new AI system created by OpenAI. The GitHub Copilot technical preview is available as an extension for Visual Studio Code, Neovim, and the JetBrains suite of IDEs. </p>
+<p>TLDR: In other words, GitHub Copilot is an IDE extension that provides predictive code based on comments that you write and patterns in your code.</p>
+<p><strong><em>Please note: GitHub Copilot is in technical preview, and thus not all users will be able to access this feature.  Please join the waitlist if you'd like to sign up for the technical preview.</em></strong></p>
+<h3>
+<a href="#use-cases" name="use-cases">
+</a>
+  Use Cases
+</h3>
+<ul>
+<li><strong>Coding a little faster</strong></li>
+</ul>
+<p>Whether I'm working as a software engineer or a developer advocate, I've found myself in moments where I'm writing code at the last minute or I'm experiencing a coder's block. Reading suggestions from Copilot reminds me of how to solve common day-to-day algorithms. You can read <a href="https://dev.to/github/use-copilot-to-write-and-translate-a-binary-search-algorithm-lcm">one of my blog posts about how I used Copilot to write and understand a binary search algorithm.</a></p>
+<p>For example: In one project, I had to read a file, order it alphabetically, group it by letter, insert a new element in the correct alphabetical spot, and then write the updated contents back to the file. Fortunately, Copilot helped me write a solution. See below:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F3qzckyituggkivtxgb5n.png"><img data-capture="" alt=" " height="1113" loading="lazy" src="../_assets/55f35adea96760acd566.png" width="800"/></a></p>
+<ul>
+<li><strong>Writing tests</strong></li>
+</ul>
+<p>While I understand that writing tests for your code are essential, I don't enjoy it. I often take forever to start – trying to remember the difference between keywords like mock, nock, beforeEach, and afterAll. Then, when I get the pattern down, it feels like a tedious process for me to reach a particular test coverage percentage. This is where Copilot can come in handy. I can write a few comments describing what I want to test; then, Copilot may suggest the code needed for the test. I can also start writing tests, and Copilot may provide anticipated code for other needed tests. Learn more by reading <a href="https://applitools.com/blog/using-github-copilot-to-automate-tests/" rel="noopener noreferrer" target="_blank">Using GitHub Copilot to Automate Tests</a> by Colby Fayock.</p>
+<ul>
+<li><strong>Writing better comments</strong></li>
+</ul>
+<p>Sometimes, writing great comments ends up on the backburner. There's a tendency to assume your code is clean, readable, and doesn't need comments until you return to your code the next day and you're unable to decipher the hieroglyphics. Since well-written comments tend to trigger better results from Copilot, I'm more motivated to write explicit, relevant comments (and I leave them in my code <em>insert mindblown emoji</em>).</p>
+<ul>
+<li><strong>Pair programming with a coworker</strong></li>
+</ul>
+<p>I'm also not fantastic at pair programming, especially when I'm the less experienced engineer. I experience anxiety from people watching my every move, especially while I code. What stops me in my tracks is that I'm often trying to remember the syntax. With Copilot, my pair programming buddy spends less time watching me Google "reduce javaScript array method" for the umpteenth time. Instead, it may suggest the correct syntax for me.</p>
+<h2>
+<a href="#what-is-copilot-labs" name="what-is-copilot-labs">
+</a>
+  What is Copilot Labs?
+</h2>
+<p>Before I go into how I've used Copilot Labs, I'll explain the feature to those unfamiliar with it.</p>
+<p>Copilot Labs is separate from (and dependent on) the GitHub Copilot extension. While Copilot continues to march toward general availability, Labs will be a proving ground for experimental applications of machine learning that improve the developer experience. Currently, Copilot Labs consists of a VS Code sidebar that houses distinct features starting with “explain this code” and “translate this code”.</p>
+<h3>
+<a href="#use-cases" name="use-cases">
+</a>
+  Use Cases
+</h3>
+<ul>
+<li><strong>Getting comfortable in a new codebase</strong></li>
+</ul>
+<p>Whether you landed a new gig or joined a new open source community, there's no easy answer to building a mental model of a new codebase. It can take months, and codebases evolve. While Copilot Labs can't explain the entire codebase to me, I can use it to describe code blocks within a new codebase.</p>
+<ul>
+<li><strong>Understanding solutions you find on StackOverflow</strong></li>
+</ul>
+<p>Typically, software developers copy and paste solutions they find on StackOverflow, which is completely fine. Still, it's necessary for us to understand what we copied and why it works. Leveraging Copilot Lab's "explain this code" feature enables me to copy code from StackOverflow AND understand what the code is doing.</p>
+<ul>
+<li><strong>Gaining context for different data structures and algorithms</strong></li>
+</ul>
+<p>I learn best from reading, watching, and doing, which means I need various resources to create a robust mental model. When I've studied for interviews, colleges exams, and coding bootcamp, I'll watch videos, complete LeetCode exercises, and write an explanation of the code. Copilot Labs serves as an additional resource giving me more context on why and how specific algorithms work.</p>
+<ul>
+<li><strong>Be a better mentor</strong></li>
+</ul>
+<p>I mentor early-career developers. I'm helpful when they are currently students in the program where I mentor, but once they graduate and start working at jobs with different technologies, I'm useless. There are multiple moments when they've asked me to help them with Python or Ruby, and I'm unable to assist because I'm not familiar with those languages. With Copilot Labs, I can translate my mentee's code snippets to read the code in a familiar language, gain a better understanding of their code, and then lead them in the right direction. It even helps me explain to the mentee what's going on in their code because sometimes, as a newer developer, you're not sure why code works, but it does!</p>
+<p>Want to see Copilot Labs in action? Watch this YouTube short as <a class="mentioned-user" href="https://dev.to/mishmanners">@mishmanners</a> uses Copilot Labs to translate code. <br/>
+<button class="watch-original" data-clip="RBj3BKm54BY" data-start="0" aria-label="Play How to translate code into other languages: GitHub Copilot Labs #Short"><img alt="" loading="lazy" src="../_assets/video-covers/RBj3BKm54BY.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=RBj3BKm54BY" aria-label="YouTube · How to translate code into other languages: GitHub Copilot Labs #Short ↗"></a>
+</p>
+<p><em>Share ways that Copilot and Copilot Labs are useful to you in the comments below.</em></p>
+<p><strong><em>If you have any feedback you want to share with the team at GitHub, use the <a href="https://github.com/github/feedback/discussions/categories/copilot-feedback" rel="noopener noreferrer" target="_blank">Discussion board.</a></em></strong></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

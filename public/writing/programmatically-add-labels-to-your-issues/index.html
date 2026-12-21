@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmatically Add Labels to Your Issues · Rizèl Scarlett</title>
+<meta name="description" content="For the past week, I’ve been working on building a Probot app that automates inviting users to my GitHub organization. If you read my past blog post, you…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/programmatically-add-labels-to-your-issues/index.html">
+<meta property="og:title" content="Programmatically Add Labels to Your Issues">
+<meta property="og:description" content="For the past week, I’ve been working on building a Probot app that automates inviting users to my GitHub organization. If you read my past blog post, you…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-02-10">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/programmatically-add-labels-to-your-issues/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/programmatically-add-labels-to-your-issues/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#f6f8fa;--type:#24292f;--spot:#59378a;--face:Space;--weight:700}.tag{display:inline-block;background:#e4d3ff;color:#422475;padding:4px 16px;border-radius:50px;font-weight:700}.flow{justify-content:center}.flow span{background:#ffffff10}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="110"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">GitHub Issues / Probot</div>
+<h1>Programmatically Add Labels to Your Issues</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/programmatically-add-labels-to-your-issues-50dn">dev.to</a> · <time datetime="2022-02-10">February 10, 2022</time></p>
+</div><div class="visual"><div class="sheet"><b>Labels</b><p><span class="tag">pending-invitation</span></p></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/c1a95f9f2161787f2fc3.png" alt="Programmatically Add Labels to Your Issues">
+
+<p>For the past week, I’ve been working on building a Probot app that automates inviting users to my GitHub organization. If you read my past blog post, you will learn that I decided to implement a form of triaging by opening an issue for potential members if they star the repository. That was successful, but I realized that other people may open issues in my repository for various reasons – not just to join my organization. I don’t want to weed through multiple issues to figure out if they are requests or not. I prefer to filter for the ones that are requests. An easy way to do that is by adding a label to the issues that include requests to join my organization.</p>
+<p>To programmatically add a label to my issues, I added a <code>labels</code> property. The <code>labels</code> property accepts an array of strings representing label names. I used the label ‘pending-invitation’.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fu4gdz9q3i7t56ne4dxsz.png"><img data-capture="" alt=" " height="569" loading="lazy" src="../_assets/61ab39fdfa0e17e685ac.png" width="800"/></a></p>
+<p>Now, I can filter the issues by the pending-invitation label. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgyt1bzcuxwu84ljiivxs.png"><img data-capture="" alt=" " height="176" loading="lazy" src="../_assets/76af1e52e0e8a4ab02da.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fyurd3z98pzytphh9exl7.png"><img data-capture="" alt=" " height="260" loading="lazy" src="../_assets/54925fea9f2b7ecc3570.png" width="800"/></a></p>
+<p><em>Tomorrow, I plan to approve pending issues and them to the organization. Stay tuned, and follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me</a> on DEV for more content.</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

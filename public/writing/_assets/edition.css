@@ -1,0 +1,107 @@
+.reading-line{position:fixed;z-index:9999;inset:0 0 auto;height:4px;pointer-events:none;transform:scaleX(0);transform-origin:left;background:var(--mark,var(--tone,#ed8564))}
+[data-edition]{
+  --sheet:var(--paper,#fff);
+  --mark:color-mix(in srgb,var(--thread) 50%,var(--ink));
+  --wash:color-mix(in srgb,var(--thread) 10%,var(--sheet));
+  --hairline:color-mix(in srgb,var(--mark) 35%,transparent);
+  --typeset:var(--ink);
+  --terminal:#182234;
+  background:var(--sheet);
+}
+.pageset{padding:clamp(36px,5vw,76px) 0;color:var(--typeset)}
+.pageset .copy{margin:0 auto;min-width:0;line-height:1.79}
+.pageset .copy>:first-child{margin-top:0}
+.margin-art{display:none}
+@media(min-width:1120px){
+  .pageset{display:grid;grid-template-columns:minmax(175px,228px) minmax(0,710px);gap:clamp(50px,6vw,110px);width:min(90%,1150px);margin:auto}
+  .pageset .copy{width:100%}
+  .margin-art{display:block;position:sticky;top:8vh;align-self:start;color:var(--typeset)}
+  .engraving{width:76%;margin:0 auto 26px;color:var(--mark)}
+  .engraving>*{width:100%;display:block;max-height:145px}
+  .chapters{position:relative;max-height:61vh;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--hairline) transparent;border-left:1px solid var(--hairline)}
+  .chapters a{display:block;font:500 14px/1.45 Sans,system-ui,sans-serif;padding:8px 12px 8px 17px;text-decoration:none;color:inherit;opacity:.79;border-left:3px solid transparent}
+  .chapters a:hover,.chapters a[aria-current]{opacity:1;border-color:var(--mark);background:var(--wash)}
+  .chapters a[aria-current]{font-weight:700}
+  .chapters a:focus-visible{outline-offset:-3px}
+}
+.pageset .copy .chapter{margin:2em 0 .72em;color:var(--typeset);text-wrap:balance;line-height:1.19;font-size:clamp(28px,2.65vw,39px);scroll-margin-top:48px;text-decoration:none}
+.pageset .copy .chapter:first-child{margin-top:0}
+.pageset .copy a{color:inherit;text-decoration-color:var(--mark);text-decoration-thickness:1.5px}
+.pageset .copy a:hover{text-decoration-color:currentColor}
+.pageset .copy :is(pre,blockquote,figure){margin-block:1.8em}
+.pageset .copy pre{background:var(--terminal);color:#f3f5fc;border-top:3px solid var(--mark);box-shadow:0 12px 30px -22px #10143270}
+.pageset .copy :not(pre)>code,.pageset .copy :is(th,blockquote,details,.theme-admonition){background:var(--wash);color:var(--typeset);border-color:var(--mark)}
+.pageset .copy :not(pre)>code{border-radius:.24em}
+.pageset .copy pre code{color:inherit}
+.pageset .copy li::marker{color:var(--typeset)}
+.pageset .copy hr{border-color:var(--hairline)}
+[data-edition] footer{padding:2.25em max(5.5%,(100% - 1030px)/2);background:var(--wash);color:var(--typeset);margin:0;width:100%;border-top:1px solid var(--hairline)}
+[data-edition] footer a{color:inherit;text-decoration:none;font-weight:650}
+[data-edition] footer a:hover{text-decoration:underline}
+:is([data-edition=ledger],[data-edition=source],[data-edition=screen]) .chapter{border-top:1px solid var(--hairline);padding-top:.68em}
+[data-edition=ledger]{--mark:#168a70;--terminal:#13191c}
+[data-edition=ledger] .chapter:before{content:"";display:block;width:11px;height:11px;margin-top:calc(-.68em - 6px);margin-bottom:.48em;box-sizing:border-box;background:var(--sheet);border:3px solid var(--mark);border-radius:50%}
+[data-edition=ledger] .copy pre{border:1px solid #ffffff35;border-top:7px solid #36423e}
+[data-edition=ledger] .chapters a{font:500 13px/1.5 ui-monospace,monospace}
+[data-edition=screen] .copy pre{border:0;padding-top:0}
+[data-edition=screen] .copy pre:before{content:"";display:block;height:32px;margin:0 -1.35em 1.2em;background:radial-gradient(circle at 18px 50%,#ff857f 4px,transparent 5px),radial-gradient(circle at 34px 50%,#ffd069 4px,transparent 5px),radial-gradient(circle at 50px 50%,#65d593 4px,transparent 5px),#ffffff16}
+[data-edition=screen] .copy .chapter{border-top:0;border-bottom:3px solid var(--thread);padding-bottom:.24em}
+[data-edition=pipelines] .chapter:before{content:"";display:block;width:80px;height:10px;margin-bottom:.46em;background:radial-gradient(circle at 5px 5px,var(--mark) 4px,transparent 5px) 0 0/23px 10px,linear-gradient(var(--mark),var(--mark)) left center/74px 1px no-repeat}
+[data-edition=source] .chapter{border-top:2px dashed var(--hairline)}
+[data-edition=source] .copy pre{border-left:4px solid var(--mark);border-top:none;border-radius:0}
+[data-edition=voice]{--sheet:#fcfaff;--mark:#c24d7a;--terminal:#372947}
+.calm .engraving{color:#e67595;stroke-width:3}
+.calm .engraving svg{stroke-width:3.8}
+.calm .chapter{border-bottom:2px solid #e3d4f7;padding-bottom:.4em}
+.calm .copy :is(pre,video,.original){border-radius:20px}
+.calm .copy>p:has(>strong:only-child){font-size:1.12em;color:#62478a}
+[data-edition=glasshouse]{--mark:#5969cd;--sheet:#edf6ff;--terminal:#132357;background:radial-gradient(ellipse at 2% 47%,#b8e1fd,transparent 45%),radial-gradient(ellipse at 98% 85%,#dcd3ff,transparent 50%),var(--sheet);background-attachment:fixed}
+.glass .margin-art,.glass .pageset .copy{background:#ffffffa6;border:1px solid white;border-radius:24px;padding:clamp(16px,3vw,40px);box-shadow:0 20px 70px -38px #26398060;backdrop-filter:blur(16px)}
+.glass .margin-art{padding:20px 12px}
+.glass .engraving{width:100%}
+.glass .copy .chapter{color:#273574}
+[data-edition=print]{--sheet:#fffaf1;--terminal:#302b29}
+[data-edition=print] .copy,[data-edition=menu] .copy{font:normal clamp(18px,1.47vw,21px)/1.73 Georgia,serif}
+[data-edition=print] .copy .chapter{border-top:4px double var(--mark);padding-top:.7em;font:400 clamp(30px,3vw,44px)/1.11 Serif,Georgia,serif}
+[data-edition=print] .copy blockquote{font:italic 1.23em/1.48 Georgia,serif;border:0;padding:.8em 0;background:transparent}
+[data-edition=menu] .copy .chapter{text-align:center;border-block:2px dashed var(--hairline);padding:.64em 0}
+[data-edition=menu] footer{border-top:7px dashed var(--mark)}
+[data-edition=sketch] .chapters{border:0}
+[data-edition=sketch] .copy .chapter{background:linear-gradient(transparent 68%,var(--wash) 68%);width:fit-content}
+[data-edition=sketch] .copy blockquote{border:0;border-radius:24px 24px 24px 0}
+[data-edition=passes] .copy .chapter{border-left:7px solid var(--thread);padding-left:.45em}
+[data-edition=passes] .copy :is(pre,blockquote){border-radius:18px;border:1px solid var(--hairline)}
+[data-edition=polar]{--mark:#42bde0;--terminal:#0d1b36}
+.winter .pageset{background:radial-gradient(ellipse at 20% 12%,#12447666,transparent 43%)}
+.winter .copy .chapter{color:#6fe8ff}
+[data-edition=arcade] .copy .chapter{border-bottom:4px dotted var(--mark);padding-bottom:.5em}
+[data-edition=arcade] .copy pre{border-radius:0;box-shadow:5px 5px var(--mark)}
+@media print{.margin-art,.reading-line{display:none}.pageset{display:block;width:100%}}
+.section-picker{display:none}
+@media screen and (max-width:1119px){
+ .section-picker{display:block;width:min(89%,720px);margin:0 auto 26px;font:600 16px Sans,sans-serif;color:var(--typeset);background:var(--sheet);border:1px solid var(--hairline);padding:12px;border-radius:8px}
+}
+@media(min-width:1120px){.pageset{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.chapters{scroll-behavior:auto}}
+
+/* A narrow mat sits outside the image so small UI labels stay full size. */
+.copy img[data-capture] {
+  --rim:clamp(4px,.55vw,8px);
+  --edge:var(--mark,var(--accent,#727889));
+  --mount:color-mix(in srgb,var(--edge) 12%,var(--paper,#fff));
+  border-radius:clamp(5px,.65vw,10px);
+  outline:1px solid color-mix(in srgb,var(--ink,#334155) 17%,transparent);
+  outline-offset:-1px;
+  box-shadow:
+    0 0 0 var(--rim) var(--mount),
+    0 0 0 calc(var(--rim) + 1px) color-mix(in srgb,var(--edge) 30%,var(--paper,#fff)),
+    0 5px 10px -4px #12203926,
+    0 16px 32px -14px color-mix(in srgb,var(--edge) 32%,transparent);
+}
+.copy :is(p,figure):has(> img[data-capture]:only-child,> a:only-child > img[data-capture]:only-child) {
+  margin-block:clamp(32px,2.15em,46px);
+  text-align:center;
+}
+.copy a:focus-visible > img[data-capture] {outline:3px solid currentColor;outline-offset:var(--rim)}
+.glass .copy img[data-capture] {--mount:#f9fcff;--edge:#536fc7}
+@media print{.copy img[data-capture]{box-shadow:none}}

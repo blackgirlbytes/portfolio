@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Enable Entire · Rizèl Scarlett</title>
+<meta name="description" content="How to Enable Entire in Your Repository Entire captures the context behind AI-assisted code changes and connects it to your Git history. It preserves…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-enable-entire/index.html">
+<meta property="og:title" content="How to Enable Entire">
+<meta property="og:description" content="How to Enable Entire in Your Repository Entire captures the context behind AI-assisted code changes and connects it to your Git history. It preserves…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-08-14">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-enable-entire/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-enable-entire/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="44"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>How to Enable Entire</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/how-to-enable-entire-4h9l">dev.to</a> · <time datetime="2026-08-14">August 14, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="CLI setup"></div>
+</header>
+
+<article id="article" class="copy">
+
+<h1>
+<a href="#how-to-enable-entire-in-your-repository" name="how-to-enable-entire-in-your-repository">
+</a>
+  How to Enable Entire in Your Repository
+</h1>
+<p><a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Entire</a> captures the context behind AI-assisted code changes and connects it to your Git history.</p>
+<p>It preserves details such as prompts, tool calls, file changes, and session transcripts as <a href="https://docs.entire.io/overview" rel="noopener noreferrer" target="_blank">checkpoints</a>. A checkpoint is a versioned record of the work completed during an agent session, linked to the Git commit that resulted from it.</p>
+<p>Here’s how to enable Entire and prepare your repository for its first checkpoint.</p>
+<h2>
+<a href="#enable-entire-with-one-command" name="enable-entire-with-one-command">
+</a>
+  Enable Entire with one command
+</h2>
+<p>From the root of your Git repository, run:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire <span class="nb">enable</span> <span class="nt">-y</span>
+</code></pre>
+</div>
+<p>The <code>-y</code> flag accepts the default setup options, including enabling Entire for all <a href="https://docs.entire.io/agents/overview" rel="noopener noreferrer" target="_blank">supported coding agents</a>.</p>
+<p>Entire installs the necessary hooks and creates its project configuration. These hooks capture the context from your agent sessions and connect it to your commits.</p>
+<h2>
+<a href="#where-entire-stores-checkpoint-data" name="where-entire-stores-checkpoint-data">
+</a>
+  Where Entire stores checkpoint data
+</h2>
+<p>New setups use Git refs by default, storing each checkpoint independently under:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>refs/entire/checkpoints/
+</code></pre>
+</div>
+<p>Entire also supports storing checkpoints together on a dedicated branch:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>entire/checkpoints/v1
+</code></pre>
+</div>
+<p>Both approaches keep your <a href="https://docs.entire.io/glossary" rel="noopener noreferrer" target="_blank">session history</a> separate from your working branch, so transcripts and checkpoint metadata do not clutter your code commits.</p>
+<p>To select the branch-based option explicitly, run:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire <span class="nb">enable</span> <span class="nt">-y</span> <span class="nt">--checkpoint-backend</span> branch
+</code></pre>
+</div>
+<p>Existing repositories using <code>entire/checkpoints/v1</code> can continue using it, while new repositories use the refs-based approach by default.</p>
+<h2>
+<a href="#configure-entire-interactively" name="configure-entire-interactively">
+</a>
+  Configure Entire interactively
+</h2>
+<p>If you want to review the setup options and choose which agents to connect, run:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire <span class="nb">enable</span>
+</code></pre>
+</div>
+<p>Entire will guide you through the configuration process.</p>
+<p>You can also select a checkpoint storage option explicitly:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire <span class="nb">enable</span> <span class="nt">--checkpoint-backend</span> refs
+</code></pre>
+</div>
+<p>Or:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire <span class="nb">enable</span> <span class="nt">--checkpoint-backend</span> branch
+</code></pre>
+</div>
+<h2>
+<a href="#confirm-that-entire-is-enabled" name="confirm-that-entire-is-enabled">
+</a>
+  Confirm that Entire is enabled
+</h2>
+<p>Once setup is complete, check the repository’s status:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire status
+</code></pre>
+</div>
+<p>You’ll see which agents are connected, where checkpoints will be synchronized, and whether any agent sessions are active.</p>
+<p>After you work with an agent and create a Git commit, you can view the resulting checkpoints with:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire checkpoint list
+</code></pre>
+</div>
+<p>Your repository is now ready to capture the context behind your agent-assisted work.</p>
+<p>For a complete walkthrough, visit our <a href="https://docs.entire.io/quickstart" rel="noopener noreferrer" target="_blank">Quickstart</a>. If you are working with sensitive repositories, review Entire’s <a href="https://docs.entire.io/security" rel="noopener noreferrer" target="_blank">security and privacy documentation</a>.</p>
+<p>Happy trails!</p>
+<p> <button class="watch-original" data-clip="oCtREIM95Rk" data-start="0" aria-label="Play How to Enable Entire in Your Repo | Entire 101 - Ep. 1"><img alt="" loading="lazy" src="../_assets/video-covers/oCtREIM95Rk.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=oCtREIM95Rk" aria-label="YouTube · How to Enable Entire in Your Repo | Entire 101 - Ep. 1 ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

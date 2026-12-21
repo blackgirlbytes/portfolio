@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405">
+ <title>Example of English to Spanish message translation</title>
+ <defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#a5d9d7"/></pattern>
+ </defs>
+ <path fill="#def4f1" d="M0 0h720v405H0z"/>
+ <path fill="url(#grid)" d="M0 0h720v405H0z"/>
+ <path d="M65 52h410q22 0 22 22v77q0 22-22 22H100l-35 22v-22q-22 0-22-22V74q0-22 22-22" fill="white"/>
+ <path d="M246 227h409q22 0 22 22v77q0 22-22 22v22l-35-22H246q-22 0-22-22v-77q0-22 22-22" fill="#054a51"/>
+ <g font-family="Arial,sans-serif" font-size="31">
+  <text x="76" y="97" font-size="21" font-weight="700" fill="#146965" letter-spacing="2">ENGLISH</text>
+  <text x="76" y="141" fill="#103b45">We received your photos.</text>
+  <text x="257" y="272" font-size="21" font-weight="700" fill="#94f1cb" letter-spacing="2">ESPAÑOL</text>
+  <text x="257" y="316" fill="white">Recibimos sus fotos.</text>
+ </g>
+ <path d="M535 112h34q26 0 26 26v45m-17-16 17 17 17-17" stroke="#167571" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

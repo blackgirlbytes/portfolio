@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Beginner-Friendly Illustrated Guide to Verifiable Credentials · Rizèl Scarlett</title>
+<meta name="description" content="This blog post uses storytelling to introduce beginners to Verifiable Credentials, followed by a tutorial on creating them in JavaScript and Kotlin. In…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/a-beginner-friendly-illustrated-guide-to-verifiable-credentials/index.html">
+<meta property="og:title" content="A Beginner-Friendly Illustrated Guide to Verifiable Credentials">
+<meta property="og:description" content="This blog post uses storytelling to introduce beginners to Verifiable Credentials, followed by a tutorial on creating them in JavaScript and Kotlin. In…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-03-06">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/a-beginner-friendly-illustrated-guide-to-verifiable-credentials/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/a-beginner-friendly-illustrated-guide-to-verifiable-credentials/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{display:flex;align-items:center}.visual img{width:52%;border:4px solid var(--ink);box-shadow:7px 7px var(--ink);transform:rotate(-4deg)}.visual img+img{transform:translate(-8%,13%) rotate(6deg)}.copy img:not(.original){border:3px solid var(--ink)}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="passes" data-post="71"></script>
+</head>
+<body style="--bg:#ffe4b4;--ink:#35213b;--tone:#f9c48f;--paper:#fff;--face:Serif;--weight:400;--spacing:-.025em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>A Beginner-Friendly Illustrated Guide to Verifiable Credentials</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/tbdevs/the-illustrated-beginners-guide-to-cryptographic-identity-verification-51f0">dev.to</a> · <time datetime="2024-03-06">March 6, 2024</time></p>
+</div><div class="visual"><img src="../_assets/39d6589b1932bab52764.png" alt="a half packed suitcase"><img src="../_assets/1b9792ef0a133d3e849f.png" alt="Justin driving to the airport with Dawson in the passenger seat"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/cad551ec7f21352fb0ce.png" alt="A Beginner-Friendly Illustrated Guide to Verifiable Credentials">
+
+<p><em>This blog post uses storytelling to introduce beginners to Verifiable Credentials, followed by a tutorial on creating them in JavaScript and Kotlin.</em></p>
+<ol>
+<li><a href="#in-our-last-issue">In Our Last Issue...</a></li>
+<li><a href="#meet-dawsons-boyfriend">Meet Dawson's Boyfriend</a></li>
+<li><a href="#a-new-way-to-travel">A New Way to Travel</a></li>
+<li><a href="#the-growing-popularity-of-verifiable-credentials">The Growing Popularity of Verifiable Credentials</a></li>
+<li><a href="#the-experiment">The Experiment</a></li>
+<li>
+<a href="#what-are-verifiable-credentials">What are Verifiable Credentials?</a>
+<ul>
+<li><a href="#flexible-use-cases-of-verifiable-credentials">Flexible Use Cases of Verifiable Credentials</a></li>
+<li><a href="#key-roles-in-the-verifiable-credential-process">Key Roles in the Verifiable Credential Process</a></li>
+<li><a href="#the-flow">The Flow</a></li>
+<li><a href="#what-does-cryptographically-signed-mean">What Does 'Cryptographically Signed' Mean?</a></li>
+</ul>
+</li>
+<li><a href="#tutorial-create-a-vc-in-javascript">Tutorial: Create a VC in JavaScript</a></li>
+<li><a href="#tutorial-create-a-vc-in-kotlin">Tutorial: Create a VC in Kotlin</a></li>
+<li><a href="#build-your-own-vcs-and-follow-tbds-progress">Build Your Own VCs and Follow TBD's Progress</a></li>
+<li><a href="#artist-credit">Artist Credit</a></li>
+</ol>
+<h2>
+<a href="#in-our-last-issue" name="in-our-last-issue">
+</a>
+  In Our Last Issue...
+</h2>
+<p>In our <a href="https://dev.to/tbdevs/whats-the-point-of-web5-2kjb">previous issue</a>, we met Dawson Webhart, a junior frontend software engineer at a fashion tech company. We learned that Dawson's company wants to adopt Web5, a new technology that ensures users can control their privacy and data portability. Nadia, Dawson's bestie at work and in real life, hopes they lead the company's shift to Web5. Dawson also faced a personal setback when her favorite social media app took Dawson's username without her consent. These challenges piqued Dawson's interest in Web5, driving her to seek control over her digital presence.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fo4k2mfgkymfeasnkcym5.jpeg"><img alt="Dawson reading her phones push notification" height="533" loading="lazy" src="../_assets/345a82397f9893a8b992.jpeg" width="800"/></a><br/>
+<em>Artist credit: scribblndibbl</em></p>
+<h2>
+<a href="#meet-dawsons-boyfriend" name="meet-dawsons-boyfriend">
+</a>
+  Meet Dawson's boyfriend
+</h2>
+<p>When she gets home from work, Dawson pops a bag of popcorn and sits by the kitchen island, recapping her day with her boyfriend, Justin. As opposed to Dawson’s carefree and forgetful nature, Justin is prepared and meticulous, traits instilled by his immigrant parents. A physical trainer by profession, Justin's interest in the latest technological trends makes him the ideal sounding board for Dawson’s adventures.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fe7lyy2cau9uzrjki45kt.png"><img alt="Dawson eating from a bowl of popcorn" height="533" loading="lazy" src="../_assets/6e04d32b547dfc86549f.png" width="800"/></a><br/>
+<em>Artist credit: scribblndibbl</em></p>
+<p>“Dude, I can’t believe Francis Francino stole my handle. I’m never using that app again,” Dawson spills about her day, disbelief and frustration coloring her tone.</p>
+<p>Justin nods empathetically, "It’s crazy how much of our data we don’t actually own on the internet, like your username situation.  JungleGym games, the video game company, announced they're removing our access to certain games that no longer have tech support. It's ridiculous. If I had a physical copy, they couldn't just take it back. Makes me wish we could carry our digital purchases across different platforms."</p>
+<p>Dawson lights up, "That's exactly what Nadia was saying about Web5—taking your data wherever you go. That’s why I’m thinking of really diving into it."</p>
+<p>Justin shifts gears with a playful nudge, "Word, I support it. I also support you packing your bags for our weekend friend trip to Orlando. Our flight is tonight. Don't forget."</p>
+<p>Caught off guard and trying to hide her forgetfulness, Dawson rushes upstairs to pack. “Psh, I did not forget! I just wanted to tell you about my day.”</p>
+<p>She hastily packs, muttering under her breath about the number of outfits and shoes needed for a 2-day trip. And of course, she can’t forget her laptop. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fba107exq02y0cvp2aom4.png"><img alt="a half packed suitcase" height="533" loading="lazy" src="../_assets/39d6589b1932bab52764.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<h2>
+<a href="#a-new-way-to-travel" name="a-new-way-to-travel">
+</a>
+  A New Way to Travel
+</h2>
+<p>As they drive to the airport, Dawson runs through a checklist with Justin to ensure they haven't forgotten anything.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fq4hmz3e33fve75wzxh6w.png"><img alt="Justin driving to the airport with Dawson in the passenger seat" height="533" loading="lazy" src="../_assets/1b9792ef0a133d3e849f.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<p>"Suitcase, carry-on, keys, debit card, and ID?" she inquires, ticking off each item.</p>
+<p>"I left my ID at home. It's all on my phone now, remember? Nadia filled us in on Digital Travel Credentials. They are the next big thing in identity verification," Justin explains.</p>
+<p>When they stop at a red light, Justin briefly pulls out his phone to show Dawson his Digital Travel Credentials.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fscgyjcgkqic2kedpj7ml.png"><img alt="A hand holding a phone that shows a phone wallet with a digital travel credential inside" height="533" loading="lazy" src="../_assets/56502a3f3aecc79768f6.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<p>“All I have to do is show this to the TSA and they will let me through,” he explains. Dawson shrugs. She was unimpressed and preferred the traditional method – her physical passport.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F1zcfesapcr3n8ls9lels.png"><img alt="Dawson and friends in security line" height="533" loading="lazy" src="../_assets/f26b7566a0523aea7b9c.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<p>Dawson and Justin meet up with their friends, including Nadia and Nadia’s partner, at the airport.  Everyone but Dawson swiftly passes through the Digital Travel Credentials (DTC) lane by showing their Verifiable Credential and tapping their phones on a card reader.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fdloysovdpy51i448tu21.png"><img alt="phone tapping on card reader" height="533" loading="lazy" src="../_assets/485e6a66d7836301246c.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<p>“Sorry, girl. You should’ve gotten your digital credentials like I mentioned in the group chat,” Nadia remarks as Dawson heads to the standard line.</p>
+<p>Dawson sighs. The standard line is SO long, but then she remembers her CLEAR subscription, a speedier alternative. <em>Her friends aren't the only smart ones</em>, she chuckles to herself.</p>
+<p>In the CLEAR queue, Dawson's turn comes quickly. She scans her eyes and smirks, appreciating the smooth process—no extra downloads or purchases necessary, contrary to her friends' approach. Then, a CLEAR employee halts her progress.</p>
+<p>“Ma’am, you've been selected for random ID verification.”</p>
+<p>Dawson rummages through her bag for her passport. Handing it over, the employee casually notes, “Oh, we share the same birthday! And you’re from the beautiful island of—”</p>
+<p>“Yeah..can we just —,“ Dawson strains a smile, but she was cringing on the inside. She wanted to keep up with her friends, and she was disturbed by the unnecessary sharing of her personal details.</p>
+<h2>
+<a href="#the-growing-popularity-of-verifiable-credentials" name="the-growing-popularity-of-verifiable-credentials">
+</a>
+  The Growing Popularity of Verifiable Credentials
+</h2>
+<p>Dawson reunites with her friends at the gate, venting about the invasive CLEAR employee. "You should report that," Nadia advises. "Next trip, get a Digital Travel Credential. The TSA didn't need to see my birth date or anything."</p>
+<p>Nadia's enthusiasm grows as she elaborates on her motivation. "I pushed for everyone to try Digital Travel Credentials because I wanted to test them myself. They're a type of Verifiable Credential. Web5, the technology we're adopting at work, has a Software Development Kit to create credentials. Also, Verifiable Credentials are increasing in popularity. Companies like <a href="https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-verified-id" rel="noopener noreferrer" target="_blank">Microsoft</a>, <a href="https://verifiablecredentials.dev/" rel="noopener noreferrer" target="_blank">Auth0 by Okta</a>, and <a href="https://blogs.workday.com/our-vision-to-digitize-credentials-in-the-new-world-of-work/" rel="noopener noreferrer" target="_blank">Workday</a> are all experimenting with Verifiable Credentials." </p>
+<h2>
+<a href="#the-experiment" name="the-experiment">
+</a>
+  The Experiment
+</h2>
+<p>On the plane, Dawson immediately opens her laptop and connects to the in-flight wifi to learn about Verifiable Credentials.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fcbdm3jpxdco5cgpvuwd2.png"><img alt="Dawson typing on a peach laptop" height="533" loading="lazy" src="../_assets/d4b6bf0523fbe53000f7.png" width="800"/></a></p>
+<p><em>Artist credit: scribblndibbl</em></p>
+<h2>
+<a href="#what-are-verifiable-credentials" name="what-are-verifiable-credentials">
+</a>
+  What are Verifiable Credentials?
+</h2>
+<p><a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/verifiable-credentials/what-are-vcs.md" rel="noopener noreferrer" target="_blank">Verifiable Credentials (VCs)</a> are digital proofs that confirm certain facts about individuals, organizations, or entities. They can look like digital badges. VCs are stored securely in your smartphone's wallet app—similar to a debit card in Apple Wallet or a gym membership in Google Wallet. At their core, VCs are protected by cryptography, specifically through a JSON Web Token (JWT), ensuring their authenticity and integrity.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhdkp08d6c0b0rige420y.jpeg"><img alt="Auth0 Lab Verifiable Proof of Concept Designs" height="718" loading="lazy" src="../_assets/fdc44e6ffc5abe82739a.jpeg" width="800"/></a><br/>
+<em>Image credit: Auth0 Lab's Verifiable Credential Proof of Concept Designs</em></p>
+<h3>
+<a href="#flexible-use-cases-of-verifiable-credentials" name="flexible-use-cases-of-verifiable-credentials">
+</a>
+  Flexible Use Cases of Verifiable Credentials
+</h3>
+<p>Let's say you need to prove you're of legal drinking age without revealing excess personal data. Instead of showing your full ID, you could present a VC to a vendor. The vendor recognizes the credential as proof of age and provides you with alcohol in exchange.</p>
+<p>Similarly, Dawson's friends used Digital Travel Credentials to prove they were eligible to board their flight.</p>
+<p><strong>VCs can represent virtually <em>any</em> claim or certification, including but not limited to:</strong></p>
+<ul>
+<li>Educational achievements</li>
+<li>Employment history</li>
+<li>Membership in clubs or organizations</li>
+<li>Authenticity and accuracy of content</li>
+<li>Online identity verification</li>
+<li>Trustworthiness as a seller or business partner</li>
+<li>Financial standing, including creditworthiness or proof of income, useful for loan applications. See: <a href="https://formfree.com/passport/" rel="noopener noreferrer" target="_blank">FormFree</a>, a company using <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/blog/2024-01-30-shifting-loan-power-to-brrowers.md" rel="noopener noreferrer" target="_blank">Web5's Verifiable Credentials</a> to empower borrower's during the loan process. </li>
+</ul>
+<h3>
+<a href="#key-roles-in-the-verifiable-credential-process" name="key-roles-in-the-verifiable-credential-process">
+</a>
+  Key Roles in the Verifiable Credential Process
+</h3>
+<p>There are typically three to four key players through the Verifiable Credential exchange process:</p>
+<ol>
+<li>
+<strong>Issuer</strong>: is a trusted organization, entity, or individual who created the verifiable credential and signed the credential stating the information is true.</li>
+<li>
+<strong>Subject</strong>: This is the organization, entity, or individual who the Verifiable Credential is about. They will store the verifiable credential in their phone's wallet and present it to the verifier.</li>
+<li>
+<strong>Verifier</strong>: This is the entity requesting proof. This entity evaluates the VC's validity and the issuer's credibility before granting access or services.</li>
+<li>
+<strong>Holder</strong>: Sometimes, a designated entity holds and presents the VC on the subject's behalf. Although, many times, the subject and the holder are the same.</li>
+</ol>
+<h3>
+<a href="#the-flow" name="the-flow">
+</a>
+  The Flow
+</h3>
+<ol>
+<li>The issuer creates a VC with claims about the subject. </li>
+<li>The issuer cryptographically signs the credential stating that the claims about the subject are true. </li>
+<li>The subject stores the VC in their phone’s wallet. </li>
+<li>The subject (or holder) presents their Verifiable Credential to a verifier. </li>
+<li>The verifier runs a series of checks to determine if the VC is real and valid. They also determine if the issuer is real and trustworthy. </li>
+</ol>
+<h3>
+<a href="#what-does-cryptographically-signed-mean" name="what-does-cryptographically-signed-mean">
+</a>
+  What Does 'Cryptographically Signed' Mean?
+</h3>
+<p>I think of cryptography as using code to create a digital lock that protects information. When we say something is "cryptographically signed," it indicates that an item has been marked with a unique digital fingerprint. This is similar to back in the day when a king would seal a decree with a ring. </p>
+<p>An algorithm generates the signature, ensuring it's unique to the document and the person who signed it. The digital fingerprint is composed of a <strong>private key</strong> and a <strong>public key</strong>. While your private key is kept a secret, your public key is shared with others to verify that the signature was made with your private key and the document hasn't been tampered with. </p>
+<p>Together, these keys perform a dual function: they confirm the authenticity of the document and its signer AND maintain the integrity of the document by detecting any alterations post-signature.</p>
+<p><details>
+<summary id="tutorial-create-a-vc-in-javascript">Tutorial: Create a VC in JavaScript</summary>
+<p>Dawson wants to try creating a Legal Drinking Age Verifiable credential to help her apply the concepts she learned.</p>
+<h3>
+<a href="#package-dependencies" name="package-dependencies">
+</a>
+  Package dependencies
+</h3>
+<p>Dawson starts by installing and importing the packages needed to create a Verifiable Credential with Web5.</p>
+<p>She runs the following command:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>npm <span class="nb">install</span> @web5/credentials @web5/dids
+</code></pre>
+</div>
+<p>She creates a file called <code>verifiable-creds.js</code> and imports the packages in that file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">DidDht</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@web5/dids</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">VerifiableCredential</span><span class="p">,</span> <span class="nx">PresentationExchange</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@web5/credentials</span><span class="dl">'</span><span class="p">;</span>
+</code></pre>
+</div>
+<h3>
+<a href="#creating-the-issuer-and-the-subject" name="creating-the-issuer-and-the-subject">
+</a>
+  Creating the issuer and the subject
+</h3>
+<p>Each participant in the Verifiable Credential process is linked to a Decentralized Identifier (DID), a W3C-standard alphanumeric string that serves as a unique identifier for individuals, organizations, or entities. </p>
+<p>Dawson thinks the Department of Motor Vehicles or the Passport Office could be potential Legal Drinking Age Credential issuers. For learning purposes, she creates a DID to simulate an issuer similar to the Department of Motor Vehicles, naming it "Fake Department of Motor Vehicles" or "FakeDMV."<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">fakeDmvIssuerDid</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">();</span>
+</code></pre>
+</div>
+<p>Subsequently, Dawson generates her own DID to act as the subject of the credential.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">dawsonDid</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">();</span>
+</code></pre>
+</div>
+<h3>
+<a href="#inspect-the-did" name="inspect-the-did">
+</a>
+  Inspect the DID
+</h3>
+<p>Dawson examines her DID's details:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">dawsonDid</span><span class="p">)</span>
+</code></pre>
+</div>
+<p>She observes the DID document, particularly the DID string and public key:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`this is the DID string </span><span class="p">${</span><span class="nx">dawsonDid</span><span class="p">.</span><span class="nx">uri</span><span class="p">}</span><span class="s2">`</span><span class="p">)</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`this is the DID’s public key information </span><span class="p">${</span><span class="nx">dawsonDid</span><span class="p">.</span><span class="nb">document</span><span class="p">.</span><span class="nx">verificationMethod</span><span class="p">}</span><span class="s2">`</span><span class="p">)</span>
+</code></pre>
+</div>
+<h3>
+<a href="#creating-the-credential" name="creating-the-credential">
+</a>
+  Creating the credential
+</h3>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">class</span> <span class="nc">LegalDrinkingAgeCredential</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span> <span class="nx">dateOfBirth</span><span class="p">,</span> <span class="nx">isOfLegalDrinkingAge</span><span class="p">,</span> <span class="nx">city</span><span class="p">,</span> <span class="nx">country</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">name</span> <span class="o">=</span> <span class="nx">name</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">dateOfBirth</span> <span class="o">=</span> <span class="nx">dateOfBirth</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">isOfLegalDrinkingAge</span> <span class="o">=</span> <span class="nx">isOfLegalDrinkingAge</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">city</span> <span class="o">=</span> <span class="nx">city</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">country</span> <span class="o">=</span> <span class="nx">country</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">vc</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">VerifiableCredential</span><span class="p">.</span><span class="nf">create</span><span class="p">({</span>
+    <span class="na">type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">LegalDrinkingAgeCredential</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">issuer</span><span class="p">:</span> <span class="nx">fakeDmvIssuerDid</span><span class="p">.</span><span class="nx">uri</span><span class="p">,</span>
+    <span class="na">subject</span><span class="p">:</span> <span class="nx">fakeDmvIssuerDid</span><span class="p">.</span><span class="nx">uri</span><span class="p">,</span>
+    <span class="na">data</span><span class="p">:</span> <span class="k">new</span> <span class="nc">LegalDrinkingAgeCredential</span><span class="p">(</span><span class="dl">'</span><span class="s1">Your Name</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">Your Date of Birth</span><span class="dl">'</span><span class="p">,</span> <span class="kc">true</span><span class="p">,</span> <span class="dl">'</span><span class="s1">Your City</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">Your Country</span><span class="dl">'</span><span class="p">)</span> 
+<span class="p">});</span>
+</code></pre>
+</div>
+<h3>
+<a href="#signing-the-credential" name="signing-the-credential">
+</a>
+  Signing the credential
+</h3>
+<p>The "Fake DMV" signs the credential with their DID:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">signedVC</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">vc</span><span class="p">.</span><span class="nf">sign</span><span class="p">({</span> <span class="na">did</span><span class="p">:</span> <span class="nx">fakeDmvIssuerDid</span> <span class="p">});</span>
+</code></pre>
+</div>
+<h3>
+<a href="#inspect-the-signed-vc" name="inspect-the-signed-vc">
+</a>
+  Inspect the Signed VC
+</h3>
+<p>Dawson prints out the signed verifiable credential, and she finds that the verifiable credential is now an odd alphanumeric string.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSIsImtpZCI6ImRpZDpkaHQ6MWZmd25mNHduZW94cng5M2ZzYTF4NHA3eDg3Y210ZHJicWtkMXcxeTF4bmNtN2FrcWRleSMwIn0.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiTGVnYWxEcmlua2luZ0FnZUNyZWRlbnRpYWwiXSwiaWQiOiJ1cm46dXVpZDo5ZGZhYjcyMS0xY2IwLTRmNDYtOTgxZi05YjhjZDZkY2E1NzUiLCJpc3N1ZXIiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkiLCJpc3N1YW5jZURhdGUiOiIyMDI0LTAzLTA2VDA0OjExOjA2WiIsImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImlkIjoiZGlkOmRodDoxZmZ3bmY0d25lb3hyeDkzZnNhMXg0cDd4ODdjbXRkcmJxa2QxdzF5MXhuY203YWtxZGV5IiwibmFtZSI6IllvdXIgTmFtZSIsImRhdGVPZkJpcnRoIjoiWW91ciBEYXRlIG9mIEJpcnRoIiwiaXNPZkxlZ2FsRHJpbmtpbmdBZ2UiOnRydWUsImNpdHkiOiJZb3VyIENpdHkiLCJjb3VudHJ5IjoiWW91ciBDb3VudHJ5In19LCJpc3MiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkiLCJzdWIiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkifQ.4_wXY3bWZvnvxqUIVsYkqHvrXQmmyYG9FTV7Zydq893yArGaZYCjia81KGFk4EQ241uaKP9i9dwaoeI_fcpJCg
+</code></pre>
+</div>
+<p>She learns that signing her Verifiable Credential encoded it as a JSON Web Token (JWT), so that no one can modify the Verifiable Credential.</p>
+<p>When she pastes the value of the JWT in a tool like Auth0’s <a href="https://jwt.io">jwt.io</a>, she can see the decoded value of the Verifiable Credential, including claims and decentralized identifiers. </p>
+<h3>
+<a href="#showing-your-credentials-to-a-verifier" name="showing-your-credentials-to-a-verifier">
+</a>
+  Showing your credentials to a verifier
+</h3>
+<p>When you go to a verifier, you will share your Verifiable Credential with them. This is often done in a computerized way where maybe you scan a QR code or click a link.</p>
+<p>The verifier can check to verify that the Verifiable Credential is real by running the code below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">try</span> <span class="p">{</span>
+    <span class="k">await</span> <span class="nx">VerifiableCredential</span><span class="p">.</span><span class="nf">verify</span><span class="p">({</span> <span class="na">vcJwt</span><span class="p">:</span> <span class="nx">signedVC</span> <span class="p">});</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="se">\n</span><span class="s1">VC Verification successful!</span><span class="se">\n</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="se">\n</span><span class="s1">VC Verification failed: </span><span class="dl">'</span> <span class="o">+</span> <span class="nx">err</span><span class="p">.</span><span class="nx">message</span> <span class="o">+</span> <span class="dl">'</span><span class="se">\n</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<p>Now, you can start the Presentation Exchange process. This is where your phone’s wallet and the Verifier’s application communicate. </p>
+<p>The verifier has a Presentation Definition. The Presentation Definition sets the specific criteria that the verifier is looking for through the Verifiable Credential.</p>
+<p>Dawson defines the criteria the verifier is looking for in the Presentation Definition:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="nx">presentationDefinition</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="na">id</span><span class="p">:</span> <span class="dl">"</span><span class="s2">presDefId123</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">name</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Legal Drinking Age Presentation Definition</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">purpose</span><span class="p">:</span> <span class="dl">"</span><span class="s2">for verifying legal drinking age</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">input_descriptors</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="na">id</span><span class="p">:</span> <span class="dl">"</span><span class="s2">legalDrinkingAge</span><span class="dl">"</span><span class="p">,</span>
+            <span class="na">purpose</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Are you of legal drinking age??</span><span class="dl">"</span><span class="p">,</span>
+            <span class="na">constraints</span><span class="p">:</span> <span class="p">{</span>
+                <span class="na">fields</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="p">{</span>
+                        <span class="na">path</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">$.credentialSubject.isOfLegalDrinkingAge</span><span class="dl">"</span><span class="p">],</span>
+                    <span class="p">},</span>
+                <span class="p">],</span>
+            <span class="p">},</span>
+        <span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">};</span>
+</code></pre>
+</div>
+<p>This setup allows for a verification process that checks the credential against the verifier's requirements.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nx">PresentationExchange</span><span class="p">.</span><span class="nf">satisfiesPresentationDefinition</span><span class="p">({</span>
+        <span class="na">vcJwts</span><span class="p">:</span> <span class="nx">signedVC</span><span class="p">,</span>
+        <span class="na">presentationDefinition</span><span class="p">:</span> <span class="nx">presentationDefinition</span>
+   <span class="p">});</span>
+<span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">Presentation Definition not satisfied: </span><span class="dl">'</span> <span class="o">+</span> <span class="nx">err</span><span class="p">.</span><span class="nx">message</span> <span class="o">+</span> <span class="dl">'</span><span class="se">\n</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+</details><br/>
+</p>
+<p><details>
+<summary id="tutorial-create-a-vc-in-kotlin">Tutorial: Create a VC in Kotlin</summary>
+<p>Dawson wants to try creating a Legal Drinking Age Verifiable credential to help her apply the concepts she learned.</p>
+<h3>
+<a href="#package-dependencies" name="package-dependencies">
+</a>
+  Package dependencies
+</h3>
+<p>Dawson starts by installing and importing the packages needed to create a Verifiable Credential with Web5.</p>
+<p>She adds the following code to her pom.xml file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight xml" tabindex="0"><code><span class="nt">&lt;repositories&gt;</span>
+    <span class="nt">&lt;repository&gt;</span>
+        <span class="nt">&lt;id&gt;</span>mavenCentral<span class="nt">&lt;/id&gt;</span>
+        <span class="nt">&lt;url&gt;</span>https://repo1.maven.org/maven2/<span class="nt">&lt;/url&gt;</span>
+    <span class="nt">&lt;/repository&gt;</span>
+    <span class="nt">&lt;repository&gt;</span>
+        <span class="nt">&lt;id&gt;</span>danubetech-maven-public<span class="nt">&lt;/id&gt;</span>
+        <span class="nt">&lt;url&gt;</span>https://repo.danubetech.com/repository/maven-public/<span class="nt">&lt;/url&gt;</span>
+    <span class="nt">&lt;/repository&gt;</span>
+<span class="nt">&lt;/repositories&gt;</span>
+
+<span class="nt">&lt;dependencies&gt;</span>
+    <span class="nt">&lt;dependency&gt;</span>
+        <span class="nt">&lt;groupId&gt;</span>xyz.block<span class="nt">&lt;/groupId&gt;</span>
+        <span class="nt">&lt;artifactId&gt;</span>web5-credentials<span class="nt">&lt;/artifactId&gt;</span>
+        <span class="nt">&lt;version&gt;</span>0.0.11<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;/dependency&gt;</span>
+    <span class="nt">&lt;dependency&gt;</span>
+        <span class="nt">&lt;groupId&gt;</span>xyz.block<span class="nt">&lt;/groupId&gt;</span>
+        <span class="nt">&lt;artifactId&gt;</span>web5-dids<span class="nt">&lt;/artifactId&gt;</span>
+        <span class="nt">&lt;version&gt;</span>0.0.11<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</code></pre>
+</div>
+<p>She creates a file called <code>VerifiableCreds.kt</code> and imports the packages in that file:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="k">import</span> <span class="nn">web5.sdk.crypto.InMemoryKeyManager</span>
+<span class="k">import</span> <span class="nn">web5.sdk.dids.methods.key.DidDht</span>
+<span class="k">import</span> <span class="nn">web5.sdk.dids.DidResolvers</span>
+<span class="k">import</span> <span class="nn">web5.sdk.credentials.VerifiableCredential</span>
+<span class="k">import</span> <span class="nn">web5.sdk.credentials.PresentationExchange</span>
+<span class="k">import</span> <span class="nn">web5.sdk.credentials.model.*</span>
+</code></pre>
+</div>
+<h3>
+<a href="#creating-the-issuer-and-the-subject" name="creating-the-issuer-and-the-subject">
+</a>
+  Creating the issuer and the subject
+</h3>
+<p>Each participant in the Verifiable Credential process is linked to a Decentralized Identifier (DID), a W3C-standard alphanumeric string that serves as a unique identifier for individuals, organizations, or entities. </p>
+<p>For the legal drinking age credential, Dawson thinks the following organizations could be potential issuers such as the Department of Motor Vehicles or the Passport Office. For learning purposes, she creates a DID to simulate an issuer similar to the Department of Motor Vehicles, naming it "Fake Department of Motor Vehicles" or "FakeDMV".<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">val</span> <span class="py">fakeDmvIssuerDid</span> <span class="p">=</span> <span class="nc">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">(</span><span class="nc">InMemoryKeyManager</span><span class="p">())</span>
+</code></pre>
+</div>
+<p>Subsequently, Dawson generates her own DID to act as the subject of the credential.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">val</span> <span class="py">dawsonDid</span> <span class="p">=</span> <span class="nc">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">(</span><span class="nc">InMemoryKeyManager</span><span class="p">())</span>
+</code></pre>
+</div>
+<h3>
+<a href="#inspect-the-did" name="inspect-the-did">
+</a>
+  Inspect the DID
+</h3>
+<p>Dawson examines her DID's details:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">val</span> <span class="py">resolvedDid</span> <span class="p">=</span> <span class="nc">DidResolvers</span><span class="p">.</span><span class="nf">resolve</span><span class="p">(</span><span class="n">dawsonDid</span><span class="p">.</span><span class="n">uri</span><span class="p">)</span>
+<span class="nf">println</span><span class="p">(</span><span class="n">resolvedDid</span><span class="p">)</span>
+</code></pre>
+</div>
+<p>She observes the DID document, particularly the DID string and public key:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="nf">println</span><span class="p">(</span><span class="s">"this is the DID string ${dawsonDid.uri}"</span><span class="p">)</span>
+<span class="nf">println</span><span class="p">(</span><span class="s">"this is the DID’s public key information ${dawsonDid.didDocument?.verificationMethods}"</span><span class="p">)</span>
+</code></pre>
+</div>
+<h3>
+<a href="#creating-the-credential" name="creating-the-credential">
+</a>
+  Creating the credential
+</h3>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">data class</span> <span class="nc">LegalDrinkingCredential</span><span class="p">(</span>
+    <span class="kd">val</span> <span class="py">name</span><span class="p">:</span> <span class="nc">String</span><span class="p">,</span>
+    <span class="kd">val</span> <span class="py">dateOfBirth</span><span class="p">:</span> <span class="nc">String</span><span class="p">,</span>
+    <span class="kd">val</span> <span class="py">isOfLegalDrinkingAge</span><span class="p">:</span> <span class="nc">Boolean</span><span class="p">,</span>
+    <span class="kd">val</span> <span class="py">city</span><span class="p">:</span> <span class="nc">String</span><span class="p">,</span>
+    <span class="kd">val</span> <span class="py">country</span><span class="p">:</span> <span class="nc">String</span>
+<span class="p">)</span>
+
+<span class="kd">val</span> <span class="py">vc</span> <span class="p">=</span> <span class="nc">VerifiableCredential</span><span class="p">.</span><span class="nf">create</span><span class="p">(</span>
+    <span class="n">type</span> <span class="p">=</span> <span class="s">"LegalDrinkingCredential"</span><span class="p">,</span>
+    <span class="n">issuer</span> <span class="p">=</span> <span class="n">fakeDmvIssuerDid</span><span class="p">.</span><span class="n">uri</span><span class="p">,</span>
+    <span class="n">subject</span> <span class="p">=</span> <span class="n">dawsonDid</span><span class="p">.</span><span class="n">uri</span><span class="p">,</span>
+    <span class="n">data</span> <span class="p">=</span> <span class="nc">LegalDrinkingCredential</span><span class="p">(</span> 
+        <span class="n">name</span> <span class="p">=</span> <span class="s">"Dawson Webhart"</span><span class="p">,</span>
+        <span class="n">dateOfBirth</span> <span class="p">=</span> <span class="s">"Your Date of Birth"</span><span class="p">,</span>
+        <span class="n">isOfLegalDrinkingAge</span> <span class="p">=</span> <span class="k">true</span>
+        <span class="n">city</span> <span class="p">=</span> <span class="s">"Your City"</span><span class="p">,</span>
+        <span class="n">country</span> <span class="p">=</span> <span class="s">"Your Country"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</code></pre>
+</div>
+<h3>
+<a href="#signing-the-credential" name="signing-the-credential">
+</a>
+  Signing the credential
+</h3>
+<p>The "Fake DMV" signs the credential with their DID:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">val</span> <span class="py">signedVC</span> <span class="p">=</span> <span class="n">vc</span><span class="p">.</span><span class="nf">sign</span><span class="p">(</span><span class="n">fakeDmvIssuerDid</span><span class="p">)</span>
+</code></pre>
+</div>
+<h3>
+<a href="#inspect-the-signed-vc" name="inspect-the-signed-vc">
+</a>
+  Inspect the Signed VC
+</h3>
+<p>Dawson prints out the signed verifiable credential, and she finds that the verifiable credential is now an odd alphanumeric string.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSIsImtpZCI6ImRpZDpkaHQ6MWZmd25mNHduZW94cng5M2ZzYTF4NHA3eDg3Y210ZHJicWtkMXcxeTF4bmNtN2FrcWRleSMwIn0.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiTGVnYWxEcmlua2luZ0FnZUNyZWRlbnRpYWwiXSwiaWQiOiJ1cm46dXVpZDo5ZGZhYjcyMS0xY2IwLTRmNDYtOTgxZi05YjhjZDZkY2E1NzUiLCJpc3N1ZXIiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkiLCJpc3N1YW5jZURhdGUiOiIyMDI0LTAzLTA2VDA0OjExOjA2WiIsImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImlkIjoiZGlkOmRodDoxZmZ3bmY0d25lb3hyeDkzZnNhMXg0cDd4ODdjbXRkcmJxa2QxdzF5MXhuY203YWtxZGV5IiwibmFtZSI6IllvdXIgTmFtZSIsImRhdGVPZkJpcnRoIjoiWW91ciBEYXRlIG9mIEJpcnRoIiwiaXNPZkxlZ2FsRHJpbmtpbmdBZ2UiOnRydWUsImNpdHkiOiJZb3VyIENpdHkiLCJjb3VudHJ5IjoiWW91ciBDb3VudHJ5In19LCJpc3MiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkiLCJzdWIiOiJkaWQ6ZGh0OjFmZnduZjR3bmVveHJ4OTNmc2ExeDRwN3g4N2NtdGRyYnFrZDF3MXkxeG5jbTdha3FkZXkifQ.4_wXY3bWZvnvxqUIVsYkqHvrXQmmyYG9FTV7Zydq893yArGaZYCjia81KGFk4EQ241uaKP9i9dwaoeI_fcpJCg
+</code></pre>
+</div>
+<p>She learns that signing her Verifiable Credential encoded it as a JSON Web Token (JWT), so that no one can modify the Verifiable Credential.</p>
+<p>When she pastes the value of the JWT in a tool like Auth0’s <a href="https://jwt.io">jwt.io</a>, she can see the decoded value of the Verifiable Credential including claims and decentralized identifiers. </p>
+<h3>
+<a href="#showing-your-credentials-to-a-verifier" name="showing-your-credentials-to-a-verifier">
+</a>
+  Showing your credentials to a verifier
+</h3>
+<p>When you go to a verifier, you will share your Verifiable Credential with them. This is often done in a computerized way where maybe you scan a QR code or click a link.</p>
+<p>The verifier can check to verify that the Verifiable Credential is real by running the code below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nc">VerifiableCredential</span><span class="p">.</span><span class="nf">verify</span><span class="p">(</span><span class="n">signedVC</span><span class="p">)</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="n">err</span><span class="p">:</span> <span class="nc">Exception</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nf">println</span><span class="p">(</span><span class="s">"VC Verification failed:"</span> <span class="p">+</span> <span class="n">err</span><span class="p">.</span><span class="n">message</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<p>Now, you can start the Presentation Exchange process. This is where your phone’s wallet and the Verifier’s application communicate. </p>
+<p>The verifier has a Presentation Definition. The Presentation Definition sets the specific criteria that the verifier is looking for through the Verifiable Credential.</p>
+<p>Dawson defines the criteria the verifier is looking for in the Presentation Definition:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="kd">val</span> <span class="py">presentationDefinition</span> <span class="p">=</span> <span class="nc">PresentationDefinitionV2</span><span class="p">(</span>
+        <span class="n">id</span> <span class="p">=</span> <span class="s">"presDefId123"</span><span class="p">,</span>
+        <span class="n">name</span> <span class="p">=</span> <span class="s">"Legal Drinking Age Presentation Definition"</span><span class="p">,</span>
+        <span class="n">purpose</span> <span class="p">=</span> <span class="s">"for verifying legal drinking age"</span><span class="p">,</span>
+        <span class="n">inputDescriptors</span> <span class="p">=</span> <span class="nf">listOf</span><span class="p">(</span>
+            <span class="nc">InputDescriptorV2</span><span class="p">(</span>
+                <span class="n">id</span> <span class="p">=</span> <span class="s">"legalDrinkingAge"</span><span class="p">,</span>
+                <span class="n">purpose</span> <span class="p">=</span> <span class="s">"Are you of legal drinking age?"</span><span class="p">,</span>
+                <span class="n">constraints</span> <span class="p">=</span> <span class="nc">ConstraintsV2</span><span class="p">(</span>
+                    <span class="n">fields</span> <span class="p">=</span> <span class="nf">listOf</span><span class="p">(</span>
+                        <span class="nc">FieldV2</span><span class="p">(</span>
+                            <span class="n">path</span> <span class="p">=</span> <span class="nf">listOf</span><span class="p">(</span><span class="s">"$.vc.credentialSubject.isOfLegalDrinkingAge"</span><span class="p">)</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+</code></pre>
+</div>
+<p>This setup allows for a verification process that checks the credential against the verifier's requirements.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight kotlin" tabindex="0"><code><span class="k">try</span> <span class="p">{</span>
+    <span class="nc">PresentationExchange</span><span class="p">.</span><span class="nf">satisfiesPresentationDefinition</span><span class="p">(</span>
+        <span class="n">vcJwts</span> <span class="p">=</span> <span class="n">signedVC</span><span class="p">,</span>
+        <span class="n">presentationDefinition</span> <span class="p">=</span> <span class="n">presentationDefinition</span>
+    <span class="p">)</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="n">e</span><span class="p">:</span> <span class="nc">Exception</span><span class="p">)</span> <span class="p">{</span>
+     <span class="nf">println</span><span class="p">(</span><span class="s">"VC does not satisfy Presentation Definition: "</span> <span class="p">+</span> <span class="n">err</span><span class="p">.</span><span class="n">message</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+</details><br/>
+</p>
+<p>Dawson taps a half-asleep Justin as they land in Orlando, "The planes landing, and I just made my first Verifiable Credentials in JavaScript and Kotlin," she says with a grin.</p>
+<p><em>Please note: The information in this tutorial may become outdated as we update our SDKs towards the 1.0 release.</em></p>
+<h2 id="build-your-own-vcs-and-follow-tbds-progress">
+<a href="#build-your-own-vcs-and-follow-tbds-progress-as-we-build-web5" name="build-your-own-vcs-and-follow-tbds-progress-as-we-build-web5">
+</a>
+  Build your own VCs and follow TBD's progress as we build Web5
+</h2>
+<ul>
+<li><a href="https://github.com/TBD54566975/developer.tbd.website" rel="noopener noreferrer" target="_blank">Documentation</a></li>
+<li><a href="https://discord.com/invite/tbd" rel="noopener noreferrer" target="_blank">Discord</a></li>
+<li><a href="https://dev.to/">Dev.to</a></li>
+<li><a href="https://www.twitch.tv/tbdevs" rel="noopener noreferrer" target="_blank">Twitch</a></li>
+<li><a href="https://www.youtube.com/@TBD54566975" rel="noopener noreferrer" target="_blank">YouTube</a></li>
+<li><a href="https://github.com/TBD54566975" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+</ul>
+<h2>
+<a href="#artist-credit" name="artist-credit">
+</a>
+  Artist Credit
+</h2>
+<p>I did not do any of the art. My talented little sister drew all the art. Check out her work at: <a href="https://linktr.ee/scribblndibbl" rel="noopener noreferrer" target="_blank">https://linktr.ee/scribblndibbl</a></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

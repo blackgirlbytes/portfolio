@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning Agent History into Procedural Memory · Rizèl Scarlett</title>
+<meta name="description" content="For about a year, my primary coding agent was goose. Since I worked at Block and served as a Developer Advocate for the project, I was deeply embedded in…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/turning-agent-history-into-procedural-memory/index.html">
+<meta property="og:title" content="Turning Agent History into Procedural Memory">
+<meta property="og:description" content="For about a year, my primary coding agent was goose. Since I worked at Block and served as a Developer Advocate for the project, I was deeply embedded in…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-05-03">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/turning-agent-history-into-procedural-memory/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/turning-agent-history-into-procedural-memory/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="53"></script>
+</head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>Turning Agent History into Procedural Memory</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/turning-agent-history-into-procedural-memory-37f8">dev.to</a> · <time datetime="2026-05-03">May 3, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Entire sessions"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/e3e2d2a8d0005653fcb7.png" alt="Turning Agent History into Procedural Memory">
+
+<p>For about a year, my primary coding agent was goose. Since I worked at Block and served as a Developer Advocate for the project, I was deeply embedded in its ecosystem. I contributed code and provided product feedback that shaped how it functioned.</p>
+<p>Then, I moved to a company called <a href="https://entire.io">Entire</a> that provides the infrastructure for the agentic software development lifecycle. To do my job well, I have to dogfood our product across the agentic ecosystem. This means I am constantly switching between Claude Code, Codex, and other agents that support hooks to contribute to docs, investigate and resolve bugs, understand new features, and produce content.</p>
+<p>Switching between AI agents made me realize every agent has tradeoffs. Some are faster or more polished, but I find myself deeply missing a specific goose feature called recipes.</p>
+<h2>
+<a href="#the-problem-with-operational-glue" name="the-problem-with-operational-glue">
+</a>
+  The Problem with Operational Glue
+</h2>
+<p>Recipes are reusable, shareable workflows. At the core, they are YAML files that describe a process you want goose to run again. You can write the YAML files manually, but I always preferred the magic of clicking a button to package a successful session into a recipe.  </p>
+<p>My work in Developer Relations is creative, but it’s built on repeatable systems. For example, writing a blog post, building a code demo, creating a video are creative. The publishing process is not. Publishing a blog post involves a series of tiny, forgettable steps: checking the folder structure, adding the correct front matter, wiring up the metadata, dropping the image in the right asset folder, opening the PR. Each of these steps take a few minutes, but those minutes add up and become hours of operational glue. At Block, I automated as much of that as possible. I had goose generating release notes in CI/CD and creating documentation tickets in Asana. Some of these ran on a schedule, others I triggered manually. The point was always the same: if I found myself explaining a process to an agent more than once, it was an operational smell that needed to become a reusable asset.</p>
+<p>While my use cases focus on content and community, this pattern is universal. In many fields, employees find themselves frequently explaining the same sequence to an agent, so why not automate this into repeatable workflows?  </p>
+<p>For engineers, those repeated conversations may look like:</p>
+<ul>
+<li>Upgrading a dependency safely
+</li>
+<li>Bootstrapping a new microservice
+</li>
+<li>Triaging a production error
+</li>
+<li>Writing a design doc or RFC
+</li>
+<li>Preparing a release PR</li>
+</ul>
+<p>The inputs and thinking may vary, but the process: conventions, the file paths, the validation steps, the commands you run, the people you always notify stay the same. And this level of automation is necessary today where employers are demanding more output.</p>
+<h2>
+<a href="#the-system-of-record" name="the-system-of-record">
+</a>
+  The System of Record
+</h2>
+<p>I'm constantly jumping between different agents. Each one has its own process for automating workflows, but none of the automation tools hit the mark for me like goose did. While I don’t have access to my treasured repeatable workflows anymore, I do have access to the unique and valuable agent session data that Entire collects. Entire is a CLI-first system of record for agent-assisted development. It captures the context behind your work: the sessions, prompts, responses, tool calls, file changes, and Checkpoints. A Checkpoint is a specific moment where work is tied back to git. It connects the "why" of the agent session to the "what" of the final commit.</p>
+<p>I realized this data isn't just for review, audit, or to sit quietly in the background. It's a source of truth that can be used for building better workflows. I thought, “What if I could use my Entire session history to recreate that ‘package up a session’ magic, but in a way that works across any agent, and works retrospectively?”</p>
+<p>The most popular way people are currently building reusable workflows is with <a href="https://agentskills.io/home" rel="noopener noreferrer" target="_blank">Skills</a>, so I built an orchestrator skill called <a href="https://github.com/entireio/skills/blob/main/skills/session-to-skill/SKILL.md" rel="noopener noreferrer" target="_blank"><code>Session-to-Skill</code></a>. It creates Skills for me based on repeated behavior.</p>
+<h2>
+<a href="#the-before-and-after" name="the-before-and-after">
+</a>
+  The Before and After
+</h2>
+<p><strong>Before I used to say:</strong></p>
+<ul>
+<li>“Look at past blog posts in this repo, check the folder structure, and the front matter.”
+</li>
+<li>“I want to add a new blog post. Here’s the content:  [insert content copied from google doc here] ”
+</li>
+<li>“Create a new PR. Make sure we’ve pulled the latest from main and branch off main before you create this PR.”
+</li>
+<li>“Why did you make the word Checkpoints lowercase when I purposely had them capitalized? Please restore that.”
+</li>
+<li>“Does the OG image work? What’s the path for me to check that again?”</li>
+</ul>
+<p><strong>Now, I can say:</strong> </p>
+<ul>
+<li>“Create a blog post from this content [insert content copied from google doc here].”</li>
+</ul>
+<p>This is possible because I prompted my agent to use the <code>Session-to-Skill</code> Skill: "Look at my past sessions where I set up blog posts. Find the repeated steps and conventions, then draft a Skill from that data, so I can create blog posts quickly in the future." My agent created a Skill called <code>Create-blog</code>, which included requirements to properly format the blog, open a PR, and return the path to confirm the OG image rendered.  </p>
+<h2>
+<a href="#well-thats-kind-of-dumb" name="well-thats-kind-of-dumb">
+</a>
+  Well, that’s kind of dumb..
+</h2>
+<p>Some may have pushback on this idea of me building an orchestrator Skill because at any moment in a session you can prompt any agent to turn it into a Skill. </p>
+<p>The reality is I don’t have perfect foresight. Most reusable workflows are recognized later. After the third time I publish a blog post, I realize I have been doing the same thing over and over again. By then, the valuable evidence is spread across past sessions.  </p>
+<p>There is also the issue of quality. Asking an agent to summarize a transcript often leads to overfitting and noise. The resulting Skill might include accidental details, temporary file paths, or one-off preferences that happened to be present in that single session. </p>
+<p>Instead my Skill is extracting the answers to the following questions:</p>
+<ul>
+<li>What was the reusable behavior?
+</li>
+<li>What should a future agent know before attempting this again?</li>
+</ul>
+<p>I don't have to remember the session ID from six weeks ago. I just know the work happened. The Skill uses Entire to search my session metadata, checkpoints, and explanations of prior work to find the durable pattern.</p>
+<h2>
+<a href="#procedural-memory-as-infrastructure" name="procedural-memory-as-infrastructure">
+</a>
+  Procedural Memory as Infrastructure
+</h2>
+<p>My approach creates procedural memory for agents. Procedural memory is the answer to the question, "How do I do this kind of work well, here, in this repo, with this team?" </p>
+<p>Daily engineering work is not net-new. You may receive a new ticket, but somebody has solved this problem before. </p>
+<p>By using Entire's data to generate Skills, I get a layer of determinism and portability. The agent starts with a template based on real work rather than a generic prompt. It encodes patterns that have already succeeded. And because Skills are portable files, I can take my blog-publishing Skill from Claude Code to Codex without re-explaining my workflow and share it with teammates.</p>
+<p>With all this said, I want to urge readers to stop treating our agent sessions as disposable and start turning our history into our infrastructure.</p>
+<p>Check out Entire at <a href="http://entire.io" rel="noopener noreferrer" target="_blank">entire.io</a> </p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

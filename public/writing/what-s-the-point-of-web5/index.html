@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s the point of Web5? · Rizèl Scarlett</title>
+<meta name="description" content="Table of Contents Meet Dawson The Meeting The Ultimate Crisis - a stolen username What exactly is Web5? What is the point of Web5? Why would someone need…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/what-s-the-point-of-web5/index.html">
+<meta property="og:title" content="What&#x27;s the point of Web5?">
+<meta property="og:description" content="Table of Contents Meet Dawson The Meeting The Ultimate Crisis - a stolen username What exactly is Web5? What is the point of Web5? Why would someone need…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-09-18">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/what-s-the-point-of-web5/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/what-s-the-point-of-web5/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{display:flex;align-items:center}.visual img{width:52%;border:4px solid var(--ink);box-shadow:7px 7px var(--ink);transform:rotate(-4deg)}.visual img+img{transform:translate(-8%,13%) rotate(6deg)}.copy img:not(.original){border:3px solid var(--ink)}.visual img{transform:rotate(5deg);background:white}.visual img+img{transform:translate(-6%,-10%) rotate(-6deg)}.copy p{font-size:1.07em}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="77"></script>
+</head>
+<body style="--bg:#f5dff5;--ink:#2b1c38;--tone:#efc6f7;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>What&#x27;s the point of Web5?</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/tbdevs/whats-the-point-of-web5-2kjb">dev.to</a> · <time datetime="2023-09-18">September 18, 2023</time></p>
+</div><div class="visual"><img src="../_assets/63e13df8a43d5e1345f1.jpeg" alt="Drawing of Dawson with black hair brown skin and yellow turtleneck"><img src="../_assets/68d3c3cc58822cce7284.jpeg" alt="Wilson talking and Nadia taking notes but Dawson is annoyed"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/c16b9bf926a901ec046a.png" alt="What&#x27;s the point of Web5?">
+
+<h2>
+<a href="#table-of-contents" name="table-of-contents">
+</a>
+  Table of Contents
+</h2>
+<ul>
+<li><a href="#meet-dawson">Meet Dawson</a></li>
+<li><a href="#the-meeting">The Meeting</a></li>
+<li><a href="#the-ultimate-crisis---a-stolen-username">The Ultimate Crisis - a stolen username</a></li>
+<li><a href="#what-exactly-is-web5">What exactly is Web5?</a></li>
+<li><a href="#what-is-the-point-of-web5">What is the point of Web5?</a></li>
+<li><a href="#why-would-someone-need-ownership-over-their-digital-identity">Why would someone need ownership over their digital identity?</a></li>
+<li><a href="#how-can-you-build-a-decentralized-app-using-web5">How can you build a decentralized app using Web5?</a></li>
+<li><a href="#what-is-a-decentralized-identifier">What is a Decentralized Identifier?</a></li>
+<li>
+<a href="#she-experimented-with-did-by-executing-the-steps-below-you-can-do-it-too-">Experimenting with web5</a>
+<ul>
+<li><a href="#creating-a-directory-via-her-terminal">Creating a directory via her terminal</a></li>
+<li><a href="#installing-the-web5js-sdk">Installing the web5.js SDK</a></li>
+<li><a href="#verifying-her-packagejson-looked-like-this">Verifying her package.json looked like this:</a></li>
+<li><a href="#creating-an-indexjs-file">Creating an index.js file</a></li>
+<li><a href="#importing-the-web5-package-in-our-pagesindexjs-file">Importing the Web5 package in our pages/index.js file</a></li>
+<li><a href="#creating-a-decentralized-identifier">Creating a decentralized identifier</a></li>
+<li><a href="#logging-the-decentralized-identifier">Logging the decentralized identifier</a></li>
+<li><a href="#running-this-command-in-her-terminal">Running this command in her terminal</a></li>
+<li><a href="#heres-her-result">Here’s her result</a></li>
+</ul>
+</li>
+<li><a href="#dawsons-remaining-questions">Dawson's Remaining Questions</a></li>
+<li><a href="#documentation-and-further-reading">Documentation and Further Reading</a></li>
+</ul>
+<h2>
+<a href="#meet-dawson" name="meet-dawson">
+</a>
+  Meet Dawson
+</h2>
+<p>Meet Dawson Webhart, a software engineer who's part of the frontend team at StyleByte, a cutting-edge fashion company that uses augmented reality to style its customers. The team focuses on the part of the app that users see and interact with, and Dawson is a key contributor.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ftfzrlzrsxwsr5dvqph1z.jpeg"><img alt="Drawing of Dawson with black hair brown skin and yellow turtleneck" height="533" loading="lazy" src="../_assets/63e13df8a43d5e1345f1.jpeg" width="800"/></a></p>
+<p>Today, Dawson is at her desk, but she's not exactly working. She's scrolling through her phone, watching short workout videos to inspire her next gym session.</p>
+<p>"Here are my top 10 tips to getting a peach like Megan Thee Stallion," says the fitness instructor on the video.</p>
+<p>Dawson rolls her eyes just as her co-worker, Nadia Noelly, bursts into her office. "Hey, Dawson! The meeting is starting soon, and I want to get there early. They're making a big announcement!"</p>
+<p>"Another announcement? What now? More ping pong tables in the lounge?" Dawson sighs, not particularly thrilled but curious enough to find out.</p>
+<h2>
+<a href="#the-meeting" name="the-meeting">
+</a>
+  The Meeting
+</h2>
+<p>In the meeting room, the atmosphere is electric and cult-like as every tech company is. StyleByte's Vice President of Engineering, Wilson, takes the stage. "We're moving to Web5," he announces.</p>
+<p>While Nadia's eyes beam with excitement, Dawson feels a mixture of concern, exhaustion, and frustration. "Web5? We just integrated Augmented Reality, migrated to the cloud, and now this? What even is Web5?"</p>
+<p>Dawson has always been cautious about change, especially when it comes to technology. She tunes out for the rest of the meeting, pondering what this shift could mean for her work.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fv8fcn6n3p2j5k633xf74.jpeg"><img alt="Wilson talking and Nadia taking notes but Dawson is annoyed" height="533" loading="lazy" src="../_assets/68d3c3cc58822cce7284.jpeg" width="800"/></a></p>
+<p>After the meeting, Nadia is practically buzzing. "Wasn't that cool? We're moving to Web5! You know what that means, right?"</p>
+<p>"More late nights and stress?" Dawson sarcastically replies.</p>
+<p>"No, silly! A promotion! We could lead this initiative and finally drop our 'junior' titles. How does 'Mid Level Developer' sound?"</p>
+<p>For the first time, Dawson feels a spark of interest. She's been at StyleByte for three years without a promotion. "Okay, you've got my attention. But what is Web5?"</p>
+<p>"Weren't you listening? They emailed us the presentation. Check it out," Nadia says, already halfway out the door.</p>
+<p>Back in her office, Dawson opens the presentation and finds a diagram explaining the evolution of the web:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgi7t09seinkvkm3sejfs.gif"><img data-capture="" alt="infographic highlighting web 1 web2 web3 and web5" data-animated="true" height="1080" loading="lazy" src="../_assets/098c3cec0779f9b4d163.gif" width="800"/></a></p>
+<ul>
+<li>Web 1.0: Static, read-only content.</li>
+<li>Web 2.0: Interactive, social, and user-generated content. </li>
+<li>Web3: Decentralized, blockchain-based, user-controlled data.</li>
+<li>Web5: Enhanced decentralization, peer-to-peer communication, and self-sovereign identity. </li>
+</ul>
+<p>Dawson finds it interesting but isn't entirely convinced. "Seems like a solution looking for a problem," she thinks. </p>
+<h2 id="the-ultimate-crisis---a-stolen-username">
+<a href="#the-ultimate-crisis-a-stolen-username" name="the-ultimate-crisis-a-stolen-username">
+</a>
+  The Ultimate Crisis - a stolen username
+</h2>
+<p>Just then, a notification pops up on her phone. It's from her favorite social media app, Incognito. Incognito’s new and very erratic CEO, Francis Francino, has just announced a name change for the app—to WebHeart. </p>
+<p>“We will be changing this app’s name to WebHeart because it exemplifies what this company has evolved into. We capture the heart of the web. We will be changing our username to @webheart to reflect that.”</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fo4k2mfgkymfeasnkcym5.jpeg"><img alt="Dawson reading her phones push notification" height="533" loading="lazy" src="../_assets/345a82397f9893a8b992.jpeg" width="800"/></a></p>
+<p>Dawson's eyes widen in disbelief. "@webheart" was her own username, a clever play on her last name, Webhart, and her role as a frontend web developer focused on enhancing user experience. She quickly replies to the announcement, "Hey, that's my username!"</p>
+<p>Francis Francino responds almost immediately, "Oh, too bad. How about some free merchandise to make up for it?"</p>
+<p>Nadia texts her, "Sorry to hear that. If we were on the decentralized web, this wouldn't have happened. Your username would've been yours, controlled by a Decentralized Identifier. Look it up."</p>
+<p>Dawson feels gutted. That didn’t console her at all.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvdlxh08ii1dicw6z50l0.jpeg"><img alt="Dawson looking dejected" height="533" loading="lazy" src="../_assets/f25ff600162e5f5f3054.jpeg" width="800"/></a></p>
+<p>Dawson feels a mix of indignation and inspiration. If there's anything that fuels her, it's the prospect of <strong><em>revenge served cold and promotions served hot</em></strong>. She decides to dive deeper into Web5. Maybe she could build a transparent social media platform where usernames are truly owned by users. Or maybe she'll snag that promotion. Either way, Dawson is now on a mission.</p>
+<p>Throughout her research, Dawson asked the following questions:  </p>
+<h3>
+<a href="#what-exactly-is-web5" name="what-exactly-is-web5">
+</a>
+  What exactly is Web5?
+</h3>
+<p>Web5 is an evolving incubator project spearheaded by TBD, Block's newest business unit. The goal is to equip developers with the essential tools for building decentralized applications that prioritize user control over identity and data.</p>
+<p>From Dawson’s perspective Web5 could be considered:</p>
+<ul>
+<li>
+<strong>Tooling</strong>: Web5 provides a suite of tools and APIs designed for implementing Self-Sovereign Identity (SSI), decentralized data storage, and secure peer-to-peer communication. This enables the creation of secure, user-centric, privacy-first applications.</li>
+<li>
+<strong>An Ecosystem</strong>: Web5 is part of TBD's broader ecosystem, which aims to empower developers to create their own decentralized applications and protocols.</li>
+<li>
+<strong>Toolbox for Developers</strong>: Web5 provides pre-built functionalities for identity management, data storage, and secure communication. This way developers can focus on building their application's features rather than worrying about the complexities of security and identity management.</li>
+</ul>
+<h3>
+<a href="#what-is-the-point-of-web5" name="what-is-the-point-of-web5">
+</a>
+  What is the point of Web5?
+</h3>
+<p>Web5 exists to enable Self Sovereign Identity. Self Sovereign Identity (SSI) is the concept that users should have full control and ownership over their digital identities. </p>
+<h3>
+<a href="#why-would-someone-need-ownership-over-their-digital-identity" name="why-would-someone-need-ownership-over-their-digital-identity">
+</a>
+  Why would someone need ownership over their digital identity?
+</h3>
+<p>Because we are not used to owning our digital identity, it may seem like a futile and foreign concept. Here are a few moments when ownership of digital identity is beneficial:</p>
+<ul>
+<li>Social media: 
+
+<ul>
+<li>There’s no way someone can steal your handle, just like what happened with Dawson's "@webheart" username.</li>
+<li>You can take your followers and content with you if you decide to switch platforms.</li>
+<li>You have full control over how your data is shared, reducing unwanted advertising and privacy breaches.</li>
+</ul>
+</li>
+<li>Healthcare systems
+
+<ul>
+<li>You can take your medical records with you, ensuring that you have access to your own health information wherever you go.</li>
+<li>You control who has access to your medical data, making it more secure and private.</li>
+</ul>
+</li>
+<li>Banking
+
+<ul>
+<li>Your financial transactions are secure, and only you have access to your financial data.</li>
+<li>You can easily prove your identity for online transactions, reducing the risk of fraud.</li>
+</ul>
+</li>
+</ul>
+<h3>
+<a href="#how-can-you-build-a-decentralized-app-using-web5" name="how-can-you-build-a-decentralized-app-using-web5">
+</a>
+  How can you build a decentralized app using Web5?
+</h3>
+<p>You can build a web5 application using the web5.js SDK. </p>
+<h3>
+<a href="#what-is-a-decentralized-identifier" name="what-is-a-decentralized-identifier">
+</a>
+  What is a Decentralized Identifier?
+</h3>
+<p>A decentralized identifier (DID) is a w3c open standard. It’s represented by a string of numbers and letters that identifies and verifies who you are on the web. No one can take it away from you, and no one can change it. A DID is not limited to just a person. It can point to an organization, data model, entity, or whatever it is that user is managing online.</p>
+<h3>
+<a href="#she-experimented-with-did-by-executing-the-steps-below-you-can-do-it-too-" name="she-experimented-with-did-by-executing-the-steps-below-you-can-do-it-too-">
+</a>
+  She experimented with DID by executing the steps below (you can do it too 😉):
+</h3>
+<p><strong id="creating-a-directory-via-her-terminal">Creating a directory via her terminal</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code><span class="nb">mkdir </span>decentralized-social-app
+
+<span class="nb">cd </span>decentralized-social-app
+</code></pre>
+</div>
+<p><strong id="installing-the-web5js-sdk">Installing the web5.js SDK</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>npm <span class="nb">install</span> @web5/api
+</code></pre>
+</div>
+<p><strong id="verifying-her-packagejson-looked-like-this">Verifying her package.json looked like this:</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="p">{</span>
+
+  <span class="dl">"</span><span class="s2">dependencies</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+
+    <span class="dl">"</span><span class="s2">@web5/api</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">0.8.1</span><span class="dl">"</span>
+
+  <span class="p">},</span>
+
+  <span class="dl">"</span><span class="s2">type</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">module</span><span class="dl">"</span>
+
+<span class="p">}</span>
+</code></pre>
+</div>
+<p><strong id="creating-an-indexjs-file">Creating an index.js file</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code><span class="nb">touch </span>index.js
+</code></pre>
+</div>
+<p><strong id="importing-the-web5-package-in-our-pagesindexjs-file">Importing the Web5  package in our pages/index.js file</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">Web5</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@web5/api</span><span class="dl">'</span><span class="p">;</span>
+</code></pre>
+</div>
+<p><strong id="creating-a-decentralized-identifier">Creating a decentralized identifier</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="kd">const</span> <span class="p">{</span> <span class="nx">web5</span><span class="p">,</span> <span class="na">did</span><span class="p">:</span> <span class="nx">dawsonDid</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">Web5</span><span class="p">.</span><span class="nf">connect</span><span class="p">();</span>
+</code></pre>
+</div>
+<p><strong id="logging-the-decentralized-identifier">Logging the decentralized identifier</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">dawsonDid</span><span class="p">);</span>
+</code></pre>
+</div>
+<p><strong id="running-this-command-in-her-terminal">Running this command in her terminal</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>node index.js
+</code></pre>
+</div>
+<p><strong id="heres-her-result">Here’s her result</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>did:ion:EiBiHtKwEIdrqLRph3id0HoyCeuk69t6oWbw38WbyYAjvQ:eyJkZWx0YSI6eyJwYXRjaGVzIjpbeyJhY3Rpb24iOiJyZXBsYWNlIiwiZG9jdW1lbnQiOnsicHVibGljS2V5cyI6W3siaWQiOiJhdXRoeiIsInB1YmxpY0tleUp3ayI6eyJjcnYiOiJzZWNwMjU2azEiLCJrdHkiOiJFQyIsIngiOiIxOTQxS29LZ1RyX1V5cDhwcDJITTdGc3U3TzhMb3JyRXNuaXpTZ3o0T1NNIiwieSI6Im1XLTB3dGZobWxBYklFVFczY1JmZUFDRXVzcGNVTVlnM2kzTXlYUTc2X2cifSwicHVycG9zZXMiOlsiYXV0aGVudGljYXRpb24iXSwidHlwZSI6Ikpzb25XZWJLZXkyMDIwIn0seyJpZCI6ImVuYyIsInB1YmxpY0tleUp3ayI6eyJjcnYiOiJzZWNwMjU2azEiLCJrdHkiOiJFQyIsIngiOiJONFhPWWgzeWRMMHA1UGZrVzRZWmZqWjN3WXpQWmNRb1pNcmpQX04xUmI4IiwieSI6InUzRHBKc1ZkN0FRVUZEYkVaSEVhUkJNM0VCajN1ZEpJMXpUbFVsSnZJaFEifSwicHVycG9zZXMiOlsia2V5QWdyZWVtZW50Il0sInR5cGUiOiJKc29uV2ViS2V5MjAyMCJ9XSwic2VydmljZXMiOlt7ImlkIjoiZHduIiwic2VydmljZUVuZHBvaW50Ijp7Im1lc3NhZ2VBdXRob3JpemF0aW9uS2V5cyI6WyIjYXV0aHoiXSwibm9kZXMiOlsiaHR0cHM6Ly9kd24udGJkZGV2Lm9yZy9kd240IiwiaHR0cHM6Ly9kd24udGJkZGV2Lm9yZy9kd24yIl0sInJlY29yZEVuY3J5cHRpb25LZXlzIjpbIiNlbmMiXX0sInR5cGUiOiJEZWNlbnRyYWxpemVkV2ViTm9kZSJ9XX19XSwidXBkYXRlQ29tbWl0bWVudCI6IkVpQ25tcGxmb1VOemlnX01HWnA1QU1Gel9yRm5rUmtHV01jSXJSbFcyT1dGd3cifSwic3VmZml4RGF0YSI6eyJkZWx0YUhhc2giOiJFaUNnUy1nT21lY3lBeXo0V1VwTEJUQTl3MnFIVUR3ek0wd0JyUkYxbXZZY1V3IiwicmVjb3ZlcnlDb21taXRtZW50IjoiRWlBZnZHWEx2cEhEOFVRbnU3RG1OTDVKdEFMQjRaOTg2bG1VRjFMTERPN1JrQSJ9fQ
+</code></pre>
+</div>
+<h2>
+<a href="#dawsons-remaining-questions" name="dawsons-remaining-questions">
+</a>
+  Dawson's remaining questions
+</h2>
+<p>Dawson was having so much fun learning until she realized it was 5:00 pm and her work day was over. She still had questions like, </p>
+<ul>
+<li>Where should she store her DID?</li>
+<li>Can she create an alias for her DID for ease-of-use and self-expression?</li>
+<li>How does Web5 integrate with frameworks like React or Next.js?</li>
+<li>What else could Web5 do?</li>
+</ul>
+<p>But Dawson has a rule: never work past 5:00 pm. Her quest for answers—and perhaps a little revenge—will have to wait another day...</p>
+<h2>
+<a href="#documentation-and-further-reading" name="documentation-and-further-reading">
+</a>
+  Documentation and further reading
+</h2>
+<p>Check out the <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/index.mdx" rel="noopener noreferrer" target="_blank">documentation</a> if you're hoping to learn more about Web5 before Dawson returns to work! 🤪</p>
+<h3>
+<a href="#artist-credit" name="artist-credit">
+</a>
+  Artist Credit
+</h3>
+<p>I did not do any of the art. My little sister did. You can check out her work at: <a href="https://linktr.ee/scribblndibbl" rel="noopener noreferrer" target="_blank">https://linktr.ee/scribblndibbl</a></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

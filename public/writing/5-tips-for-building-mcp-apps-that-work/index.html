@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Tips for Building MCP Apps That Work · Rizel Scarlett, Matthew Wang</title>
+<meta name="description" content="MCP Apps allow you to render interactive UI directly inside any agent supporting the Model Context Protocol. Instead of a wall of text, your agent can now…">
+<meta name="author" content="Rizel Scarlett, Matthew Wang">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/5-tips-for-building-mcp-apps-that-work/index.html">
+<meta property="og:title" content="5 Tips for Building MCP Apps That Work">
+<meta property="og:description" content="MCP Apps allow you to render interactive UI directly inside any agent supporting the Model Context Protocol. Instead of a wall of text, your agent can now…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-01-30">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/5-tips-for-building-mcp-apps-that-work/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/5-tips-for-building-mcp-apps-that-work/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/manrope.woff2);font-display:swap}
+body{--bg:#ebeaff;--ink:#302464;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#c7ff97;--fg:#25174e}
+.mast{background:#e6e2ff;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.host{padding:24px;border-radius:20px;background:white;box-shadow:0 16px 48px #31145220}.host small{font-family:monospace}.host.dark{background:#25174e;color:white}.host pre{text-align:center}.copy h2{border-left:6px solid #ac95fd;padding-left:.4em}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="6"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>5 Tips for Building MCP Apps That Work</h1>
+<p class="by">Rizel Scarlett, Matthew Wang</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2026/01/30/5-tips-building-mcp-apps/">Block · goose blog</a> · <time datetime="2026-01-30">January 30, 2026</time></p>
+</div>
+<div class="scene"><div class="host"><small>view-cocktail</small><svg viewBox="0 0 260 156" width="100%" height="175" aria-hidden="true"><path d="M64 23h132l-66 72Z M130 95v42m-29 0h58" stroke="currentColor" stroke-width="4" fill="none"/><path d="M82 39h96l-48 52z" fill="#ff7d60"/><circle cx="176" cy="38" r="22" fill="#c9f565" stroke="#758f11" stroke-width="4"/><path d="M106 48L83 7" stroke="currentColor" stroke-width="5"/></svg><pre>hostContext.theme = "light"</pre></div><div class="switch"><button aria-pressed="false">Dark host</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);q("button").onclick=()=>{let dark=q(".host").classList.toggle("dark");q("button").setAttribute("aria-pressed",String(dark));q("pre").textContent='hostContext.theme = "'+(dark?'dark':'light')+'"'}})();</script>
+<article id="article" class="copy">
+<p><img alt="Level Up Your MCP Apps - goose and MCP Jam" class="img_ev3q" decoding="async" height="1080" loading="lazy" src="../_assets/12db50928de4f7132315.png" width="1920"/></p>
+<p><a class="" href="https://modelcontextprotocol.io/docs/extensions/apps" rel="noopener noreferrer" target="_blank">MCP Apps</a> allow you to render interactive UI directly inside any agent supporting the Model Context Protocol. Instead of a wall of text, your agent can now provide a functional chart, a checkout form, or a video player. This bridges the gap in agentic workflows: clicking a button is often clearer than describing the action you hope an agent executes.</p>
+<p>MCP Apps originated as <a class="" href="https://mcp-ui.dev/" rel="noopener noreferrer" target="_blank">MCP-UI</a>, an experimental project. After adoption by early clients like goose, the MCP maintainers incorporated it as an official extension. Today, it's supported by clients like goose, MCPJam, Claude, ChatGPT, and Postman.</p>
+<p>Even though MCP Apps use web technologies, building one isn't the same as building a traditional web app. Your UI runs inside an agent you don't control, communicates with a model that can't see user interactions, and needs to feel native across multiple hosts.</p>
+<p>After implementing MCP App support in our own hosts and building several individual apps to run on them, here are the practical lessons we've picked up along the way.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview-of-how-ui-renders-with-mcp-apps">Overview of how UI renders with MCP Apps</h2>
+<p>At a high level, clients that support MCP Apps load your UI via iFrames. Your MCP App exposes an MCP server with tools and resources. When the client wants to load your app's UI, it calls the associated MCP tool, loads the resource containing the HTML, then loads your HTML into an iFrame to display in the chat interface.</p>
+<p>Here's an example flow of what happens when goose renders a cocktail recipe UI:</p>
+<ol>
+<li class="">You ask the LLM "Show me a margarita recipe".</li>
+<li class="">The LLM calls the <code>get-cocktail</code> tool with the right parameters. This tool has a UI resource link in <code>_meta.ui.resourceUri</code> pointing to the resource containing the HTML.</li>
+<li class="">The client then uses the URI to fetch the MCP resource. This resource contains the HTML content of the view.</li>
+<li class="">The HTML is then loaded into the iFrame directly in the chat interface, rendering the cocktail recipe.</li>
+</ol>
+<p><img data-capture="" alt="MCP Apps flow diagram showing how UI renders" class="img_ev3q" decoding="async" height="1900" loading="lazy" src="../_assets/88313864e8b2afe802de.png" width="3299"/></p>
+<p>There's a lot that also goes on behind the scenes, such as View hydration, capability negotiation, and CSPs, but this is how it works at a high level. If you're interested in the full implementation of MCP Apps, we highly recommend giving <a class="" href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx" rel="noopener noreferrer" target="_blank">the spec</a> a read.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tip-1-adapt-to-the-host-environment">Tip 1: Adapt to the Host Environment</h2>
+<p>When building an MCP App, you want it to feel like a natural part of the agent experience rather than something bolted on. Visual mismatches are one of the fastest ways to break that illusion.</p>
+<p>Imagine a user starting an MCP App interaction inside a dark-mode agent, but the app renders in light mode and creates a harsh visual contrast. Even if the app works correctly, the experience immediately feels off.</p>
+<p>By default, your MCP App has no awareness of the surrounding agent environment because it runs inside a sandboxed iframe. It cannot tell whether the agent is in light or dark mode, how large the viewport is, or which locale the user prefers.</p>
+<p>The agent, referred to as the Host, solves this by sharing its environment details with your MCP App, known as the View. When the View connects, it sends a <code>ui/initialize</code> request. The Host responds with a <code>hostContext</code> object describing the current environment. When something changes, such as theme, viewport, or locale, the Host sends a <code>ui/notifications/host-context-changed</code> notification containing only the updated fields.</p>
+<p>Imagine this dialogue between the View and Host:</p>
+<blockquote>
+<p><strong>View</strong>: "I'm initializing. What does your environment look like?"<br/>
+<strong>Host</strong>: "We're in dark mode, viewport is 400×300, locale is en-US, and we're on desktop."<br/>
+<em>User switches to light theme</em><br/>
+<strong>Host</strong>: "Update: we're now in light mode."</p>
+</blockquote>
+<p>It is your job as the developer to ensure your MCP App makes use of the <code>hostContext</code> so it can adapt to the environment.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-to-use-hostcontext-in-your-mcp-app">How to use hostContext in your MCP App</h3>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">import { useState } from "react";
+import { useApp } from "@modelcontextprotocol/ext-apps/react";
+import type { McpUiHostContext } from "@modelcontextprotocol/ext-apps";
+
+function MyApp() {
+  const [hostContext, setHostContext] = useState&lt;McpUiHostContext | undefined&gt;(undefined);
+
+  const { app, isConnected, error } = useApp({
+    appInfo: { name: "MyApp", version: "1.0.0" },
+    capabilities: {},
+    onAppCreated: (app) =&gt; {
+      app.onhostcontextchanged = (ctx) =&gt; {
+        setHostContext((prev) =&gt; ({ ...prev, ...ctx }));
+      };
+    },
+  });
+
+  if (error) return &lt;div&gt;Error: {error.message}&lt;/div&gt;;
+  if (!isConnected) return &lt;div&gt;Connecting...&lt;/div&gt;;
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Theme: {hostContext?.theme}&lt;/p&gt;
+      &lt;p&gt;Locale: {hostContext?.locale}&lt;/p&gt;
+      &lt;p&gt;Viewport: {hostContext?.containerDimensions?.width} x {hostContext?.containerDimensions?.height}&lt;/p&gt;
+      &lt;p&gt;Platform: {hostContext?.platform}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div></div>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"></span>tip</div><div class="admonitionContent_BuS1"><p>If you're using the <code>useApp</code> hook in your MCP App, the hook provides a <code>onhostcontextchanged</code> listener. You can then use a React <code>useState</code> to update your app context. The host will provide their context, it's up to you as the app developer to decide what you want to do with that. For example, you can use theme to render light mode vs dark mode, locale to show a different language, or containerDimensions to adjust the app's sizing.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tip-2-control-what-the-model-sees-and-what-the-view-sees">Tip 2: Control What the Model Sees and What the View Sees</h2>
+<p>There are cases where you may want to have granular control over what data the LLM has access to, and what data the view can show. The MCP Apps spec specifies three different tool return values that lets you control data flow, each are handled differently by the app host.</p>
+<ul>
+<li class=""><code>content</code>: Content is the info that you want to expose to the model. Gives model context.</li>
+<li class=""><code>structuredContent</code>: This data is hidden from the model context. It is used to send data over the View for hydration.</li>
+<li class=""><code>_meta</code>: This data is hidden from the model context. Used to provide additional info such as timestamps, version info.</li>
+</ul>
+<p>Let's look at a practical example of how we can use these three tool return types effectively:</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">server.registerTool(
+  "view-cocktail",
+  {
+    title: "Get Cocktail",
+    description: "Fetch a cocktail by id with ingredients and images...",
+    inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
+    _meta: {
+      ui: { resourceUri: "ui://cocktail/cocktail-recipe-widget.html" },
+    },
+  },
+  async ({ id }: { id: string }): Promise&lt;CallToolResult&gt; =&gt; {
+    const cocktail = await convexClient.query(api.cocktails.getCocktailById, {
+      id,
+    });
+
+    return {
+      content: [
+        { type: "text", text: `Loaded cocktail "${cocktail.name}".` },
+        { type: "text", text: `Cocktail ingredients: ${cocktail.ingredients}.` },
+        { type: "text", text: `Cocktail instructions: ${cocktail.instructions}.` },
+      ],
+      structuredContent: { cocktail },
+      _meta: { timestamp: new Date().toString() }
+    };
+  },
+);</code></pre></div></div>
+<p>This tool renders a view showing a cocktail recipe. The cocktail data is being fetched from the backend database (Convex). The View needs the entire cocktail data so we pass the data to it via <code>structuredContent</code>. For the model context, the LLM doesn't need to know the entire cocktail data like the image URL. We can extract the information that the model should know about the cocktail, like the name, ingredients, and instructions. That information can be passed to the model via <code>content</code>.</p>
+<p>It's important to note that currently, ChatGPT apps SDK handles it differently, where <code>structuredContent</code> is exposed to both the model and the View. Their model is the following:</p>
+<ul>
+<li class=""><code>content</code>: Content is the info that you want to expose to the model. Gives model context.</li>
+<li class=""><code>structuredContent</code>: This data is exposed to the model and the View.</li>
+<li class=""><code>_meta</code>: This data is hidden from the model context.</li>
+</ul>
+<p>If you're building an app that supports both MCP Apps and ChatGPT apps SDK, this is an important distinction. You may want to conditionally return values, or conditionally render tools based off of whether the client is MCP App support or ChatGPT app.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tip-3-properly-handle-loading-states-and-error-states">Tip 3: Properly Handle Loading States and Error States</h2>
+<p>It's pretty typical for the iFrame to render first before the tool finishes executing and the View gets hydrated. You're going to want to let your user know that the app is loading by presenting a beautiful loading state.</p>
+<p><img data-capture="" alt="Loading state example showing skeleton UI" class="img_ev3q" decoding="async" height="1128" loading="lazy" src="../_assets/2687b1f47164e24147f7.png" width="1494"/></p>
+<p>One powerful feature to note: <code>toolInputs</code> are sent and streamed into the View even before the tool execution is done. This allows you to create cool partial loading states where you can show the user what's being requested while the data is still being fetched.</p>
+<p>To implement this, let's take a look at the same cocktail recipes app. The MCP tool fetches the cocktail data and passes it to the View via <code>structuredContent</code>. We don't know how long it takes to fetch that cocktail data, could be anywhere from a few ms to a few seconds on a bad day.</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">server.registerTool(
+  "view-cocktail",
+  {
+    title: "Get Cocktail",
+    description: "Fetch a cocktail by id with ingredients and images...",
+    inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
+    _meta: {
+      ui: {
+        resourceUri: "ui://cocktail/cocktail-recipe-widget.html",
+        visibility: ["model", "app"],
+      },
+    },
+  },
+  async ({ id }: { id: string }): Promise&lt;CallToolResult&gt; =&gt; {
+    const cocktail = await convexClient.query(api.cocktails.getCocktailById, {
+      id,
+    });
+
+    return {
+      content: [
+        { type: "text", text: `Loaded cocktail "${cocktail.name}".` },
+      ],
+      structuredContent: { cocktail },
+    };
+  },
+);</code></pre></div></div>
+<p>On the View side (React), the <code>useApp</code> AppBridge hook has a <code>app.ontoolresult</code> listener that listens for the tool return results and hydrates your View. While <code>onToolResult</code> hasn't come in yet and the data is empty, we can render a beautiful loading state.</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">import { useApp } from "@modelcontextprotocol/ext-apps/react";
+
+function CocktailApp() {
+  const [cocktail, setCocktail] = useState&lt;CocktailData | null&gt;(null);
+
+  useApp({
+    appInfo: IMPLEMENTATION,
+    capabilities: {},
+    onAppCreated: (app) =&gt; {
+      app.ontoolresult = async (result) =&gt; {
+        const data = extractCocktail(result);
+        setCocktail(data);
+      };
+    },
+  });
+
+  return cocktail ? &lt;CocktailView cocktail={cocktail} /&gt; : &lt;CocktailViewLoading /&gt;;
+}</code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="handling-errors">Handling errors</h3>
+<p>We also want to handle errors gracefully. In the case where there's an error in your tool, such as the cocktail data failing to load, both the LLM and the view should be notified of the error.</p>
+<p>In your MCP tool, you should return an <code>error</code> in the tool result. This is exposed to the model and also passed to the view.</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">server.registerTool(
+  "view-cocktail",
+  {
+    title: "Get Cocktail",
+    description: "Fetch a cocktail by id with ingredients and images...",
+    inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
+    _meta: {
+      ui: { resourceUri: "ui://cocktail/cocktail-recipe-widget.html" },
+      visibility: ["model", "app"],
+    },
+  },
+  async ({ id }: { id: string }): Promise&lt;CallToolResult&gt; =&gt; {
+    try {
+      const cocktail = await convexClient.query(api.cocktails.getCocktailById, {
+        id,
+      });
+
+      return {
+        content: [
+          { type: "text", text: `Loaded cocktail "${cocktail.name}".` },
+        ],
+        structuredContent: { cocktail },
+      };
+    } catch (error) {
+      return {
+        content: [
+          { type: "text", text: `Could not load cocktail` },
+        ],
+        error
+      };
+    }
+  },
+);</code></pre></div></div>
+<p>Then in <code>useApp</code> on the React client side, you can detect whether or not there was an error by looking at the existence of <code>error</code> from the tool result.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tip-4-keep-the-model-in-the-loop">Tip 4: Keep the Model in the Loop</h2>
+<p>Because your MCP App operates in a sandboxed iframe, the model powering your agent can't see what happens inside the app by default. It won't know if a user fills out a form, clicks a button, or completes a purchase.</p>
+<p>Without a feedback loop, the model loses context. If a user buys a pair of shoes and then asks, "When will they arrive?", the model won't even realize a transaction occurred.</p>
+<p>To solve this, the SDK provides two methods to keep the model synchronized with the user's journey: <code>sendMessage</code> and <code>updateModelContext</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sendmessage">sendMessage()</h3>
+<p>Use this for active triggers. It sends a message to the model as if the user typed it, prompting an immediate response. This is ideal for confirming a "Buy" click or suggesting related items right after an action.</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">// User clicks "Buy" - the model responds immediately
+await app.sendMessage({
+  role: "user",
+  content: [{ type: "text", text: "I just purchased Nike Air Max for $129" }],
+});
+// Result: Model responds: "Great choice! Want me to track your order?"</code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatemodelcontext">updateModelContext()</h3>
+<p>Use this for background awareness. It quietly saves information for the model to use later without interrupting the flow. This is perfect for tracking browsing history or cart updates without triggering a chat response every time.</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">// User is browsing - no immediate response needed
+await app.updateModelContext({
+  content: [{ type: "text", text: "User is viewing: Nike Air Max, Size 10, $129" }],
+});
+// Result: No response. But if the user later asks, "What was I looking at?", the model knows.</code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tip-5-control-who-can-trigger-tools">Tip 5: Control Who Can Trigger Tools</h2>
+<p>With a standard MCP server, the model sees your tools, interprets the user's prompt, and calls the right tool. If a user says "delete that email," the model decides what that means and invokes the delete tool.</p>
+<p>However, with an MCP App, tools can be triggered in two ways: the model interpreting the user's prompt, or the user interacting directly with the UI.</p>
+<p>By default, both can call any tool. For example, say you build an MCP App that visually surfaces an email inbox and lets users interact with emails. Now there are two potential triggers for your tools: the model acting on a prompt to delete an email, and the user clicking a delete button directly in the App's interface.</p>
+<p>The model works by interpreting intent. If a user says "delete my old emails," the model has to decide what "old" means and which emails qualify. For some actions like deleting emails, that ambiguity can be risky.</p>
+<p>When a user clicks a "Delete" button next to a specific message in your MCP App, there is no ambiguity. They have made an explicit choice.</p>
+<p>To prevent the model from accidentally performing high-stakes actions based on a misunderstanding, you can use tool visibility to restrict certain tools to the MCP App's UI only. This allows the model to display the interface while requiring a human click to finalize the action.</p>
+<p>You can define visibility using these three configurations:</p>
+<ul>
+<li class=""><code>["model", "app"]</code> (default) — Both the model and the UI can call it</li>
+<li class=""><code>["model"]</code> — Only the model can call it; the UI cannot</li>
+<li class=""><code>["app"]</code> — Only the UI can call it; hidden from the model</li>
+</ul>
+<p>Here's how you might implement this:</p>
+<div class="language-ts codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-ts">// Model calls this to display the inbox
+registerAppTool(server, "show-inbox", {
+  description: "Display the user's inbox",
+  _meta: {
+    ui: {
+      resourceUri: "ui://email/inbox.html",
+      visibility: ["model"],
+    },
+  },
+}, async () =&gt; {
+  const emails = await getEmails();
+  return { content: [{ type: "text", text: JSON.stringify(emails) }] };
+});
+
+// User clicks delete button in the UI
+registerAppTool(server, "delete-email", {
+  description: "Delete an email",
+  inputSchema: { emailId: z.string() },
+  _meta: {
+    ui: {
+      resourceUri: "ui://email/inbox.html",
+      visibility: ["app"],
+    },
+  },
+}, async ({ emailId }) =&gt; {
+  await deleteEmail(emailId);
+  return { content: [{ type: "text", text: "Email deleted" }] };
+});</code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="start-building-with-goose-and-mcpjam">Start Building with goose and MCPJam</h2>
+<p>MCP Apps open up a new dimension for agent interactions. Now it's time to build your own.</p>
+<ul>
+<li class=""><strong>Test with <a class="" href="https://mcpjam.com/" rel="noopener noreferrer" target="_blank">MCPJam</a></strong> — the open source local inspector for MCP Apps, ChatGPT apps SDK, and MCP servers. Perfect for debugging and iterating on your app before shipping.</li>
+<li class=""><strong>Run in <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">goose</a></strong> — an open source AI agent that renders MCP Apps directly in the chat interface. See your app come to life in a real agent environment.</li>
+</ul>
+<p>Ready to dive deeper? Check out the <a class="" href="https://goose-docs.ai/docs/tutorials/building-mcp-apps">MCP Apps tutorial</a> or <a class="" href="https://docs.mcpjam.com/guides/first-mcp-app" rel="noopener noreferrer" target="_blank">build your first MCP App with MCPJam</a>.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

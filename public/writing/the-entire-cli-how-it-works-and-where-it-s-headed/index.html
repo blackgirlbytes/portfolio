@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Entire CLI: How It Works and Where It&#x27;s Headed · Rizèl Scarlett</title>
+<meta name="description" content="This blog was modified slightly on Aug 28, 2026. &quot;I don&#x27;t even read the code my agents produce,&quot; is the ultimate developer flex of 2026. But in reality,…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/the-entire-cli-how-it-works-and-where-it-s-headed/index.html">
+<meta property="og:title" content="The Entire CLI: How It Works and Where It&#x27;s Headed">
+<meta property="og:description" content="This blog was modified slightly on Aug 28, 2026. &quot;I don&#x27;t even read the code my agents produce,&quot; is the ultimate developer flex of 2026. But in reality,…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-03-25">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/the-entire-cli-how-it-works-and-where-it-s-headed/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/the-entire-cli-how-it-works-and-where-it-s-headed/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="5"></script>
+</head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>The Entire CLI: How It Works and Where It&#x27;s Headed</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://entire.com/blog/the-entire-cli-how-it-works-and-where-its-headed">Entire blog</a> · <time datetime="2026-03-25">March 25, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Entire CLI"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/2fd4c4987af919da7b9d.png" alt="The Entire CLI: How It Works and Where It&#x27;s Headed">
+<p><em>This blog was modified slightly on Aug 28, 2026.</em></p>
+<p>"I don't even read the code my agents produce," is the ultimate developer flex of 2026.</p>
+<p>But in reality, it's a bit of a coping mechanism. These days, there's simply too much code to review. Every experienced engineer knows what moving this quickly creates: hidden, high-interest debt. That's fine for a weekend vibe-coding project. But when you're on call and production is down, "the agent wrote it that way" isn't a root cause. Without a time machine, you end up debugging a black box, trying to decode based on diff alone.</p>
+<p>A diff does not tell you what the developer asked for, which agent sessions contributed to the result, what alternatives were tried, or where the human changed the agent's output. That context matters when you need to review a change, debug it later, or understand how your team is using agents.</p>
+<p>Checkpoints are Entire's way of keeping that context with the code.</p>
+<h2 id="whats-a-checkpoint">What's a Checkpoint?</h2>
+<p><span><img alt="Anatomy of a Checkpoint" decoding="async" loading="lazy" src="../_assets/7d9141db9f0c9584fcdd.svg"/></span></p>
+<p>A <a href="https://docs.entire.io/cli/checkpoints" rel="noopener noreferrer" target="_blank">Checkpoint</a> is an addressable record of the work behind a code change. It includes the code state, the agent transcript, developer prompts, token usage, and line-level attribution showing what came from the agent and what was edited by the developer.</p>
+<p>Each Checkpoint gets an ID stored in Git and linked to the commit with a trailer. That link lets you trace a committed change back to the session context that produced it.</p>
+<p>When Checkpoints are pushed to a shared remote, teammates can inspect how a change was produced, rather than relying on the diff alone.</p>
+<h2 id="how-it-works">How It Works</h2>
+<p>Developers are already accustomed to working with an agent and committing code. So we built the Entire CLI as an invisible layer capturing everything in the background.</p>
+<p>That led to one strict constraint: all tools had to fit inside the existing Git workflow, from capturing sessions to storing metadata, to commits. The system is built on three core principles: designed for Git workflows, Git as a database, and a two-tier storage model.</p>
+<h3 id="designed-for-git-workflows">Designed for Git Workflows</h3>
+<p>A Checkpoint ID is stored in a commit trailer rather than derived from the commit hash. That means the connection between a commit and its session history can survive common history-rewriting operations such as rebase, amend, squash, and cherry-pick.</p>
+<p>Checkpoint metadata is also stored separately from working branches. Moving or deleting a feature branch does not remove the permanent Checkpoint record. Because capture happens locally, an individual developer can use Checkpoints without requiring the whole team to change its CI setup or workflow.</p>
+<h3 id="git-as-a-database">Git as a Database</h3>
+<p>Entire stores transcripts, prompts, attribution, summaries, and other Checkpoint data as Git objects rather than putting that history in a separate proprietary database. Teams can then choose where those objects live, opting for either the same repository or a separate one.</p>
+<p>By default, Checkpoint metadata is stored separately from the working branches and travels with the repository. When the code and Checkpoints are pushed to a shared remote, other developers with access can retrieve that context too.</p>
+<p>However, Checkpoint data can also live in a repository separate from the code, which is useful when the code is public but agent session data should remain private, or when a team wants to manage Checkpoint data separately from the source repository.</p>
+<h3 id="a-two-tier-storage-model">A Two-Tier Storage Model</h3>
+<p>Entire needs to preserve useful states while an agent is still working without adding every intermediate step to the developer's normal commit history. So we store every Checkpoint as both temporary and permanent.</p>
+<p>Before a commit, the CLI stores temporary Checkpoint data outside the working branch. This gives developers rewind points during a session without filling <code>git log</code> or pull requests with temporary commits.</p>
+<p><span><img alt="Pre-commit state showing shadow branches" decoding="async" loading="lazy" src="../_assets/6ed6b3184e599a144f11.gif"/></span></p>
+<p>Once the developer commits, Entire writes the relevant session context into a permanent Checkpoint and links it to the commit. The permanent record can include transcripts, prompts, file changes, token usage, and attribution.</p>
+<p><span><img alt="Post-commit state showing permanent checkpoints" decoding="async" loading="lazy" src="../_assets/6a98fd563c35563f2b38.gif"/></span></p>
+<p>The underlying storage has evolved since the original launch, but the goal remains the same: keep temporary agent state out of the developer's normal history while preserving the context that matters once the work is committed.</p>
+<h2 id="where-were-headed">Where We're Headed</h2>
+<p>Once agent activity is captured as structured history, it can support more than rewind and attribution. We are building toward team visibility, search, auditability, and review that starts with the intent behind a change.</p>
+<h3 id="team-visibility">Team Visibility</h3>
+<p>Git records who committed a change. Entire can add context about how that change was produced, including the agents involved, token usage, sessions, and attribution.</p>
+<p>That gives teammates more information when they review or inherit agent-generated code. Instead of treating every commit as if it were produced the same way, they can inspect the work behind it when that context matters.</p>
+<h3 id="search">Search</h3>
+<p><code>git log</code> is useful for finding what changed. Checkpoint history can also make the reasoning behind a change searchable.</p>
+<p>The goal is to let developers find the prompt that introduced a workaround, revisit the session behind a library choice, or recover the context behind an implementation decision without reconstructing it from the code months later.</p>
+<h3 id="audit-and-transparency">Audit and Transparency</h3>
+<p>Teams may need to know which parts of a change came from a developer and which came from an agent. That can matter for internal review, security, compliance, or incident investigation.</p>
+<p>By retaining prompts, agent responses, attribution, and subsequent human edits with the code, Checkpoints provide a record teams can inspect when they need that provenance.</p>
+<h3 id="from-code-review-to-intent-review">From Code Review to Intent Review</h3>
+<p>Large agent-generated diffs make line-by-line review harder to scale. Checkpoints give reviewers another place to start: the intent behind the change and the history of how the implementation was produced. A reviewer can inspect the original prompt, the session history, and key decisions before deciding where the code itself needs closer attention.</p>
+<p>The longer-term goal is review based on both the resulting code and the evidence behind it, rather than asking reviewers to reconstruct intent from the final diff alone.</p>
+<hr/>
+<p>At Entire, we're building this in the open. If you're experimenting with agents, join the <a href="https://discord.gg/hsV7HTsk5p" rel="noopener noreferrer" target="_blank">Discord</a>, read the <a href="https://docs.entire.io/" rel="noopener noreferrer" target="_blank">docs</a>, or follow the project on <a href="https://github.com/entireio" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

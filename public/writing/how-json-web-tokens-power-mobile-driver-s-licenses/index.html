@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How JSON Web Tokens Power Mobile Driver&#x27;s Licenses · Rizèl Scarlett</title>
+<meta name="description" content="Table of Contents Introduction The History of Wallets You Probably Own a Digital Wallet Beyond Money The Pandemic&#x27;s Impact Adding Verifiable Credentials…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-json-web-tokens-power-mobile-driver-s-licenses/index.html">
+<meta property="og:title" content="How JSON Web Tokens Power Mobile Driver&#x27;s Licenses">
+<meta property="og:description" content="Table of Contents Introduction The History of Wallets You Probably Own a Digital Wallet Beyond Money The Pandemic&#x27;s Impact Adding Verifiable Credentials…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-03-21">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-json-web-tokens-power-mobile-driver-s-licenses/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-json-web-tokens-power-mobile-driver-s-licenses/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{padding:6%;background:linear-gradient(125deg,#fff,#a8f0e4,#e4d9ff);border-radius:22px;box-shadow:0 10px var(--ink),0 21px #808db4;transform:rotate(-4deg)}.visual strong{font:750 4.2em/1 Sans;letter-spacing:-.08em;margin-top:.22em}.visual hr{border:0;border-top:1px dashed}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="passes" data-post="70"></script>
+</head>
+<body style="--bg:#e0e6fd;--ink:#192b48;--tone:#b0efe6;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How JSON Web Tokens Power Mobile Driver&#x27;s Licenses</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/blackgirlbytes/how-json-web-tokens-power-mobile-drivers-licenses-31hp">dev.to</a> · <time datetime="2024-03-21">March 21, 2024</time></p>
+</div><div class="visual"><samp>AgeVerificationCredential</samp><strong>21</strong><div>ageThreshold · USA</div><hr><code>legalAgeStatus<br>OverLegalDrinkingAge</code></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/a1c796d239b5df91c8bc.png" alt="How JSON Web Tokens Power Mobile Driver&#x27;s Licenses">
+
+<h2>
+<a href="#table-of-contents" name="table-of-contents">
+</a>
+  Table of Contents
+</h2>
+<ol>
+<li><a href="#whats-this">Introduction</a></li>
+<li><a href="#the-history-of-wallets">The History of Wallets</a></li>
+<li><a href="#you-probably-own-a-digital-wallet">You Probably Own a Digital Wallet</a></li>
+<li><a href="#beyond-money">Beyond Money</a></li>
+<li><a href="#the-pandemics-impact">The Pandemic's Impact</a></li>
+<li>
+<a href="#adding-verifiable-credentials-to-digital-wallets">Adding Verifiable Credentials to Digital Wallets</a>
+<ul>
+<li><a href="#is-storing-your-id-in-a-digital-wallet-safe">Is Storing Your ID in a Digital Wallet Safe?</a></li>
+<li><a href="#the-mobile-drivers-license">The Mobile Driver's License</a></li>
+<li><a href="#states-that-use-mobile-drivers-license">States that Use Mobile Driver’s License</a></li>
+<li><a href="#the-european-union-digital-identity-eudi-wallet">The European Union Digital Identity (EUDI) Wallet</a></li>
+</ul>
+</li>
+<li>
+<a href="#more-about-vcs">More about VCs</a>
+<ul>
+<li><a href="#use-cases">Use Cases</a></li>
+<li><a href="#benefits">Benefits</a></li>
+<li><a href="#key-roles-in-the-verifiable-credential-process">Key Roles in the Verifiable Credential Process</a></li>
+<li><a href="#the-flow">The Flow</a></li>
+<li><a href="#creating-a-vc-with-web5">Creating a VC with Web5</a></li>
+</ul>
+</li>
+<li>
+<a href="#potential-problems">Potential Problems</a>
+<ul>
+<li><a href="#technological-disparities">Technological Disparities</a></li>
+<li><a href="#the-three-wallet-problem">The Three Wallet Problem</a></li>
+</ul>
+</li>
+<li><a href="#closing-questions">Closing Questions</a></li>
+<li><a href="#resources">Resources</a></li>
+</ol>
+<h2 id="whats-this">
+<a href="#introduction" name="introduction">
+</a>
+  Introduction
+</h2>
+<p><strong>"What's this?"</strong> asks your great-grandchild, pointing at the leather wallet you used in 2024. The idea of our physical wallets turning into relics for future generations—like floppy disks for Gen-Z or 8-tracks for earlier generations—seems far-fetched, but not impossible. This scenario comes solely from my imagination. I enjoy considering the possible effects of emerging technology. </p>
+<p>However, I fully recognize that <strong>we cannot predict with any certainty the exact impact technology will have on society</strong>. I also want to make a disclaimer that I don't <strong><em>know</em></strong> that physical wallets will fully disappear.Currently, there is a need for <strong>both</strong> physical and digital wallets. In this blog post, I don't aim to make predictions. Instead, I aim to examine the history of wallets and how companies are using present technologies, particularly <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/verifiable-credentials/what-are-vcs.md" rel="noopener noreferrer" target="_blank">Verifiable Credentials</a>, to reshape our digital wallet experience.</p>
+<p><a class="article-body-image-wrapper" href="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnJ1N200Ym5mYjU2eHY0ZW15aWlzZnprenpnNm51emxkanYyNjgxNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eLlDXNkcQq91K/giphy.gif"><img alt="" data-animated="true" height="264" loading="lazy" src="../_assets/183fd287bcb29887d1c9.gif" width="357"/></a></p>
+<h2>
+<a href="#the-history-of-wallets" name="the-history-of-wallets">
+</a>
+  The history of wallets
+</h2>
+<p>On the surface, wallets seem boring. Nothing is particularly exciting about a rectangular piece of leather with pockets. However, we take wallets' reliability and history for granted. We've relied on wallets for as long as humans have traded currency for goods and services. Wallets evolve alongside our primary payment methods and currencies. </p>
+<p>Initially, wallets were drawstring pouches used to hold coins and other valuables. In the 1690s, paper money emerged in Massachusetts, and the leather wallet was born. Beyond carrying paper money, people also used wallets to hold calling cards, similar to modern business cards, and even dried meats. As fashion trends changed, wallets became sleeker and more compact.</p>
+<p>Today, as we progress through the digital age, we're witnessing the emerging popularity of digital wallets.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ficgsxy34aullu6x3exhb.jpg"><img alt="Medieval drawstring coin pouch with coins" height="600" loading="lazy" src="../_assets/0f279c4019253c79b4be.jpeg" width="600"/></a><br/>
+<em>Medeival coin pouch from <a href="https://www.pixelsquid.com/png/medieval-coin-pouch-2840236848553399779?image=B02" rel="noopener noreferrer" target="_blank">PixelSquid_</a></em></p>
+<h2>
+<a href="#you-probably-own-a-digital-wallet" name="you-probably-own-a-digital-wallet">
+</a>
+  You probably own a digital wallet
+</h2>
+<p>I'll admit something embarrassing. For a long time, I mistakenly associated digital wallets with cryptocurrency wallets, and I'm not a crypto bro, so I didn't consider myself an owner of a digital wallet. After joining TBD, I realized I own several digital wallets. Here's a list of a few commonly-used digital wallets in the United States of America:</p>
+<ul>
+<li>Apple Pay</li>
+<li>Google Wallet</li>
+<li>The Bank of America Mobile app (or your bank's mobile app)</li>
+<li>Zelle</li>
+<li>CashApp</li>
+<li>Venmo</li>
+<li>PayPal</li>
+</ul>
+<p>In fact, a <a href="https://business.bofa.com/en-us/content/digital-wallets-adoption-digital-payments-strategy.html" rel="noopener noreferrer" target="_blank">Juniper Research study</a> predicts that by 2026 over <strong>5.3 billion people</strong>, more than half the world's population, will own and use digital wallets.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fnrewizu47h3urs9nc5pg.jpg"><img data-capture="" alt="ux flow of cashapp" height="568" loading="lazy" src="../_assets/76f801b8da50b58aab5a.jpeg" width="800"/></a></p>
+<p><em>CashApp views from <a href="https://www.lifewire.com/use-cash-app-on-smartphone-4779659" rel="noopener noreferrer" target="_blank">Lifewire</a></em></p>
+<h2>
+<a href="#beyond-money" name="beyond-money">
+</a>
+  Beyond money
+</h2>
+<p>Functionally, many digital wallets can store more than money. For example, I use my digital wallets to store tickets to:</p>
+<ul>
+<li>concerts</li>
+<li>flights </li>
+<li>conferences</li>
+<li>basketball games</li>
+</ul>
+<h2>
+<a href="#the-pandemics-impact" name="the-pandemics-impact">
+</a>
+  The pandemic's impact
+</h2>
+<p>Today, digital wallets are trending because they're convenient. Rather than juggling multiple physical items and risking their loss, you can carry one item, your smartphone, to manage transactions.</p>
+<p>The global COVID-19 pandemic accelerated digital wallet usage. At the beginning of the pandemic, reports suggested that touching surfaces could lead to COVID-19 transmission. These reports heightened public concern about physical contact and hygiene. As a result, contactless payments through Near Field Communication (NFC), Quick Response (QR) codes, and Biometric Authentication gained popularity. This shift encouraged traditionally conservative entities like churches to accept tithes and offerings via digital wallets like CashApp.</p>
+<h2>
+<a href="#adding-verifiable-credentials-to-digital-wallets" name="adding-verifiable-credentials-to-digital-wallets">
+</a>
+  Adding verifiable credentials to digital wallets
+</h2>
+<p>The current trend suggests an interest in incorporating identification documents into our digital wallets using technologies like Verifiable Credentials. This reflects a growing exploration within the tech community and is supported by ongoing projects and standards development, such as the World Wide Web Consortium (W3C) standard for Verifiable Credentials.</p>
+<p>Verifiable Credentials (VCs) are digital proofs that validate specific facts about individuals, organizations, or entities. Another way to think of VCs is that they are digital versions of traditional documents. They often look like digital badges stored securely in your smartphone's wallet app. You can store things like your state ID or passport in your phone as Verifiable Credentials.</p>
+<h3>
+<a href="#is-storing-your-id-in-a-digital-wallet-safe" name="is-storing-your-id-in-a-digital-wallet-safe">
+</a>
+  Is storing your ID in a digital wallet safe?
+</h3>
+<p>It might sound unsafe to store your personal information on a phone, but I will challenge that notion. If you lose a physical wallet containing your documents, anyone can pick up the wallet and misuse the documents. In contrast, if you use a digital wallet with adequate authentication methods, such as biometric authentication, where you have to scan your face to get into the wallet, it's harder for someone to steal your documents.</p>
+<p>Additionally, if what you've stored in your digital wallet is a Verifiable Credential, then you're storing a cryptographically signed document, which adds extra layers of security. </p>
+<p>"Cryptographically signed" means a digital item has been marked with a unique digital fingerprint. This is similar to when a king would seal a decree with a ring.</p>
+<p>An algorithm generates the signature, ensuring it's unique to the document and the person who signed it. The digital fingerprint is composed of a private key and a public key. While your private key is kept a secret, your public key is shared with others to verify that the signature was made with your private key and the document hasn't been tampered with.</p>
+<p>Together, these keys perform a dual function: they confirm the authenticity of the document and its signer AND maintain the document's integrity by detecting any alterations post-signature. </p>
+<p>When you display your state ID stored as a Verifiable Credential in your digital wallet for identity verification, the entity checking it will programmatically inspect the cryptographic signature. This inspection ensures you signed the digital document; it's real and hasn't been tampered with.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbg4hrq4t41lozkyb7tbj.jpg"><img alt="scroll with king's seal" height="418" loading="lazy" src="../_assets/79aeea0226a2e35a7d7a.jpeg" width="800"/></a><br/>
+<em>King's seal from <a href="https://www.christianity.com/wiki/bible/the-counter-decree-esthers-connection-to-the-gospel-series.html" rel="noopener noreferrer" target="_blank">Christianity.com</a></em></p>
+<h3>
+<a href="#the-mobile-drivers-license" name="the-mobile-drivers-license">
+</a>
+  The Mobile Driver's License
+</h3>
+<p>Verifiable Credentials are more than just an idea. They're the technology behind some Mobile Driver's License. I say some because, at the moment, mobile driver's licenses (mDLs) are in an experimental phase in North America. </p>
+<p>The process of choosing a technology for mDLs often involves collaboration between state governments and technology providers. State agencies decide on requirements needed for the mobile driver's licenses based on laws and regulations. In August 2021, a standards body approved the technical standard for mobile driver's license apps. The technical standard is called the ISO/IEC 18013-5 or the fifth part of the International Standard for mobile driver's licenses. Some of the requirements include:</p>
+<ul>
+<li>
+<strong>Secure storage</strong> - The mDL app must use encryption to securely protect data.</li>
+<li>
+<strong>Authentication and integrity</strong> -  strong authentication and integrity protection mechanisms to ensure that the mDL presented is genuine and has not been tampered with. </li>
+<li>
+<strong>Selective disclosure</strong> -  mechanisms for the mDL holder to control which pieces of information are shared during a transaction.</li>
+<li>
+<strong>Offline and online verification</strong>- The mDL must support offline and online verification processes.</li>
+<li>
+<strong>Interoperability</strong> - To ensure that an mDL can be verified across different jurisdictions and by various parties (e.g., law enforcement, car rental agencies)</li>
+<li>
+<strong>Revocation and updating</strong> -  Mechanisms to revoke and update a mobile driver's license.</li>
+</ul>
+<p>Based on these requirements, state agencies reach out to potential technology partners that can provide them with mobile driver's licenses. The state agencies don't necessarily care about the specific technology behind the scenes. They may agree to use a mobile driver's license that uses biometric technology or blockchain. They only care that it meets their state's standards. However, some states are exploring the use of Verifiable Credentials for mobile driver's licenses, evaluating how these technologies could meet their standards for security, privacy, and user control. These discussions and pilot programs reflect a broader interest in digital solutions but do not indicate a universal or immediate shift.</p>
+<p>Check out how <a href="https://blog.spruceid.com/spruceid-partners-with-ca-dmv-on-mdl/" rel="noopener noreferrer" target="_blank">SpruceID is experimenting with the California DMV to issue VC-based mobile driver's license</a>.</p>
+<h3>
+<a href="#states-that-use-mobile-drivers-license" name="states-that-use-mobile-drivers-license">
+</a>
+  States that use Mobile Driver’s License
+</h3>
+<p>Louisiana led the charge with the nation’s first mobile driver’s license platform that allows users to carry a legal digital version of their driver’s license or state ID. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9ixf5m6vvpkyyi41tx9h.png"><img data-capture="" alt="Louisiana Wallet mock up with three phones showing different cards" height="570" loading="lazy" src="../_assets/6835629be1ff43100eb7.png" width="800"/></a><br/>
+<em>Louisiana Digital Wallet shown on three phones from <a href="https://lawallet.com/" rel="noopener noreferrer" target="_blank">LA Wallet</a></em></p>
+<p>Other states, such as Georgia, Missouri, Arizona, Iowa, Florida, Delaware, and Maryland, also issue mobile driver's licenses. While some states have their own state-issued wallet application, similar to Louisiana, other states require people to store their mDLs in Apple Pay. In some areas, you can show your mobile driver's license to prove your age, get past TSA at the airport, get into voting booths, and show it to law enforcement.</p>
+<p>You can check out this <a href="https://www.mdlconnection.com/implementation-tracker-map/" rel="noopener noreferrer" target="_blank">map</a> for the most current status of mDLs in each state.</p>
+<h3>
+<a href="#the-european-union-digital-identity-eudi-wallet" name="the-european-union-digital-identity-eudi-wallet">
+</a>
+  The European Union Digital Identity (EUDI) Wallet
+</h3>
+<p>Beyond mobile driver's licenses, The European Union is taking digital wallets a step further by providing all residents, citizens, and businesses with the option to obtain a <a href="https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age/european-digital-identity_en" rel="noopener noreferrer" target="_blank">Digital Identity Wallet</a>. It's designed to support the use of any Verifiable Credential. The European government is conscientious about data privacy, so they want citizens to manage the disclosure of their data. In the EUDI wallet, users can store official identity documents like driver's licenses, medical prescriptions, educational qualifications, and more. They can use it to do things like rent a car, get a loan, or book a hotel.</p>
+<p>From my perspective, the Selective Disclosure feature serves as one of the biggest advantages of using Verifiable Credentials in a privacy-centric region. Selective Disclosure empowers users to choose only to share necessary information about themselves in order to receive a service. For example, traditional ID checks, such as hotel check-ins, often require revealing excessive personal details, including one's home address. However, with the EUDI wallet, users only need to provide proof of identity, which could be as basic as their name and date of birth.</p>
+<h2>
+<a href="#more-about-vcs" name="more-about-vcs">
+</a>
+  More about VCs
+</h2>
+<h3>
+<a href="#use-cases" name="use-cases">
+</a>
+  Use cases
+</h3>
+<p>Verifiable Credentials can be used to prove facts about yourself including:</p>
+<ul>
+<li>Educational achievements</li>
+<li>Employment history</li>
+<li>Membership in clubs or organizations</li>
+<li>Authenticity and accuracy of content</li>
+<li>Online identity verification</li>
+<li>Age verification</li>
+<li>Trustworthiness as a seller or business partner</li>
+<li>Financial standing, including creditworthiness or proof of income, useful for loan applications.</li>
+</ul>
+<h3>
+<a href="#benefits" name="benefits">
+</a>
+  Benefits
+</h3>
+<p>In addition to enhanced security, privacy, convenience, and control over personal data, Verifiable Credentials provide a durable form of proof unaffected by the continuity of the issuing organization. For example, if you earned a degree from an institution that later closes, you still possess a digital verification of your academic achievement. </p>
+<h3>
+<a href="#key-roles-in-the-verifiable-credential-process" name="key-roles-in-the-verifiable-credential-process">
+</a>
+  Key Roles in the Verifiable Credential Process
+</h3>
+<p>There are typically three to four key players through the Verifiable Credential exchange process:</p>
+<ul>
+<li>
+<strong>Issuer</strong>: is a trusted organization, entity, or individual who created the verifiable credential and signed the credential stating the information is true.</li>
+<li>
+<strong>Subject</strong>: This is the organization, entity, or individual who the Verifiable Credential is about. They will store the verifiable credential in their phone's wallet and present it to the verifier.</li>
+<li>
+<strong>Verifier</strong>: This is the entity requesting proof. This entity evaluates the VC's validity and the issuer's credibility before granting access or services.</li>
+<li>
+<strong>Holder</strong>: Sometimes, a designated entity holds and presents the VC on the subject's behalf. Although, many times, the subject and the holder are the same.</li>
+</ul>
+<h3>
+<a href="#the-flow" name="the-flow">
+</a>
+  The flow
+</h3>
+<ul>
+<li>The issuer creates a VC with claims about the subject.</li>
+<li>The issuer cryptographically signs the credential stating that the claims about the subject are true. </li>
+<li>In the Web5 ecosystem, the cryptographic signature converts the VC into a JSON Web Token. (Note: While JWTs are a common format for VCs, VCs can be expressed in various formats such as JSON-LD, Concise Binary Object Representation, Biometric Templates).</li>
+<li>The subject stores the VC (in JWT format) in their phone’s wallet.</li>
+<li>The subject (or holder) presents their Verifiable Credential to a verifier.</li>
+<li>The verifier runs a series of checks to determine if the VC is real and valid. They also determine if the issuer is real and trustworthy.</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fk4st0xpt4u6auoh3uz3d.png"><img alt="VC flow" height="458" loading="lazy" src="../_assets/597510d1d9989d80d90d.png" width="800"/></a><br/>
+<em>Three party model diagram, from <a href="https://affinidi.medium.com/what-are-verifiable-credentials-79f1846a7b9" rel="noopener noreferrer" target="_blank">Affinidi Pet. Ltd</a></em></p>
+<h3>
+<a href="#creating-a-vc-with-web5" name="creating-a-vc-with-web5">
+</a>
+  Creating a VC with Web5
+</h3>
+<p>You can use many different platforms to create Verifiable Credentials, but we’re going to use Web5 JS SDK.</p>
+<p><strong>Install the packages</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>npm <span class="nb">install</span> @web5/credentials @web5/dids
+</code></pre>
+</div>
+<p><strong>Add the following to an <code>index.js</code> file to create and sign a VC</strong><br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">VerifiableCredential</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@web5/credentials</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">DidDht</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@web5/dids</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="c1">// fakeDmv unique id issuer</span>
+<span class="kd">const</span> <span class="nx">fakeDmv</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">();</span>
+<span class="c1">// subject unique id </span>
+<span class="kd">const</span> <span class="nx">you</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DidDht</span><span class="p">.</span><span class="nf">create</span><span class="p">();</span>
+
+<span class="kd">const</span> <span class="nx">vc</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">VerifiableCredential</span><span class="p">.</span><span class="nf">create</span><span class="p">({</span>
+    <span class="na">type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">AgeVerificationCredential</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">issuer</span><span class="p">:</span> <span class="nx">fakeDmv</span><span class="p">.</span><span class="nx">uri</span><span class="p">,</span>
+    <span class="na">subject</span><span class="p">:</span> <span class="nx">you</span><span class="p">.</span><span class="nx">uri</span><span class="p">,</span>
+    <span class="na">expirationDate</span><span class="p">:</span> <span class="dl">'</span><span class="s1">2025-12-31T23:59:59Z</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">data</span><span class="p">:</span> <span class="p">{</span>
+        <span class="dl">"</span><span class="s2">legalAgeStatus</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">OverLegalDrinkingAge</span><span class="dl">"</span><span class="p">,</span>
+        <span class="dl">"</span><span class="s2">country</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">USA</span><span class="dl">"</span><span class="p">,</span>
+        <span class="dl">"</span><span class="s2">ageThreshold</span><span class="dl">"</span><span class="p">:</span> <span class="mi">21</span>
+    <span class="p">}</span>
+<span class="p">});</span>
+
+
+<span class="kd">const</span> <span class="nx">signedJwt</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">vc</span><span class="p">.</span><span class="nf">sign</span><span class="p">({</span> <span class="na">did</span><span class="p">:</span> <span class="nx">fakeDmv</span> <span class="p">})</span>
+
+<span class="c1">// This should log a JSON Web Token</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">signedJwt</span><span class="p">)</span>
+</code></pre>
+</div>
+<p>If you're interested in  building more with Verifiable Credentials, our developer documentation has <a href="https://github.com/TBD54566975/developer.tbd.website/blob/main/site/docs/web5/verifiable-credentials/vc-issuance.mdx" rel="noopener noreferrer" target="_blank">comprehensive guides</a> to get you started.</p>
+<h2>
+<a href="#potential-problems" name="potential-problems">
+</a>
+  Potential Problems
+</h2>
+<h3>
+<a href="#technological-disparities" name="technological-disparities">
+</a>
+  Technological Disparities
+</h3>
+<p>During a discussion about Verifiable Credentials on a Twitter/X Space, a new acquaintance, Marc Boorshtein, posed a thought-provoking question: "How will Verifiable Credentials impact the digital divide?" </p>
+<p>Age, location, and socioeconomic status contribute to our current digital divide. As Verifiable Credentials and Wallets continue to advance technology wise and increase in popularity, it’s important for technologists and policymakers to consider technological disparities, so we can create inclusive and accessible solutions. At TBD, we started addressing this issue by prioritizing the release of a Kotlin SDK over a Swift SDK. This choice enables developers to create technologies for Android devices, which are generally more affordable and accessible globally than their Apple counterparts, helping to democratize access to new technologies.</p>
+<h3>
+<a href="#the-three-wallet-problem" name="the-three-wallet-problem">
+</a>
+  The Three Wallet Problem
+</h3>
+<p>Dan Robertson, a previous Product Lead in the payments industry and Identity enthusiast, wrote a newsletter series called <a href="https://blog.productintuition.com/p/wallet-strategy-pt-1-decentralized-identity-ssi" rel="noopener noreferrer" target="_blank">The Three Wallet Problem</a>. The series highlights an budding issue within the IDTech sector: the prospect of users needing to manage three or more wallets due to certain issuers or verifiers only recognizing Verifiable Credentials from specific wallets. There’s not really a standard wallet because multiple companies are competing to establish a wallet in the market. This is something our industry should stay cognizant of.</p>
+<h2>
+<a href="#closing-questions" name="closing-questions">
+</a>
+  Closing questions
+</h2>
+<p>So, what do y'all think?</p>
+<ul>
+<li>With the ongoing digitization of payments and identity verification, how do you see current technologies evolving to enhance the way we use digital wallets today?</li>
+<li>Are digital wallets just a fad that we try out and then it goes away?</li>
+<li> How can we address issues such as accessibility and interoperability when it comes to digital wallets?</li>
+</ul>
+<h2>
+<a href="#resources" name="resources">
+</a>
+  Resources
+</h2>
+<ul>
+<li>Check out TBD's <a href="https://areweweb5yet.com/" rel="noopener noreferrer" target="_blank">progress</a> as we continue to build the Web5 ecosystem.</li>
+<li>Join our weekly livestreams every Friday to learn more about the IDTech and Global Payments industry on <a href="https://twitch.tv/tbdevs" rel="noopener noreferrer" target="_blank">https://twitch.tv/tbdevs</a>
+</li>
+<li>Chat with us in our <a href="https://discord.com/invite/tbd" rel="noopener noreferrer" target="_blank">Discord</a>
+</li>
+</ul>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

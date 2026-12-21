@@ -1,0 +1,100 @@
+/* Essay typography follows the publication art in each masthead. */
+.copy {
+  --rule: color-mix(in srgb,var(--accent) 40%,transparent);
+  --wash: color-mix(in srgb,var(--accent) 9%,var(--paper));
+  width:min(88%, 700px);
+  font-size:clamp(1.063rem,1.43vw,1.19rem);
+  line-height:1.78;
+  color:color-mix(in srgb,var(--ink) 27%,#28262a);
+}
+.copy > :is(h2,h3,h4) { text-wrap:balance; scroll-margin-top:2rem }
+.copy > :is(h2,h3,h4) a[name] { scroll-margin-top:2rem }
+.copy > p { text-wrap:pretty }
+.copy > :is(h2,h3):first-of-type:nth-child(-n+2) { margin-top:0 }
+.copy > h2 { font-size:clamp(1.86rem,3.4vw,2.95rem); line-height:1.13 }
+.copy > h3 { margin-top:2.1em; font-size:clamp(1.43rem,2.2vw,1.8rem) }
+.copy > h2 + h3 { margin-top:1em }
+.copy > p a { text-decoration-thickness:.09em }
+.copy a:hover { background-color:var(--wash); text-decoration-thickness:.13em }
+.copy > p img:not([height]) { display:block; margin-inline:auto }
+.copy > p img[width] { max-width:100% }
+.copy > hr { width:36%; border-top:2px solid var(--rule); margin:3em auto 1.5em }
+.copy > :is(ul,ol) > li { padding-left:.38em; margin-block:.56em }
+.copy > :is(ul,ol) > li::marker { font-variant-numeric:tabular-nums }
+
+/* First-person essays use a narrower, book-like measure. */
+:is(.morning,.portrait,.album,.crowd,.stageleft,.pass,.notebook,[data-essay="138"]) .copy {
+  font-family:Georgia,serif; font-size:clamp(1.11rem,1.58vw,1.26rem); line-height:1.76; max-width:665px;
+}
+:is(.portrait,.album,.stageleft,.key,[data-essay="138"],[data-essay="143"]) .copy > p:first-of-type::first-letter {
+  float:left; font:4em/.86 Serif,serif; padding:.03em .1em 0 0; color:var(--ink)
+}
+:is(.morning,.album,.portrait,.pass,.crowd) .copy > :is(h2,h3) { line-height:1.1 }
+.morning .copy > h3 { font-size:clamp(2rem,3.4vw,2.9rem) }
+.morning .copy > h3::before { content:""; display:block; width:2em; margin-bottom:.55em;
+  background:linear-gradient(90deg,#f89d79,#72244d); height:.08em }
+.pass .copy > p:nth-of-type(2) { font-style:italic }
+.pass .copy > p:nth-last-of-type(2) { border-top:2px solid var(--rule); padding-top:1.2em; margin-top:2em; font:1.26em/1.48 Serif }
+.album .copy > h2 { text-align:center; text-wrap:balance }
+.album .copy > h2::before { content:""; display:block; margin:0 auto .58em; height:1px; width:45%; background:var(--accent) }
+.notebook .copy > h2:not(:first-of-type) { padding-bottom:.26em; border-bottom:2px solid #a3c0df }
+.notebook .copy > h3 { font-family:Georgia,serif; font-style:italic }
+.stageleft .copy > h3 { font-family:Sans; font-weight:700; letter-spacing:-.045em }
+.vanity .copy > h3 { font-family:Sans; font-weight:700 }
+.vanity .copy > h2 { border-top:1px solid var(--rule); padding-top:.6em }
+:is(.vanity,.pledge,.key,.arena,.tour,.crystal,[data-essay="147"]) .copy > p:first-child,
+:is(.vanity,.pledge,.key,.arena,.crystal,[data-essay="147"]) .copy > img.original + p {
+  font-size:1.18em; letter-spacing:-.016em; line-height:1.58; color:var(--ink)
+}
+
+/* These are full quoted paragraphs in the published copy. Do not restyle social embeds. */
+.morning .copy > p:nth-of-type(30),.crowd .copy > p:nth-of-type(3),.growth .copy > blockquote:not(.instagram-media) {
+  margin:2.4em clamp(-3.25rem,calc(450px - 50vw),0px);
+  padding:1.25em clamp(1rem,4vw,3rem);
+  font:italic 1.1em/1.63 Georgia,serif; color:var(--ink);
+  background:var(--wash); border:0; border-top:2px solid var(--rule); border-bottom:2px solid var(--rule)
+}
+.growth .copy > blockquote:not(.instagram-media) p { margin:0 }
+
+/* The five long essays have their own original linked contents lists. */
+[data-contents] .copy > h2:first-of-type {
+  font:700 .84rem/1.4 Sans; letter-spacing:.13em; text-transform:uppercase; padding:0 0 1em; border:none;
+  border-bottom:1px solid var(--ink)
+}
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) {
+  padding:1em 0 1.7em 1.35rem; margin:0 0 3.6em; font:1rem/1.48 Sans;
+  border-bottom:1px solid var(--ink); columns:2 250px; column-gap:3em;
+}
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) li {
+  margin:0; padding:0 0 .66em .22em; break-inside:avoid-column
+}
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) li > :is(ul,ol) { margin-top:.55em; padding-left:1.12em; font-size:.95em }
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) a { text-decoration:none }
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) a:hover { text-decoration:underline }
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) > li > a { font-weight:700 }
+[data-contents] .copy > h2:first-of-type + :is(ol,ul) > li:has(li) { break-inside:auto }
+.typewriter .copy > h3 { font-family:Sans; border-left:4px solid var(--field); padding-left:.47em }
+.tour .copy > h2:not(:first-of-type) { border-top:2px dashed var(--rule); padding-top:.55em; font-style:italic }
+.crystal .copy > h3::before { content:""; display:inline-block; width:.42em; height:.42em; margin:0 .58em .12em .12em;
+  background:var(--accent); transform:rotate(45deg) }
+:is(.guide,.route) .copy > h3 { position:relative; border-left:none; padding:.45em 0 0; border-top:1px solid var(--rule) }
+.pledge .copy > h2 { border-bottom:3px solid var(--field); padding-bottom:.22em }
+[data-essay="147"] .copy > h3 { font-family:Sans; font-weight:700; font-size:1.36em }
+@media(min-width:1000px) {
+  [data-contents] .copy > h2:first-of-type,
+  [data-contents] .copy > h2:first-of-type + :is(ol,ul) { margin-inline:-5rem }
+  :is(.guide,.route,.tour,.portrait) .copy > h3::before {
+    content:""; position:absolute; right:calc(100% + 1rem); top:.8em; width:1.4rem; height:2px; background:var(--accent)
+  }
+  :is(.tour,.portrait) .copy > h3 { position:relative }
+  :is(.tour,.portrait) .copy > h3::before { top:.53em }
+  :is(.pledge,.morning,.album,.stageleft,.typewriter) .copy > :is(h2,h3) { margin-inline:-2rem }
+}
+footer {
+  margin:5rem auto 0; width:100%; padding:1.75rem max(6%,calc(50% - 350px));
+  background:var(--field); border-top:none; font:650 1rem/1.45 Sans
+}
+footer a { color:var(--headline); padding:.5rem 0; text-decoration:none }
+footer a:hover { text-decoration:underline }
+.pledge footer { background:#233cba }
+@media(max-width:450px){footer{font-size:.9rem;gap:.65rem}.copy > h2{font-size:1.76rem}}

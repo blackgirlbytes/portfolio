@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Agent Client Protocol (ACP): The Standard for AI Agent-Editor Integration · Rizel Scarlett</title>
+<meta name="description" content="I code best when I sit criss-cross applesauce on my bed or couch with my laptop in my lap, a snack nearby, and no extra screens competing for my…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/intro-to-agent-client-protocol-acp-the-standard-for-ai-agent-editor-integration/index.html">
+<meta property="og:title" content="Intro to Agent Client Protocol (ACP): The Standard for AI Agent-Editor Integration">
+<meta property="og:description" content="I code best when I sit criss-cross applesauce on my bed or couch with my laptop in my lap, a snack nearby, and no extra screens competing for my…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-10-24">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/intro-to-agent-client-protocol-acp-the-standard-for-ai-agent-editor-integration/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/intro-to-agent-client-protocol-acp-the-standard-for-ai-agent-editor-integration/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/spacegrotesk.woff2);font-display:swap}
+body{--bg:#e3e4fb;--ink:#212433;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#bbcaff;--fg:#f4f2ff}
+.mast{background:#1e1f27;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene .panel:not([hidden]){display:flex;gap:10px;font: .82em monospace}.panel>div,.panel>span{min-height:190px;border:1px solid #b4b8d2;border-radius:6px;padding:18px 6px;flex:1;text-align:center;background:#333649}.panel>div{flex:2;display:flex;gap:8px}.panel b{flex:1}.panel b+b{border-left:1px solid #ccc;color:#bcf4e2}.panel span:after,.panel b:after{content:"";display:block;height:112px;margin:15px auto 0;width:78%;background:repeating-linear-gradient(#83859d 0 3px,transparent 3px 16px)}.copy h2{color:#373d7a}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="30"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>Intro to Agent Client Protocol (ACP): The Standard for AI Agent-Editor Integration</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/10/24/intro-to-agent-client-protocol-acp/">Block · goose blog</a> · <time datetime="2025-10-24">October 24, 2025</time></p>
+</div>
+<div class="scene"><div class="panel" ><div><b>Editor</b><b>Agent</b></div><span>Browser</span></div><div class="panel" hidden><span>Editor</span><span>Agent</span><span>Browser</span></div><div class="switch"><button type="button" aria-pressed="true">With ACP</button><button type="button" aria-pressed="false">Three apps</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy">
+<p><img alt="Choose Your IDE" class="img_ev3q" decoding="async" height="633" loading="lazy" src="../_assets/25e2411277bc24ff193a.png" width="1206"/></p>
+<p>I code best when I sit criss-cross applesauce on my bed or couch with my laptop in my lap, a snack nearby, and no extra screens competing for my attention. Sometimes I keep the editor and browser side by side; other times, I make them full screen and switch between applications. I don't like using multiple monitors, and my developer environment is embarrassingly barebones.</p>
+<p>The described setup allows me to fall into a deep flow state, which is essential for staying productive as a software engineer. It gives me the focus to dig beneath the surface of a problem, trace its root cause, and think about how every fix or improvement affects both users and the system as a whole. While quick bursts of multitasking may work well for other fields, real productivity in engineering often comes from long stretches of uninterrupted thought.</p>
+<p>Recently, my workflow changed.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-three-app-problem">The Three-App Problem</h2>
+<p>Now that I use an AI agent regularly, I need to juggle three applications: my editor, my AI agent, and my browser to see what gets rendered. This creates several challenges that disrupt my flow:</p>
+<ul>
+<li class="">
+<p><strong>Reduced screen real estate.</strong> When I try to keep all three windows visible at once in a split-screen layout, each window becomes cramped. My editor shrinks to a narrow column, making it hard to read code. The AI agent window can't display full responses without scrolling. And my browser preview gets squeezed into a tiny viewport that doesn't reflect how users will actually see the app.</p>
+</li>
+<li class="">
+<p><strong>The temptation to go agent-only.</strong> To avoid the cramped feeling, I sometimes keep only the AI agent window open full-screen, trusting whatever it generates without switching to my editor to review the actual code changes or examine diffs. While this works fine for experimental projects, production systems require human oversight and careful code review.</p>
+</li>
+<li class="">
+<p><strong>Awkward context switching.</strong> My other approach is to keep the AI agent full-screen but actually do the responsible thing and review its work. I'll read the agent's suggestion, switch windows to my editor to see the change, switch to my browser to check what rendered, then switch back to the agent to continue refining the code through iterative prompts (what Patrick Erichsen from <a class="" href="https://continue.dev" rel="noopener noreferrer" target="_blank">Continue</a> calls <a class="" href="https://patrickerichsen.com/chiseling" rel="noopener noreferrer" target="_blank">chiseling</a>). This constant window-switching breaks my concentration and creates opportunities for distraction (hello, Twitter/X).</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="common-workarounds">Common Workarounds</h2>
+<p>Many developers have tried to solve this integration challenge:</p>
+<ul>
+<li class="">
+<p><strong>IDE-integrated agents</strong> like Cursor have an AI agent baked into the code editor. However, this creates vendor lock-in where you must use their specific agent with their specific editor. If I preferred VS Code as an editor and Claude Code as my agent, I'd be out of luck. I can't mix and match the tools I want.</p>
+</li>
+<li class="">
+<p><strong>CLI agents in the terminal</strong> work for some people. They run the agent directly in their editor's terminal pane. <a class="" href="https://goose-docs.ai/">goose</a> has a CLI I could use this way, but I prefer the desktop app's interface for readability and navigating responses. The tradeoff is the constant window-switching I was trying to avoid.</p>
+</li>
+<li class="">
+<p><strong>IDE extensions and plugins</strong> seem like an obvious solution, but maintaining these integrations is incredibly difficult. In the past year, multiple maintainers built VS Code extensions and even an IntelliJ plugin for goose, but our twice-weekly releases quickly made them outdated. Maintaining these extensions became a constant game of catch-up that our community couldn't win. Extensions have to mirror goose's functionality to work properly, so every change to goose requires updating the extensions. Maintainers couldn't keep pace, and building specific integrations for every editor simply doesn't scale when agents evolve at such a fast pace.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="introducing-agent-client-protocol">Introducing Agent Client Protocol</h2>
+<p>Zed Industries, the creators of the Zed code editor, developed a solution called <a class="" href="https://agentclientprotocol.com/overview/introduction" rel="noopener noreferrer" target="_blank">Agent Client Protocol (ACP)</a> that resolves these integration challenges. ACP allows you to bring any AI agent into any supporting editor without vendor lock-in. More importantly, it solves the maintenance problem because the AI agent and editor communicate directly through a standardized protocol.</p>
+<p>This standardization is achieved by defining a common language via JSON-RPC. Instead of every editor and agent building private, complex handshakes, ACP uses a simple, predictable sequence of structured messages to manage the agent-editor session:</p>
+<ul>
+<li class=""><strong>session/initialize:</strong> Your AI agent tells the editor what capabilities it supports (audio, text prompts, etc.)</li>
+<li class=""><strong>session/new:</strong> When you start a new session, the agent and editor establish communication</li>
+<li class=""><strong>session/prompt:</strong> When you send a prompt, the agent receives and processes it</li>
+<li class=""><strong>session/update:</strong> The agent sends responses back to the editor</li>
+<li class=""><strong>session/cancel:</strong> When you cancel a session, the agent stops processing</li>
+</ul>
+<p>Today, editors that support ACP include Zed, Neovim, and Marimo. Supported agents include Claude Code, Codex CLI, Gemini, StackPack, and of course, goose.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="restoring-developer-flow">Restoring Developer Flow</h2>
+<p>For developers like me who have specific ways of achieving flow state, this means we can add AI assistance without completely restructuring our work environment. I can keep my criss-cross applesauce position, my split-screen setup, and my focused workflow while having goose integrated directly into my editor.</p>
+<p>Beyond personal workflow preferences, ACP lowers the barrier to innovation by allowing AI agents and editors to evolve independently while speaking a shared language. And it's part of a broader movement toward open standards in AI tooling.</p>
+<p>You might have heard of <a class="" href="http://modelcontextprotocol.io" rel="noopener noreferrer" target="_blank">MCP</a>, which standardizes how AI agents connect to data sources and tools. ACP and MCP complement each other perfectly: MCP handles the <em>what</em> (what data and tools can agents access), while ACP handles the <em>where</em> (where the agent lives in your workflow). Together, they create an ecosystem where developers can mix and match the best tools without vendor lock-in.</p>
+<p>The goose team continues working to keep goose cutting-edge in the AI agent space, and we're excited about a future where open protocols let developers work however they work best.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="see-acp-in-action">See ACP in Action</h2>
+<p>If you're ready to see how fast and simple this setup really is, watch the full livestream recording of my ACP setup with goose below</p>
+<button class="watch-original" data-clip="Hvu5KDTb6JE" data-start="0" aria-label="Play Intro to Agent Client Protocol (ACP) | Vibe Code with goose"><img alt="" loading="lazy" src="../_assets/video-covers/Hvu5KDTb6JE.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=Hvu5KDTb6JE" aria-label="YouTube · Intro to Agent Client Protocol (ACP) | Vibe Code with goose ↗"></a>
+<p><em>Ready to integrate goose directly into your editor? Get started with our <a class="" href="https://goose-docs.ai/docs/oi-kit/acp" rel="noopener noreferrer" target="_blank">ACP setup guide</a> and share your experience in our <a class="" href="http://discord.gg/n8R5VaWDAn" rel="noopener noreferrer" target="_blank">Discord community</a>.</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

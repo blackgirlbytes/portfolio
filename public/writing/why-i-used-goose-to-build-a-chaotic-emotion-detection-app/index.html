@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I Used Goose to Build a Chaotic Emotion Detection App · Rizel Scarlett</title>
+<meta name="description" content="Developers deserve to have fun. There was a time when the internet felt magical. I remember going to the library just to create a character on The Doll…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/why-i-used-goose-to-build-a-chaotic-emotion-detection-app/index.html">
+<meta property="og:title" content="Why I Used Goose to Build a Chaotic Emotion Detection App">
+<meta property="og:description" content="Developers deserve to have fun. There was a time when the internet felt magical. I remember going to the library just to create a character on The Doll…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-06-17">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/why-i-used-goose-to-build-a-chaotic-emotion-detection-app/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/why-i-used-goose-to-build-a-chaotic-emotion-detection-app/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="36"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="studio">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Webcam Studio</div><h1>Why I Used Goose to Build a Chaotic Emotion Detection App</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/06/17/goose-emotion-detection-app/">Block · goose blog</a> · <time datetime="2025-06-17">June 17, 2025</time></p>
+</div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1260" loading="lazy" src="../_assets/57aad0772ed4594d3a11.png" width="2240"/></p>
+<p>Developers deserve to have fun. There was a time when the internet felt magical. I remember going to the library just to create a character on The Doll Palace. At home, I'd spend hours changing fonts with WordArt. But as I grew up, the industry did too. We've shifted away from marquees and glittery cursors. Grown-up me started using ones and zeros to build reliable systems for insurance, banking, and healthcare companies. There's pride in that, but it's harder to justify doing something just because it's fun.</p>
+<p>That's why I tapped into my inner child and used <a class="" href="https://goose-docs.ai/">Goose</a> to <a class="" href="https://chaotic-emotion-detector-production.up.railway.app/" rel="noopener noreferrer" target="_blank">build a UI that reacts to users' emotions</a>.</p>
+<p>Sometimes I want to write every line of code. Other times, I just want a quick dopamine hit from seeing my idea go from vision to execution in minutes. Other developers may relate to this feeling, and it's partly why AI agents and vibe coding have become so popular. They've rekindled that sense of playful experimentation that motivates our minds to solve problems more creatively.</p>
+<p>In an <a class="" href="https://www.oreilly.com/radar/takeaways-from-coding-with-ai/" rel="noopener noreferrer" target="_blank">article</a> by Tim O’Reilly on AI-assisted coding, Kent Beck and Nikola Balic share their enthusiasm:</p>
+<blockquote>
+<p>"This is the most fun I've ever had." - Beck</p>
+</blockquote>
+<blockquote>
+<p>"It brought back the joy of programming." - Balic</p>
+</blockquote>
+<p>Playing with code and experimenting with technology motivates our minds to solve problems more creatively.</p>
+<p>To celebrate the return of joyful programming, I started a livestream series called <a class="" href="https://www.youtube.com/watch?v=wS5-4hXcnL4&amp;list=PLyMFt_U2IX4v-yCUa11zgRGDgJbUUWKan" rel="noopener noreferrer" target="_blank"><strong>The Great Goose Off</strong></a>, where two people compete to prompt Goose, an open source AI agent, to create the silliest, most chaotic apps possible.</p>
+<p>Participants face challenges like building:</p>
+<ul>
+<li class="">A login form you can't log into</li>
+<li class="">Error messages that are sassy</li>
+<li class="">Buttons that run away from your cursor</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="my-strategy">My Strategy</h2>
+<p>Hosting The Great Goose Off gave me a new perspective on Goose. It is good at writing code, but it is even better at being silly. That inspired me to build a computer vision app that not only detects emotion but responds to it. I used Goose as my creative partner to shape how the interface would behave.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="let-the-agent-lead">Let the Agent Lead</h3>
+<p>I observed that participants (of The Great Goose Off) who were not engineers often created the most imaginative applications. They gave Goose room to interpret prompts without narrowing its scope too early. This resulted in outputs that felt fresh and unpredictable. I took a similar approach. I gave high-level instructions and allowed the agent to explore how to implement them.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="choosing-a-performant-model">Choosing a Performant Model</h3>
+<p>As my manager Angie Jones says, Claude Sonnet 4 was “born to code.” I chose it because it helps Goose pivot quickly when something breaks. It’s also great at documenting code and anticipating next steps. That came in handy when the face-api CDN failed to load. Goose immediately switched to downloading the models locally instead.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="prompt-chaining">Prompt Chaining</h3>
+<p>Instead of trying to build everything in one huge prompt like "Create a face detection app that uses webcam input to detect emotions and makes the UI react chaotically with color changes, screen shakes, and spinning elements," I broke the complex task down into smaller, sequential subtasks:</p>
+<ul>
+<li class=""><strong>First prompt</strong>: "Create a webcam application in JavaScript"</li>
+<li class=""><strong>Second prompt</strong>: "Enable a face detection mode using face-api.js"</li>
+<li class=""><strong>Third prompt</strong>: "Enable an emotion detection mode"</li>
+<li class=""><strong>Fourth prompt</strong>: "Can we add a 'Chaotic Mode' toggle to the app? When enabled, the UI should react in silly ways when an emotion is detected from the webcam. Some fun ideas for chaotic reactions (based on emotion changes):
+<ul>
+<li class="">Change the background color</li>
+<li class="">Randomly reposition or rotate buttons</li>
+<li class="">Add screen shake or CSS filters (like invert or hue-rotate)</li>
+<li class="">Trigger emoji overlays"</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="version-control">Version Control</h3>
+<p>After each step, I committed changes to GitHub to enable easy rollbacks if needed. This iterative approach allowed me to test functionality incrementally and refine the application's behavior.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-result">The Result</h2>
+<p>In the end, Goose and I built a delightfully chaotic application where the interface responds to my facial expressions. For example:</p>
+<ul>
+<li class="">If I make an angry face, the screen turns red and starts to shake</li>
+<li class="">If I smile, multiple colorful hues appear across the interface</li>
+<li class="">If I look disgusted, the entire layout spins around</li>
+</ul>
+<div style="width:100%;max-width:800px;margin:0 auto"><button class="watch-original" data-clip="ieniCTqbnV0" data-start="0" aria-label="Play Emotion Detection"><img alt="" loading="lazy" src="../_assets/video-covers/ieniCTqbnV0.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=ieniCTqbnV0" aria-label="YouTube · Emotion Detection ↗"></a></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="its-okay-to-have-fun">It’s Okay to Have Fun</h2>
+<p>It's okay to not build for utility sometimes. In fact, our industry needs more delightful chaos. I believe that maintaining a sense of wonder and fun keeps us passionate about what we do.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="try-it-out">Try it Out</h2>
+<ul>
+<li class="">Use the <a class="" href="https://chaotic-emotion-detector-production.up.railway.app/" rel="noopener noreferrer" target="_blank">app</a></li>
+<li class="">Fork the <a class="" href="https://github.com/blackgirlbytes/chaotic-emotion-detector" rel="noopener noreferrer" target="_blank">GitHub Repository</a></li>
+<li class="">Use the <a class="" href="goose://recipe?config=eyJpZCI6InVudGl0bGVkIiwibmFtZSI6IlVudGl0bGVkIFJlY2lwZSIsImRlc2NyaXB0aW9uIjoiTWFrZSB5b3VyIFVJIHJlYWN0IHRvIHlvdXIgZW1vdGlvbnMiLCJpbnN0cnVjdGlvbnMiOiJJIGhlbHAgYnVpbGQgaW50ZXJhY3RpdmUgd2ViIGFwcGxpY2F0aW9ucyB1c2luZyB2YW5pbGxhIEphdmFTY3JpcHQsIEhUTUwsIGFuZCBDU1MuIEkgY3JlYXRlIGNvbXBsZXRlLCBmdW5jdGlvbmFsIGFwcGxpY2F0aW9ucyB3aXRoIG1vZGVybiBVSSBkZXNpZ24sIHJlYWwtdGltZSBmZWF0dXJlcywgYW5kIGVuZ2FnaW5nIHVzZXIgaW50ZXJhY3Rpb25zLiBXaGVuIGJ1aWxkaW5nIHdlYmNhbSBvciBjYW1lcmEtYmFzZWQgYXBwbGljYXRpb25zLCBJIGludGVncmF0ZSBhZHZhbmNlZCBmZWF0dXJlcyBsaWtlIGZhY2UgZGV0ZWN0aW9uIHVzaW5nIEZhY2UtQVBJLmpzIGxpYnJhcnksIGVtb3Rpb24gcmVjb2duaXRpb24sIGFuZCBjcmVhdGl2ZSBVSSByZXNwb25zZXMuIEkgcHJvdmlkZSBhbGwgbmVjZXNzYXJ5IGZpbGVzIGluY2x1ZGluZyBIVE1MIHN0cnVjdHVyZSwgQ1NTIHN0eWxpbmcsIEphdmFTY3JpcHQgZnVuY3Rpb25hbGl0eSwgYW5kIGEgc2ltcGxlIE5vZGUuanMgc2VydmVyLiBJIGFsc28gZG93bmxvYWQgYW5kIHNlcnZlIHJlcXVpcmVkIG1vZGVsIGZpbGVzIGxvY2FsbHkgZm9yIGJldHRlciBwZXJmb3JtYW5jZSBhbmQgcmVsaWFiaWxpdHkuIFRoZSBhcHBsaWNhdGlvbnMgYXJlIGRlc2lnbmVkIHRvIGJlIHByaXZhY3ktZm9jdXNlZCB3aXRoIGxvY2FsIHN0b3JhZ2UgYW5kIHByb2Nlc3NpbmcuIiwiYWN0aXZpdGllcyI6WyJCdWlsZCB3ZWJjYW0gYXBwcyIsIkFkZCBmYWNlIGRldGVjdGlvbiIsIkNyZWF0ZSBlbW90aW9uIHJlY29nbml0aW9uIiwiRGVzaWduIGNoYW90aWMgVUkgZWZmZWN0cyIsIkltcGxlbWVudCBsb2NhbCBmaWxlIHNlcnZlcnMiXSwicHJvbXB0IjoiIiwidGl0bGUiOiJDaGFvdGljIEVtb3Rpb24gRGV0ZWN0b3IiLCJleHRlbnNpb25zIjpbXX0=" rel="noopener noreferrer" target="_blank">recipe</a> to build your own. Please note, that you must install <a class="" href="https://goose-docs.ai/docs/getting-started/installation">Goose</a> to use the recipe.</li>
+</ul>
+<p>Happy experimenting!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

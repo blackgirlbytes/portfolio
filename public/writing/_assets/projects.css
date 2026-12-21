@@ -1,0 +1,120 @@
+@font-face{font-family:Syne;src:url(syne.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:400 800;font-display:swap}
+@font-face{font-family:Shrikhand;src:url(shrikhand.woff2);font-display:swap}
+@font-face{font-family:Lato;src:url(lato.woff2);font-display:swap}
+@font-face{font-family:CourierPrime;src:url(courierprime.woff2);font-display:swap}
+@font-face{font-family:Space;src:url(spacegrotesk.woff2);font-weight:400 700;font-display:swap}
+body{--ink:#161616;--paper:#fff;--bg:#f6f6f6;--face:Sans;--weight:730;--spacing:-.045em;color:var(--ink)}
+nav{font-family:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.project{font:600 14px/1.3 ui-monospace,monospace;margin-bottom:22px}
+.project-image{width:100%;max-height:420px;object-fit:contain;display:block}
+.spread{gap:5%}
+.spread h1{font-size:clamp(36px,4.3vw,70px)}
+.copy pre{white-space:pre-wrap}
+.forge{--bg:#f2f2f2;--ink:#161616;--spacing:-.05em}
+.forge .mast{background:#0f0f0f;--ink:#fcfcfc;color:var(--ink)}
+.forge .origin,.forge .project{color:#cdcdcd;font:14px/1.6 ui-monospace,monospace}
+.forge .copy pre,.terminal{background:#161616;color:#fcfcfc}
+.terminal{white-space:pre-wrap;padding:42px 6%;border:1px solid #4f4f4f;box-shadow:0 32px 48px #0006;border-radius:10px}
+.terminal::before{content:"$ ";color:#92dfa2}
+.winter{--ink:#e5f9ff;--paper:#000f1f;--bg:#0a1929;--face:Syne;--weight:700;font-family:Manrope,Sans,sans-serif}
+.winter .mast{position:relative;overflow:hidden;background:linear-gradient(135deg,#00bfff24,#3ff2ff14,#145dbd36);border-bottom:1px solid #244361}
+.winter .mast>*:not(.snow){position:relative}
+.winter .spread{display:block;text-align:center;padding:48px 0}
+.winter h1 span,.calendar b{color:#46faff;background:linear-gradient(90deg,#00d5ff,#6affeb);background-clip:text;-webkit-text-fill-color:transparent}
+.winter .spread h1{font-size:clamp(41px,6vw,90px);margin-bottom:24px}
+.calendar{max-width:880px;margin:38px auto 0}
+.calendar h2{font:700 23px Syne,sans-serif}
+.calendar>div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.calendar a{display:grid;align-content:center;flex:0 0 calc(11.11% - 8px);aspect-ratio:1;border-radius:12px;text-decoration:none;border:1px solid #ffffff38;background:linear-gradient(#ffffff10,#ffffff03);line-height:1.4}
+.calendar a:is(:hover,:focus-visible){background:#00d5ff24;box-shadow:0 0 20px #00d5ff55;border-color:#00d5ff}
+.calendar b{font:700 clamp(18px,2vw,30px) Syne,sans-serif}
+.calendar small{font-size:11px}
+.snow{pointer-events:none;position:absolute;inset:0;opacity:.27}
+.snow span{position:absolute}
+@media(prefers-reduced-motion:no-preference){.snow span{animation:fall 5s ease-out both}@keyframes fall{from{transform:translateY(-160px) rotate(-70deg)}}}
+.genuary{--ink:#e0e0e0;--paper:#0a0a0f;--bg:#1a1a2e;--face:Space;font-family:Space,sans-serif}
+.genuary .mast{background:linear-gradient(135deg,#0a0a0f,#1a1a2e,#16213e)}
+.genuary .project{color:#f093fb}
+.genuary .spread h1,.roast .spread h1{background:linear-gradient(135deg,#f093fb,#ff7e91,#4facfe);background-clip:text;-webkit-text-fill-color:transparent}
+.bites{--ink:#653a1e;--bg:#ffde59;--face:Shrikhand;--spacing:0;--weight:400;font-family:Lato,Sans,sans-serif}
+.bites .mast{--ink:white;color:white;background:linear-gradient(#3d140dcc,#42130880),url(fish-overlay.png) center/cover}
+.bites .spread h1{line-height:1.17;text-shadow:2px 2px #fc40284d}
+.menu{text-align:center;font:clamp(27px,3vw,50px) Shrikhand,serif}
+.menu img{width:31%;display:block;margin:auto}
+.menu small{font:700 16px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#ffde59;color:#653a1e;border:2px solid #fa873e;padding:10px 22px;display:inline-block;border-radius:10px}
+.clock .mast{--ink:white;color:white;background:linear-gradient(to bottom right,#237b33,#0f1ccd)}
+.clock .spread h1{color:#ffc312;text-shadow:2px 2px 4px #000}
+.dial{position:relative;margin:auto;width:min(75%,330px);aspect-ratio:1;border-radius:50%;border:14px solid white;box-shadow:0 0 0 4px #0002,inset 0 0 10px black,0 0 10px #0003}
+.dial i{position:absolute;bottom:50%;left:49%;width:2%;height:30%;background:white;transform-origin:bottom;border-radius:4px}
+.dial i+i{height:43%}.dial i:last-child{width:1%;background:#ffc312}
+.port{--bg:white}.port .mast{border-bottom:1px solid #efefef}
+.counter{text-align:center;padding:40px;border-block:1px solid #efefef}
+.counter button{background:#0076ff;border:0;color:white;padding:.65em 1em;border-radius:5px;font-size:24px;cursor:pointer}
+.emoji .mast{background:linear-gradient(90deg,#dbeafe,#fbcfe8,#dbeafe)}
+.emoji .project-image{max-height:310px}
+.emoji .project{font:bold 26px Sans,sans-serif}
+.timeblind{--ink:white;--bg:#264653;--face:CourierPrime;--paper:#163640;font-family:CourierPrime,monospace}
+.task{text-align:center}
+.task input,.task button{color:white;background:#264653;border:2px solid white;font:16px CourierPrime,monospace;max-width:100%;padding:10px;margin:5px}
+.task input::placeholder{color:white}
+.task button{cursor:pointer}.task button:hover{color:#264653;background:white}
+.task ul{list-style:none;padding:0}
+.roast{--ink:#e6edf3;--paper:#0d1117;--bg:#161b22}
+.roast .mast{background:linear-gradient(135deg,#0d1117,#161b22,#21262d)}
+.roast .spread h1{background-image:linear-gradient(90deg,#58a6ff,#a371f7,#f778ba)}
+.roast .spread,.studio .spread{display:block;text-align:center;max-width:950px}
+.studio{--ink:#2c3e50}
+.studio .mast{--ink:white;color:white;background:linear-gradient(135deg,#667eea,#764ba2)}
+.studio .spread{background:#ffffff1a;border:1px solid #ffffff33;margin:42px auto;padding:5%;border-radius:24px;box-shadow:0 8px 32px #0002}
+.studio .mast{display:flow-root}
+@media(max-width:760px){.spread{gap:28px}.project-image{max-height:265px}.calendar a{flex-basis:calc(20% - 8px)}.calendar small{font-size:9px}.winter .spread{padding:30px 0}.winter h1 span{display:block}}
+@media(forced-colors:active){.spread h1,.winter h1 span,.calendar b{-webkit-text-fill-color:currentColor!important}}
+.playground .spread{display:block;text-align:center;max-width:880px;background:#fffffff2;border-radius:26px;padding:4%;margin:60px auto}
+.playground .mast{display:flow-root;border-bottom:11px solid #4caf50;--sky-light:#87ceeb;--sky-deep:#4169e1;--sun-rays:#ff9800;--sun-color:#ffd93d;--cloud-color:#ffffffe6}
+.playground .project{color:#394a70}
+.editor .mast{background:white;border-bottom:1px solid #eee}
+.editor textarea,.editor output{display:block;width:100%;padding:16px;border:0;border-radius:8px;box-shadow:0 0 8px #0002;font:16px/1.55 system-ui,sans-serif}
+.editor textarea{resize:vertical;min-height:120px;margin-bottom:16px}
+.editor output{min-height:90px;white-space:pre-wrap;background:#f5f5f5}
+.editor output span{display:block;font-weight:bold;line-height:1.25}
+.nasa .mast{--ink:#fff;color:white;background:#282c34}
+.nasa .project{color:#61dafb}
+.jupyter .terminal{background:#f7f7f7;color:#202020;border:1px solid #bbb;box-shadow:none;border-radius:3px;font-size:15px}
+.jupyter .terminal:before{content:"In [4]:";display:block;color:#294694;margin-bottom:12px}
+.jupyter .project{border-left:6px solid #f37726;padding-left:10px}
+.extension .mast{--ink:white;color:white;background:#1e1e1e;border-bottom:8px solid #007acc}
+.palette{background:#252526;border:1px solid #444;box-shadow:0 8px 24px #0007;padding:8px;font:16px system-ui,sans-serif;text-align:left}
+.palette div{background:#04395e;padding:10px;display:flex;align-items:center;gap:12px}
+.palette img{width:32px}
+.palette code{display:block;padding:8px;background:#3c3c3c;border:1px solid #007acc;margin-bottom:8px}
+.origin time{white-space:nowrap}
+.playground .mast{
+            background: 
+                /* Animated sun rays */
+                radial-gradient(circle at 15% 5%, var(--sun-rays) 0%, transparent 15%),
+                /* Sun */
+                radial-gradient(circle at 15% 5%, var(--sun-color) 0%, transparent 8%),
+                /* Detailed fluffy clouds - Cloud 2 */
+                radial-gradient(ellipse 90px 45px at var(--cloud-x2, 60%) var(--cloud-y2, 25%), var(--cloud-color) 60%, transparent 100%),
+                radial-gradient(ellipse 65px 35px at calc(var(--cloud-x2, 60%) - 4%) calc(var(--cloud-y2, 25%) - 2%), var(--cloud-color) 70%, transparent 100%),
+                radial-gradient(ellipse 75px 40px at calc(var(--cloud-x2, 60%) + 3%) calc(var(--cloud-y2, 25%) - 1%), var(--cloud-color) 65%, transparent 100%),
+                radial-gradient(ellipse 50px 25px at calc(var(--cloud-x2, 60%) + 1%) calc(var(--cloud-y2, 25%) + 3%), var(--cloud-color) 75%, transparent 100%),
+                /* Detailed fluffy clouds - Cloud 3 */
+                radial-gradient(ellipse 85px 50px at var(--cloud-x3, 80%) var(--cloud-y3, 15%), var(--cloud-color) 60%, transparent 100%),
+                radial-gradient(ellipse 60px 30px at calc(var(--cloud-x3, 80%) - 3%) calc(var(--cloud-y3, 15%) - 1%), var(--cloud-color) 70%, transparent 100%),
+                radial-gradient(ellipse 70px 35px at calc(var(--cloud-x3, 80%) + 2%) calc(var(--cloud-y3, 15%) - 2%), var(--cloud-color) 65%, transparent 100%),
+                radial-gradient(ellipse 40px 20px at calc(var(--cloud-x3, 80%) + 4%) calc(var(--cloud-y3, 15%) + 1%), var(--cloud-color) 80%, transparent 100%),
+                /* Detailed fluffy clouds - Cloud 5 (center high) */
+                radial-gradient(ellipse 70px 40px at var(--cloud-x5, 45%) var(--cloud-y5, 8%), var(--cloud-color) 60%, transparent 100%),
+                radial-gradient(ellipse 50px 25px at calc(var(--cloud-x5, 45%) - 3%) calc(var(--cloud-y5, 8%) - 1%), var(--cloud-color) 70%, transparent 100%),
+                radial-gradient(ellipse 60px 30px at calc(var(--cloud-x5, 45%) + 2%) calc(var(--cloud-y5, 8%) - 2%), var(--cloud-color) 65%, transparent 100%),
+                radial-gradient(ellipse 40px 18px at calc(var(--cloud-x5, 45%) + 4%) calc(var(--cloud-y5, 8%) + 1%), var(--cloud-color) 80%, transparent 100%),
+                /* Detailed fluffy clouds - Cloud 6 (lower right area) */
+                radial-gradient(ellipse 95px 50px at var(--cloud-x6, 85%) var(--cloud-y6, 45%), var(--cloud-color) 60%, transparent 100%),
+                radial-gradient(ellipse 70px 40px at calc(var(--cloud-x6, 85%) - 4%) calc(var(--cloud-y6, 45%) - 2%), var(--cloud-color) 70%, transparent 100%),
+                radial-gradient(ellipse 80px 35px at calc(var(--cloud-x6, 85%) + 3%) calc(var(--cloud-y6, 45%) - 1%), var(--cloud-color) 65%, transparent 100%),
+                radial-gradient(ellipse 55px 30px at calc(var(--cloud-x6, 85%) + 1%) calc(var(--cloud-y6, 45%) + 3%), var(--cloud-color) 75%, transparent 100%),
+                radial-gradient(ellipse 45px 25px at calc(var(--cloud-x6, 85%) - 2%) calc(var(--cloud-y6, 45%) + 1%), var(--cloud-color) 80%, transparent 100%),
+                /* Sky gradient */
+                linear-gradient(180deg, var(--sky-light) 0%, var(--sky-deep) 100%);}

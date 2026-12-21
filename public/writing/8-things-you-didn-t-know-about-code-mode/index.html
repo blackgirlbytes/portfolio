@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 Things You Didn&#x27;t Know About Code Mode · Rizel Scarlett</title>
+<meta name="description" content="Agents fundamentally changed how we program. They enable developers to move faster by disintermediating the traditional development workflow. This means…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/8-things-you-didn-t-know-about-code-mode/index.html">
+<meta property="og:title" content="8 Things You Didn&#x27;t Know About Code Mode">
+<meta property="og:description" content="Agents fundamentally changed how we program. They enable developers to move faster by disintermediating the traditional development workflow. This means…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-02-06">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/8-things-you-didn-t-know-about-code-mode/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/8-things-you-didn-t-know-about-code-mode/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/spacegrotesk.woff2);font-display:swap}
+body{--bg:#dbf4e9;--ink:#132b37;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#90ecce;--fg:#e6fff4}
+.mast{background:#172937;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene pre{background:#08151d;color:#aceacf;padding:24px;border-radius:8px;border-top:4px solid #90ecce}.copy h2{font-feature-settings:"tnum"}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="10"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>8 Things You Didn&#x27;t Know About Code Mode</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2026/02/06/8-things-you-didnt-know-about-code-mode/">Block · goose blog</a> · <time datetime="2026-02-06">February 6, 2026</time></p>
+</div>
+<div class="scene"><div class="panel" ><pre>▶ developer__shell → git branch --show-current
+
+▶ developer__shell → git status
+
+▶ developer__shell → git diff
+
+▶ developer__shell → cargo test</pre></div><div class="panel" hidden><pre>▶ Code Execution: Execute Code
+  generating...</pre></div><div class="switch"><button type="button" aria-pressed="true">Individual calls</button><button type="button" aria-pressed="false">Batch</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1029" loading="lazy" src="../_assets/cb5c2800412afb11089f.png" width="1960"/></p>
+<p>Agents fundamentally changed how we program. They enable developers to move faster by disintermediating the traditional development workflow. This means less time switching between specialized tools and fewer dependencies on other teams. Now that agents can execute complicated tasks, developers face a new challenge: using them effectively over long sessions.</p>
+<p>The biggest challenge is context rot. Because agents have limited memory, a session that runs too long can cause them to "forget" earlier instructions. This leads to unreliable outputs, frustration, and subtle but grave mistakes in your codebase. One promising solution is Code Mode.</p>
+<p>Instead of describing dozens of separate tools to an LLM, Code Mode allows an agent to write code that calls those tools programmatically, reducing the amount of context the model has to hold at once. While many developers first heard about Code Mode through <a class="" href="https://blog.cloudflare.com/code-mode/" rel="noopener noreferrer" target="_blank">Cloudflare's blog post</a>, fewer understand how it works in practice.</p>
+<p>I have been using Code Mode for a few months and recently ran a small experiment. I asked goose to fix its own bug where the Gemini model failed to process images in the CLI but worked in the desktop app, then open a PR. The fix involved analyzing model configuration, tracing image input handling through the pipeline, and validating behavior across repeated runs. I ran the same task twice: once with Code Mode enabled and once without it.</p>
+<p>Here is what I learned from daily use and my experiment.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-code-mode-is-not-an-mcp-killer">1. Code Mode is Not an MCP-Killer</h2>
+<p>In fact, it uses MCP under the hood. MCP is a standard that lets AI agents connect to external tools and data sources. When you install an MCP server in an agent, that MCP server exposes its capabilities as MCP tools. For example, goose's primary MCP server called the <code>developer</code> extension exposes tools like <code>shell</code> enabling goose to run commands and <code>text_editor</code>, so goose can view and edit files.</p>
+<p>Code Mode wraps your MCP tools as JavaScript modules, allowing the agent to combine multiple tool calls into a single step. Code Mode is a pattern for how agents interact with MCP tools more efficiently.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-goose-supports-code-mode">2. goose Supports Code Mode</h2>
+<p>Code Mode support landed in goose v1.17.0 in December 2025. It ships as a platform extension called "Code Mode" that you can enable in the desktop app or CLI.</p>
+<p>To enable it:</p>
+<ul>
+<li class=""><strong>Desktop app:</strong> Click the extensions icon and toggle on "Code Mode"</li>
+<li class=""><strong>CLI:</strong> Run <code>goose configure</code> and enable the Code Mode extension</li>
+</ul>
+<p>Since its initial implementation, we've added so many improvements!</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-code-mode-keeps-your-context-window-clean">3. Code Mode Keeps Your Context Window Clean</h2>
+<p>Every time you install an MCP server (or "extension" in the goose ecosystem), it adds a significant amount of data to your agent's memory. Every tool comes with a tool definition describing what the tool does, the parameters it accepts, and what it returns. This helps the agent understand how to use the tool.</p>
+<p>These definitions consume space in your agent's context window. For example, if a single definition takes 500 tokens and an extension has five tools, that is 2,500 tokens gone before you even start. If you use multiple extensions, you could easily double or even decuple that number.</p>
+<p>Without Code Mode, your context window could look like this:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">[System prompt: ~1,000 tokens]
+[Tool: developer__shell - 500 tokens]
+[Tool: developer__text_editor - 600 tokens]
+[Tool: developer__analyze - 400 tokens]
+[Tool: slack__send_message - 450 tokens]
+[Tool: slack__list_channels - 400 tokens]
+[Tool: googledrive__search - 500 tokens]
+[Tool: googledrive__download - 450 tokens]
+... and so on for every tool in every extension</code></pre></div></div>
+<p>As your session progresses, useful context gets crowded out by tool definitions you aren't even using: the code you are discussing, the problem you are solving, or the instructions you previously gave. This leads to performance degradation and memory loss. While I used to recommend disabling unused MCP servers, Code Mode offers a better fix. It uses three tools that help the agent discover what tools it needs on demand rather than having every tool definition loaded upfront:</p>
+<ol>
+<li class=""><code>search_modules</code> - Find available extensions</li>
+<li class=""><code>read_module</code> - Learn what tools an extension offers</li>
+<li class=""><code>execute_code</code> - Run JavaScript that uses those tools</li>
+</ol>
+<p>I wanted to see how true this was so I ran an experiment: I had goose solve a user's bug and put up a PR with and without code mode. Code Mode used 30% fewer tokens for the same task.</p>
+<table tabindex="0"><thead><tr><th>Metric</th><th>With Code Mode</th><th>Without Code Mode</th></tr></thead><tbody><tr><td>Total tokens</td><td>23,339</td><td>33,648</td></tr><tr><td>Input tokens</td><td>23,128</td><td>33,560</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-code-mode-batches-operations-into-a-single-tool-call">4. Code Mode Batches Operations Into a Single Tool Call</h2>
+<p>The token savings do not just come from loading fewer tool definitions upfront. Code Mode also handles the "active" side of the conversation through a method called batching.</p>
+<p>When you ask an agent to do something, it typically breaks your request into individual steps, each requiring a separate tool call. You can see these calls appear in your chat as the agent executes the tasks. For example, if you ask goose to "check the current branch, show me the diff, and run the tests," it might run four individual commands:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">▶ developer__shell → git branch --show-current
+
+▶ developer__shell → git status
+
+▶ developer__shell → git diff
+
+▶ developer__shell → cargo test</code></pre></div></div>
+<p>Each of these calls adds a new layer to the conversation history that goose has to track. Batching combines these into a single execution. When you turn Code Mode on and give that same prompt, you will see just one tool call:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">▶ Code Execution: Execute Code
+  generating...</code></pre></div></div>
+<p>Inside that one execution, it batches all the commands into a script:</p>
+<div class="language-javascript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-javascript">import { shell } from "developer";
+
+const branch = shell({ command: "git branch --show-current" });
+const status = shell({ command: "git status" });
+const diff = shell({ command: "git diff" });
+const tests = shell({ command: "cargo test" });</code></pre></div></div>
+<p>As a user, you see the same results, but the agent only has to remember one interaction instead of four. By reducing these round trips, Code Mode keeps the conversation history concise so the agent can maintain focus on the task at hand.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-code-mode-makes-smarter-tool-choices">5. Code Mode Makes Smarter Tool Choices</h2>
+<p>When an agent has access to dozens of tools, it sometimes makes a "logical" choice that is technically wrong for your environment. This happens because, in a standard setup, the agent picks tools from a flat list based on short text descriptions. This can lead to a massive waste of time and tokens when the agent picks a tool that sounds right but lacks the necessary context.</p>
+<p>I saw this firsthand during my experiments. I had an extension enabled called agent-task-queue, which is designed to run background tasks with timeouts.</p>
+<p>When I asked goose to run the tests for my PR, it looked at the available tools and saw agent-task-queue. The LLM reasoned that a test suite is a "long-running task," making that extension a perfect fit. It chose the specialized tool over the generic shell.</p>
+<p>However, the tool call failed immediately:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-text">FAILED exit=127 0.0s
+/bin/sh: cargo: command not found</code></pre></div></div>
+<p>My environment was not configured to use that specific extension for my toolchain. goose made a reasonable choice based on the description, but it was the wrong tool for my actual setup.</p>
+<p>In the Code Mode session, this mistake never happened. Code Mode changes how the agent interacts with its capabilities by requiring explicit import statements.</p>
+<p>Instead of browsing a menu of names, goose had to be intentional about which module it was using. It chose to import from the developer module:</p>
+<div class="language-javascript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-javascript">import { shell } from "developer";
+
+const test = shell({ command: "cargo test -p goose --lib formats::google" });</code></pre></div></div>
+<p>By explicitly importing developer, Code Mode ensured the tests ran in my actual shell environment.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-code-mode-is-portable-across-editors">6. Code Mode Is Portable Across Editors</h2>
+<p>goose is more than an agent; it's also an <a class="" href="https://goose-docs.ai/docs/oi-kit/acp">ACP (Agent Client Protocol)</a> server. This means you can connect it to any editor that supports ACP, like Zed or Neovim. Plus, any MCP server you use in goose will work there, too.</p>
+<p>I wanted to try this myself, so I set up Neovim to connect to goose <strong>with Code Mode enabled</strong>. Here's the configuration I used:</p>
+<div class="language-lua codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-lua">{
+  "yetone/avante.nvim",
+  build = "make",
+  event = "VeryLazy",
+  opts = {
+    provider = "goose",
+    acp_providers = {
+      ["goose"] = {
+        command = "goose",
+        args = { "acp", "--with-builtin", "code_execution,developer" },
+      },
+    },
+  },
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    "MunifTanjim/nui.nvim",
+  },
+}</code></pre></div></div>
+<p>The key line is the one where I enable Code Mode right inside the editor config:</p>
+<div class="language-lua codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-lua">args = { "acp", "--with-builtin", "code_execution,developer" },</code></pre></div></div>
+<p>To test it, I asked goose to list my Rust files and count the lines of code. Instead of a long stream of individual shell commands cluttering my Neovim buffer, I saw one singular tool call: Code Execution. It worked exactly like it does in the desktop app. This portability means you can build a powerful, efficient agent workflow and take it with you to whatever environment you're most comfortable in.</p>
+<p><img data-capture="" alt="Neovim with Code Mode enabled" class="img_ev3q" decoding="async" height="750" loading="lazy" src="../_assets/0a856bca10c0666224c2.png" width="442"/></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-code-mode-performs-differently-across-llms">7. Code Mode Performs Differently Across LLMs</h2>
+<p>I ran my experiments using Claude Opus 4.5. Your results may vary depending on which model you use.</p>
+<p>Code Mode requires the LLM to do things that not all models do equally well:</p>
+<ul>
+<li class=""><strong>Write valid JavaScript</strong> - The model has to generate syntactically correct code. Models with stronger code generation capabilities will produce fewer errors.</li>
+<li class=""><strong>Follow the import pattern</strong> - Code Mode expects the LLM to import tools from modules like <code>import { shell } from "developer"</code>. Some models might try to call tools directly without importing, which will fail.</li>
+<li class=""><strong>Use the discovery tools</strong> - Before writing code, the LLM should call <code>search_modules</code> and <code>read_module</code> to learn what tools are available. Some models skip this step and guess, leading to hallucinated tool names.</li>
+<li class=""><strong>Handle errors gracefully</strong> - When a code execution fails, the model needs to read the error, understand what went wrong, and try again. Some models are better at this feedback loop than others.</li>
+</ul>
+<p>If Code Mode is not working well for you, try switching models. A model that excels at code generation and instruction following will generally perform better with Code Mode than one optimized for other tasks.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-code-mode-is-not-for-every-task">8. Code Mode Is Not for Every Task</h2>
+<p>Code Mode adds overhead. Before executing anything, the LLM has to:</p>
+<ol>
+<li class="">Call <code>search_modules</code> to find available extensions</li>
+<li class="">Call <code>read_module</code> to learn what tools an extension offers</li>
+<li class="">Write JavaScript code</li>
+<li class="">Call <code>execute_code</code> to run it</li>
+</ol>
+<p>For simple, single-tool tasks, this overhead is not worth it. If you just need to run one shell command or view one file, regular tool calling is faster.</p>
+<p>Based on my experiments, here is when Code Mode makes sense:</p>
+<table tabindex="0"><thead><tr><th>Use Code Mode When</th><th>Skip Code Mode When</th></tr></thead><tbody><tr><td>You have multiple extensions enabled</td><td>You only have 1-2 extensions</td></tr><tr><td>Your task involves multi-step orchestration</td><td>Your task is a single tool call</td></tr><tr><td>You want longer sessions without context rot</td><td>Speed matters more than context longevity</td></tr><tr><td>You are working across multiple editors</td><td>You are doing a quick one-off task</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="try-it-out">Try It Out</h2>
+<p>If you want to experiment with Code Mode, here are some resources:</p>
+<p><strong>Documentation:</strong></p>
+<ul>
+<li class=""><a class="" href="https://goose-docs.ai/docs/oi-kit/acp">ACP client setup</a></li>
+<li class=""><a class="" href="https://goose-docs.ai/docs/getting-started/using-extensions">Extensions guide</a></li>
+</ul>
+<p><strong>Previous posts:</strong></p>
+<ul>
+<li class=""><a class="" href="https://goose-docs.ai/blog/2025/12/15/code-mode-mcp">Code Mode MCP in goose</a> by Alex Hancock</li>
+<li class=""><a class="" href="https://goose-docs.ai/blog/2025/12/21/code-mode-doesnt-replace-mcp">Code Mode Doesn't Replace MCP</a> by me</li>
+</ul>
+<p><strong>Community:</strong></p>
+<ul>
+<li class="">Join our <a class="" href="https://discord.gg/n8R5VaWDAn" rel="noopener noreferrer" target="_blank">Discord</a> to share what you learn</li>
+<li class="">File issues on <a class="" href="https://github.com/aaif-goose/goose" rel="noopener noreferrer" target="_blank">GitHub</a> if something does not work as expected</li>
+</ul>
+<p>Run your own experiments and let us know what you find.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

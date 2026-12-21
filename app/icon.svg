@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#bf4d28"/>
-  <text x="32" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="bold" fill="#faf6ee" text-anchor="middle">R</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g stroke="#7951d4" stroke-width="6" stroke-linecap="round"><path d="M20 4v32M4 20h32M9 9l22 22M9 31 31 9"/></g></svg>

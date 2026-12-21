@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Mode Doesn&#x27;t Replace MCP (Here&#x27;s What It Actually Does) · Rizel Scarlett</title>
+<meta name="description" content="One day, we will tell our kids we used to have to wait for agents, but they won&#x27;t know that world because the agents in their day would be so fast. I…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/code-mode-doesn-t-replace-mcp-here-s-what-it-actually-does/index.html">
+<meta property="og:title" content="Code Mode Doesn&#x27;t Replace MCP (Here&#x27;s What It Actually Does)">
+<meta property="og:description" content="One day, we will tell our kids we used to have to wait for agents, but they won&#x27;t know that world because the agents in their day would be so fast. I…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-12-21">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/code-mode-doesn-t-replace-mcp-here-s-what-it-actually-does/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/code-mode-doesn-t-replace-mcp-here-s-what-it-actually-does/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/spacegrotesk.woff2);font-display:swap}
+body{--bg:#dbefff;--ink:#142b44;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#7eefda;--fg:#eff6ff}
+.mast{background:#12243b;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.usage{padding:6%;border:1px solid #8195a6}.usage a{display:block;margin-top:1.6em;text-decoration:none}.usage strong{float:right}.usage div{height:22px;background:#94aedd;margin-top:6px}.usage div:last-child{background:#7eefda}.copy h2{border-bottom:2px solid var(--bg);padding-bottom:.3em}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="25"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread left"><div><h1>Code Mode Doesn&#x27;t Replace MCP (Here&#x27;s What It Actually Does)</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://goose-docs.ai/blog/2025/12/21/code-mode-doesnt-replace-mcp/">Block · goose blog</a> · <time datetime="2025-12-21">December 21, 2025</time></p>
+</div>
+<div class="scene"><div class="usage"><b>Context window used</b><a href="#without-code-mode">Without Code Mode <strong>16%</strong></a><div style="width:100%"></div><a href="#with-code-mode">With Code Mode <strong>3%</strong></a><div style="width:18.75%"></div></div></div></div>
+</header>
+
+<article id="article" class="copy">
+<p><img alt="blog cover" class="img_ev3q" decoding="async" height="1080" loading="lazy" src="../_assets/e07df97823a6e2c6642b.png" width="1920"/></p>
+<p>One day, we will tell our kids we used to have to wait for agents, but they won't know that world because the agents in their day would be so fast. I joked about this with Nick Cooper, an MCP Steering Committee Member from OpenAI, and Bradley Axen, the creator of <a class="" href="https://goose-docs.ai/">goose</a>. They both chuckled at the thought because they understand exactly how clunky and experimental our current "dial-up era" of agentic workflows can feel.</p>
+<p><a class="" href="https://modelcontextprotocol.io/" rel="noopener noreferrer" target="_blank">Model Context Protocol (MCP)</a> has moved the needle by introducing a new norm: the ability to connect agents to everyday apps. However, the experience isn't perfect. We are still figuring out how to balance the power of these tools with the technical constraints of the models themselves.</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-too-many-extensions-problem">The "Too Many Extensions" Problem</h2>
+<p>(Quick note: In <a class="" href="https://goose-docs.ai/">goose</a>, we call MCP servers "extensions." I'll use "extensions" from here on out.)</p>
+<p>Many people write off MCP because they experience lag or instability, often without realizing they've fallen into the trap of "tool bloat." Admittedly, there's a lot of "don't do this" advice so you can have a good experience. For example, a best practice that the goose team and power users follow is: don't turn on too many extensions at once. Otherwise, your sessions will degrade quicker, you'll see more hallucinations, and task execution may be slower.</p>
+<p>I've seen first-time users turn on a bunch of extensions in excitement. "This is so cool. I'm going to need it to access GitHub, Vercel, Slack, my database..." They are effectively flooding the agent's context window with hundreds of tokens worth of tool definitions. Each tool call requires the model to hold all those definitions in its "active memory", which leads to a noticeable degradation in performance. The agent becomes slower, begins to hallucinate details that aren't there, and eventually starts throwing errors, leading the frustrated user to conclude that the platform isn't ready for prime time.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="making-extensions-dynamic">Making Extensions Dynamic</h2>
+<p>The goose team initially combatted this by adding <a class="" href="https://goose-docs.ai/docs/getting-started/using-extensions/#automatically-enabled-extensions">dynamic extensions</a>, which allow the system to keep most tools dormant until the agent specifically identifies a need for them. While this was a massive step toward efficiency, it remained a somewhat hidden feature that many casual users rarely discovered. I spent plenty of time watching people operate with a huge list of active extensions, cringing as I realized they were wasting tokens on extensions and tools they weren't even using.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="code-mode-explained">Code Mode Explained</h2>
+<p><a class="" href="https://goose-docs.ai/blog/2025/12/15/code-mode-mcp">Code Mode</a> resolves the issue of extension bloat by taking this idea of limiting tools a step further. I first learned about this concept from a <a class="" href="https://blog.cloudflare.com/code-mode/" rel="noopener noreferrer" target="_blank">Cloudflare blog post</a> where they proposed agents should write JavaScript or TypeScript that decides which tools to call and how, and then runs that logic in one execution instead of calling tools one step at a time. Instead of forcing the LLM to memorize a hundred different tool definitions, you provide it with just three foundational tools: <code>search_modules</code>, <code>read_module</code>, and <code>execute_code</code>. The agent then learns to find what it needs on the fly and writes a custom script to chain those actions together in a single execution.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="code-mode-doesnt-replace-mcp">Code Mode Doesn't Replace MCP</h2>
+<p>When the concept of Code Mode landed on socials, many people claimed it was a replacement for MCP. Actually, Code Mode still uses MCP under the hood. The tools it discovers and executes are still MCP tools. Think of it like HTTP and REST: HTTP is the underlying protocol that makes communication possible, while REST is an architectural pattern built on top of it. Similarly, MCP is the protocol that standardizes how agents connect to tools, and Code Mode is a pattern for how agents interact with those tools more efficiently. In fact, the goose ecosystem actually treats Code Mode as an MCP server (extension).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-goose-implemented-code-mode">How goose Implemented Code Mode</h3>
+<p><a class="" href="https://goose-docs.ai/">goose</a> took a unique approach by making <a class="" href="https://goose-docs.ai/blog/2025/12/15/code-mode-mcp">Code Mode</a> itself an extension called the Code Mode extension. When active, it wraps your other extensions and exposes them as JavaScript modules, allowing the LLM to see only three tools instead of eighty.</p>
+<p>When the agent needs to perform a complex task, it writes a script that looks something like this:</p>
+<div class="language-javascript codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0"><code class="language-javascript">import { shell, text_editor } from "developer";
+
+const branch = shell({ command: "git branch --show-current" });
+const commits = shell({ command: "git log -3 --oneline" });
+const packageJson = text_editor({ path: "package.json", command: "view" });
+const version = JSON.parse(packageJson).version;
+
+text_editor({ 
+  path: "LOG.md", 
+  command: "write", 
+  file_text: `# Log\n\nBranch: ${branch}\n\nCommits:\n${commits}\n\nVersion: ${version}` 
+});</code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="code-mode-vs-no-code-mode">Code Mode vs. No Code Mode</h2>
+<p>In addition to reading about Code Mode, I had to try it out, so I could really understand how it works. So, I conducted an experiment where I compared my experience with Code Mode and without Code Mode. I used Claude Opus 4.5, enabled eight different extensions, and gave the agent a straightforward, but multi-step prompt to see how it handled the load:</p>
+<blockquote>
+<p>"Create a LOG.md file with the current git branch, last 3 commits, and the version from package.json"</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="without-code-mode">Without Code Mode</h3>
+<p>When I ran this test with Code Mode disabled, goose successfully performed five separate tool calls to gather the data and write the file. However, because all eight extensions had their full definitions loaded into the context, this relatively simple task consumed 16% of my total context window. This demonstrates the clear scalability issues of standard workflows, as the system becomes increasingly unstable and prone to failure when you aren't using Code Mode.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="with-code-mode">With Code Mode</h3>
+<p>When I toggled Code Mode on and ran the exact same prompt, the experience changed completely. The agent used its discovery tools to find the necessary modules and wrote a single, unified JavaScript script to handle the entire workflow at once. In this scenario, only 3% of the context window was used.</p>
+<p>This means I can have a longer session before the model's performance begins to degrade or it begins to hallucinate under the weight of too many tools.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-value-of-code-mode">The Value of Code Mode</h2>
+<p>This exercise cleared up a few misconceptions I had about Code Mode's behavior in goose.</p>
+<ul>
+<li class=""><strong>I thought it would make tasks execute faster:</strong> Code Mode doesn't necessarily speed up task execution; in fact, I noticed additional round-trips because the LLM has to discover tools and write JavaScript before it can act.</li>
+<li class=""><strong>I thought it was for every task:</strong> If you are only using one or two tools, the overhead of writing and executing code might actually be more work than just calling the tool directly.</li>
+</ul>
+<p>However, Code Mode shines when goose:</p>
+<ul>
+<li class="">Has too many extensions enabled</li>
+<li class="">Needs to perform multi-step orchestration</li>
+<li class="">Needs to stay coherent over a long-running session</li>
+</ul>
+<p>Therefore, it doesn't make sense for me to use Code Mode when:</p>
+<ul>
+<li class="">I only have 1-2 extensions enabled</li>
+<li class="">The task is single-step</li>
+<li class="">Speed matters more than context longevity</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="improving-code-mode-support-in-goose">Improving Code Mode Support in goose</h2>
+<p>The cool part is Code Mode is only getting better. The team is currently refining Code Mode following its release in goose v1.17.0 (December 2025):</p>
+<ul>
+<li class=""><a class="" href="https://github.com/aaif-goose/goose/pull/6205" rel="noopener noreferrer" target="_blank">Better UX</a> - showing what tools are being called instead of raw JavaScript</li>
+<li class=""><a class="" href="https://github.com/aaif-goose/goose/pull/6177" rel="noopener noreferrer" target="_blank">Better reliability</a> - improving type signatures so LLMs get the code right the first time</li>
+<li class=""><a class="" href="https://github.com/aaif-goose/goose/pull/6160" rel="noopener noreferrer" target="_blank">More capabilities</a> - enabling subagents to work inside Code Mode</li>
+</ul>
+<p>Code Mode helps us take a step forward in building agents that can scale to handle all your tools without falling apart. I love seeing how MCP is evolving, and I can't wait for the day I tell my children that agents weren't always this limitless and that we actually used to have to ration our tools just to get a simple task done.</p>
+<hr/>
+<p><em>Ready to try Code Mode? Enable the "Code Mode" extension in <a class="" href="https://goose-docs.ai/docs/quickstart">goose</a> v1.17.0 or later. Join our <a class="" href="https://discord.gg/n8R5VaWDAn" rel="noopener noreferrer" target="_blank">Discord</a> to share your experience!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

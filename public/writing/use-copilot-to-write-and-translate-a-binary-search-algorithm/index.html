@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Copilot to Write and Translate a Binary Search Algorithm · Rizèl Scarlett</title>
+<meta name="description" content="I learn best from reading, watching, and doing, which means I need various resources to create a robust mental model. When I&#x27;ve studied for interviews,…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-to-write-and-translate-a-binary-search-algorithm/index.html">
+<meta property="og:title" content="Use Copilot to Write and Translate a Binary Search Algorithm">
+<meta property="og:description" content="I learn best from reading, watching, and doing, which means I need various resources to create a robust mental model. When I&#x27;ve studied for interviews,…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-04-13">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-to-write-and-translate-a-binary-search-algorithm/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/use-copilot-to-write-and-translate-a-binary-search-algorithm/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#ebf1ff;--type:#202944;--spot:#3a469a;--face:Space;--weight:700}.visual .demo{border:1px solid #ccd8f5;box-shadow:0 14px 40px #4d67ab15}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="arcade" data-post="106"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">Binary search / Copilot Labs</div>
+<h1>Use Copilot to Write and Translate a Binary Search Algorithm</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/use-copilot-to-write-and-translate-a-binary-search-algorithm-lcm">dev.to</a> · <time datetime="2022-04-13">April 13, 2022</time></p>
+</div><div class="visual"><aside class="demo" aria-label="Interactive illustration of binary search">
+<label>Find <output id="target">12</output><input aria-label="Target number" type="range" min="1" max="15" value="12"></label>
+<svg viewBox="0 0 480 130" aria-hidden="true"></svg>
+<div aria-live="polite" id="trace"></div>
+<script>
+const panel = document.querySelector('.demo'), slider = panel.querySelector('input');
+function search() {
+  const goal = Number(slider.value), path = [];
+  let low = 1, high = 15, drawing = '';
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2), y = path.length * 32;
+    for (let n = low; n <= high; n++) {
+      const x = (n - 1) * 32;
+      drawing += `<rect x="${x}" y="${y}" width="30" height="30" rx="5" fill="${n===mid?'var(--ink)':'white'}"/><text x="${x+15}" y="${y+21}" fill="${n===mid?'white':'var(--ink)'}" text-anchor="middle">${n}</text>`;
+    }
+    path.push(mid);
+    if (mid === goal) break;
+    if (mid < goal) low = mid + 1;
+    else high = mid - 1;
+  }
+  panel.querySelector('svg').innerHTML = drawing;
+  panel.querySelector('output').value = goal;
+  panel.querySelector('#trace').textContent = 'Binary search · ' + path.join(' → ');
+}
+slider.addEventListener('input', search);
+search();
+</script>
+</aside></div></div>
+</header>
+
+
+<article id="article" class="copy"><img class="original" src="../_assets/b7db0d4a36c43b7b6f19.png" alt="Use Copilot to Write and Translate a Binary Search Algorithm">
+
+<p>I learn best from reading, watching, and doing, which means I need various resources to create a robust mental model. When I've studied for interviews, colleges exams, and coding bootcamp, I'll watch videos, complete LeetCode exercises, and write an explanation of the code. Copilot Labs serves as an additional resource giving me more context on why and how specific algorithms work.</p>
+<p>I will use Copilot and Copilot Labs to write and understand a binary search algorithm in this blog post.</p>
+<h2>
+<a href="#prerequisites" name="prerequisites">
+</a>
+  Prerequisites:
+</h2>
+<p>Ensure that you've installed the GitHub Copilot extension AND the GitHub Copilot Labs extension. </p>
+<p><strong>Please note:</strong> <em>GitHub Copilot is in technical preview, and thus not all users will be able to access this feature. Please join the waitlist if you'd like to sign up for the technical preview.</em></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fqipn8679l4q4pfnmpzw5.png"><img data-capture="" alt=" " height="687" loading="lazy" src="../_assets/9521dcea462b61c43b5a.png" width="800"/></a></p>
+<h2>
+<a href="#writing-code-with-copilot" name="writing-code-with-copilot">
+</a>
+  Writing Code with Copilot
+</h2>
+<p><strong>Step 1:</strong> Open your IDE. For this example, I'm using Visual Studio Code via Codespaces. Type a comment that says, "Write a binary search algorithm." </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fyl91ot1apfdgx9ue8j9z.png"><img data-capture="" alt=" " height="417" loading="lazy" src="../_assets/f210da78c64d02f11ebf.png" width="799"/></a></p>
+<p><strong>Step 2:</strong> Type the keyword "const" on a new line. This should trigger Copilot to provide suggested code to write a binary search algorithm. To accept the suggested code, press the TAB key.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5n11e41289hjhjc748eo.png"><img data-capture="" alt=" " height="285" loading="lazy" src="../_assets/65ae5c6768612e98de15.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ftrrz6nd38umixl2ir2g8.png"><img data-capture="" alt=" " height="575" loading="lazy" src="../_assets/b5df574815a777cf36f2.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fdpeeakqltcz1y3yyiun8.png"><img data-capture="" alt=" " height="603" loading="lazy" src="../_assets/227d5ba246e718c0223a.png" width="799"/></a></p>
+<h2>
+<a href="#explaining-code-with-copilot-labs" name="explaining-code-with-copilot-labs">
+</a>
+  Explaining Code with Copilot Labs
+</h2>
+<p><strong>Step 3:</strong> Now, we can better understand what the code is accomplishing by converting the code into plain language. Let's open the Copilot Labs sidebar.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fijgcza2lejbm9xr0fssk.png"><img data-capture="" alt=" " height="718" loading="lazy" src="../_assets/fbe3c41273ac3b6122a2.png" width="800"/></a></p>
+<p><strong>Step 4:</strong> Highlight the code snippet, and on the top left-hand corner, choose "Explain." Press the "Ask Copilot" button to generate a step-by-step explanation of what's happening in the code snippet.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ftin0a6zvc0ckhjnv3ztv.png"><img data-capture="" alt=" " height="624" loading="lazy" src="../_assets/0cd33c32b1944f8b691f.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F70xxbbddf9hfg0yotgxu.png"><img data-capture="" alt=" " height="819" loading="lazy" src="../_assets/3eca391a2d3c6a75a3fc.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fodvo5wlmni8cnl9o1f85.png"><img data-capture="" alt=" " height="1304" loading="lazy" src="../_assets/d2a9692798a39d080b8e.png" width="800"/></a></p>
+<h2>
+<a href="#translating-code-to-a-different-programming-language-with-copilot-labs" name="translating-code-to-a-different-programming-language-with-copilot-labs">
+</a>
+  Translating Code to a Different Programming Language with Copilot Labs
+</h2>
+<p><strong>Step 5:</strong> We can also convert this code snippet into Python (or any programming language of your choice). Navigate to the Language Translation of the Copilot Labs sidebar and choose the target language. Press the "Ask Copilot" button to view a version of the code snippet in a different language. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8tpq7358xmgtokv4nqnt.png"><img data-capture="" alt=" " height="817" loading="lazy" src="../_assets/e95bc9dbf48a6243d45b.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9zgqa5ssr2ln10mn1vcm.png"><img data-capture="" alt=" " height="669" loading="lazy" src="../_assets/41b76aa02bf38d9478dc.png" width="800"/></a></p>
+<p><em>Follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me</a> on DEV for more updates on GitHub's newest features!</em></p>
+<p><strong><em>If you have any feedback you want to share with the team at GitHub, use the <a href="https://github.com/github/feedback/discussions/categories/copilot-feedback" rel="noopener noreferrer" target="_blank">Discussion board.</a></em></strong></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

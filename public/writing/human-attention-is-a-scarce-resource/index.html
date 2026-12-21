@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Attention is a Scarce Resource · Rizel Scarlett</title>
+<meta name="description" content="I recently chatted with a Distinguished Engineer about how he uses agents in his engineering workflow and how he builds new team processes around…">
+<meta name="author" content="Rizel Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/human-attention-is-a-scarce-resource/index.html">
+<meta property="og:title" content="Human Attention is a Scarce Resource">
+<meta property="og:description" content="I recently chatted with a Distinguished Engineer about how he uses agents in his engineering workflow and how he builds new team processes around…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-06-22">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/human-attention-is-a-scarce-resource/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/human-attention-is-a-scarce-resource/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/dmserifdisplay.woff2);font-display:swap}
+body{--bg:#e3f3e5;--ink:#17372d;--paper:#fff;--face:Headline;--weight:400;--spacing:-.018em;--accent:#9dffc7;--fg:#f5f3e7}
+.mast{background:#17211e;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene{text-align:center}.disc{width:min(72%,320px);aspect-ratio:1;display:grid;place-items:center;background:repeating-radial-gradient(#131615 0 3px,#293832 4px 5px);border-radius:50%;margin:0 auto 22px;text-decoration:none;border:2px solid #42624d}.disc span{width:42%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#9dffc7;color:#14261d;font-size:2em}.copy{font:1.1em/1.7 Georgia,serif}.copy p:first-of-type{font-size:1.2em}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="print" data-post="22"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>Human Attention is a Scarce Resource</h1>
+<p class="by">Rizel Scarlett</p>
+<p class="origin">Originally published on <a href="https://www.linkedin.com/pulse/human-attention-scarce-resource-rizel-scarlett-wjhqc">LinkedIn</a> · <time datetime="2026-06-22">June 22, 2026</time></p>
+</div>
+<div class="scene"><a class="disc" href="https://open.spotify.com/episode/7nwblq1vppZesoInf656cN?si=gkwcvI66QN2yKJZ5Td3kQA&amp;trk=article-ssr-frontend-pulse_little-text-block"><span>▶</span></a><a href="https://open.spotify.com/episode/7nwblq1vppZesoInf656cN?si=gkwcvI66QN2yKJZ5Td3kQA&amp;trk=article-ssr-frontend-pulse_little-text-block">David Fowler · Listen on Spotify ↗</a></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/9237b0397e5f1cc0e4c2.png" alt="Human Attention is a Scarce Resource">
+
+<figure>
+<div>
+<video controls="" playsinline="" poster="../_assets/f5d0b66a1a6c48cae6cf.jpeg" preload="none" src="../_assets/8cdd725986f8b253e58d.mp4">
+</video>
+</div>
+<figcaption>
+</figcaption>
+</figure>
+<p>
+I recently chatted with a Distinguished Engineer about how he uses agents in his engineering workflow and how he builds new team processes around AI-generated work.
+</p>
+<p>
+During the conversation, 
+<a href="https://www.linkedin.com/in/davidfowl?trk=article-ssr-frontend-pulse_little-mention" rel="noopener noreferrer" target="_blank">
+        David Fowler
+      </a>
+  made a really poignant take: when producing code becomes trivial, human attention becomes scarce resource. 🤯
+</p>
+<p>
+<strong>You can listen to our </strong><strong><a href="https://open.spotify.com/episode/7nwblq1vppZesoInf656cN?si=gkwcvI66QN2yKJZ5Td3kQA&amp;trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">full conversation</a></strong><strong> on Spotify. </strong>(It's a recording of a Twitter Space I did with him. People have said they really enjoyed the spaces I run, so I saved them as lightly edited podcast episodes).
+</p>
+<hr/>
+<p>
+This conversation led me to pen my own thoughts code review in the world of agentic coding!
+</p>
+<p>
+For decades, software engineering has relied on a foundational necessity: a reliable paper trail. As version control matured from changelogs to CVS to modern Git diffs, we built our craft around durable artifacts that preserve intent, track progress, and safeguard quality.
+</p>
+<p>
+Historically, this system worked because software development operated at human speed. An engineer reasoned through a problem, committed code, and opened a pull request. Colleagues reviewed that code, engaging in a back-and-forth dialogue to unpack the underlying logic. We deliberately used this collaborative friction to maintain code quality.
+</p>
+<p>
+But today, a new class of autonomous collaborators has disrupted the traditional engineering workflow.
+</p>
+<p>
+Coding agents have drastically compressed the implementation window from typing code line-by-line to writing a single prompt that generates a full feature. The most forward facing teams are already moving past single-agent execution, orchestrating parallel sessions where a main agent manages subagents to complete larger bodies of work on demand. (When I worked at Block, this became the way many teams I encountered worked).
+</p>
+<p>
+This sudden leap in speed is intoxicating, but it threatens to outrun our ability to keep software trustworthy. In practice, an engineer uses an agent to generate hundreds of lines, but the engineer only skims the results. Reviewers facing a growing backlog do the same. If the Git diff looks right, the team ships. Then a production outage occurs. In the past, you could bring the authoring engineer into the incident room to trace their logic and patch the system. But when the decision was made by one of a dozen subagents running in parallel, there is no one to bring in, and the commit history shows only the result, not the reasoning.
+</p>
+<p>
+This is the central problem I keep seeing in AI-native development: <em>we can now produce code faster than we can understand it.</em> And yet, for an industry obsessed with artifacts, meticulously tracking commits, pull requests, and logs, we often throw away the one record that explains all of them: the agent session itself.
+</p>
+<p>
+The company I work at, <a href="https://entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Entire</a>, has been aiming to maintain velocity without sacrificing engineering integrity by preserving agent sessions alongside the tools developers already use. The full chain of AI-assisted work, including prompts, responses, tool calls, subagent activity, checkpoints, and the final commit, can all become part of the engineering context. The mechanics do not have to be heavy. We do this using lightweight <a href="https://entire.io/blog/agent-hooks-the-integration-layer-between-entire-cli-and-your-agent?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">hooks</a> around the agent and Git workflow.
+</p>
+<p>
+But the purpose of capturing session history is not for users to simply reread a diary of logs and transcripts. (A lot of people tell me, "So what, I don't want to read the logs!") Instead, session history can become an active surface for understanding, unlocking capabilities that standard Git diffs simply cannot support.
+</p>
+<p>
+When an engineer or agent needs to understand a complex block of autonomous code, the investigation should not stop at a timestamp, a commit hash, or a best guess. I want to be able to ask why this implementation exists, what prompt produced it, which agent or subagent touched it, and what validation or review context shaped the final result.
+</p>
+<p>
+If we want to build at this new speed without losing our grip on the codebase, a static diff of the final code is no longer enough. When the system breaks at 2:00 AM, we cannot rely only on tools built for a human pace to audit agent-to-human collaboration. To keep our systems reliable, we have to preserve more of the actual narrative of how the software came to be.
+</p>
+<p>
+Because in an AI-native world, the session is the story.
+</p>
+<p>
+Check us out on <a href="http://entire.io?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">entire.io</a> !
+</p>
+<p>
+<strong>You can listen to our </strong><strong><a href="https://open.spotify.com/episode/7nwblq1vppZesoInf656cN?si=gkwcvI66QN2yKJZ5Td3kQA&amp;trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">full conversation</a></strong><strong> on Spotify.</strong>
+</p>
+<p>
+And check out this episode of a crazy time I was on an AI coding game show for 
+ <a href="https://www.linkedin.com/company/codetv?trk=article-ssr-frontend-pulse_little-mention" rel="noopener noreferrer" target="_blank">CodeTV</a>
+  . I look back at this episode many times, and just think "Ugh, we should've used Entire. It would've made handing off work between my team so much easier."
+</p>
+<div>
+<button class="watch-original" data-clip="9AoMFGVffV0" data-start="0" aria-label="Play Devs vs. AI Agents: Build a Linear clone in 6 hours | The Greenfield Games S1.E1"><img alt="" loading="lazy" src="../_assets/video-covers/9AoMFGVffV0.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=9AoMFGVffV0" aria-label="YouTube · Devs vs. AI Agents: Build a Linear clone in 6 hours | The Greenfield Games S1.E1 ↗"></a>
+</div>
+<p>
+<br/>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

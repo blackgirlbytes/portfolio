@@ -1,0 +1,46 @@
+.mast {
+  color: white;
+  background: radial-gradient(ellipse at 62% 92%,#4484da 0,transparent 42%),
+    radial-gradient(ellipse at 83% 47%,#885ec8,transparent 42%),
+    radial-gradient(ellipse at 8% 76%,#155784,transparent 44%),#0d193e;
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+}
+.mast a,.mast h1{color:inherit}
+.mast::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(123deg,transparent 23%,#72fdff50 23.1%,transparent 36%,#ac9bff36 36.1%,transparent 57%);
+}
+nav{border-bottom:1px solid #cce8ff3d}
+.glass .spread{display:flex;position:relative;padding:clamp(48px,6vw,98px) 0}
+.pane{
+  flex:0 0 54%;z-index:1;padding:clamp(28px,3.5vw,56px);
+  border:1px solid #d9faff73;border-radius:28px;
+  backdrop-filter:blur(19px) saturate(135%);
+  background:linear-gradient(135deg,#ffffff24,transparent 46%,#acdfff1e),#0a1a4c5c;
+  box-shadow:inset 1px 1px 1px #ffffff49,inset -1px -1px 2px #bddfff26,0 30px 80px #04133342;
+}
+.glass .spread h1{font:400 clamp(50px,6.4vw,99px)/.98 Serif,Georgia,serif;letter-spacing:-.043em;margin:0}
+.pane em{display:block;color:#b3f8ff;font-style:normal}
+.pane h1 span{display:block;font:500 clamp(21px,2.1vw,34px)/1.19 Sans,sans-serif;letter-spacing:-.026em;margin:24px 0 30px}
+.by{border-top:1px solid #ffffff45;padding-top:20px}
+.origin{color:#e5efff}
+.town{position:absolute;width:65%;right:-6%;top:52%;transform:translateY(-50%);pointer-events:none}
+.copy h3{font-size:clamp(29px,3vw,40px);color:#273574}
+.copy pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#11214c}
+@media(max-width:840px){
+ .glass .spread{display:block;padding:28px 0}
+ .town{display:block;position:relative;top:auto;right:auto;transform:none;margin:-6px auto 0;width:min(100%,500px)}
+ .pane{position:relative;padding:24px}
+ .glass .spread h1{font-size:clamp(41px,10vw,64px)}
+ .pane h1 span{margin:16px 0 20px}
+ .by{padding-top:14px}
+}
+.origin time{white-space:nowrap}
+.glass .board{position:relative;display:flex;justify-content:space-evenly;align-items:start;width:min(90%,940px);margin:0 auto 36px;padding:22px 0 17px;background:#fbfcffea;backdrop-filter:blur(18px);border:1px solid white;border-radius:18px;color:#192a38}
+.board::before{content:"";position:absolute;left:12%;right:12%;top:52px;border-top:2px dashed #acbace}
+.station{text-align:center;position:relative;flex:1;font:700 clamp(11px,1.4vw,16px) 'Trebuchet MS',sans-serif;padding:0 3px}
+.house{width:clamp(40px,9vw,64px);height:60px;margin:0 auto 10px;background:#e7eef5;border:2px solid #ccd7e1;border-radius:8px;display:grid;place-items:center}
+.house svg{width:70%;max-width:37px;fill:none;stroke:#315d9f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:540px){.station b{display:block;max-width:8ch;margin:auto}.house{height:42px}.board::before{top:42px}}

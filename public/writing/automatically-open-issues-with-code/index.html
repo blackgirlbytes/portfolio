@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatically Open Issues with Code · Rizèl Scarlett</title>
+<meta name="description" content="Where have I been? I know I said I would write about automating workflows with Git and GitHub for the next 28 day s, and I missed more than a few days,…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/automatically-open-issues-with-code/index.html">
+<meta property="og:title" content="Automatically Open Issues with Code">
+<meta property="og:description" content="Where have I been? I know I said I would write about automating workflows with Git and GitHub for the next 28 day s, and I missed more than a few days,…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-02-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/automatically-open-issues-with-code/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/automatically-open-issues-with-code/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#372452;--type:#f3eaff;--spot:#e2c9ff;--face:Space;--weight:700}.tag{display:inline-block;background:#e4d3ff;color:#422475;padding:4px 16px;border-radius:50px;font-weight:700}.flow{justify-content:center}.flow span{background:#ffffff10}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="111"></script>
+</head>
+<body class="wide">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">G{Code} / Webhooks</div>
+<h1>Automatically Open Issues with Code</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/automatically-open-issues-with-code-51hb">dev.to</a> · <time datetime="2022-02-08">February 8, 2022</time></p>
+</div><div class="visual"><div class="flow"><span>star.created</span> → <span>handleStarringRepo</span> → <span>Pending invitation</span></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/8d9a9c5ba986cbd9ccbd.png" alt="Automatically Open Issues with Code">
+
+<h2>
+<a href="#where-have-i-been" name="where-have-i-been">
+</a>
+  Where have I been?
+</h2>
+<p>I know I said I would write about <a href="https://dev.to/github/28-days-of-github-automating-and-improving-your-workflow-4d6n">automating workflows with Git and GitHub for the next 28 day</a>s, and I missed more than a few days, but I'm back! My laptop stopped working recently, but I still plan to produce 28 DEV posts about improving automation and workflow.</p>
+<p>Anyways, we're here to talk about automation and my big plan to automate collaborator invitations on GitHub. Previously, I wrote about how I<a href="https://dev.to/github/developing-my-first-github-app-with-probot-3g0p"> developed a GitHub App with Probot </a>following the instructions laid out in the <a href="https://probot.github.io/docs/" rel="noopener noreferrer" target="_blank">Probot documentation</a> and <a href="https://bdougie.github.io/sls-probot-guide/" rel="noopener noreferrer" target="_blank">Brian Douglas' post</a>. The configuration process generated files that contained sample code. The sample code handles adding a comment if an actor opens an issue. Although my goal isn't to add a comment when an actor opens an issue, I leveraged the generated sample code as a template for what I wanted to build. </p>
+<h2>
+<a href="#designing-the-workflow" name="designing-the-workflow">
+</a>
+  Designing the Workflow
+</h2>
+<p>First, I had to define the workflow. I knew that I wanted to add people to the G{Code} organization without my intervention. However, I was worried about a few potential situations:</p>
+<ul>
+<li>I didn't want just anyone to join the organization. I didn't want to add bots, spammers, people unfamiliar with the organization, or toxic people to the community. Essentially, I was nervous about compromising the course material or receiving an onslaught of unwarranted pull requests. </li>
+<li>I wanted to create an easy way for users to request to join even if they were unfamiliar with GitHub's user interface. I want to include future contributors who aren't experienced software engineers or have stronger familiarity with another platform like GitLab.</li>
+</ul>
+<p>As a resolution for controlling who can join the organization, I decided to have requestors open an issue. That way, I could review the information in the issue and approve the request. It would require some effort, but I was willing to compromise if the onus to receive and accept the invitation was on the requestor. </p>
+<p>Opening an issue if you're unfamiliar with GitHub could be difficult, so I landed on this initial workflow: </p>
+<ol>
+<li>Actor stars the repo</li>
+<li>Issue opens with details prompting the actor to verify their reasons for joining the org
+</li>
+<li>I (or another G{Code} owner) approve</li>
+<li>Actor receives an invitation to join the organization </li>
+<li>Actor accepts and joins the organization</li>
+</ol>
+<h2>
+<a href="#automating-issue-creation" name="automating-issue-creation">
+</a>
+  Automating Issue Creation
+</h2>
+<p>To handle opening an issue if an actor stars the repo, I took the following steps:</p>
+<p><strong>I updated my GitHub App's permissions and events</strong></p>
+<p>In my previous <a href="https://dev.to/github/developing-my-first-github-app-with-probot-3g0p">post</a>, I developed a GitHub App. I found the app at this location:<a href="https://github.com/settings/apps" rel="noopener noreferrer" target="_blank">https://github.com/settings/apps</a> to edit it. In the Permissions and Events tab, I updated the user permissions and the events I wanted my app to subscribe to. In this case, I wanted my app to listen to and have access to when a user starred the repository. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fja0mzce7f20gwlo36fql.png"><img data-capture="" alt=" " height="920" loading="lazy" src="../_assets/293e5782499b0a265556.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F2mkazygygh2mn0ac1vus.png"><img data-capture="" alt=" " height="469" loading="lazy" src="../_assets/f562f2f919762ac26cb7.png" width="799"/></a></p>
+<p><strong>In my code, I updated the webhook event that my app should listen to.</strong></p>
+<p>Previously, my app was listening for newly opened issues. I changed it to listen to stars by updating<br/>
+<br/>
+<code>app.on("issues.opened", async (context) =&gt;</code><br/>
+</p>
+<p>to<br/>
+</p>
+<p><code>app.on("star", async (context) =&gt;</code><br/>
+</p>
+<p><strong>I wrote some code to create an issue if the repo is starred.</strong></p>
+<p>To accomplish this, I leveraged the context object, which holds the context of the triggered event, including the payload and helpers. Now, I can pass the data from the context object to GitHub API calls.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fv3ldaimdwzr1sggm3gdb.png"><img data-capture="" alt=" " height="530" loading="lazy" src="../_assets/52d93af9d3ffc2c6a7cf.png" width="800"/></a></p>
+<p><strong>I tested the application.</strong></p>
+<p>I tested the application's success by running <code>npm run start</code>. I starred the repo with my test GitHub user, and then I saw a newly created issue with the intended contents. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhft2fl7ncd8hj4sijjsi.png"><img data-capture="" alt=" " height="201" loading="lazy" src="../_assets/88ca1fb437fb457cc44f.png" width="800"/></a></p>
+<p><strong>I changed the app to only listen to “created” stars.</strong></p>
+<p>I noticed starring and un-starring in the repo created two issues, but I only wanted to create an issue if the user starred the repository. I figured anyone un-starring the repository is doing this inadvertently – either they didn't want to star the repo or accidentally unstarred it. Regardless, I don't want to have duplicate issues. To fix this, I changed the line<br/>
+</p>
+<p><code>app.on("star", async (context) =&gt;</code><br/>
+</p>
+<p>to<br/>
+</p>
+<p><code>app.on("star.created", async (context) =&gt;</code><br/>
+</p>
+<p><strong>I retrieved the stargazer’s GitHub handles.</strong></p>
+<p>I wanted to add the actor who starred the repo to the newly opened issue. That way, I'd identify the GitHub handle of the person requesting to join the organization. Fortunately, I found the information on who starred the repo in the context object as shown here:<br/>
+<br/>
+<code>const user = context.payload.sender.login</code><br/>
+<br/>
+ Now, I'm able to include information in the issue about the user. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsxk2bcfmt5i443n10k0m.png"><img data-capture="" alt=" " height="550" loading="lazy" src="../_assets/2fcd7a16307aaa8816ae.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fimndoss6o6ftuai7crkh.png"><img data-capture="" alt=" " height="292" loading="lazy" src="../_assets/100535dba8f4d24f1f1a.png" width="800"/></a></p>
+<p>This seems like a good stopping point because even though my project is not finished yet, I've enabled users to star my repo and open an issue to triage incoming requests. In my next post, I'll try programmatically adding a label to the open issues, so I can differentiate between issues that are requests to join the organization versus issues to improve G{Code} 's repositories. </p>
+<p>Take a look at the <a href="https://github.com/GCodeHouse/automation-invite" rel="noopener noreferrer" target="_blank">repo</a> to see the code I have so far,</p>
+<p><em>Want to learn more about automating with GitHub? Follow <a href="https://dev.to/github">GitHub</a> and <a href="https://dev.to/blackgirlbytes">me (@blackgirlbytes)</a> on DEV for more content. I'll try to post daily!</em> </p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your first contribution to a GitHub Action! · Rizèl Scarlett</title>
+<meta name="description" content="Why edit a GitHub Action? There are many reasons to edit a GitHub Action. Perhaps, you found an Action suited to your use case. It&#x27;s almost perfect, but…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/make-your-first-contribution-to-a-github-action/index.html">
+<meta property="og:title" content="Make your first contribution to a GitHub Action!">
+<meta property="og:description" content="Why edit a GitHub Action? There are many reasons to edit a GitHub Action. Perhaps, you found an Action suited to your use case. It&#x27;s almost perfect, but…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-01-13">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/make-your-first-contribution-to-a-github-action/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/make-your-first-contribution-to-a-github-action/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#f6f8fa;--type:#1f2328;--spot:#0056a9;--face:Manrope;--weight:700}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="114"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">GitHub Actions / Triage</div>
+<h1>Make your first contribution to a GitHub Action!</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-edit-a-github-action-3j14">dev.to</a> · <time datetime="2022-01-13">January 13, 2022</time></p>
+</div><div class="visual"><div class="editor"><b>.github/workflows/triage.yml</b><pre>name: &quot;Triage&quot;
+
+on:
+  issue_comment:
+    types:
+      - created
+      - edited</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/9114401aeb36b2d468d8.png" alt="Make your first contribution to a GitHub Action!">
+
+<h2>
+<a href="#why-edit-a-github-action" name="why-edit-a-github-action">
+</a>
+  Why edit a GitHub Action?
+</h2>
+<p>There are many reasons to edit a GitHub Action. Perhaps, you found an Action suited to your use case. It's almost perfect, but there's just one minor feature missing. Maybe you noticed a bug or edge case, or you have an idea to take the Action to the next level. </p>
+<p>One solution is to recreate the Action, make it your own, and add all the improvements you desire. The second and my preferred solution is to make a pull request for the Action you are already using. The latter encourages you to treat the Action as an open source project. In return, the benefits include:</p>
+<ul>
+<li>Expanding your developer network - This is a potential opportunity to interact with the creator of the Action.
+</li>
+<li>Technical Exposure - Editing an Action used by multiple developers means you have to think about how your edits will affect other users, which may expose you to new technological problems.</li>
+</ul>
+<p><strong>Caution:</strong> <em>Make sure you get the author's approval to add changes to their Action. The easiest way to do this is by opening an issue and starting a discussion with the author and/or other contributors. You don't want to spend time opening a pull request that the author doesn't want, and will eventually reject.</em></p>
+<h3>
+<a href="#my-reason" name="my-reason">
+</a>
+  My reason
+</h3>
+<p>Not to sound too nerdy, but I feel a rush of excitement and anticipation when I pick up an open source issue. I probably feel that way because I'm still relatively new to open source, and I've transitioned from writing production code every day to not writing production code at all. </p>
+<p>I picked up an issue earlier this month, but I didn't work on it immediately because of the holidays. When I returned a week later, a contributor reassigned the issue to themselves and opened a pull request. </p>
+<p>While I was impressed by the contributor's eagerness, speed, and clever solution, I felt disappointed for a brief moment. Until a friend and frequent contributor, <a class="mentioned-user" href="https://dev.to/mtfoley">@mtfoley</a>, helped me realize the root cause of the problem: the Contributor Take Action had a minor bug. </p>
+<p><strong>The TLDR:</strong> <a href="https://dev.to/github/assigning-new-contributors-to-issues-using-github-actions-1d27">The Contributor Take Action</a> allows contributors to self-assign issues by typing ".take" in a comment. However, if another contributor comments ".take" after the initial contributor self-assigns the issue, the Action will assign that issue to the subsequent contributor as well. </p>
+<p>Matthew helped me transform my disappointment into opportunity: I could fix the bug in Contributor Take Action. I will still get to push code, and I could reduce the chance of miscommunicated reassigned issues in open source projects that use this Action.</p>
+<h2>
+<a href="#how-to-test-and-edit" name="how-to-test-and-edit">
+</a>
+  How to Test and Edit
+</h2>
+<p>Contributing code to a GitHub Action is similar to contributing to any open source project. </p>
+<h3>
+<a href="#the-setup" name="the-setup">
+</a>
+  The Setup
+</h3>
+<p><strong>Step 1</strong>: Locate the Action on GitHub’s Marketplace</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fmvmyps5f47gfy3f3m65h.png"><img data-capture="" alt="Image with screenshot of Action on GitHub Marketplace" height="709" loading="lazy" src="../_assets/26b5576722a5d5fcde41.png" width="800"/></a></p>
+<p><strong>Step 2:</strong> Find the repository for the Action. The URL for the repository is underneath the "Links" section. Once you click that link, it should lead you to the repository.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fa6itlb6txkuwzgzaxjlw.png"><img data-capture="" alt="Links to the repository are shown in this image" height="709" loading="lazy" src="../_assets/0cd73f0f39d59fbc94ac.png" width="800"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsno34hqhpoflq7r9bl7p.png"><img data-capture="" alt="Screenshot of the Action's repository" height="552" loading="lazy" src="../_assets/865d5030306620710015.png" width="800"/></a></p>
+<p><strong>Step 3:</strong> Fork the repository by pressing the fork button on the top right.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fpakt07o1fj57eoqbl2hn.png"><img data-capture="" alt="Screenshot indicating where the fork button is" height="552" loading="lazy" src="../_assets/1ef58d6d2f9dba608ce9.png" width="800"/></a></p>
+<p><strong>Step 4:</strong> Once the project is forked, you should have a copy of the repository. Head over to your copy and clone the repository or open it up in Codespaces.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fd9ez74mnf38rem8xx1mc.png"><img data-capture="" alt="Screenshot of cloned repository" height="405" loading="lazy" src="../_assets/c2c918d5dd2239edd245.png" width="799"/></a></p>
+<p><strong>Step 5:</strong> Set up a repository for testing and follow the directions written in the Action’s ReadMe.</p>
+<p>In my case, I used a repository I made for sandboxing and playing around with actions called <a href="https://github.com/blackgirlbytes/deploy-with-actions" rel="noopener noreferrer" target="_blank">deploy-with-actions</a>. Inside of my deploy-with-actions repository, I created a .github/workflows directory. Inside that directory, I created a take.yml file, and I pasted the workflow written in YAML from the take-action repository's README into that file.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>
+<span class="c1"># .github/workflows/take.yml </span>
+
+<span class="na">name</span><span class="pi">:</span> <span class="s">Assign issue to contributor</span>
+
+<span class="na">on</span><span class="pi">:</span> 
+
+  <span class="na">issue_comment</span><span class="pi">:</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+
+  <span class="na">assign</span><span class="pi">:</span>
+
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Take an issue</span>
+
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+
+    <span class="na">steps</span><span class="pi">:</span>
+
+    <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">take the issue</span>
+
+      <span class="na">uses</span><span class="pi">:</span> <span class="s">bdougie/take-action@main</span>
+
+      <span class="na">env</span><span class="pi">:</span>
+
+        <span class="na">GITHUB_TOKEN</span><span class="pi">:</span> <span class="s">${{ github.token }}</span>
+
+      <span class="na">with</span><span class="pi">:</span>
+
+        <span class="na">message</span><span class="pi">:</span> <span class="s">Thanks for taking this issue! Let us know if you have any questions!</span>
+
+</code></pre>
+</div>
+<p><strong>Step 6:</strong> Point the workflow to your forked Action. You can even point it to a different branch or commit. It should look like:  </p>
+<p><code>uses: {username}/{repo_name}@{branch_name}</code></p>
+<p>For instance, I changed<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>
+ <span class="na">uses</span><span class="pi">:</span> <span class="s">bdougie/take-action@main</span>
+
+</code></pre>
+</div>
+<p>to<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>
+ <span class="na">uses</span><span class="pi">:</span> <span class="s">blackgirlbytes/take-action@handle-if-assigned</span>
+
+</code></pre>
+</div>
+<h3>
+<a href="#actually-testing" name="actually-testing">
+</a>
+  Actually Testing
+</h3>
+<p><strong>Step 6:</strong> First, let's check that the Action is working as expected by triggering the Action. After I committed and pushed all the files from the set up above, in my case, I opened up an issue and commented ".take" from a GitHub user account I created for testing. To be clear, I did this in my repository that is using the Action called deploy-with-actions, not the repository for the Action. As expected, I received a message that said, "Thanks for taking this on! If you have not already, join the conversation in our Discord."</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsn576rf4qyy2pjrt4q4p.png"><img data-capture="" alt="Screenshot of fake user commenting and a GitHub bot responding " height="249" loading="lazy" src="../_assets/22c3f1c3ceb00edaa878.png" width="799"/></a></p>
+<p><strong>Step 7:</strong> Time to debug! Try editing your Action and adding a few log statements. You can read the documentation <a href="https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/enabling-debug-logging" rel="noopener noreferrer" target="_blank">here</a> to learn more about debugging logs. Here’s an example of some edits I made to blackgirlbytes/take-action/action.yml on the handle-if-assigned branch.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight yaml" tabindex="0"><code>
+<span class="na">name</span><span class="pi">:</span> <span class="s">contributor-takes-action</span>
+
+<span class="na">description</span><span class="pi">:</span> <span class="s">This is an action to assign yourself to an issue for a repo you are not a contributor to.</span>
+
+<span class="na">author</span><span class="pi">:</span> <span class="s">Brian Douglas</span>
+
+<span class="na">branding</span><span class="pi">:</span>
+
+  <span class="na">icon</span><span class="pi">:</span> <span class="s1">'</span><span class="s">thumbs-up'</span>
+
+  <span class="na">color</span><span class="pi">:</span> <span class="s1">'</span><span class="s">white'</span>
+
+<span class="na">inputs</span><span class="pi">:</span>
+
+  <span class="na">message</span><span class="pi">:</span>
+
+    <span class="na">description</span><span class="pi">:</span> <span class="s1">'</span><span class="s">Message</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">prospective</span><span class="nv"> </span><span class="s">contributor'</span>
+
+    <span class="na">required</span><span class="pi">:</span> <span class="kc">false</span>
+
+    <span class="na">default</span><span class="pi">:</span> <span class="s1">'</span><span class="s">'</span>
+
+<span class="na">runs</span><span class="pi">:</span>
+
+  <span class="na">using</span><span class="pi">:</span> <span class="s2">"</span><span class="s">composite"</span>
+
+  <span class="na">steps</span><span class="pi">:</span>
+
+    <span class="pi">-</span>
+
+      <span class="na">run</span><span class="pi">:</span> <span class="pi">|</span>
+
+        <span class="s">BODY="$(jq '.comment.body' $GITHUB_EVENT_PATH)"</span>
+
+        <span class="s">ISSUE_NUMBER="$(jq '.issue.number' $GITHUB_EVENT_PATH)"</span>
+
+        <span class="s">LOGIN="$(jq '.comment.user.login' $GITHUB_EVENT_PATH | tr -d \")"</span>
+
+        <span class="s">REPO="$(jq '.repository.full_name' $GITHUB_EVENT_PATH | tr -d \")"</span>
+
+        <span class="s">ISSUE_JSON="$(jq '.issue' $GITHUB_EVENT_PATH)"</span>
+
+        <span class="s">ISSUE_CURRENTLY_ASSIGNED=`echo $ISSUE_JSON | jq '.assignees | length == 0'`</span>
+
+        <span class="s">if [[ $BODY == *".take"* ]]; then</span>
+
+          <span class="s">if [[ "$ISSUE_CURRENTLY_ASSIGNED" == true ]]; then</span>
+
+            <span class="s">echo "$ISSUE_CURRENTLY_ASSIGNED"</span>
+
+            <span class="s">echo "Assigning issue $ISSUE_NUMBER to $LOGIN"</span>
+
+            <span class="s">echo "Using the link: https://api.github.com/repos/$REPO/issues/$ISSUE_NUMBER/assignees"</span>
+
+            <span class="s">curl -H "Authorization: token $GITHUB_TOKEN" -d '{"assignees":["'"$LOGIN"'"]}' https://api.github.com/repos/$REPO/issues/$ISSUE_NUMBER/assignees</span>
+
+            <span class="s">if [[ ! -z $INPUT_MESSAGE ]]; then</span>
+
+              <span class="s">jq -n -r --arg body "$INPUT_MESSAGE" '{body: $body}' &gt; payload.json</span>
+
+              <span class="s">curl -X POST -H "Authorization: token $GITHUB_TOKEN" --data @payload.json https://api.github.com/repos/$REPO/issues/$ISSUE_NUMBER/comments</span>
+
+            <span class="s">fi</span>
+
+          <span class="s">else</span>
+
+            <span class="s">echo "This issue is currently assigned to a different user"</span>
+
+          <span class="s">fi</span>
+
+        <span class="s">fi</span>
+
+      <span class="na">shell</span><span class="pi">:</span> <span class="s">bash</span>
+
+      <span class="na">env</span><span class="pi">:</span>
+
+        <span class="na">INPUT_MESSAGE</span><span class="pi">:</span> <span class="s2">"</span><span class="s">${{</span><span class="nv"> </span><span class="s">inputs.message</span><span class="nv"> </span><span class="s">}}"</span>
+
+</code></pre>
+</div>
+<p><strong>Step 8:</strong> Check the results by reading the Actions logs and continue to modify the code until you get your desired results. I found my Actions logs by heading to the deploy-with-actions repository and clicking on the Actions tab. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fzbv4m2hshnkwiw96lc81.png"><img data-capture="" alt="Screenshot of Action logs" height="387" loading="lazy" src="../_assets/30c3914698749d53c230.png" width="799"/></a></p>
+<p><strong>Step 9:</strong> Once you have a working solution, commit and push your changes, and create a pull request. Make a pull request comparing forks instead of branches.</p>
+<p>You can find my PR <a href="https://github.com/bdougie/take-action/pull/6" rel="noopener noreferrer" target="_blank"> here</a>. In this PR, I made a pull request comparing my branch to the author’s branch. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5xtogdljpng9yelxmwc3.png"><img data-capture="" alt="Screenshot of the pull request being compared" height="392" loading="lazy" src="../_assets/07d43b2e0582a50419ad.png" width="800"/></a></p>
+<p>Although this solution was successfully merged, I have more to add. My initial implementation doesn’t comment or assign the subsequent contributors, but now I’m working on adding a response or feedback for contributors to understand why they weren’t assigned if the issue was already assigned to another contributor. You can check out my work in progress pull request <a href="https://github.com/bdougie/take-action/pull/8" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p>If you like this content, give me a follow or comment below!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

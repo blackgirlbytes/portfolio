@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Use AI to Build Frontend Apps: My Candid, Messy Process · Rizèl Scarlett</title>
+<meta name="description" content="I&#x27;ve noticed that some of the pushback against using AI to code stems from people not knowing how to use it. I know, I know you&#x27;ve heard the “skill issue”…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-use-ai-to-build-frontend-apps-my-candid-messy-process/index.html">
+<meta property="og:title" content="How I Use AI to Build Frontend Apps: My Candid, Messy Process">
+<meta property="og:description" content="I&#x27;ve noticed that some of the pushback against using AI to code stems from people not knowing how to use it. I know, I know you&#x27;ve heard the “skill issue”…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-11-04">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-use-ai-to-build-frontend-apps-my-candid-messy-process/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-use-ai-to-build-frontend-apps-my-candid-messy-process/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{background:#fff;padding:4%;border-radius:20px;box-shadow:0 12px var(--tone)}.visual details{border:0}.visual summary{font-size:1.15em}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="58"></script>
+</head>
+<body style="--bg:#fff3ed;--ink:#291648;--tone:#f9a2c6;--paper:#fff;--face:Serif;--weight:400;--spacing:-.025em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How I Use AI to Build Frontend Apps: My Candid, Messy Process</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/goose_oss/how-i-use-ai-to-build-frontend-apps-my-candid-messy-process-3ehk">dev.to</a> · <time datetime="2025-11-04">November 4, 2025</time></p>
+</div><div class="visual"><details open name="preview"><summary>Iteration 01</summary><img src="../_assets/5b877d2e4524b25a988a.png" alt=""></details><details  name="preview"><summary>Iteration 02</summary><img src="../_assets/3c3a2fcb354226c27627.png" alt=""></details></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/1ca2b7ef5c1acdb7efde.png" alt="How I Use AI to Build Frontend Apps: My Candid, Messy Process">
+
+<p>I've noticed that some of the pushback against using AI to code stems from people not knowing <strong>how</strong> to use it. I know, I know you've heard the “skill issue” joke before, and it sounds annoying, but it's kind of true.</p>
+<p>I also see a spectrum of people who are trying to accept using AI, but they don't seem to ever take the time to "chisel," as Patrick Erichson phrased it, or <strong>re</strong>fine what the AI agent outputs. They definitely submit AI slop, and it makes me cringe.</p>
+<p>And I know what you’re thinking: <em>Isn’t AI supposed to make me faster? If I have to edit the code, then how is that making me faster?</em></p>
+<p>It's faster on ideation, not necessarily quality. I think a lot of times, as engineers, we spend time thinking about the <em>how</em> because we don't want to waste time and investment on something that ends up not looking good or providing a good user experience. But with AI, you can quickly prototype ideas and choose the best one.</p>
+<p>I want to show people how I do it. I've tried on livestreams, but I'm not successful. I think this is because I'm shy or embarrassed about my process. People typically use "plan mode" and do all these fancy-pants strategies with their AI agents. I am messy, but my messiness really does work. And I think more people could learn from my process (different things work for different people). </p>
+<p>Here's my final output: <a href="https://nokeyboardsallowed.dev/" rel="noopener noreferrer" target="_blank">https://nokeyboardsallowed.dev/</a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbxy7veu4o935szidq417.png"><img data-capture="" alt=" " height="444" loading="lazy" src="../_assets/5b877d2e4524b25a988a.png" width="799"/></a></p>
+<hr/>
+<h2>
+<a href="#the-goal-a-lastminute-landing-page" name="the-goal-a-lastminute-landing-page">
+</a>
+  🎯 The Goal: A Last-Minute Landing Page
+</h2>
+<p>Here was my goal: I had to build a landing page for a Hackathon site. This was fairly easy to conceptualize without AI, except that I'm not great at design. I kept spending hours trying out different things, then abandoning them for things I perceived as higher priority or more enjoyable.</p>
+<p>Sometimes, by the time I would get to a good idea, it would be 5 PM, and my crying, very wiggly baby would be home. I'd have to say goodbye to any more time I'd spend on it. Weeks went by, and the due date was approaching. In that particular moment, I also needed to hop on a plane in a few hours, so I didn’t have a lot of time to work on it. (Side note: I don’t know how people code with slow plane wifi).  </p>
+<p>So I brought in some “design expertise”, but I really, really did not want LLM lavender. </p>
+<hr/>
+<h2>
+<a href="#part-1-brainstorming-with-claude-sonnet" name="part-1-brainstorming-with-claude-sonnet">
+</a>
+  Part 1: Brainstorming with Claude Sonnet 🧠
+</h2>
+<p>The first thing I did was chat with <a href="http://claude.ai" rel="noopener noreferrer" target="_blank">Claude</a>. I used <strong>Claude Sonnet 4</strong> to help me brainstorm what I would do and come up with a quality prompt to give an AI agent so that I'd be less frustrated with the output.</p>
+<p><em>This is an abridged version because the conversation was pretty long.</em></p>
+<p>First, I gave Claude some context:</p>
+<blockquote>
+<p><strong>Me:</strong> need to make a hackathon landing page. help me brainstorm. the hackathon challenge will be this so im thinking we can have a hackathon landing page that reflects the theme in some type of way but lets brainstorm ideas first before we build. This is the challenge.<br/>
+<strong>The Challenge:</strong> Build an app using unconventional inputs. Voice commands, gestures, facial expressions, anything other than the traditional keyboard and mouse.</p>
+</blockquote>
+<p>Claude offered five visual theme ideas, but I had already thought of those. I was just priming Claude with the context, laying the foundation. So, I came to Claude with a follow-up idea that I thought could push us forward. I wanted the hackathon landing page to be a demonstration of what a possible submission could be.</p>
+<blockquote>
+<p><strong>Me:</strong> i was thinking theres a regular mode and then an unconventional mode..if that makes sense..unconventional mode could have a web cam or something with gestures</p>
+</blockquote>
+<p>Of course, Claude glazed me:</p>
+<blockquote>
+<p><strong>Claude:</strong> OH that's BRILLIANT! 🤯 So like a meta experience where the landing page itself demonstrates the challenge!</p>
+</blockquote>
+<p>Claude proposed the following:</p>
+<ul>
+<li>
+<strong>Regular Mode:</strong> Traditional navigation
+</li>
+<li>
+<strong>Unconventional Mode:</strong> Webcam + gesture controls with MediaPipe/TensorFlow.js</li>
+</ul>
+<p>But I got the vibe that Claude might interpret "regular mode" to be a plain site. I wanted that even if people didn't enable unconventional mode, the site would still look pretty and like I tried. Both modes should be impressive in their own way, so I said:</p>
+<blockquote>
+<p><strong>Me:</strong> but i dont want the regular mode to look too boring..you know..</p>
+</blockquote>
+<p>Claude came to terms with the idea, and I prompted:</p>
+<blockquote>
+<p><strong>Me:</strong> build pls</p>
+</blockquote>
+<p>I wanted to see if my ideas actually aligned with Claude's.</p>
+<h3>
+<a href="#the-iteration-process" name="the-iteration-process">
+</a>
+  The Iteration Process
+</h3>
+<p>Then, I came up with a random idea, but I didn't know how to implement it. I liked what it created, but I wanted to explore what an additional layer could look like.</p>
+<blockquote>
+<p><strong>Me:</strong> could we explore this idea but with a more cli/terminal feel..help me brainstorm</p>
+</blockquote>
+<p>Claude gave me 8 ideas. I couldn't decide, so I asked Claude:</p>
+<blockquote>
+<p><strong>Me:</strong> which is best to you</p>
+</blockquote>
+<p>Claude chose, and then I prompted it to build what it was imagining.</p>
+<p>I liked what it built... kinda. But it went so far away from what we initially built, and it didn't have a professional polish, so I prompted:</p>
+<blockquote>
+<p><strong>Me:</strong> how can we combine ideas from before with the professional interface because i actually still liked that</p>
+</blockquote>
+<p>It showed me a possible way to combine it, but I still was displeased, so I prompted it:</p>
+<blockquote>
+<p><strong>Me:</strong> i feel like the terminal mode and the professional mode can be more closely integrated</p>
+</blockquote>
+<p>Claude gave me 8 ideas, and I asked Claude “which is best to you” again. But I disagreed with its choice. So I told it that I liked a different option. I had a specific vision, and I wasn’t going to turn off my brain or not critically think just because an AI tool said something. In fact, in these moments, I've never had more confidence. I’m typically a little worried about hurting human beings' feelings, but AI tools don’t have feelings, so I freely disagree with them.</p>
+<h3>
+<a href="#finalizing-the-prompt" name="finalizing-the-prompt">
+</a>
+  Finalizing the Prompt
+</h3>
+<p>I liked its new build, but I had more feedback. The hackathon page was supposed to include subagents, and while it did, it misrepresented how our subagents worked, which was understandable (I don’t think it’s familiar with the concept), so I explained:</p>
+<blockquote>
+<p><strong>Me:</strong> i think there should be more output of what the subagents are doing in the background. here's an example of how people use them..I can have subagents with roles like Planner, Project Manager, Architect, Frontend Dev, Backend Dev, QA Engineer, Tech Writer. Each with specific roles in the development lifecycle</p>
+</blockquote>
+<p>It got to a place that I liked, so now I could give specific iterative feedback on small things like:</p>
+<ul>
+<li>
+<strong>Me:</strong> "maybe the developer view should be open by default"
+</li>
+<li>
+<strong>Me:</strong> "The color scheme of the subagents panel should match the rest of the website"
+</li>
+<li>
+<strong>Me:</strong> "can you keep goose lowercase..and goose is an open source AI agent..not an ai framework"</li>
+</ul>
+<p>Then I asked Claude to come up with a final prompt that I could give an AI agent:</p>
+<blockquote>
+<p><strong>Me:</strong> okay let's write out a prompt for this entire thing then keep the prompt super simple to allow the ai agent to be creative and do its thing. dont be too pedantic..but give it the information needed</p>
+</blockquote>
+<p>Here’s what it gave me:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>Build a hackathon landing page with a unique dual-experience design that demonstrates the hackathon's core concept through the page itself.
+
+HACKATHON CONTEXT:
+This hackathon challenges participants to build apps using unconventional inputs (voice, gestures, facial expressions, etc.) instead of keyboard and mouse. Participants must use goose, an AI agent that can use specialized subagent teams.
+
+CORE DESIGN PHILOSOPHY:
+The landing page should be a meta-demonstration of the challenge. It needs two distinct modes that visitors can toggle between:
+
+MODE 1 - PROFESSIONAL/POLISHED:
+- A modern, impressive landing page that's already visually striking on its own
+- Don't make this boring or plain - it should have personality and wow-factor
+- Should hint at interactivity and the unconventional theme
+- Use contemporary web design trends and create something that feels premium
+- Include smooth animations, micro-interactions, and life/motion throughout
+
+MODE 2 - UNCONVENTIONAL INPUTS:
+- When activated, demonstrates gesture/voice control capabilities
+- Shows webcam feed with hand tracking visualization
+- Displays gesture control instructions
+- Simulates (or actually implements) gesture-based navigation
+- The UI can transform or add overlays to show this alternative interaction mode
+
+THE KEY INSIGHT:
+Mode 1 shouldn't be a "boring regular website" - both modes should be impressive in different ways. Think of Mode 1 as a beautiful sports car parked (professional, polished, stunning) and Mode 2 as actually driving it (interactive, gesture-controlled, immersive).
+
+REQUIRED CONTENT SECTIONS:
+1. Hero - Introduce the hackathon with impact
+2. The Challenge - Explain the unconventional inputs requirement, no keyboard/mouse allowed
+3. The Tool (goose) - Explain that participants must use goose AI framework to create specialized subagent teams
+4. Call to Action - Registration
+
+5. THE SUBAGENT PANEL:
+Include a side panel (open by default) that shows goose subagents actively working. This simulates a real development workflow with specialized agents:
+- Planner (defines vision)
+- Project Manager (breaks down tasks)
+- Architect (sets up structure)
+- Frontend Developer (builds UI)
+- Backend Developer (API logic)
+- QA Engineer (tests)
+- Tech Writer (documentation)
+
+Show these agents actually working through tasks with activity logs and status updates. Make it feel like you're watching a development team collaborate in real-time.
+
+TECHNICAL IMPLEMENTATION:
+- Toggle button to switch between modes (make it prominent and enticing)
+- When in unconventional mode: show webcam preview, gesture tracking visualization, control instructions
+- Smooth transitions between modes
+- Consider using MediaPipe or TensorFlow.js for actual hand tracking if you want it functional
+- The page should work gracefully even if webcam permission is denied
+
+CREATIVE FREEDOM:
+You have complete freedom on:
+- Visual style and aesthetic direction (cyberpunk, minimalist, brutalist, glassmorphic, whatever you think fits)
+- Color palette
+- Typography choices
+- Animation style
+- Layout structure
+- How the two modes relate to each other visually
+- The transition between modes
+
+THE GOAL:
+Create a landing page where the experience itself teaches visitors what the hackathon is about. Someone should visit this page and immediately understand "unconventional inputs" through interaction, not just reading. Make both modes compelling in their own right - don't sacrifice one for the other.
+
+WHAT SUCCESS LOOKS LIKE:
+- Visitors are impressed by Mode 1 and think "this is slick"
+- Visitors are intrigued by the mode toggle and want to try it
+- Visitors switch to Mode 2 and think "oh THAT'S what unconventional inputs means"
+- The page feels cohesive even with two different modes
+- The page is memorable and makes people excited about the hackathon
+
+Build something that pushes boundaries and shows creativity while being functional and accessible.
+
+</code></pre>
+</div>
+<p>Then, I copied and pasted the prompt into Loveable, ChatGPT, and <a href="https://goose-docs.ai/" rel="noopener noreferrer" target="_blank">goose</a>. I compared the output for all three. Loveable had the best design.</p>
+<p>Here's what Loveable gave me:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F4x2mxon0y8plco4rd5lp.png"><img data-capture="" alt=" " height="424" loading="lazy" src="../_assets/3c3a2fcb354226c27627.png" width="800"/></a></p>
+<hr/>
+<h2>
+<a href="#part-2-building-the-ui-with-loveable" name="part-2-building-the-ui-with-loveable">
+</a>
+  Part 2: Building the UI with Loveable 🎨
+</h2>
+<p>I don’t know what combination of LLMs + system prompt they have, but it’s great. I went to Loveable because I knew it would come out super polished.</p>
+<p>Loveable gave me what I wanted, so I exported the code locally to my computer so I could continue working with it via goose.</p>
+<hr/>
+<h2>
+<a href="#part-3-working-with-goose-my-codebase-agent" name="part-3-working-with-goose-my-codebase-agent">
+</a>
+  Part 3: Working with goose (My Codebase Agent) ⚙️
+</h2>
+<p>When I'm working with goose, I have a <a href="https://goose-docs.ai/docs/guides/context-engineering/using-goosehints" rel="noopener noreferrer" target="_blank"><code>goosehints</code></a> file that says <strong>make a commit for every change</strong>. I also set up the Git repo for the working directory and connected it locally and remotely. This way, if there’s something I don't like, I can easily roll back.</p>
+<p>I moved to goose because I know it can see the whole landscape of my codebase and it has information about itself since it’s <code>goose</code>. I used Claude Sonnet 4 as the LLM for goose.</p>
+<h3>
+<a href="#getting-familiar" name="getting-familiar">
+</a>
+  Getting Familiar
+</h3>
+<p>I told goose to get familiar with the app by prompting it to look through the codebase and look at what was running on <code>localhost:8000</code>.</p>
+<blockquote>
+<p><strong>goose:</strong> Pushed back and said it cant look at <code>localhost:8000</code>.</p>
+<p><strong>Me:</strong> I pushed back again and reminded it that yes it can with the chrome dev tools mcp server.</p>
+</blockquote>
+<p>Of course, it said I was absolutely right! goose gave me a summary of what the site was about, so that was perfect that it knew and I didn't have to explain.</p>
+<h3>
+<a href="#adding-features-and-iterating-on-placement" name="adding-features-and-iterating-on-placement">
+</a>
+  Adding Features and Iterating on Placement
+</h3>
+<p>I told it my next steps:</p>
+<blockquote>
+<p><strong>Me:</strong> Because we're challenging them to use new technology, I want to link them to our documentation. How do you think I should do that?<br/>
+Here's our main docs: <code>https://block.github.io/goose/docs/category/guides</code><br/>
+Here's our installation: <code>https://block.github.io/goose/docs/getting-started/installation</code><br/>
+Here's our subagents docs: <code>https://block.github.io/goose/docs/guides/subagents</code><br/>
+Where do you think I should add this? Should I just have one link to main docs, or should I include all three? How should it look design wise?</p>
+</blockquote>
+<p>goose took a maximalist approach: it created a comprehensive "Get Started" section with:</p>
+<ul>
+<li>Three resource cards (Documentation, Installation, Subagents)
+</li>
+<li>Primary styling for main docs
+</li>
+<li>Quick start flow for hackathon participants
+</li>
+<li>Positioned between Challenge and Registration</li>
+</ul>
+<p>I thought it was too much, so I suggested:</p>
+<blockquote>
+<p><strong>Me:</strong> I was thinking one singular button that says read the docs would've worked</p>
+</blockquote>
+<p>Then I asked for placement advice:</p>
+<blockquote>
+<p><strong>Me:</strong> What do you think of the placement? Take a look at the entire site, it's on localhost 8080.</p>
+<p><strong>goose:</strong> (After some technical back-and-forth getting Chrome DevTools working) Analyzed the full page flow:</p>
+<ul>
+<li>Current placement: Button after "The Challenge" section
+</li>
+<li>Suggested improvement: <strong>Move to "Meet goose" section instead</strong>
+</li>
+<li>Reasoning: Better flow: Hero → Meet goose + Docs → Video → Challenge → Registration; Natural progression: Introduce tool → Learn tool → See it → Apply it; Higher conversion: People read docs when curious about tool, not when focused on challenge.</li>
+</ul>
+</blockquote>
+<p>I asked goose to make it mobile responsive and implement dark mode and light mode themes.</p>
+<h3>
+<a href="#the-debugging-dance" name="the-debugging-dance">
+</a>
+  The Debugging Dance
+</h3>
+<p>Then I asked it to add the ability to respond to voice input. I suggested we use MediaPipe. It agreed and then reminded me that I should actually use the browser’s Web Speech API.</p>
+<p>We then went back and forth on debugging the functionality together. Well, more like goose did the debugging and I reported that it didn't work.</p>
+<blockquote>
+<p><strong>Me:</strong> Voice control stopped working</p>
+<p><strong>goose:</strong> (Fixes permissions)</p>
+<p><strong>Me:</strong> No, it's flickering and spazzing</p>
+<p><strong>goose:</strong> (Checks console, finds restart loop)</p>
+<p><strong>goose:</strong> (First fix attempt)</p>
+<p><strong>Me:</strong> Still not listening</p>
+<p><strong>goose:</strong> (Checks console again, more investigation)</p>
+<p><strong>goose:</strong> (Second fix attempt)</p>
+<p><strong>Me:</strong> Still says ready but doesn't react</p>
+<p><strong>goose:</strong> (Final solution: Decides to just use a manual Start/Stop button)</p>
+<p><strong>Result:</strong> Voice control works, but with manual activation.</p>
+</blockquote>
+<hr/>
+<h2>
+<a href="#adding-easter-eggs" name="adding-easter-eggs">
+</a>
+  Adding Easter Eggs
+</h2>
+<p>Then, I just started adding features and easter eggs for fun. For this step, I didn't manually edit the code much because I knew this was just a simple frontend with no backend complexities that needed to be managed, and this site would only be used for a month. However, I made sure there were no bugs that showed up in the console or any buggy user experience. If there were state management issues, I shared them and made suggestions for how goose should fix, and sometimes goose countered with better suggestions.</p>
+<p>In the end, I had a landing page that I could control using my voice or hand gestures. I completed the project in half a day. This was immense progress, considering I'd been trying to build the site since August, repeatedly abandoning it after losing focus due to broken attempts. Despite having to pause for family and packing, the AI-driven approach sped up my experience immensely. My specific workflow for this build was a messy but effective iterative process: Claude for brainstorming the perfect prompt, Loveable for nailing the visual polish, and finally goose to rapidly iterate on the code. </p>
+<p><em>What does your AI workflow look like?</em> </p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  background: #fbfcff;
+  color: #192638;
+  font:
+    clamp(18px, 1.55vw, 21px)/1.7 Georgia,
+    serif;
+}
+header {
+  background: #101b2c;
+  color: #f9f8ff;
+  text-align: center;
+}
+nav,
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 600 15px/1.5 system-ui;
+  padding: 30px 0;
+}
+nav {
+  max-width: min(90%, 1100px);
+  margin: auto;
+  border-bottom: 1px solid #30405b;
+}
+header a,
+header p {
+  color: #87efcf;
+}
+nav a,
+footer a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+header p {
+  font: 16px monospace;
+}
+header img {
+  width: min(100%, 850px);
+  display: block;
+  margin: 32px auto 0;
+}
+h1,
+h2,
+h3 {
+  font-family: system-ui;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+h1 {
+  max-width: 1000px;
+  padding: 0 4%;
+  margin: 54px auto 25px;
+  font-size: clamp(36px, 5vw, 66px);
+}
+main {
+  margin: 54px auto;
+  width: min(89%, 710px);
+}
+h2 {
+  margin-top: 1.65em;
+  font-size: clamp(30px, 3vw, 39px);
+}
+a {
+  color: #086354;
+  text-underline-offset: 3px;
+}
+video {
+  display: block;
+  width: min(96vw, 860px);
+  margin: 32px 0 32px 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 5/2;
+  border-radius: 12px;
+  background: #103d3b;
+}
+pre {
+  overflow: auto;
+  padding: 22px;
+  background: #101b2c;
+  color: #87efcf;
+  border-radius: 10px;
+}
+code {
+  font-size: 0.85em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: clamp(13px, 1.4vw, 17px)/1.5 system-ui;
+}
+th,
+td {
+  padding: 12px 5px;
+  text-align: right;
+  border-bottom: 1px solid #ccd2dd;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+tr:nth-child(3) {
+  color: #096355;
+  background: #e1f6ee;
+}
+.options {
+  list-style: none;
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  padding: 0;
+  font: 17px/1.6 system-ui;
+}
+footer {
+  margin-top: 56px;
+  border-top: 1px solid #ccd2dd;
+}

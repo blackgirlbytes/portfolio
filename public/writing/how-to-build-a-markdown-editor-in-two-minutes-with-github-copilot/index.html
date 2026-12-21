@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build a markdown editor in two minutes (with GitHub Copilot) · Rizèl Scarlett</title>
+<meta name="description" content="Table of Contents This blog post is long. Click this dropdown for a smoother navigation experience! Use GitHub Copilot to build a markdown editor…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-markdown-editor-in-two-minutes-with-github-copilot/index.html">
+<meta property="og:title" content="How to build a markdown editor in two minutes (with GitHub Copilot)">
+<meta property="og:description" content="Table of Contents This blog post is long. Click this dropdown for a smoother navigation experience! Use GitHub Copilot to build a markdown editor…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-06-17">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-markdown-editor-in-two-minutes-with-github-copilot/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-build-a-markdown-editor-in-two-minutes-with-github-copilot/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="83"></script>
+<link rel="stylesheet" href="../_assets/media.css"><script defer src="../_assets/media.js"></script></head>
+<body class="editor">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How to build a markdown editor in two minutes (with GitHub Copilot)</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-to-build-a-markdown-editor-in-two-minutes-with-github-copilot-khb">dev.to</a> · <time datetime="2023-06-17">June 17, 2023</time></p>
+</div><section aria-label="Markdown demo">
+<textarea aria-label="Type markdown here" placeholder="Type markdown here" maxlength="700">## markdown preview</textarea>
+<output aria-label="Preview" aria-live="polite"></output></section>
+<script>
+const area = document.querySelector('.editor textarea');
+const preview = document.querySelector('.editor output');
+function render() {
+  preview.replaceChildren();
+  for (const line of area.value.split('\n')) {
+    const heading = line.match(/^(#{1,6}) /);
+    const block = document.createElement(heading ? 'span' : 'div');
+    if (heading) block.style.fontSize = (2.1 - .2 * heading[1].length) + 'em';
+    for (const part of line.slice(heading?.[0].length || 0).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)) {
+      const size = part.startsWith('**') ? 2 : 1;
+      if (part.startsWith('*') && part.endsWith('*') && part.length > size * 2) {
+        const el = document.createElement(size === 2 ? 'strong' : 'em');
+        el.textContent = part.slice(size, -size);
+        block.append(el);
+      } else block.append(part);
+    }
+    preview.append(block);
+  }
+}
+area.addEventListener('input', render);
+render();
+</script></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/3c625517b8fc960c883f.png" alt="How to build a markdown editor in two minutes (with GitHub Copilot)">
+
+<h2>
+<a href="#table-of-contents" name="table-of-contents">
+</a>
+  Table of Contents
+</h2>
+<p><details>
+<summary><strong>This blog post is long. Click this dropdown for a smoother navigation experience!</strong></summary>
+<ul>
+<li>
+<a href="#use-github-copilot-to-build-a-markdown-editor">Use GitHub Copilot to build a markdown editor</a>
+<ul>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#step-1-create-a-nextjs-github-codespace-template-30-seconds">Step 1: Create a Next.js GitHub Codespace template (30 seconds)</a></li>
+<li><a href="#step-2-install-specific-dependencies-30-seconds">Step 2: Install specific dependencies (30 seconds)</a></li>
+<li><a href="#step-3-delete-the-code-in-your-indexjs-file-2-seconds">Step 3: Delete the code in your <code>index.js</code> file (2 seconds)</a></li>
+<li><a href="#step-4-prompt-github-copilot-with-a-comment-4-seconds">Step 4: Prompt GitHub Copilot with a comment (4 seconds)</a></li>
+<li><a href="#step-5-trigger-suggestions-from-github-copilot-18-seconds">Step 5: Trigger suggestions from GitHub Copilot (18 seconds)</a></li>
+<li><a href="#step-6-save-the-file-and-try-it-out-30-seconds">Step 6: Save the file and try it out! (30 seconds)</a></li>
+</ul>
+</li>
+<li>
+<a href="#bonus-use-copilot-chat-to-style-test-and-explain-your-ui">Bonus: Use Copilot Chat to style, test, and explain your UI</a>
+<ul>
+<li><a href="#step-1-open-the-extension">Step 1: Open the extension!</a></li>
+<li><a href="#step-2-get-an-explanation-of-the-generated-code-block">Step 2: Get an explanation of the generated code block</a></li>
+<li><a href="#step-3-style-your-markdown-editor">Step 3: Style your markdown editor</a></li>
+<li><a href="#step-4-review-copilot-chats-response">Step 4: Review Copilot Chat’s response</a></li>
+<li><a href="#step-5-check-out-the-results">Step 5: Check out the results</a></li>
+<li><a href="#step-6-keep-experimenting">Step 6: Keep experimenting</a></li>
+<li><a href="#step-7-write-unit-tests-with-copilot-chat">Step 7: Write unit tests with Copilot Chat</a></li>
+</ul>
+</li>
+</ul>
+</details>
+</p>
+<p>Is it possible to build a markdown editor in 2 minutes? It is for me (if I'm using GitHub Copilot). In fact, I proposed building a markdown editor with GitHub Copilot for a 15-minute demo, and my manager seemed a bit nervous that my idea was overly ambitious. However, he still entrusted me with the task. To my surprise, GitHub Copilot generated a markdown editor faster than I predicted. <strong>In this blog post, I’ll teach you how to build a markdown editor, too!</strong></p>
+<p><em>But before I do that, I want to manage readers' expectations.</em></p>
+<ul>
+<li>This is a tutorial to help you understand how to practically use GitHub Copilot for day to day tasks.</li>
+<li>The markdown editor we’re building will be more functional than stylistic. Translation: it might look a little ugly.</li>
+<li>As a bonus, we’ll use Copilot Chat to improve the markdown editor’s user interface. However, this product is in technical preview and not yet available to everyone. If you don’t have access to it yet, you can substitute it for ChatGPT.</li>
+<li>We will use the React Markdown npm package. When I first attempted this, GitHub Copilot imported the package without me prompting it, but it ended up being a helpful inclusion</li>
+<li>You’ll need access to GitHub Copilot in your editor to get the best out of this tutorial!</li>
+<li>GitHub Copilot and other Generative AI tools are non-deterministic. This means these tools will sometimes generate different outputs. You may receive slightly different output, but feel free to experiment with GitHub Copilot until you reach your desired outcome. Feel free to share what it created for you!</li>
+<li>GitHub Copilot and other generative AI tools are advancing quickly. The advice in this tutorial is relevant for today – June 2023, but it might be outdated in the near future.</li>
+</ul>
+<h2>
+<a href="#use-github-copilot-to-build-a-markdown-editor" name="use-github-copilot-to-build-a-markdown-editor">
+</a>
+  Use GitHub Copilot to build a markdown editor
+</h2>
+<h3>
+<a href="#prerequisites" name="prerequisites">
+</a>
+  Prerequisites:
+</h3>
+<ul>
+<li>Create a <a href="https://github.com/signup" rel="noopener noreferrer" target="_blank">GitHub account</a> (if you don’t have one)</li>
+<li>Sign up for <a href="https://github.com/features/copilot#pricing" rel="noopener noreferrer" target="_blank">GitHub Copilot</a>
+</li>
+<li>Install the <a href="https://docs.github.com/en/copilot/getting-started-with-github-copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot extension</a> in an editor of your choice</li>
+</ul>
+<p>Now that we have everything we need let’s get started!</p>
+<h3>
+<a href="#step-1-create-a-nextjs-github-codespace-template-30-seconds" name="step-1-create-a-nextjs-github-codespace-template-30-seconds">
+</a>
+  Step 1: Create a Next.js GitHub Codespace template (30 seconds)
+</h3>
+<p>I use <a href="https://github.com/codespaces/templates" rel="noopener noreferrer" target="_blank">GitHub Codespace templates</a> when I want to avoid installing boilerplate package dependencies and setting up my environment from scratch. It comes in handy when I want to spin up a quick proof of concept or deliver a demo.  In our case, we want to save time installing Next.js and its accompanying dependencies.  </p>
+<p>You can create a Next.js GitHub Codespace template by navigating to <a href="https://github.com/codespaces/templates" rel="noopener noreferrer" target="_blank">https://github.com/codespaces/templates</a>. Then choosing the “Use this template” button for Next.js. This will trigger a codespace to open with boilerplate Next.js code with a browser preview.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ff1n8aprmi8qohgg268uk.png"><img data-capture="" alt="Highlights the use this template button for Nextjs" height="385" loading="lazy" src="../_assets/8046f955496306e6c193.png" width="800"/></a></p>
+<h3>
+<a href="#step-2-install-specific-dependencies-30-seconds" name="step-2-install-specific-dependencies-30-seconds">
+</a>
+  Step 2: Install specific dependencies (30 seconds)
+</h3>
+<p>Using a GitHub Codespace template reduced the need to install a few boilerplate dependencies, but we still have more to install.</p>
+<ul>
+<li><p>Ensure the GitHub Copilot extension is installed. See <a href="https://docs.github.com/en/copilot/getting-started-with-github-copilot" rel="noopener noreferrer" target="_blank">here</a> for instructions. </p></li>
+<li><p>Install the React Markdown npm package. To do this, run the following command in your codespace’s terminal:<br/>
+<code>npm install react-markdown</code></p></li>
+<li><p>Install the styled-components npm package. To do this, by run the following command in your codespace's terminal:<br/>
+<code>npm install styled-components@latest</code></p></li>
+</ul>
+<h3 id="step-3-delete-the-code-in-your-indexjs-file-2-seconds">
+<a href="#step-3-delete-the-code-in-your-raw-indexjs-endraw-file-2-seconds" name="step-3-delete-the-code-in-your-raw-indexjs-endraw-file-2-seconds">
+</a>
+  Step 3: Delete the code in your <code>index.js</code> file (2 seconds)
+</h3>
+<p>Every GitHub Codespace template includes boilerplate code to empower developers in experimenting and swiftly prototyping their ideas. However, for our goals, we will write different code in our <code>index.js</code> file; we don't need the existing code.</p>
+<p>Keep the index.js file, but delete the code inside.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsdpc2dvryylqjh29khbh.gif"><img data-capture="" alt="Deleting code" data-animated="true" height="457" loading="lazy" src="../_assets/f9fbe06690959633bc3a.gif" width="600"/></a></p>
+<h3>
+<a href="#step-4-prompt-github-copilot-with-a-comment-4-seconds" name="step-4-prompt-github-copilot-with-a-comment-4-seconds">
+</a>
+  Step 4: Prompt GitHub Copilot with a comment (4 seconds)
+</h3>
+<p>The comment below prompts GitHub Copilot to explain our overall goal and provide context to our AI programming assistant. Learn more about this method from my previous DEV post – A <a href="https://dev.to/github/a-beginners-guide-to-prompt-engineering-with-github-copilot-3ibp">Beginner’s Guide to Prompt Engineering with GitHub Copilot</a>. Copy the comment below and paste it at the top of your <code>index.js</code> file.<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="cm">/*
+Create a basic markdown editor in Next.js with the following features:
+- Use React hooks
+- Create state for markdown with the default text "## markdown preview"
+- A text area where users can write markdown 
+- Show a live preview of the markdown text as I type
+- Support for basic markdown syntax like headers, bold, italics 
+- Use React markdown npm package 
+- The markdown text and resulting HTML should be saved in the component's state and updated in real time 
+*/</span>
+</code></pre>
+</div>
+<h3>
+<a href="#step-5-trigger-suggestions-from-github-copilot-18-seconds" name="step-5-trigger-suggestions-from-github-copilot-18-seconds">
+</a>
+  Step 5: Trigger suggestions from GitHub Copilot (18 seconds)
+</h3>
+<p>I pressed the <code>RETURN</code> key twice to trigger a suggestion from GitHub Copilot. I usually press the <code>SPACEBAR</code>, <code>ENTER</code>, or <code>RETURN</code> on my keyboard to trigger suggestions from GitHub Copilot after providing context.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fslmyfg9amruedl8twsfx.gif"><img data-capture="" alt="receiving and accepting ghost text suggestions" height="410" loading="lazy" src="../_assets/761cdf72cc3e431b66ac.gif" width="600"/></a></p>
+<p>💡 When you create a new line, you should see a suggestion, or <strong>ghost text</strong>, from GitHub Copilot.</p>
+<p>💡 You can tell that GitHub Copilot will provide you with a suggestion when the Copilot icon in the status bar is spinning. I like to refer to it as "thinking". In the GIF below, I highlighted the Copilot icon, so you can see how it spins when processing.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjr12rgdkafv4i7b2hmsk.gif"><img data-capture="" alt="Copilot thinking" data-animated="true" height="313" loading="lazy" src="../_assets/ae6a01493a6b2665c93c.gif" width="600"/></a></p>
+<p>💡 You can tell that GitHub Copilot is going to provide you with a suggestion when the Copilot icon in the status bar is spinning. I like to refer to it as “thinking”. In the GIF below, I highlighted the Copilot icon, so you can see how it spins when it is processing.</p>
+<p>💡 Because the output for GitHub Copilot is non-deterministic, results may vary.</p>
+<p>📝 Here's the GitHub Copilot gave me output:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">ReactMarkdown</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react-markdown</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">styled</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">styled-components</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Index</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="p">[</span><span class="nx">markdown</span><span class="p">,</span> <span class="nx">setMarkdown</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="dl">'</span><span class="s1">## markdown preview</span><span class="dl">'</span><span class="p">);</span>
+
+  <span class="kd">const</span> <span class="nx">handleChange</span> <span class="o">=</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nf">setMarkdown</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+  <span class="p">};</span>
+
+  <span class="k">return </span><span class="p">(</span>
+    <span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="nx">textarea</span> <span class="nx">onChange</span><span class="o">=</span><span class="p">{</span><span class="nx">handleChange</span><span class="p">}</span> <span class="nx">value</span><span class="o">=</span><span class="p">{</span><span class="nx">markdown</span><span class="p">}</span> <span class="sr">/</span><span class="err">&gt;
+</span>      <span class="o">&lt;</span><span class="nx">ReactMarkdown</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">markdown</span><span class="p">}</span><span class="o">&lt;</span><span class="sr">/ReactMarkdown</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="sr">/div</span><span class="err">&gt;
+</span>  <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">Index</span><span class="p">;</span>
+</code></pre>
+</div>
+<p>✨ Feel free to tweak the output to your liking!</p>
+<h3>
+<a href="#step-6-save-the-file-and-try-it-out-30-seconds" name="step-6-save-the-file-and-try-it-out-30-seconds">
+</a>
+  Step 6: Save the file and try it out! (30 seconds)
+</h3>
+<p>GitHub Copilot generated code that looks correct, but how do we know it works? Let's try writing in our markdown editor's input box to see if it renders an accurate live preview of the text.</p>
+<p>I'll test the following markdown elements:<br/>
+<details>
+<summary>bullet points</summary>
+<br/>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>- bullet
+- bullet
+- this is the markdown for bullets
+- ...
+</code></pre>
+</div>
+</details>
+</p>
+<p><details>
+<summary><strong>bold</strong></summary>
+<br/>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>I am **bold**
+How to make a word **bold**: 
+- sandwiched it between two asterisks on the left 
+- and two asterisks on the right
+</code></pre>
+</div>
+</details>
+</p>
+<p><details>
+<summary><em>italic</em></summary>
+<br/>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>I am *italic*
+How to make a word *italic*: 
+- sandwiched it between one asterisk on the left 
+- and one asterisk on the right
+</code></pre>
+</div>
+</details>
+</p>
+<p><details>
+<summary><a href="https://google.com">link</a></summary>
+<br/>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>I am [link](google.com)
+How to convert a word into a [link](google.com): 
+- sandwiched it between an opening and closing bracket 
+- then place an actual link next to it
+- sandwich that link between two parentheses
+</code></pre>
+</div>
+</details>
+</p>
+<p><details>
+<summary>###### heading</summary>
+<br/>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>I am  ###### heading
+How to convert a word into a ##### heading: 
+- Preface the word with hashtags 
+- The more hashtags, the smaller the word gets
+- More hashtags indicate the heading is less important
+- # Heading 1 - I am super important.
+- ## Heading 2 - I am a subtitle
+- ### Heading 3 - I am less important
+- #### Heading 4 - I am even smaller and less important
+</code></pre>
+</div>
+</details>
+</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fl084jfhhpj5fr0abkj52.gif"><img data-capture="" alt="Rendering markdown elements" data-animated="true" height="423" loading="lazy" src="../_assets/284b1aa2dcb8a67ec285.gif" width="600"/></a></p>
+<p>💪🏾 We did it! We developed a markdown editor with GitHub Copilot in less than 2 minutes. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F81u859vv4pdbhbwzghpw.gif"><img alt="We did it Joe with Kamala Harris" height="390" loading="lazy" src="../_assets/02e936a4d4e69ed85108.gif" width="480"/></a></p>
+<h2>
+<a href="#bonus-use-copilot-chat-to-style-test-and-explain-your-ui" name="bonus-use-copilot-chat-to-style-test-and-explain-your-ui">
+</a>
+  Bonus: Use Copilot Chat to style, test, and explain your UI
+</h2>
+<p>That was fun, but we can do more. We can write unit tests, style our UI, and get an explanation of the code. We can do independently, but it's exponentially more fun to do pair program with GitHub Copilot for this. </p>
+<p>To complete the second half of this tutorial, you will need access to <a href="https://github.com/features/copilot" rel="noopener noreferrer" target="_blank">Copilot Chat</a>. Additionally, you need an active subscription to <a href="https://github.com/features/copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot</a> to access Copilot Chat. Learn more <a href="https://github.blog/news-insights/product-news/github-copilot-x-the-ai-powered-developer-experience/" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p><strong>Copilot Chat</strong> is a ChatGPT-like experience in your editor, but it’s not just a chat window. Because it’s deeply embedded into your IDE, Copilot Chat has context of what a developer types and what error messages a developer receives. </p>
+<p>Let’s try using Copilot Chat to style, test, and explain the code in our markdown editor!</p>
+<p>I feel comfortable with this framework, so I confidently accepted the previously generated code. However, you might be unfamiliar with React or Next.js, so the generated code looks foreign to you. This is a problem because you don’t want to blindly accept code. Understanding code that you will merge into a production environment is vital. Fortunately, Copilot Chat can provide an in-depth explanation of your code. </p>
+<h3>
+<a href="#step-1-open-the-extension" name="step-1-open-the-extension">
+</a>
+  Step 1: Open the extension!
+</h3>
+<p>Following installation, try opening the extension. It should render a panel with a welcome message.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fn3x9aebjth1sy6x54b6t.png"><img data-capture="" alt="Welcome message in Copilot Chat" height="875" loading="lazy" src="../_assets/69237667c6983fb470b1.png" width="800"/></a></p>
+<h3>
+<a href="#step-2-get-an-explanation-of-the-generated-code-block" name="step-2-get-an-explanation-of-the-generated-code-block">
+</a>
+  Step 2: Get an explanation of the generated code block
+</h3>
+<p>Let’s have Copilot Chat explain the <code>handleChange</code> function.</p>
+<ul>
+<li>First, highlight the code block for the <code>handleChange</code> function</li>
+<li>Right click after highlighting</li>
+<li>Choose “Copilot”</li>
+<li>Choose “Explain This”</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6ldwjt1qi9300egekt1t.gif"><img data-capture="" alt="Shows the generated explanation" height="504" loading="lazy" src="../_assets/e686a46b0153814024d6.gif" width="600"/></a></p>
+<p>After you follow the above steps, Copilot Chat should provide an explanation similar to the one below!</p>
+<blockquote>
+<p>This code defines a function called handleChange that takes an event object as its argument. The handleChange function is typically used as an event handler for a textarea element in a React component. When the user types into the textarea, the handleChange function is called with an event object that contains information about the user's input.<br/>
+The handleChange function uses the setMarkdown function to update the value of a state variable called markdown. The setMarkdown function is a function that is returned by the useState hook provided by the React library. The useState hook is used to add state to functional components in React. By using the setMarkdown function to update the markdown state variable, the component that contains this code can re-render itself to reflect the new state.<br/>
+Overall, this code defines a function called handleChange that is used to update the value of a state variable called markdown in response to user input. The setMarkdown function is used to update the state variable, and the useState hook is used to add state to a functional component in React.</p>
+</blockquote>
+<p>💡 You can repeat this step with any individual line of code or code block if you need more clarity.</p>
+<p>💡 The more lines of code that you highlight, the less granular the explanation will be. If you want an overview, highlight the entire file, but if you want a granular explanation, highlight individual code blocks.</p>
+<h3>
+<a href="#step-3-style-your-markdown-editor" name="step-3-style-your-markdown-editor">
+</a>
+  Step 3: Style your markdown editor
+</h3>
+<p>Let's communicate with Copilot Chat to guide us in styling our markdown editor.</p>
+<p>✍🏿 Here’s the question that I asked Copilot Chat: “Can you propose code to make my markdown editor have a more modern UX design? Please use styled-components.”</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fr7difoix6aiqse3c87d4.gif"><img data-capture="" alt="Asking Copilot Chat a question" height="364" loading="lazy" src="../_assets/7bfc23e5c9f791f0bad8.gif" width="600"/></a></p>
+<h3>
+<a href="#step-4-review-copilot-chats-response" name="step-4-review-copilot-chats-response">
+</a>
+  Step 4: Review Copilot Chat’s response
+</h3>
+<p>I want to re-emphasize that generative AI and GitHub Copilot have non-deterministic output, so results may vary. Copilot Chat proposed code that handles:</p>
+<ul>
+<li>importing the styled-components npm package</li>
+<li>styling the markdown editor's container</li>
+<li>styling the text input</li>
+<li>styling the markdown preview</li>
+</ul>
+<p>See the generated code below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span><span class="p">,</span> <span class="p">{</span> <span class="nx">useState</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">ReactMarkdown</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react-markdown</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">styled</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">styled-components</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Container</span> <span class="o">=</span> <span class="nx">styled</span><span class="p">.</span><span class="nx">div</span><span class="s2">`
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+`</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">TextArea</span> <span class="o">=</span> <span class="nx">styled</span><span class="p">.</span><span class="nx">textarea</span><span class="s2">`
+  width: 50%;
+  height: 50%;
+  padding: 1rem;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  resize: none;
+`</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Preview</span> <span class="o">=</span> <span class="nf">styled</span><span class="p">(</span><span class="nx">ReactMarkdown</span><span class="p">)</span><span class="s2">`
+  width: 50%;
+  height: 50%;
+  padding: 1rem;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  overflow-y: scroll;
+  background-color: white;
+`</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">Index</span> <span class="o">=</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="kd">const</span> <span class="p">[</span><span class="nx">markdown</span><span class="p">,</span> <span class="nx">setMarkdown</span><span class="p">]</span> <span class="o">=</span> <span class="nf">useState</span><span class="p">(</span><span class="dl">'</span><span class="s1">## markdown preview</span><span class="dl">'</span><span class="p">);</span>
+
+  <span class="kd">const</span> <span class="nx">handleChange</span> <span class="o">=</span> <span class="nx">e</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="nf">setMarkdown</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+  <span class="p">};</span>
+
+  <span class="k">return </span><span class="p">(</span>
+    <span class="o">&lt;</span><span class="nx">Container</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="nx">TextArea</span> <span class="nx">value</span><span class="o">=</span><span class="p">{</span><span class="nx">markdown</span><span class="p">}</span> <span class="nx">onChange</span><span class="o">=</span><span class="p">{</span><span class="nx">handleChange</span><span class="p">}</span> <span class="sr">/</span><span class="err">&gt;
+</span>      <span class="o">&lt;</span><span class="nx">Preview</span><span class="o">&gt;</span><span class="p">{</span><span class="nx">markdown</span><span class="p">}</span><span class="o">&lt;</span><span class="sr">/Preview</span><span class="err">&gt;
+</span>    <span class="o">&lt;</span><span class="sr">/Container</span><span class="err">&gt;
+</span>  <span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="nx">Index</span><span class="p">;</span>
+</code></pre>
+</div>
+<p>I reviewed the code, and it looked like a feasible solution to me, so I copied the generated code and pasted it into my <code>index.js</code> file.</p>
+<h3>
+<a href="#step-5-check-out-the-results" name="step-5-check-out-the-results">
+</a>
+  Step 5: Check out the results
+</h3>
+<p>Here’s what my final results looked like: </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fkl3mkqkt55g8p3qrhta7.png"><img data-capture="" alt="styled markdown editor" height="657" loading="lazy" src="../_assets/ce40da31d708eaaa42fe.png" width="800"/></a></p>
+<p>I guess this is Copilot’s version of a modern UX design, and it looks a bit better to me, but it could use some improvement. This is a great opportunity for you as the developer to tweak the code to match your vision!</p>
+<h3>
+<a href="#step-6-keep-experimenting" name="step-6-keep-experimenting">
+</a>
+  Step 6: Keep experimenting
+</h3>
+<p>I spent over 20 minutes experimenting with Copilot Chat to improve my prompt game and understand Copilot’s limitations. I asked it different questions like:</p>
+<ul>
+<li>How do I add a toolbar?</li>
+<li>How do I add a dark mode and light mode theme?</li>
+</ul>
+<p>Here’s what it came up with:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fsc3wupf3vn35kzy1na24.png"><img data-capture="" alt="A markdown editor with a toolbar and dark mode" height="650" loading="lazy" src="../_assets/5ec22b22afa081bfa7a5.png" width="800"/></a></p>
+<p>🧑🏾‍🎨 Get creative and make your markdown editor your own!</p>
+<h3>
+<a href="#step-7-write-unit-tests-with-copilot-chat" name="step-7-write-unit-tests-with-copilot-chat">
+</a>
+  Step 7: Write unit tests with Copilot Chat
+</h3>
+<p>While writing unit tests is critical for any production application's longevity, it's also a really tedious process. I'm happy that the industry is moving towards the direction of automating away boilerplate code and repetitive code. </p>
+<p>We can request that Copilot Chat generate unit tests for our markdown editor using slash commands.</p>
+<p>After I typed "/tests" in Copilot Chat, I received proposed unit tests accompanied by a brief explanation. See the results below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="k">import</span> <span class="nx">React</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="p">{</span> <span class="nx">render</span><span class="p">,</span> <span class="nx">fireEvent</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@testing-library/react</span><span class="dl">'</span><span class="p">;</span>
+<span class="k">import</span> <span class="nx">Index</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">./index</span><span class="dl">'</span><span class="p">;</span>
+
+<span class="nf">describe</span><span class="p">(</span><span class="dl">'</span><span class="s1">Index</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nf">it</span><span class="p">(</span><span class="dl">'</span><span class="s1">renders the bold, italic, and theme toggle buttons</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">getByText</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">render</span><span class="p">(</span><span class="o">&lt;</span><span class="nx">Index</span> <span class="o">/&gt;</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Bold</span><span class="dl">'</span><span class="p">)).</span><span class="nf">toBeInTheDocument</span><span class="p">();</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Italic</span><span class="dl">'</span><span class="p">)).</span><span class="nf">toBeInTheDocument</span><span class="p">();</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Dark Mode</span><span class="dl">'</span><span class="p">)).</span><span class="nf">toBeInTheDocument</span><span class="p">();</span>
+  <span class="p">});</span>
+
+  <span class="nf">it</span><span class="p">(</span><span class="dl">'</span><span class="s1">toggles between dark and light mode when the theme toggle button is clicked</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">getByText</span><span class="p">,</span> <span class="nx">container</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">render</span><span class="p">(</span><span class="o">&lt;</span><span class="nx">Index</span> <span class="o">/&gt;</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">themeToggle</span> <span class="o">=</span> <span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Dark Mode</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">container</span><span class="p">.</span><span class="nx">firstChild</span><span class="p">).</span><span class="nf">toHaveStyle</span><span class="p">(</span><span class="dl">'</span><span class="s1">background-color: #fff</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">themeToggle</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">container</span><span class="p">.</span><span class="nx">firstChild</span><span class="p">).</span><span class="nf">toHaveStyle</span><span class="p">(</span><span class="dl">'</span><span class="s1">background-color: #000</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">themeToggle</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">container</span><span class="p">.</span><span class="nx">firstChild</span><span class="p">).</span><span class="nf">toHaveStyle</span><span class="p">(</span><span class="dl">'</span><span class="s1">background-color: #fff</span><span class="dl">'</span><span class="p">);</span>
+  <span class="p">});</span>
+
+  <span class="nf">it</span><span class="p">(</span><span class="dl">'</span><span class="s1">updates the markdown text when the textarea is changed</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">getByLabelText</span><span class="p">,</span> <span class="nx">getByText</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">render</span><span class="p">(</span><span class="o">&lt;</span><span class="nx">Index</span> <span class="o">/&gt;</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">textarea</span> <span class="o">=</span> <span class="nf">getByLabelText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Markdown Input</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">change</span><span class="p">(</span><span class="nx">textarea</span><span class="p">,</span> <span class="p">{</span> <span class="na">target</span><span class="p">:</span> <span class="p">{</span> <span class="na">value</span><span class="p">:</span> <span class="dl">'</span><span class="s1"># Hello World!</span><span class="dl">'</span> <span class="p">}</span> <span class="p">});</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1"># Hello World!</span><span class="dl">'</span><span class="p">)).</span><span class="nf">toBeInTheDocument</span><span class="p">();</span>
+  <span class="p">});</span>
+
+  <span class="nf">it</span><span class="p">(</span><span class="dl">'</span><span class="s1">applies bold formatting to selected text when the bold button is clicked</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">getByText</span><span class="p">,</span> <span class="nx">getByLabelText</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">render</span><span class="p">(</span><span class="o">&lt;</span><span class="nx">Index</span> <span class="o">/&gt;</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">textarea</span> <span class="o">=</span> <span class="nf">getByLabelText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Markdown Input</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">change</span><span class="p">(</span><span class="nx">textarea</span><span class="p">,</span> <span class="p">{</span> <span class="na">target</span><span class="p">:</span> <span class="p">{</span> <span class="na">value</span><span class="p">:</span> <span class="dl">'</span><span class="s1">Hello **World**!</span><span class="dl">'</span> <span class="p">}</span> <span class="p">});</span>
+    <span class="kd">const</span> <span class="nx">boldButton</span> <span class="o">=</span> <span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Bold</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">boldButton</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">textarea</span><span class="p">.</span><span class="nx">value</span><span class="p">).</span><span class="nf">toBe</span><span class="p">(</span><span class="dl">'</span><span class="s1">Hello **World**!</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">change</span><span class="p">(</span><span class="nx">textarea</span><span class="p">,</span> <span class="p">{</span> <span class="na">target</span><span class="p">:</span> <span class="p">{</span> <span class="na">value</span><span class="p">:</span> <span class="dl">'</span><span class="s1">Hello **World!**</span><span class="dl">'</span> <span class="p">}</span> <span class="p">});</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">boldButton</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">textarea</span><span class="p">.</span><span class="nx">value</span><span class="p">).</span><span class="nf">toBe</span><span class="p">(</span><span class="dl">'</span><span class="s1">Hello World!</span><span class="dl">'</span><span class="p">);</span>
+  <span class="p">});</span>
+
+  <span class="nf">it</span><span class="p">(</span><span class="dl">'</span><span class="s1">applies italic formatting to selected text when the italic button is clicked</span><span class="dl">'</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="p">{</span> <span class="nx">getByText</span><span class="p">,</span> <span class="nx">getByLabelText</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">render</span><span class="p">(</span><span class="o">&lt;</span><span class="nx">Index</span> <span class="o">/&gt;</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">textarea</span> <span class="o">=</span> <span class="nf">getByLabelText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Markdown Input</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">change</span><span class="p">(</span><span class="nx">textarea</span><span class="p">,</span> <span class="p">{</span> <span class="na">target</span><span class="p">:</span> <span class="p">{</span> <span class="na">value</span><span class="p">:</span> <span class="dl">'</span><span class="s1">Hello *World*!</span><span class="dl">'</span> <span class="p">}</span> <span class="p">});</span>
+    <span class="kd">const</span> <span class="nx">italicButton</span> <span class="o">=</span> <span class="nf">getByText</span><span class="p">(</span><span class="dl">'</span><span class="s1">Italic</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">italicButton</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">textarea</span><span class="p">.</span><span class="nx">value</span><span class="p">).</span><span class="nf">toBe</span><span class="p">(</span><span class="dl">'</span><span class="s1">Hello *World*!</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">change</span><span class="p">(</span><span class="nx">textarea</span><span class="p">,</span> <span class="p">{</span> <span class="na">target</span><span class="p">:</span> <span class="p">{</span> <span class="na">value</span><span class="p">:</span> <span class="dl">'</span><span class="s1">Hello *World!*</span><span class="dl">'</span> <span class="p">}</span> <span class="p">});</span>
+    <span class="nx">fireEvent</span><span class="p">.</span><span class="nf">click</span><span class="p">(</span><span class="nx">italicButton</span><span class="p">);</span>
+    <span class="nf">expect</span><span class="p">(</span><span class="nx">textarea</span><span class="p">.</span><span class="nx">value</span><span class="p">).</span><span class="nf">toBe</span><span class="p">(</span><span class="dl">'</span><span class="s1">Hello World!</span><span class="dl">'</span><span class="p">);</span>
+  <span class="p">});</span>
+<span class="p">});</span>
+</code></pre>
+</div>
+<blockquote>
+<p>These tests cover the basic functionality of the component, including rendering the correct buttons, toggling between dark and light mode, updating the markdown text, and applying bold and italic formatting to selected text. Note that these tests assume that the TextArea and Preview components are working correctly, so you may want to write additional tests for those components as well.</p>
+</blockquote>
+<p>Please note: I didn't try out the unit tests, so use at your own expense. I strongly recommend running the tests and reviewing the code before merging into a branch.</p>
+<p>💾 ...And we're done! Experimenting with GitHub Copilot and Copilot Chat is always fun for me. For more content like this follow <a href="https://dev.to/blackgirlbytes">me</a> or <a href="https://dev.to/github">GitHub</a> on DEV! </p>
+<p>👀 Also, I'd love to hear your thoughts in the comments below.</p>
+<p> <button class="watch-original" data-clip="EiXvNA75g7I" data-start="0" aria-label="Play Use GitHub Copilot to Generate a Markdown Editor in Seconds! #Shorts"><img alt="" loading="lazy" src="../_assets/video-covers/EiXvNA75g7I.webp" width="800" height="450"></button><a class="source-media" href="https://www.youtube.com/watch?v=EiXvNA75g7I" aria-label="YouTube · Use GitHub Copilot to Generate a Markdown Editor in Seconds! #Shorts ↗"></a>
+</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

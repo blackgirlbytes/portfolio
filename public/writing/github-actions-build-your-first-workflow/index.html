@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions: Build Your First Workflow · Rizèl Scarlett</title>
+<meta name="description" content="Github Actions: What is it? GitHub Actions is a tool that conveniently enables you to automate custom workflows inside of your GitHub repository. There is…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/github-actions-build-your-first-workflow/index.html">
+<meta property="og:title" content="GitHub Actions: Build Your First Workflow">
+<meta property="og:description" content="Github Actions: What is it? GitHub Actions is a tool that conveniently enables you to automate custom workflows inside of your GitHub repository. There is…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2021-11-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/github-actions-build-your-first-workflow/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/github-actions-build-your-first-workflow/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#0c3675;--type:#f6fbff;--spot:#ffca8c;--face:Manrope;--weight:700}.flow{justify-content:center}.flow span{background:#fff;color:#152343;padding:14px 20px}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="119"></script>
+</head>
+<body class="wide">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">GitHub Actions</div>
+<h1>GitHub Actions: Build Your First Workflow</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/github-actions-build-your-first-workflow-2m34">dev.to</a> · <time datetime="2021-11-08">November 8, 2021</time></p>
+</div><div class="visual"><div class="flow"><span>Workflow</span> → <span>Job</span> → <span>Step</span> → <span>Action</span></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/39df86a97edce5ad98c5.png" alt="GitHub Actions: Build Your First Workflow">
+
+<h2>
+<a href="#github-actions-what-is-it" name="github-actions-what-is-it">
+</a>
+  Github Actions: What is it?
+</h2>
+<p>GitHub Actions is a tool that conveniently enables you to automate custom workflows inside of your GitHub repository. There is a marketplace filled with already-made actions created by developers around the world that you can use. However, if you’re not able to find an Action for your use-case, you can create your own. And if you want to, feel free to share it on GitHub Marketplace to improve the lives of other developers.</p>
+<h2>
+<a href="#what-is-a-workflow" name="what-is-a-workflow">
+</a>
+  What is a workflow?
+</h2>
+<p>In the above paragraph, I mentioned that GitHub Actions allows you to automate custom workflows, but what is a workflow? A workflow is a configurable, automated process. Each workflow is written in a YAML (Yet Another Markup Language) file using YAML syntax. All workflows can be triggered by events that happen within or to your repository. Examples of events that happen within your repository include: a push or pull request. </p>
+<h2>
+<a href="#actions-vs-workflow-whats-the-difference" name="actions-vs-workflow-whats-the-difference">
+</a>
+  Actions vs. Workflow: What's the difference?
+</h2>
+<p><em>The definitions seem pretty similar, so what is the difference?</em></p>
+<p>The answer is that you can use an action <em>IN</em> a workflow!</p>
+<p>Actions are standalone commands that are combined into steps to create a job. Actions are the smallest portable building block of a workflow. You can create your own actions, or use actions created by the GitHub community. To use an action in a workflow, you must include it as a step.</p>
+<h2>
+<a href="#useful-actions" name="useful-actions">
+</a>
+  Useful Actions
+</h2>
+<p>Developers often find themselves doing tedious tasks that take away from their productivity. Here are some actions I've used in the past that helped me immensely:</p>
+<ul>
+<li> <a href="https://github.com/marketplace/actions/deploy-to-github-pages" rel="noopener noreferrer" target="_blank">Deploying to GitHub Pages</a>
+</li>
+<li> <a href="https://github.com/marketplace/actions/s3-sync" rel="noopener noreferrer" target="_blank">Syncing a directory to an AWS S3 bucket</a>
+</li>
+<li> <a href="https://github.com/marketplace/actions/npm-publish" rel="noopener noreferrer" target="_blank">Re-publishing NPM packages on release</a>
+</li>
+<li><a href="https://github.com/mtfoley/pr-compliance-action" rel="noopener noreferrer" target="_blank">Checking that a PR meets the basic requirements</a></li>
+</ul>
+<h2>
+<a href="#how-do-i-create-my-first-workflow" name="how-do-i-create-my-first-workflow">
+</a>
+  How do I create my first workflow?
+</h2>
+<p>To write your own workflow for GitHub Actions, create a directory at the root of your project called <code>.github/workflows/</code>. Inside the directory is where you will store your workflows. Each workflow file should end with the extension <code>.yml</code> indicating that it's written using YAML syntax. </p>
+<p>Follow GitHub's written <a href="https://docs.github.com/en/actions/quickstart" rel="noopener noreferrer" target="_blank">tutorial</a> to build your very first action in 5 minutes. </p>
+<p>If you want to learn more, you can read about <a href="https://blackgirlbytes.dev/how-to-sync-an-s3-bucket-with-github-actions" rel="noopener noreferrer" target="_blank">my personal experience</a> setting up a workflow to sync a directory to an AWS S3 bucket.</p>
+<h2>
+<a href="#join-the-github-actions-hackathon" name="join-the-github-actions-hackathon">
+</a>
+  Join the GitHub Actions Hackathon
+</h2>
+<p>From now until December 8th, GitHub is running a Hackathon. By participating, you have the chance to win gift cards and swag. The challenge is to create and submit a workflow leveraging already <a href="https://github.com/marketplace?type=actions" rel="noopener noreferrer" target="_blank">existing actions</a>. GitHub Marketplace currently has over <a href="https://github.blog/2021-10-21-github-marketplace-welcomes-its-10000th-action/#:~:text=Celebrating%20the%20power%20of%2010%2C000%20actions&amp;text=Linting%2C%20testing%2C%20and%20validating%20code,Connecting%20to%20third%2Dparty%20services" rel="noopener noreferrer" target="_blank">10,000 actions</a>. </p>
+<p>Read <a href="https://dev.to/devteam/join-us-for-the-2021-github-actions-hackathon-on-dev-4hn4">here</a> to learn more about participating in the hackathon.</p>
+<p>And if you need any help regarding actions, I'll be available to answer questions in this <a href="https://dev.to/devteam/github-actions-hackathon-2021-help-thread-1lk0">thread</a>.</p>
+<p><em>Comment below and tell me some of your favorite actions! I'm curious!</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

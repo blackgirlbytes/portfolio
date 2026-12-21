@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I&#x27;m using GitHub Copilot to learn p5.js · Rizèl Scarlett</title>
+<meta name="description" content="Table of Contents Introduction What is p5.js and why am I learning it? What is GitHub Copilot? How I learn programming concepts How GitHub Copilot helps…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-i-m-using-github-copilot-to-learn-p5-js/index.html">
+<meta property="og:title" content="How I&#x27;m using GitHub Copilot to learn p5.js">
+<meta property="og:description" content="Table of Contents Introduction What is p5.js and why am I learning it? What is GitHub Copilot? How I learn programming concepts How GitHub Copilot helps…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-07-10">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-m-using-github-copilot-to-learn-p5-js/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-i-m-using-github-copilot-to-learn-p5-js/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+.mast{background:var(--bg);color:var(--ink)}
+.spread{grid-template-columns:1.12fr 1fr;gap:6%;padding-block:clamp(48px,7vw,100px)}
+.spread>*{min-width:0}
+.visual{font:500 clamp(16px,1.5vw,22px)/1.45 Sans;position:relative}
+.visual img{width:100%;display:block;max-height:400px;object-fit:contain}
+.visual :is(pre,code,samp){font:500 .85em/1.6 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.visual strong{display:block;font-size:1.3em;letter-spacing:-.03em}
+.visual :is(button,summary,label){cursor:pointer}
+.visual button{color:var(--bg);background:var(--ink);font:600 16px Sans;border:none;padding:12px 18px;border-radius:30px;margin:12px 0 0}
+.visual button:focus-visible{outline-color:var(--ink)}
+.visual details,.visual>a{display:block;padding:.8em 0;border-top:1px solid}
+.visual>a{text-decoration:none}
+.visual>a:hover,.visual summary:hover{text-decoration:underline}
+.visual details[open] summary{font-weight:750;margin-bottom:12px}
+.visual details img{max-height:300px}
+.visual mark{background:var(--tone);color:var(--ink)}
+.copy h2{text-decoration:underline;text-decoration-color:var(--tone);text-decoration-thickness:.15em;text-underline-offset:.13em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--tone)}
+.copy blockquote{border-color:var(--ink)}
+.visual{padding:22px;background:white;border:2px solid;box-shadow:8px 8px #ed225d}.visual summary{font:bold 1em monospace}.visual details{border:none}.copy h2{color:#b81050}.copy code{font-weight:600}
+@media(max-width:790px){.mast .spread{display:flex;flex-direction:column;gap:32px;align-items:stretch}.visual{width:100%;max-width:490px;align-self:center}.mast .spread h1{font-size:clamp(34px,8vw,58px)}}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="sketch" data-post="81"></script>
+<link rel="stylesheet" href="../_assets/media.css"></head>
+<body style="--bg:#fee6f0;--ink:#69123c;--tone:#ffbad9;--paper:#fff;--face:Sans;--weight:780;--spacing:-.045em">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<h1>How I&#x27;m using GitHub Copilot to learn p5.js</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/how-im-using-github-copilot-to-learn-p5js-39gh">dev.to</a> · <time datetime="2023-07-10">July 10, 2023</time></p>
+</div><div class="visual"><details open name="preview"><summary>House</summary><img src="../_assets/13bf6b32c3fd78a296d4.png" alt="Green house with blue roof red door and two windwos"></details><details  name="preview"><summary>Edit coordinates</summary><img src="../_assets/b2ef4a41b893d89696bf.gif" alt="GIF where I edit the coordinates of the triangle until it’s transformed from an upward pointing triangle to a downward pointing triangle"></details></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/5e6859fc6887e42048e8.png" alt="How I&#x27;m using GitHub Copilot to learn p5.js">
+
+<h2>
+<a href="#table-of-contents" name="table-of-contents">
+</a>
+  Table of Contents
+</h2>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#what-is-p5js-and-why-am-i-learning-it">What is p5.js and why am I learning it?</a></li>
+<li><a href="#what-is-github-copilot">What is GitHub Copilot?</a></li>
+<li><a href="#how-i-learn-programming-concepts">How I learn programming concepts</a></li>
+<li>
+<a href="#how-github-copilot-helps-me-learn">How GitHub Copilot helps me learn</a>
+<ul>
+<li><a href="#conceptual-pseudocoding">Conceptual Pseudocoding</a></li>
+<li><a href="#syntax-familiarization">Syntax Familiarization</a></li>
+<li><a href="#iteration">Iteration</a></li>
+<li><a href="#ai-rubber-ducking">AI Rubber Ducking</a></li>
+<li><a href="#self-directed-application">Self-Directed Application</a></li>
+</ul>
+</li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul>
+<h2>
+<a href="#introduction" name="introduction">
+</a>
+  Introduction
+</h2>
+<p>Because I’m an avid advocate for GitHub Copilot and other forms of AI-assisted programming, people often ask me the same questions: “Does GitHub Copilot stunt learning? Will it limit my ability to learn code? Will I become overly reliant on it?” </p>
+<p>Concerns about stunted learning, limited coding abilities, and over reliance are valid. However, based on my experience, intentional use of GitHub Copilot has actually sharpened my coding skills. I’m an experienced JavaScript developer who used GitHub Copilot to gain proficiency in reading, writing, and debugging Python. While I successfully combined my existing coding expertise with GitHub Copilot's code generation abilities, I am not great at verbally explaining how I used it as a learning tool. In conversations with developer friends and even in a recent conference talk, I felt I could not deliver convincing evidence that this works for me and can work for others, too! My inability to express my thoughts makes me feel like I’m mindlessly advocating for a company’s product just because I work there. I want to demonstrate its value as a learning tool rather than a crutch to empower developers. Generative AI is here to stay and evolve whether we like it or not. We can either cower in fear or learn to leverage it for the well-being of society.  </p>
+<p>In this blog post, I aim to articulate this methodology effectively. Writing helps me organize my thoughts, so I'm sharing my insights with the hope of benefiting others. While the primary reason I write is for myself, I also believe that using my company's tools and sharing best practices is part of effective Developer Advocacy. By understanding how GitHub Copilot can be responsibly used as a learning tool, readers can explore more use cases for AI-assisted programming. Throughout this post, I will illustrate how to use GitHub Copilot to learn a programming language or framework, with a focus on my current experience with p5.js.</p>
+<h2>
+<a href="#what-is-p5js-and-why-am-i-learning-it" name="what-is-p5js-and-why-am-i-learning-it">
+</a>
+  What is p5.js and why am I learning it?
+</h2>
+<p>P5.js is an open source JavaScript library for creative coding, with a focus on making coding accessible and inclusive. </p>
+<p>I opted to learn p5.js as a means to rekindle my dormant creative side. Ever since I learned how to code, I stopped tapping into my creative side. I’ve learned that the purpose of creative coding is to make something expressive instead of something functional, and I need that in my life.I aspire to create purely expressive works, unburdened by the need to cater to a broad audience or meet functional demands. It's liberating to code free from concerns such as fixing bugs for a company's financial impact or facing potential criticism on blog posts about the usefulness of my demos.</p>
+<h2>
+<a href="#what-is-github-copilot" name="what-is-github-copilot">
+</a>
+  What is GitHub Copilot?
+</h2>
+<p>It's an AI pair programmer that draws context from comments and code and suggests individual lines and whole functions instantly!</p>
+<p><strong>Here are some past posts I've written about GitHub Copilot if you want to learn more:</strong></p>
+<ul>
+<li><a href="https://dev.to/github/how-to-send-a-tweet-with-github-copilot-4ih7">How to send a tweet with GitHub Copilot</a></li>
+<li><a href="https://dev.to/github/a-beginners-guide-to-prompt-engineering-with-github-copilot-3ibp">A beginner’s guide to prompt engineering with GitHub Copilot</a></li>
+<li><a href="https://dev.to/github/could-github-copilot-be-a-valuable-investment-for-my-team-4l9h">Could GitHub Copilot be a valuable investment for my team?</a></li>
+<li><a href="https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/" rel="noopener noreferrer" target="_blank">How to use GitHub Copilot: prompts, tips, and use cases</a></li>
+<li><a href="https://github.blog/2023-05-12-how-i-used-github-copilot-to-build-a-browser-extension/" rel="noopener noreferrer" target="_blank">How I used GitHub Copilot to build a browser extension</a></li>
+<li><a href="https://github.blog/2022-09-14-8-things-you-didnt-know-you-could-do-with-github-copilot/" rel="noopener noreferrer" target="_blank">8 things you didn’t know you could do with GitHub Copilot</a></li>
+<li><a href="https://dev.to/github/how-to-build-a-markdown-editor-in-two-minutes-with-github-copilot-khb">How to build a markdown editor in two minutes (with GitHub Copilot)</a></li>
+</ul>
+<p><strong>Here are some other informative posts about GitHub Copilot I didn't write:</strong></p>
+<ul>
+<li><a href="https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/" rel="noopener noreferrer" target="_blank">Inside GitHub: Working with the LLMs behind GitHub Copilot</a></li>
+<li><a href="https://github.blog/2023-06-27-the-economic-impact-of-the-ai-powered-developer-lifecycle-and-lessons-from-github-copilot/" rel="noopener noreferrer" target="_blank">The economic impact of the AI-powered developer lifecycle and lessons from GitHub Copilot</a></li>
+<li><a href="https://github.blog/2023-06-27-the-economic-impact-of-the-ai-powered-developer-lifecycle-and-lessons-from-github-copilot/" rel="noopener noreferrer" target="_blank">Survey reveals AI’s impact on the developer experience</a></li>
+<li><a href="https://github.blog/2023-02-22-responsible-ai-pair-programming-with-github-copilot/" rel="noopener noreferrer" target="_blank">Responsible AI pair programming with GitHub Copilot</a></li>
+<li><a href="https://github.blog/2023-05-05-web-summit-rio-2023-building-an-app-in-18-minutes-with-github-copilot-x/" rel="noopener noreferrer" target="_blank">Web Summit Rio 2023: Building an app in 18 minutes with GitHub Copilot X</a></li>
+</ul>
+<h2>
+<a href="#how-i-learn-programming-concepts" name="how-i-learn-programming-concepts">
+</a>
+  How I learn programming concepts
+</h2>
+<p>Before we get into how we use GitHub Copilot to learn, I want to debunk some misconceptions about learning programming concepts. From my experience, developers tend to have a shared conventional way that people should learn to code that may make them rebuttal the way that GitHub Copilot helps you to learn. Everyone learns differently. Some people learn by doing, while some people learn through observation. However, I think there’s a difference between how we think we learn a programming language versus the reality of how we actually learn a programming language. Below are a few examples:</p>
+<h3>
+<a href="#expectation-learning-to-code-is-straightforward" name="expectation-learning-to-code-is-straightforward">
+</a>
+  Expectation - Learning to code is straightforward
+</h3>
+<p>When I look back at my coding education, I remember the experience in a straightforward manner that looked something like:</p>
+<ol>
+<li>I listened to an instructor (college, bootcamp, or online video) introduce a concept</li>
+<li>I watched the instructor demonstrate the concept</li>
+<li>I applied what I learned from the class in my homework</li>
+</ol>
+<h3>
+<a href="#reality-software-engineering-is-a-nonlinear-career-path-that-involves-various-steps" name="reality-software-engineering-is-a-nonlinear-career-path-that-involves-various-steps">
+</a>
+  Reality - Software engineering is a non-linear career path that involves various steps
+</h3>
+<p>The reality is coding is a continuous, non-linear journey. The “curse of knowledge” or “knowledge bias” often leads us to forget what learning code was really like. The curse of knowledge refers to the cognitive bias where individuals who possess knowledge or expertise in a particular subject find it difficult to remember or accurately assess the difficulty and challenges faced by novices or learners who are still acquiring that knowledge.</p>
+<p>When I started teaching beginners to code, I sometimes felt frustrated. <em>Why aren’t they quickly understanding the box model? I showed them a fun, but comprehensive illustration. They should get it.</em></p>
+<p>Then, I realized how confusing learning the CSS Box Model was for me when I first learned to code. I remembered that there are senior engineers who still confuse padding with margin. And I remembered that I continue to struggle with other concepts every single day. (I still get confused with the <code>useEffect</code> hook and the <code>Promise.all()</code> method).</p>
+<p>In practice, learning to code involves troubleshooting, reading documentation, copying code snippets, browsing Stack Overflow, and grappling with the frustration of code not working as expected during assignments. This aspect of the learning journey is often overlooked but is a common experience when mastering a new programming language or framework. Even today, when working with new technologies, I encounter similar frustrations.</p>
+<h3>
+<a href="#expectation-to-get-better-at-writing-code-write-more-code" name="expectation-to-get-better-at-writing-code-write-more-code">
+</a>
+  Expectation - To get better at writing code, write more code.
+</h3>
+<p>Some of the most common advice for novice and experienced developers looking to improve their coding skills or to learn a new programming concept is to write more code</p>
+<h3>
+<a href="#reality-improve-your-coding-skills-by-reading-code" name="reality-improve-your-coding-skills-by-reading-code">
+</a>
+  Reality - Improve your coding skills by reading code
+</h3>
+<p>Writing more code helps, but reading code is even better. My friend Ramón Huidobro introduced me to this book called The Programmer's Brain.  </p>
+<p>“What Every Programmer Needs to Know about Cognition" by Felienne Hermans. While Felienne acknowledges that writing code is important, she also emphasizes that our field doesn’t place enough importance or instruction on reading code. She believes in personalizing the learning process so that you can comprehend the code and improve your short-term, working, and long-term memory to become a better programmer. Watch <a href="https://www.infoq.com/presentations/reading-code/" rel="noopener noreferrer" target="_blank">one</a> of Felienne’s presentations to learn more!</p>
+<p>I believe that while you may not always understand snippets of code, it’s helpful to read code, so that you can recognize the notation and feel less overwhelmed by it over time. </p>
+<h3>
+<a href="#expectation-you-have-to-understand-why-you-write-every-single-line-of-code" name="expectation-you-have-to-understand-why-you-write-every-single-line-of-code">
+</a>
+  Expectation - You have to understand why you write every single line of code
+</h3>
+<p>While I believe that code comprehension is key, I think there will always be times when we don’t understand code and that comprehension can grow over time. One of the biggest frustrations I had when I worked as a software engineer was that my coworkers wanted me to understand every single line of code that I wrote. </p>
+<p><em><strong>Them:</strong> Why did you write that?<br/>
+<strong>Me:</strong> I’m not sure. It’s something I saw online. I thought it was an interesting approach, but I don’t fully understand it.<br/>
+<strong>Them:</strong> Don’t just copy things you see online.</em></p>
+<p>You might agree with my past coworkers, and what they’re saying holds some truth, but read the next paragraph to understand why I don’t fully agree with this mindset. </p>
+<h3>
+<a href="#reality-copying-code-and-procedures-supports-ritualistic-learning" name="reality-copying-code-and-procedures-supports-ritualistic-learning">
+</a>
+  Reality - Copying code and procedures supports ritualistic learning
+</h3>
+<p>I’ve found that many engineers like the idea of knowing the why before the how. I, on the other hand, learn best from learning how to do something then after that I learn WHY I am doing something. It clicks better in my brain this way. Like I mentioned earlier, everyone learns differently.</p>
+<p>Here’s an example: for 3 months straight from January 2018 to March 2018, I knew how to push code to GitHub, but I didn’t understand what any of the commands meant._ Why was I writing them? I had no clue. _I just knew I needed to type them in the terminal to get my code on GitHub. However, when I encountered problems, such as being unable to push due to lack of repository access or facing a merge conflict, I would Google the issues and gain more context about the solutions and how each command worked. After a few months, I learned the meaning of these commands and I knew how to navigate problems that came up around those commands. The approach didn’t inhibit my learning in any way because now I work at today’s most popular web-based hosting service for Git repositories. </p>
+<p>This is not a made up way of learning. This approach is called ritualistic learning. It involves following a set of instructions or steps without necessarily comprehending the underlying principles or reasons behind them. Over time, as you gain more experience and exposure to the subject matter, your understanding gradually develops.</p>
+<h2>
+<a href="#how-github-copilot-helps-me-learn" name="how-github-copilot-helps-me-learn">
+</a>
+  How GitHub Copilot helps me learn
+</h2>
+<p>For the sake of clarity (and me wanting to feel fancy), I’ll name the framework for using GitHub Copilot to learn a new programming concept: <strong>AI-Driven Learning</strong>. It incorporates 5 steps including:</p>
+<ul>
+<li>Conceptual Pseudocoding</li>
+<li>Syntax Familiarization</li>
+<li>Iteration</li>
+<li>AI Rubber Ducking</li>
+<li>Self-Directed Application</li>
+</ul>
+<p>Let’s dive into each of the steps to understand what they mean and how to apply them!</p>
+<h3>
+<a href="#conceptual-pseudocoding" name="conceptual-pseudocoding">
+</a>
+  Conceptual Pseudocoding
+</h3>
+<p>I discovered the importance of conceptual pseudocoding while planning my segment for the GitHub Universe Keynote in 2022. Collaborating with <a href="https://twitter.com/LostInTangent" rel="noopener noreferrer" target="_blank">Jonathan Carter</a>, the Technical Advisor to the CEO, we aimed to create a fun and visual demonstration of GitHub Copilot that could fit within the allotted 5-minute timeframe.</p>
+<p>During our Slack brainstorming session, I had an epiphany! <em>Why not showcase GitHub Copilot's capabilities by creating an image with p5.js? Jonathan liked the idea, and we were all set. There was just one tiny hitch – I had never written anything in p5.js before. Why did I suggest it in the first place? But then, a glimmer of hope emerged. Maybe I could grasp it quickly? How hard could it be? Perhaps less than an hour of learning would suffice. And now that I’m looking at code samples of p5.js, I’m not sure why there are so many numbers. Is this math?</em></p>
+<p>After a few attempts of exchanging screenshots and screen recordings with Jonathan, we developed a plan to provide a comment at the top of the file, providing GitHub Copilot with the context of what we wanted GitHub Copilot to build. It said:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="cm">/* 
+Draw a  draw a green house, 
+with a blue roof, 
+a red door,
+ and two windows 
+*/</span>
+</code></pre>
+</div>
+<p>This helped me to break down the different elements of my p5.js creation. </p>
+<p>And just like <em>magic</em>, GitHub Copilot followed all the instructions.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fd0a5rt2ifx7zamkjcqez.png"><img alt="Green house with blue roof red door and two windwos" height="806" loading="lazy" src="../_assets/13bf6b32c3fd78a296d4.png" width="800"/></a></p>
+<p>This process helped GitHub Copilot understand our desired outcome and helped me, the programmer, gain clarity on what I wanted to achieve. Although pseudocoding is often emphasized in college, coding bootcamps, and interviews, it tends to be overlooked once we enter the industry. By writing comments that prompt and provide context to GitHub Copilot, developers can consider the application's functionality and structure thoughtfully.</p>
+<p>To illustrate this further, let's create our own example by installing <a href="https://marketplace.visualstudio.com/items?itemName=osteele.p5-server" rel="noopener noreferrer" target="_blank">p5.js</a> and <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" rel="noopener noreferrer" target="_blank">GitHub Copilot</a> and writing a high-level prompt to draw an ice-cream cone:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code>
+<span class="cm">/* draw a light brown ice cream cone with
+
+- a scoop of light pink ice cream
+
+- a red cherry on top
+
+*/</span>
+
+</code></pre>
+</div>
+<h3>
+<a href="#syntax-familiarization" name="syntax-familiarization">
+</a>
+  Syntax Familiarization
+</h3>
+<p>After you write a comment or some code, GitHub Copilot may suggest code. We call this ghost text. You can accept the ghost text by pressing tab. While many developers acknowledge that tabbing through your code boosts your productivity, they’re concerned that not typing code will reduce their memory for syntax, especially for beginners. </p>
+<p>Intentionality plays a key role here. Although you're not actively typing the code, allowing GitHub Copilot to generate it provides exposure to the syntax and typical file structure of the language. At this stage, complete understanding of the code is not necessary, but continual exposure helps prevent it from appearing unfamiliar. This exposure primes your brain to break down the code more effectively, aiding comprehension.</p>
+<p><strong>I’ll draw a parallel between understanding complex words and understanding code through syntax familiarization to best illustrate my point.</strong></p>
+<p><em>I’m not afraid of big or unfamiliar words. Perhaps, reading them aloud is not my strong suit, but my brain is able to process the meaning of the words pretty quickly, and that’s because I learned Latin in middle school. I can infer that a word like, “soporific” means to make you sleepy. The prefix first half of the word “sopor” is Latin for “deep sleep”. The second half of the word “fic” is Latin for “to make.” Readers of this blog post might even be able to infer this even if they’re not familiar with Latin. They may recognize the word “fic” from the word “fiction”, which also implies that you’re making or inventing something from your mind.</em></p>
+<p>Just as my previous knowledge of Latin helps me decipher complex words based on prefixes and suffixes, familiarity with code syntax enables you to infer meaning and context. Syntax familiarization offers additional benefits by exposing developers to various programming concepts that can be applied across languages. While specific syntax may differ, underlying principles remain consistent. This exposure broadens developers' mindsets, encourages exploration of diverse approaches and solutions, and facilitates knowledge transfer.</p>
+<p>Take a look at this GIF where GitHub Copilot generated code to draw an ice cream cone:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fop8k36v3tr9af4r4ahut.gif"><img data-capture="" alt="GIF where GitHub Copilot attempts to generate an ice cream cone with an ice cream scoop except the ice cream cone is facing the wrong direction" height="338" loading="lazy" src="../_assets/14fde2f211eec1594d00.gif" width="600"/></a></p>
+<p>While GitHub Copilot didn’t generate a perfect ice cream cone, I learned a couple of things about the syntax and the structure of the file:</p>
+<ul>
+<li>P5.js file start with a set up function</li>
+<li>The set up function uses a method called createCanvas, which I can infer initializes the canvas for our creation</li>
+<li>P5.js files also use a function called draw and this is where all the elements of our drawing will live</li>
+<li>I can determine the background color by using the method background and passing in RGB color codes </li>
+<li>I can create shapes like triangles, ellipses, and arcs by specifying the name of the shape and passing in numbers. Although, at the moment, I’m not exactly sure what the numbers do. I assume that they determine the size and position of the shapes. </li>
+<li>I can color the shapes using the method fill and passing in RGB color codes</li>
+</ul>
+<p>By intentionally engaging with syntax familiarization, developers can leverage their prior knowledge, make inferences, and establish meaningful connections between different programming concepts.</p>
+<h3>
+<a href="#iteration" name="iteration">
+</a>
+  Iteration
+</h3>
+<p>During conversations with my developer friends, the issue of GitHub Copilot generating flawed code often arises. They argue that this can mislead beginners and teach them poor programming practices. I won’t lie. Mindlessly trusting incorrect code generative code CAN mislead beginners. However, I believe that encountering imperfect code is an integral part of the learning process, regardless of whether GitHub Copilot is involved. When exploring a new programming language, especially at the beginning of my career, I often resort to copying code from StackOverflow, skimming through documentation, and pasting code snippets haphazardly. Sometimes, the code I copy doesn't even work, but it still provides a starting point and helps me grasp the problem at hand. With time, I learn better practices and approaches, gradually refining my skills.</p>
+<p>The same principle applies to GitHub Copilot. In the example above, GitHub Copilot attempted to generate an ice cream cone with a light pink scoop and a cherry on top. However, the generated triangle for the cone had the pointy part facing upwards, whereas cones typically have the pointy part facing downwards. While it could be argued that GitHub Copilot misled me, I wouldn't have known how to create a triangle without its guidance. This presents an opportunity for me to debug and iterate on the generated code, enabling me to learn and develop a deeper understanding.</p>
+<p>Though I may not fully comprehend the numerical notation used, I can modify the values to achieve the desired result.</p>
+<p>Check out the GIF below to see how I adjusted the values to flip the triangle in the desired direction:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm4eoh28vcb9u4xarm9k8.gif"><img data-capture="" alt="GIF where I edit the coordinates of the triangle until it’s transformed from an upward pointing triangle to a downward pointing triangle" height="405" loading="lazy" src="../_assets/b2ef4a41b893d89696bf.gif" width="720"/></a></p>
+<p>When GitHub Copilot offers code suggestions that contain minor errors or imperfections, it allows learners to adopt a hands-on approach. By attempting to execute the suggested code, identifying and resolving encountered issues, and subsequently refining the code to correct errors, learners gain practical experience in writing and editing within the given framework.</p>
+<h3>
+<a href="#ai-rubber-ducking" name="ai-rubber-ducking">
+</a>
+  AI Rubber Ducking
+</h3>
+<p>With trial and error, I achieved the desired result, but I still don’t truly understand the numerical notation or why it worked. I can now see that the numbers for each triangle represent vertices, but I don’t know the formula. In this situation, I would love to have a conversation with someone more knowledgeable than me to get a better understanding, but I don’t want to bother anyone. Or maybe I can Google, but the search engine results don’t always have the answers for my specific use-case. </p>
+<p>Fortunately, I have the option to engage in a conversation with my AI pair programmer using a tool called Copilot Chat. At GitHub, we have a suite of Copilot tools called Copilot X. These tools are made to help developers beyond their editor because we recognize developers do more than just code. One of the products within Copilot X is called Copilot Chat. Copilot Chat is an IDE extension that provides a ChatGPT-esque experience. It offers an IDE extension that provides a ChatGPT-esque experience, leveraging the context of your open files within the editor. From my experience, highlighting the relevant lines of code enhances Copilot Chat’s performance. Copilot Chat can generate code, unit tests, explanations, and more. Learn more about Copilot Chat’s latest and greatest updates for June 2023 <a href="https://code.visualstudio.com/updates/v1_80#_github-copilot" rel="noopener noreferrer" target="_blank">here</a>. Try out Copilot Chat’s slash commands to maximize its benefits! \</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fa6xagz6b6xz6qwnohus7.png"><img data-capture="" alt="Slash commands in Copilot Chat" height="342" loading="lazy" src="../_assets/141739969f0d0f06ff14.png" width="800"/></a></p>
+<p>For our particular scenario, I’ll use Copilot Chat to help me better understand the generated p5.js code. I’ll ask clarifying questions like: </p>
+<p><strong>Can you explain this line of code to me? <code>triangle(100, 200, 300, 200, 200, 400);</code></strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Flw8f3odi4w2npmnres2y.gif"><img data-capture="" alt="GIF of Copilot Chat explaining the triangle function to me" height="338" loading="lazy" src="../_assets/0fbd4e02258c24ad37aa.gif" width="600"/></a></p>
+<p><strong>So is the method structured this way <code>triangle(x1, y1, x2, y2, x3, y3)</code>?</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8jmcdzwy7jailrjsy6jh.gif"><img data-capture="" alt="GIF of Copilot Chat confirming the order of arguments and vertices" height="270" loading="lazy" src="../_assets/b61377da65f3e777ff31.gif" width="480"/></a></p>
+<p><strong>How big is the canvas? How do I know where each coordinate is?</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frbx91g3mex8k426acur2.gif"><img data-capture="" alt="GitHub Copilot explaining the canvas size" height="338" loading="lazy" src="../_assets/f4b7122d34c8ab624c0c.gif" width="600"/></a></p>
+<p>From communicating with Copilot Chat, I’ve learned a few p5.js fundamentals:</p>
+<ul>
+<li>The createCanvas(400, 400) method for defining the width and height of the canvas</li>
+<li>The utilization of the Cartesian coordinate system in the canvas</li>
+<li>The order of vertices for the triangle function: x1, y1, x2, y2, and x3, y3</li>
+<li>The arc function's notation: arc(centerX, centerY, width, height, startAngle, stopAngle)</li>
+<li>The syntax for creating ellipses: ellipse(centerX, centerY, width, height)</li>
+</ul>
+<p>If you want to create this modify drawing, here’s the code:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="cm">/* draw a light brown ice cream cone with
+
+- a scoop of light pink ice cream
+
+- a red cherry on top
+
+*/</span>
+
+<span class="kd">function</span> <span class="nf">setup</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nf">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// light blue background</span>
+
+    <span class="nf">background</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+
+    <span class="c1">// light brown ice cream cone</span>
+
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+
+    <span class="nf">triangle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+
+    <span class="c1">// light pink ice cream half-circle</span>
+
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+
+    <span class="nf">arc</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="nx">PI</span><span class="p">,</span> <span class="nx">TWO_PI</span><span class="p">);</span>
+
+    <span class="c1">// red cherry</span>
+
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>
+<span class="p">}</span> 
+</code></pre>
+</div>
+<p>With my newfound knowledge, I’m ready to challenge myself to create more!</p>
+<h3 id="self-directed-application">
+<a href="#selfdirected-application" name="selfdirected-application">
+</a>
+  Self-Directed Application
+</h3>
+<p>Now that I know how to draw shapes and control the position of shapes, especially triangles, I am ready to take on a more challenging task: drawing my parents' national flag. The Guyanese flag prominently features triangles of different sizes and colors.</p>
+<p><strong>Here’s my attempt at drawing a Guyanese flag</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fy80mlsdo2u3h7z0bn1q5.png"><img data-capture="" alt="Drawing of the Guyanese flag" height="503" loading="lazy" src="../_assets/b7e62ca1cafba017addf.png" width="800"/></a></p>
+<p>Here’s the code for the flag:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="c1">// draw a Guyanese flag</span>
+
+<span class="kd">function</span> <span class="nf">setup</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">createCanvas</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// background is green</span>
+    <span class="nf">background</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">153</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">stroke</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+    <span class="nf">strokeWeight</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+    <span class="nf">flag</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">flag</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">yellowTriangle</span><span class="p">();</span>
+    <span class="nf">redTriangle</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">yellowTriangle</span><span class="p">()</span> <span class="p">{</span>
+   <span class="c1">// yellow triangle and white outline</span>
+   <span class="nf">stroke</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+   <span class="nf">strokeWeight</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+   <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+   <span class="nf">triangle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">715</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">redTriangle</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// red triangle and black outline</span>
+    <span class="nf">stroke</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">strokeWeight</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">triangle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+<span class="p">}</span> 
+</code></pre>
+</div>
+<p>I continued to apply my knowledge of shape manipulation to build a snowman with a top hat, a carrot nose, and a few buttons.GitHub Copilot and Copilot Chat came in handy as I explored animation and user interaction. This allowed me to add a background with randomly generated green squares, and now users can draw random brown lines by dragging their mouse across the canvas.</p>
+<p><strong>Check out my snowman below!</strong></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fkqnz0veh6ts2kdjn42ps.gif"><img data-capture="" alt="GIF of a snowman with a background that has green generative squares" height="4" loading="lazy" src="../_assets/d915d8266a290e032ce8.gif" width="7"/></a></p>
+<p>Here’s the code to leverage for your own modification purposes:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="c1">// draw a snowman</span>
+
+<span class="kd">function</span> <span class="nf">setup</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// background is dark blue</span>
+
+    <span class="c1">// background(0, 0, 102);</span>
+
+    <span class="nf">stroke</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+
+    <span class="nf">strokeWeight</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+
+    <span class="nf">snowman</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">snowman</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">changeBackground</span><span class="p">();</span>
+
+    <span class="c1">// call all functions</span>
+
+    <span class="nf">body</span><span class="p">();</span>
+
+    <span class="nf">eyes</span><span class="p">();</span>
+
+    <span class="nf">nose</span><span class="p">();</span>
+
+    <span class="nf">buttons</span><span class="p">();</span>
+
+    <span class="nf">hat</span><span class="p">();</span>
+
+    <span class="nf">arms</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">body</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// snowman body</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">eyes</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// snowman eyes</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">185</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">215</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">nose</span><span class="p">(){</span>
+    <span class="c1">// snowman nose</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">triangle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">125</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">buttons</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// snowman buttons</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">hat</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// snowman hat</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">rect</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+    <span class="nf">rect</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// create snowman arms</span>
+
+<span class="kd">function</span> <span class="nf">arms</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">stroke</span><span class="p">(</span><span class="mi">102</span><span class="p">,</span> <span class="mi">51</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">strokeWeight</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+    <span class="nf">line</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+    <span class="nf">line</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">changeBackground</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// make the background be random green squares</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&amp;</span><span class="nx">lt</span><span class="p">;</span> <span class="mi">100</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+        <span class="nf">rect</span><span class="p">(</span><span class="nf">random</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span> <span class="nf">random</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span> <span class="nf">random</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span> <span class="nf">random</span><span class="p">(</span><span class="mi">50</span><span class="p">));</span>
+        <span class="nf">frameRate</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+
+  <span class="c1">// draw with mouse</span>
+
+<span class="kd">function</span> <span class="nf">mouseDragged</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+    <span class="nf">ellipse</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+    <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+</code></pre>
+</div>
+<p>Building on my understanding of shape manipulation and animation, I embarked on creating a 3D drawing without a specific plan or goal in mind. I let the generative nature of p5.js guide me, focusing on developing elements in 3D, adding shadows, and incorporating lighting effects.</p>
+<p><strong>Here’s my 3D creation. It’s giving space!</strong><br/>
+<iframe class="tweet-embed" id="tweet-1670723278946680832-530" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id=1670723278946680832" title="platform.twitter.com · How I'm using GitHub Copilot to learn p5.js">
+</iframe><a class="source-media" href="https://x.com/i/status/1670723278946680832" aria-label="View original post on X ↗"></a>
+</p>
+<p>Check out the code below:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight javascript" tabindex="0"><code><span class="c1">// create a 3d sphere with WEBGL and p5.js</span>
+
+<span class="kd">let</span> <span class="nx">angleX</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="kd">let</span> <span class="nx">angleY</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="kd">function</span> <span class="nf">setup</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="nx">WEBGL</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="c1">// background is dark blue</span>
+    <span class="nf">background</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">102</span><span class="p">);</span>
+    <span class="c1">// set up lighting</span>
+    <span class="nf">ambientLight</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span>
+    <span class="nf">pointLight</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="c1">// set up material properties</span>
+    <span class="nf">specularMaterial</span><span class="p">(</span><span class="mi">250</span><span class="p">);</span>
+    <span class="nf">shininess</span><span class="p">(</span><span class="mi">20</span><span class="p">);</span>
+    <span class="nf">rotateX</span><span class="p">(</span><span class="nx">angleX</span><span class="p">);</span>
+    <span class="nf">rotateY</span><span class="p">(</span><span class="nx">angleY</span><span class="p">);</span>
+    <span class="c1">// draw 3D sphere</span>
+    <span class="nf">noStroke</span><span class="p">();</span>
+    <span class="nf">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">204</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">sphere</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+    <span class="c1">// draw 3D torus</span>
+    <span class="nf">noFill</span><span class="p">();</span>
+    <span class="nf">stroke</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">204</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="nf">torus</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+    <span class="nx">angleX</span> <span class="o">+=</span> <span class="mf">0.01</span><span class="p">;</span>
+    <span class="nx">angleY</span> <span class="o">+=</span> <span class="mf">0.02</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+</div>
+<p>As a culmination of the previous steps, I am now able to apply the acquired knowledge and concepts independently while coding. Through repeated engagement with pseudocoding, syntax familiarization, iteration, and AI rubber ducking, I have developed an intuitive understanding of foundational knowledge in p5.js.</p>
+<h2>
+<a href="#conclusion" name="conclusion">
+</a>
+  Conclusion
+</h2>
+<p>Whether you're a novice developer or an experienced professional, the journey of learning and mastering programming is a constant process of growth. It's important to recognize that learning is rarely a linear path and often involves various cognitive methods that are often overlooked. From copying and pasting code snippets to exploring new concepts, these approaches play a significant role in our development as programmers. By intentionally embracing AI tools like GitHub Copilot and other AI pair programming tools, we can enhance our learning experience and leverage the power of generative AI. </p>
+<p>To recap, the AI-Driven Learning involves:</p>
+<ul>
+<li>conceptual pseudocoding, </li>
+<li>syntax familiarization, </li>
+<li>iteration, </li>
+<li>AI rubber ducking, </li>
+<li>and self-directed application. </li>
+</ul>
+<p>Try out GitHub Coplot, try out my approach, and share your thoughts about shaping the future of programming and redefining how we think about learning and programming.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing My First GitHub App with Probot · Rizèl Scarlett</title>
+<meta name="description" content="My Plan To Automate Collaborator Invitations on GitHub In addition to working as a Developer Advocate at GitHub, I moonlight as the Director of…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/developing-my-first-github-app-with-probot/index.html">
+<meta property="og:title" content="Developing My First GitHub App with Probot">
+<meta property="og:description" content="My Plan To Automate Collaborator Invitations on GitHub In addition to working as a Developer Advocate at GitHub, I moonlight as the Director of…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-02-03">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/developing-my-first-github-app-with-probot/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/developing-my-first-github-app-with-probot/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#0d1117;--type:#f0f6fc;--spot:#79c0ff;--face:Space;--weight:700}.tag{display:inline-block;background:#e4d3ff;color:#422475;padding:4px 16px;border-radius:50px;font-weight:700}.flow{justify-content:center}.flow span{background:#ffffff10}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="112"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">G{Code} / Probot</div>
+<h1>Developing My First GitHub App with Probot</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/developing-my-first-github-app-with-probot-3g0p">dev.to</a> · <time datetime="2022-02-03">February 3, 2022</time></p>
+</div><div class="visual"><img class="capture" src="../_assets/1bd0188aeec179200e12.png" alt="Probot setup screen"></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/a9e7ab72d95042e98eb6.png" alt="Developing My First GitHub App with Probot">
+
+<h2>
+<a href="#my-plan-to-automate-collaborator-invitations-on-github" name="my-plan-to-automate-collaborator-invitations-on-github">
+</a>
+  My Plan To Automate Collaborator Invitations on GitHub
+</h2>
+<p>In addition to working as a Developer Advocate at GitHub, I moonlight as the Director of Programming at G{Code} House. G{Code} House is a non-profit organization that introduces women of color and non-binary people of color to web development. </p>
+<p>I’ve been working with G{Code} since 2020, and I’m currently hosting the fourth cohort. It’s a time-consuming but rewarding experience. I learned a lot about improving communication skills, teaching, delegating, event planning, and empathy these past three years. </p>
+<p>I recently realized I could store some of my course materials on GitHub after attending GitHub Universe. Before this realization, I stored the materials on Google Drive, and I only considered storing code and documentation on GitHub. During GitHub Universe, David J. Malan described how he leverages GitHub to teach CS50, Harvard’s largest introductory computer science class. The CS50 team developed a GitHub Action called submit50 to handle homework and classwork submissions of over 800 students. <em>Is it possible for me to store course materials AND automate processes using GitHub? YES.</em></p>
+<p>After migrating slides, code samples, and other related coursework to a new repository, I decided to automate the process of inviting collaborators (or volunteers) to contribute to the repo. However, I don’t want everyone to have write access to the repository. While I could manually grant permissions to each volunteer, it’s easier to manage and scale collaborator invitations through an automated process built with GitHub Actions or Probot. I want to remove myself as the middleman because there’s sometimes too much back and forth. For now, interactions like the one in the example below are fine, but as the organization grows, I think it’s beneficial to place the onus on the collaborator.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F27j4tx1gchddydiuty4r.png"><img data-capture="" alt=" " height="711" loading="lazy" src="../_assets/983d8c144dedf7f4f29e.png" width="800"/></a></p>
+<p>I will build an automated invitation workflow with Probot and GitHub Actions as an experiment. For the month of February, I will document and compare my experience automating invitations using both tools. </p>
+<p>First, I needed to learn how to build a GitHub App with Probot. Probot is a framework for making apps that automate your workflow on GitHub. It listens to events from your repositories, like the creation of new commits, comments, and issues—and automatically creates a response. To build my first Probot application, I followed the <a href="https://probot.github.io/docs/" rel="noopener noreferrer" target="_blank">Probot documentation</a>, and a<a href="https://bdougie.github.io/sls-probot-guide/" rel="noopener noreferrer" target="_blank"> guide to building serverless Probot applications</a> by Brian Douglas.</p>
+<h2>
+<a href="#building-my-first-probot-application" name="building-my-first-probot-application">
+</a>
+  Building My First Probot Application
+</h2>
+<p><strong>Step 1:</strong> I generated a new Probot application by running this command in my terminal:</p>
+<p><code>npx create-probot-app automation-invite</code>. That command should prompt you to ask a few questions like the ones in the image below:</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fr01rzg9xdu6q4dsmjmhx.png"><img data-capture="" alt=" " height="852" loading="lazy" src="../_assets/c9625ee336bc805bd98c.png" width="800"/></a></p>
+<p><strong>Step 2:</strong> I checked to see that my folder had newly created files, including an index.js file. Additionally, I found that the index.js file contained example code for automatically adding a comment if an actor opens an issue.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F26oypb5q7ee8amgj6aja.png"><img data-capture="" alt=" " height="1270" loading="lazy" src="../_assets/3d45c5de456e6752bbaa.png" width="668"/></a></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F010zcv5oazb9g2v0jt0s.png"><img data-capture="" alt=" " height="808" loading="lazy" src="../_assets/c03dcab986238d12955d.png" width="800"/></a></p>
+<p><strong>Step 3:</strong> In my application, I ran the command <code>npm run start</code></p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F1ozxzzxsdgqxa4s56814.png"><img data-capture="" alt=" " height="582" loading="lazy" src="../_assets/94af684d40db47fd0edf.png" width="800"/></a></p>
+<p><strong>Step 4:</strong> The messaging in my terminal let me know that you’re missing necessary configuration values. To set those up, I navigated to <a href="http://localhost:3000" rel="noopener noreferrer" target="_blank">http://localhost:3000</a>. I saw the Getting Started Probot screen below, and I chose the option <strong>Register GitHub App</strong>.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fgvkrb382obgxrv7v5klf.png"><img data-capture="" alt=" " height="863" loading="lazy" src="../_assets/1bd0188aeec179200e12.png" width="800"/></a> </p>
+<p><strong>Step 5:</strong> I named my GitHub App.</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Famc829o4p0rwou1vc5v3.png"><img data-capture="" alt=" " height="364" loading="lazy" src="../_assets/cf6354eb71c9d36540bf.png" width="800"/></a></p>
+<p><strong>Step 6:</strong> I installed my GitHub App in the target organizations and repositories. </p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Frgg5a86182hsp0nwgjpw.png"><img data-capture="" alt=" " height="935" loading="lazy" src="../_assets/45979d7acd9ddd663a8e.png" width="800"/></a></p>
+<p><strong>Step 7:</strong> I stopped running the application, and then restarted the application again with the command <code>npm run start</code>. I checked my .env file. Fortunately, steps 4 through 6 auto-populated the required environment variables, including my webhook URL. (It’s using smee.io to test, receive, and send payloads locally. This method will only work when I’m running the app locally. I will need to enable the app to work beyond local development in the future.</p>
+<p><strong>Step 8:</strong> I tested the app by opening up an Issue in the repository. As expected, the GitHub App responded to the Issue with a comment that says, “Thanks for opening this issue!”</p>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvryvhn69hft339j5rjii.png"><img data-capture="" alt=" " height="442" loading="lazy" src="../_assets/c1a1e0de4e380857743e.png" width="800"/></a></p>
+<p><strong>Step 9:</strong> I pushed the code up to my repository, and that’s it. I made my first GitHub App with Probot.</p>
+<p>In the following blog posts, I will move this app over to a Serverless Lambda and make it work for my use case. My ultimate goal is for potential collaborators to receive an invitation after starring the repository.</p>
+<p>You can check out my <a href="https://github.com/GCodeHouse/automation-invite" rel="noopener noreferrer" target="_blank">repository</a>!</p>
+<p><em>This blog post is part of my 28 Days of Git series: Automating and Improving Workflows. To gain more tips and learn as I learn, follow the <a href="https://dev.to/github">GitHub organization on Dev</a>.</em></p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write better prompts for GitHub Copilot · Rizel Scarlett, Michelle Duke</title>
+<meta name="description" content="In this prompt guide for GitHub Copilot, two GitHub developer advocates, Rizel and Michelle, will share examples and best practices for communicating your…">
+<meta name="author" content="Rizel Scarlett, Michelle Duke">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-write-better-prompts-for-github-copilot/index.html">
+<meta property="og:title" content="How to write better prompts for GitHub Copilot">
+<meta property="og:description" content="In this prompt guide for GitHub Copilot, two GitHub developer advocates, Rizel and Michelle, will share examples and best practices for communicating your…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2023-06-20">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-write-better-prompts-for-github-copilot/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-write-better-prompts-for-github-copilot/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<style>
+@font-face{font-family:Headline;src:url(../_assets/syne.woff2);font-display:swap}
+body{--bg:#fff1d8;--ink:#291546;--paper:#fff;--face:Headline;--weight:700;--spacing:-.05em;--accent:#f9bb66;--fg:#27194b}
+.mast{background:#ffead0;color:var(--fg)}
+.mast a{color:inherit}
+.mast nav{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.mast .spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding-block:clamp(40px,6vw,108px)}
+.mast h1{color:inherit;font-size:clamp(36px,4.4vw,70px);line-height:1.09}
+.scene{min-width:0;font:500 clamp(15px,1.3vw,20px)/1.4 Sans}
+.scene img{display:block;max-width:100%;height:auto;margin:auto;max-height:385px;object-fit:contain}
+.scene :is(button,select){cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid currentColor;border-radius:6px}
+.scene :is(button:hover,button[aria-pressed=true],select){background:var(--accent);color:var(--ink);border-color:transparent}
+.scene input{accent-color:var(--ink)}
+.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.16vw,17px)/1.6 ui-monospace,monospace;margin:0}
+.scene label{cursor:pointer}
+.scene a:hover{text-decoration:underline}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;justify-content:center;font-size:.86em}
+.copy h2{margin-top:2em}
+.copy pre{background:var(--ink);color:white}
+.copy a:hover{background:var(--bg)}
+.copy img{border-radius:6px}
+.copy blockquote{border-color:var(--ink)}
+@media(min-width:800px){.mast .left .scene{order:-1}.mast .wide{grid-template-columns:1fr;text-align:center;gap:36px;max-width:1010px}.wide .scene{margin:auto;width:100%}}
+@media(max-width:799px){.mast .spread{grid-template-columns:minmax(0,1fr);gap:28px}.mast h1{font-size:clamp(32px,8vw,46px)}.scene{max-width:520px;width:100%;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.scene{animation:show .5s ease-out}@keyframes show{from{opacity:0;transform:translateY(8px)}}}
+.scene img{max-height:322px;border:5px solid var(--ink);border-radius:12px}.copy h2{text-decoration:underline;text-decoration-color:#ffbf83;text-underline-offset:.12em}
+</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="screen" data-post="13"></script>
+</head>
+<body><main>
+<header class="mast" id="top"><nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread "><div><h1>How to write better prompts for GitHub Copilot</h1>
+<p class="by">Rizel Scarlett, Michelle Duke</p>
+<p class="origin">Originally published on <a href="https://blog.github.com/developer-skills/github/how-to-write-better-prompts-for-github-copilot/">GitHub Blog</a> · <time datetime="2023-06-20">June 20, 2023</time></p>
+</div>
+<div class="scene"><div class="panel" ><img src="../_assets/8e81c12c1d1270b2f9f6.gif" alt="Prompt 1"></div><div class="panel" hidden><img src="../_assets/db5432702aa2dfc0370d.gif" alt="Prompt 2"></div><div class="panel" hidden><img src="../_assets/870343be0b6bb0e76b28.gif" alt="Markdown editor"></div><div class="switch"><button type="button" aria-pressed="true">Prompt 1</button><button type="button" aria-pressed="false">Prompt 2</button><button type="button" aria-pressed="false">Markdown editor</button></div></div></div>
+</header>
+<script>(()=>{const scene=document.querySelector(".scene"),q=s=>scene.querySelector(s);const buttons=[...scene.querySelectorAll(".switch button")];buttons.forEach((b,i)=>b.onclick=()=>{scene.querySelectorAll(".panel").forEach((p,j)=>{p.hidden=i!==j;buttons[j].setAttribute("aria-pressed",String(i===j))})})})();</script>
+<article id="article" class="copy"><img class="original" src="../_assets/8b85db377eca5ba74c32.jpeg" alt="How to write better prompts for GitHub Copilot">
+<p>In this prompt guide for GitHub Copilot, two GitHub developer advocates, Rizel and Michelle, will share examples and best practices for communicating your desired results to the AI pair programmer.</p><p>Generative AI coding tools are transforming the way developers approach daily coding tasks. From documenting our codebases to generating unit tests, these tools are helping to accelerate our workflows. However, just like with any emerging tech, there’s always a learning curve. As a result, developers—beginners and experienced alike—sometimes feel frustrated when AI-powered coding assistants don’t generate the output they want. (Feel familiar?)</p>
+<p>For example, when asking GitHub Copilot to draw an ice cream cone 🍦using p5.js, a JavaScript library for creative coding, we kept receiving irrelevant suggestions—or sometimes no suggestions at all. But when we learned more about the way that GitHub Copilot processes information, we realized that we had to adjust the way we communicated with it.</p>
+<p>Get the latest on GitHub Copilot</p>
+<p>GitHub Copilot is always adding new features and functionality. Check out these resources to keep up to date:</p>
+<ul>
+<li>Our <a href="https://github.blog/developer-skills/github/what-can-github-copilot-do-examples/">comprehensive guide on how to use GitHub Copilot with real-world examples</a></li>
+<li>The <a href="https://github.blog/developer-skills/github/what-can-github-copilot-do-examples/">GitHub Copilot tag</a> and <a href="https://github.blog/ai-and-ml/github-copilot/">GitHub Copilot category</a> on the GitHub Blog</li>
+<li>The <a href="https://docs.github.com/en/copilot">GitHub Copilot documentation</a> and the <a href="https://docs.github.com/en/copilot/example-prompts-for-github-copilot-chat">GitHub Copilot Chat cookbook</a></li>
+</ul>
+<p>Here’s an example of GitHub Copilot generating an irrelevant solution:</p>
+<p><img data-capture="" alt="When we wrote this prompt to GitHub Copilot, 'draw an ice cream cone with ice cream using p5.js,' the AI pair programmer generated an image that looked like a bulls-eye target sitting on top of a stand." loading="lazy" src="../_assets/8e81c12c1d1270b2f9f6.gif"/></p>
+<p>When we adjusted our prompt, we were able to generate more accurate results:</p>
+<p><img data-capture="" alt="When we wrote this prompt to GitHub Copilot, 'draw an ice cream cone with an ice cream scoop and a cherry on top,' and specified details about each part of the picture, GitHub Copilot generated a picture of the ice cream cone that we wanted. Here were the prompts for those details: 1) 'The ice cream cone will be a triangle with the point facing down, wider point at the top. It should have light brown fill' 2) 'The ice cream scoop will be a half circle on top of the cone with a light pink fill' 3) 'The cherry will be a circle on top of the ice cream scoop with a red fill' 4) 'Light blue background'" loading="lazy" src="../_assets/db5432702aa2dfc0370d.gif"/></p>
+<p>We’re both developers and AI enthusiasts ourselves. I, <a href="https://github.com/blackgirlbytes">Rizel</a>, have used GitHub Copilot to build a <a href="https://github.blog/2023-05-12-how-i-used-github-copilot-to-build-a-browser-extension/">browser extension</a>, <a href="https://github.com/blackgirlbytes/rock-paper-scissors-copilot">rock, paper, scissors game</a>, and to <a href="https://dev.to/github/how-to-send-a-tweet-with-github-copilot-4ih7">send a Tweet</a>. And I, <a href="https://github.com/mishmanners">Michelle</a>, launched an AI company in 2016. We’re both developer advocates at GitHub and love to share our top tips for working with GitHub Copilot.</p>
+<p>In this guide for GitHub Copilot, we’ll cover:</p>
+<ul>
+<li><a href="#whats-a-prompt-and-what-is-prompt-engineering">What exactly a prompt is and what prompt engineering is, too</a> (hint: it depends on whether you’re talking to a developer or a machine learning researcher).</li>
+<li><a href="#3-best-practices-for-prompt-crafting-with-github-copilot">Three best practices</a> and <a href="#three-additional-tips-for-prompt-crafting-with-github-copilot">three additional tips for prompt crafting with GitHub Copilot</a>.</li>
+<li><a href="#a-practice-example">An example</a> where you can try your hand at prompting GitHub Copilot to assist you in building a browser extension.</li>
+</ul>
+<h3 id="progress-over-perfection" tabindex="-1"><span id="h-progress-over-perfection"></span><a href="#progress-over-perfection">Progress over perfection<span aria-hidden="true"></span></a></h3>
+<p>Even with our experience using AI, we recognize that everyone is in a trial and error phase with generative AI technology. We also know the challenge of providing generalized prompt-crafting tips because models vary, as do the individual problems that developers are working on. This isn’t an end-all, be-all guide. Instead, we’re sharing what we’ve learned about prompt crafting to accelerate collective learning during this new age of software development.</p>
+<h2 id="whats-a-prompt-and-what-is-prompt-engineering" tabindex="-1"><span id="h-what-s-a-prompt-and-what-is-prompt-engineering"></span><a href="#whats-a-prompt-and-what-is-prompt-engineering">What’s a prompt and what is prompt engineering?<span aria-hidden="true"></span></a></h2>
+<p>It depends on who you talk to.</p>
+<p>In the context of generative AI coding tools, <strong>a prompt can mean different things, depending on whether you’re asking machine learning (ML) researchers</strong> who are building and fine-tuning these tools, <strong>or developers</strong> who are using them in their IDEs.</p>
+<p><strong>For this guide, we’ll define the terms from the point of view of a developer who’s using a generative AI coding tool in the IDE</strong>. But to give you the full picture, we also added the ML researcher definitions below in our chart.</p>
+<div><table aria-labelledby="whats-a-prompt-and-what-is-prompt-engineering" tabindex="0"><thead><tr><th scope="col"></th><th scope="col"><strong>Prompts</strong></th><th scope="col"><strong>Prompt engineering</strong></th><th scope="col"><strong>Context</strong></th></tr></thead><tbody><tr><td>Developer</td><td><strong>Code blocks, individual lines of code, or natural language comments a developer writes</strong> to generate a specific suggestion from GitHub Copilot</td><td><strong>Providing instructions or comments in the IDE</strong> to generate specific coding suggestions</td><td><strong>Details that are provided by a developer</strong> to specify the desired output from a generative AI coding tool</td></tr><tr><td>ML researcher</td><td><strong>Compilation of IDE code and relevant context</strong> (IDE comments, code in open files, etc.) <strong>that is continuously generated by algorithms</strong> and sent to the model of a generative AI coding tool</td><td><a href="https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/#how-github-copilot-understands-your-code">Creating algorithms that will generate prompts (compilations of IDE code and context) for a large language model</a></td><td><strong>Details</strong> (<a href="https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/#how-github-copilot-understands-your-code">like data from your open files and code you’ve written before and after the cursor</a>) <strong>that algorithms send</strong> to a large language model (LLM) as additional information about the code</td></tr></tbody></table></div>
+<h2 id="3-best-practices-for-prompt-crafting-with-github-copilot" tabindex="-1"><span id="h-3-best-practices-for-prompt-crafting-with-github-copilot"></span><a href="#3-best-practices-for-prompt-crafting-with-github-copilot">3 best practices for prompt crafting with GitHub Copilot<span aria-hidden="true"></span></a></h2>
+<h3 id="1-set-the-stage-with-a-high-level-goal-️" tabindex="-1"><span id="h-1-set-the-stage-with-a-high-level-goal"></span><span id="1-set-the-stage-with-a-high-level-goal-%f0%9f%96%bc%ef%b8%8f"></span><a href="#1-set-the-stage-with-a-high-level-goal-️">1. Set the stage with a high-level goal. 🖼️<span aria-hidden="true"></span></a></h3>
+<p>This is most helpful if you have a blank file or empty codebase. In other words, if GitHub Copilot has zero context of what you want to build or accomplish, setting the stage for the AI pair programmer can be really useful. It helps to prime GitHub Copilot with a big picture description of what you want it to generate—before you jump in with the details.</p>
+<p>Think of the process as having a conversation with someone: <em>How should I break down the problem so we can solve it together? How would I approach pair programming with this person?</em></p>
+<p>For example, when building a markdown editor in Next.js, we could write a comment like this</p>
+<pre tabindex="0"><code>/*
+Create a basic markdown editor in Next.js with the following features:
+- Use react hooks
+- Create state for markdown with default text "type markdown here"
+- A text area where users can write markdown
+- Show a live preview of the markdown text as I type
+- Support for basic markdown syntax like headers, bold, italics
+- Use React markdown npm package
+- The markdown text and resulting HTML should be saved in the component's state and updated in real time
+*/
+</code></pre>
+<p>This will prompt GitHub Copilot to generate the following code and produce a very simple, unstyled but functional markdown editor in less than 30 seconds. We can use the remaining time to style the component:</p>
+<p><img data-capture="" alt="We used this prompt to build a markdown editor in Next.jst using GitHub Copilot: (1) Use react hooks, (2) Create state for markdown with default text 'type markdown here', (3) A text area where users can write markdown, (4) Show a live preview of the markdown text as I type, (5) Support for basic markdown syntax like headers, bold, italics, (6) Use React markdown npm package, (7) The markdown text and resulting HTML should be saved in the component's state and updated in real time." loading="lazy" src="../_assets/870343be0b6bb0e76b28.gif"/></p>
+<p><em>Note: this level of detail helps you to create a more desired output, but the results may still be non-deterministic. For example, in the comment, we prompted GitHub Copilot to create default text that says “type markdown here” but instead it generated “markdown preview” as the default words.</em></p>
+<h3 id="2-make-your-ask-simple-and-specific-aim-to-receive-a-short-output-from-github-copilot-️" tabindex="-1"><span id="h-2-make-your-ask-simple-and-specific-aim-to-receive-a-short-output-from-github-copilot"></span><span id="2-make-your-ask-simple-and-specific-aim-to-receive-a-short-output-from-github-copilot-%f0%9f%97%a8%ef%b8%8f"></span><a href="#2-make-your-ask-simple-and-specific-aim-to-receive-a-short-output-from-github-copilot-️">2. Make your ask simple and specific. Aim to receive a short output from GitHub Copilot. 🗨️<span aria-hidden="true"></span></a></h3>
+<p>Once you communicate your main goal to the AI pair programmer, <strong>articulate the logic and steps it needs to follow for achieving that goal</strong>. GitHub Copilot better understands your goal when you break things down. (Imagine you’re writing a recipe. You’d break the cooking process down into discrete steps–not write a paragraph describing the dish you want to make.)</p>
+<p><strong>Let GitHub Copilot generate the code after each step</strong>, rather than asking it to generate a bunch of code all at once.</p>
+<p>Here’s an example of us providing GitHub Copilot with step-by-step instructions for reversing a function:</p>
+<p><img alt="We prompted GitHub Copilot to reverse a sentence by writing six prompts one at a time. This allowed GitHub Copilot to generate a suggestion for one prompt before moving onto the text. It also gave us the chance to tweak the suggested code before moving onto the next step. The six prompts we used were: First, let's make the first letter of the sentence lower case if it's not an 'I.' Next, let's split the sentence into an array of words. Then, let's take out the punctuation marks from the sentence. Now, let's remove the punctuation marks from the sentence. Let's reverse the sentence and join it back together. Finally, let's make the first letter of the sentence capital and add the punctuation marks." loading="lazy" src="../_assets/e147e99950c4eaf1a25b.gif"/></p>
+<h3 id="3-give-github-copilot-an-example-or-two-️" tabindex="-1"><span id="h-3-give-github-copilot-an-example-or-two"></span><span id="3-give-github-copilot-an-example-or-two-%e2%9c%8d%ef%b8%8f"></span><a href="#3-give-github-copilot-an-example-or-two-️">3. Give GitHub Copilot an example or two. ✍️<span aria-hidden="true"></span></a></h3>
+<p>Learning from examples is not only useful for humans, but also for your AI pair programmer. For instance, we wanted to extract the names from the array of data below and store it in a new array:</p>
+<pre tabindex="0"><code>const data = [
+[
+{ name: 'John', age: 25 },
+{ name: 'Jane', age: 30 }
+],
+[
+{ name: 'Bob', age: 40 }
+]
+];
+</code></pre>
+<p>When we didn’t show GitHub Copilot an example …</p>
+<pre tabindex="0"><code>// Map through an array of arrays of objects to transform data
+const data = [
+[
+{ name: 'John', age: 25 },
+{ name: 'Jane', age: 30 }
+],
+[
+{ name: 'Bob', age: 40 }
+]
+];
+
+const mappedData = data.map(x =&gt; [x.name](http://x.name/));
+
+console.log(mappedData);
+
+// Results: [undefined, undefined]
+</code></pre>
+<p>It generated an incorrect usage of map:</p>
+<pre tabindex="0"><code>const mappedData = data.map(x =&gt; [x.name](http://x.name/));
+
+console.log(mappedData);
+
+// Results: [undefined, undefined]
+</code></pre>
+<p>By contrast, when we did provide an example …</p>
+<pre tabindex="0"><code>// Map through an array of arrays of objects
+// Example: Extract names from the data array
+// Desired outcome: ['John', 'Jane', 'Bob']
+const data = [
+[{ name: 'John', age: 25 }, { name: 'Jane', age: 30 }],
+[{ name: 'Bob', age: 40 }]
+];
+
+const mappedData = data.flatMap(sublist =&gt; sublist.map(person =&gt; person.name));
+
+console.log(mappedData);
+</code></pre>
+<p>We received our desired outcome.</p>
+<pre tabindex="0"><code>const mappedData = data.flatMap(sublist =&gt; sublist.map(person =&gt; person.name));
+
+console.log(mappedData);
+// Results: ['John', 'Jane', 'Bob']
+</code></pre>
+<p><em>Read more about common approaches to AI training, such as <a href="https://dev.to/github/a-beginners-guide-to-prompt-engineering-with-github-copilot-3ibp/#1424065">zero-shot, one-shot, and few-shot learning</a>.</em></p>
+<h2 id="three-additional-tips-for-prompt-crafting-with-github-copilot" tabindex="-1"><span id="h-three-additional-tips-for-prompt-crafting-with-github-copilot"></span><a href="#three-additional-tips-for-prompt-crafting-with-github-copilot">Three additional tips for prompt crafting with GitHub Copilot<span aria-hidden="true"></span></a></h2>
+<p>Here are three additional tips to help guide your conversation with GitHub Copilot.</p>
+<h3 id="1-experiment-with-your-prompts" tabindex="-1"><span id="h-1-experiment-with-your-prompts"></span><a href="#1-experiment-with-your-prompts">1. Experiment with your prompts.<span aria-hidden="true"></span></a></h3>
+<p>Just how conversation is more of an art than a science, so is prompt crafting. So, if you don’t receive what you want on the first try, recraft your prompt by following the best practices above.</p>
+<p>For example, the prompt below is vague. It doesn’t provide any context or boundaries for GitHub Copilot to generate relevant suggestions.</p>
+<pre tabindex="0"><code># Write some code for grades.py
+</code></pre>
+<p>We iterated on the prompt to be more specific, but we still didn’t get the exact result we were looking for. This is a good reminder that adding specificity to your prompt is harder than it sounds. It’s difficult to know, from the start, which details you should include about your goal to generate the most useful suggestions from GitHub Copilot. That’s why we encourage experimentation.</p>
+<p>The version of the prompt below is more specific than the one above, but it doesn’t clearly define the input and output requirements.</p>
+<pre tabindex="0"><code># Implement a function in grades.py to calculate the average grade
+</code></pre>
+<p>We experimented with the prompt once more by setting boundaries and outlining what we wanted the function to do. We also rephrased the comment so the function was more clear (giving GitHub Copilot a clear intention to verify against).</p>
+<p>This time, we got the results we were looking for.</p>
+<pre tabindex="0"><code># Implement the function calculate_average_grade in grades.py that takes a list of grades as input and returns the average grade as a floating-point number
+</code></pre>
+<h3 id="2-keep-a-couple-of-relevant-tabs-open" tabindex="-1"><span id="h-2-keep-a-couple-of-relevant-tabs-open"></span><a href="#2-keep-a-couple-of-relevant-tabs-open">2. Keep a couple of relevant tabs open.<span aria-hidden="true"></span></a></h3>
+<p>We don’t have an exact number of tabs that you should keep open to help GitHub Copilot contextualize your code, but from our experience, we’ve found that one or two is helpful.</p>
+<p><a href="https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/#how-github-copilot-understands-your-code">GitHub Copilot uses a technique called neighboring tabs</a> that allows the AI pair programmer to contextualize your code by processing all of the files open in your IDE instead of just the single file you’re working on. However, it’s not guaranteed that GitHub Copilot will deem all open files as necessary context for your code.</p>
+<h3 id="3-use-good-coding-practices" tabindex="-1"><span id="h-3-use-good-coding-practices"></span><a href="#3-use-good-coding-practices">3. Use good coding practices.<span aria-hidden="true"></span></a></h3>
+<p>That includes providing descriptive variable names and functions, and following consistent coding styles and patterns. We’ve found that working with GitHub Copilot encourages us to follow good coding practices we’ve learned throughout our careers.</p>
+<p>For example, here we used a descriptive function name and followed the codebase’s patterns of leveraging snake case.</p>
+<pre tabindex="0"><code>def authenticate_user(username, password):
+</code></pre>
+<p>As a result, GitHub Copilot generated a relevant code suggestion:</p>
+<pre tabindex="0"><code>def authenticate_user(username, password):
+# Code for authenticating the user
+if is_valid_user(username, password):
+generate_session_token(username)
+return True
+else:
+return False
+</code></pre>
+<p>Compare this to the example below, where we introduced an inconsistent coding style and poorly named our function.</p>
+<pre tabindex="0"><code>def rndpwd(l):
+</code></pre>
+<p>Instead of suggesting code, GitHub Copilot generated a comment that said, “Code goes here.”</p>
+<pre tabindex="0"><code>def rndpwd(l):
+# Code goes here
+</code></pre>
+<h3 id="stay-smart" tabindex="-1"><span id="h-stay-smart"></span><a href="#stay-smart">Stay smart<span aria-hidden="true"></span></a></h3>
+<p>The LLMs behind generative AI coding tools are designed to find and extrapolate patterns from their training data, apply those patterns to existing language, and then produce code that follows those patterns. Given the sheer scale of these models, they might generate a code sequence that doesn’t even exist yet. <strong>Just as you would review a colleague’s code, you should always assess, analyze, and validate AI-generated code.</strong></p>
+<h2 id="a-practice-example-" tabindex="-1"><span id="a-practice-example"></span><span id="h-a-practice-example"></span><span id="a-practice-example-%f0%9f%91%a9%f0%9f%8f%bd%f0%9f%92%bb"></span><a href="#a-practice-example-">A practice example 👩🏽‍💻<span aria-hidden="true"></span></a></h2>
+<p><a href="https://github.blog/2023-05-12-how-i-used-github-copilot-to-build-a-browser-extension/">Try your hand at prompting GitHub Copilot to build a browser extension</a>.</p>
+<p>To get started, you’ll need to have <a href="https://docs.github.com/copilot/getting-started-with-github-copilot">GitHub Copilot installed and open in your IDE</a>.</p>
+<h2 id="more-generative-ai-prompt-crafting-guides" tabindex="-1"><span id="h-more-generative-ai-prompt-crafting-guides"></span><a href="#more-generative-ai-prompt-crafting-guides">More generative AI prompt crafting guides<span aria-hidden="true"></span></a></h2>
+<ul>
+<li><a href="https://dev.to/github/a-beginners-guide-to-prompt-engineering-with-github-copilot-3ibp">A beginner’s guide to prompt engineering with GitHub Copilot</a></li>
+<li><a href="https://dev.to/github/prompt-engineering-for-ai-what-is-prompt-engineering-and-how-to-get-good-results-from-ai-engines-5ch6">Prompt engineering for AI</a></li>
+<li><a href="https://github.blog/2023-05-17-how-github-copilot-is-getting-better-at-understanding-your-code/">How GitHub Copilot is getting better at understanding your code</a></li>
+</ul>
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploying My Probot App to a Serverless Lambda · Rizèl Scarlett</title>
+<meta name="description" content="I built a Probot application, but I’m currently using smee.io to test webhooks, and I’m running the application locally. Now that my app is…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/deploying-my-probot-app-to-a-serverless-lambda/index.html">
+<meta property="og:title" content="Deploying My Probot App to a Serverless Lambda">
+<meta property="og:description" content="I built a Probot application, but I’m currently using smee.io to test webhooks, and I’m running the application locally. Now that my app is…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2022-02-15">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/deploying-my-probot-app-to-a-serverless-lambda/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/deploying-my-probot-app-to-a-serverless-lambda/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/field.css">
+<style>body{--ground:#232f3e;--type:#ffffff;--spot:#ffbd69;--face:Space;--weight:700}.tag{display:inline-block;background:#e4d3ff;color:#422475;padding:4px 16px;border-radius:50px;font-weight:700}.flow{justify-content:center}.flow span{background:#ffffff10}</style>
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="pipelines" data-post="108"></script>
+</head>
+<body class="">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="eyebrow">AWS Lambda / Probot</div>
+<h1>Deploying My Probot App to a Serverless Lambda</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/github/deploying-my-probot-app-to-a-serverless-lambda-352h">dev.to</a> · <time datetime="2022-02-15">February 15, 2022</time></p>
+</div><div class="visual"><div class="editor"><b>serverless.yml</b><pre>
+ provider:
+   name: aws
+   runtime: nodejs14.x
+   region: us-east-1
+
+ functions:
+   router:
+     handler: handler.webhooks
+</pre></div></div></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/aad923596fd50cc1528a.png" alt="Deploying My Probot App to a Serverless Lambda">
+
+<p>I built a Probot application, but I’m currently using smee.io to test webhooks, and I’m running the application locally. Now that my app is production-ready, I want to deploy it to a lambda. There are multiple platforms you can use to deploy your application to a lambda, but I prefer AWS because I’m most familiar with it.</p>
+<p><em>AWS Lambda is an event-driven, serverless computing platform provided by Amazon as a part of the Amazon Web Services. AWS Lamba additionally manages the computing resources required for the code and adjusts those resources in conjunction with incoming events.</em></p>
+<p>Below are the steps I took to deploy my Probot app to a Lambda. </p>
+<ul>
+<li>Login or create an account on <a href="https://aws.amazon.com/console/" rel="noopener noreferrer" target="_blank">AWS Console</a>
+</li>
+<li>Run <code>npm install @probot/adapter-aws-lambda-serverless</code>.  This npm package is an adapter to run a Probot application function in AWS Lambda using the Serverless Framework.</li>
+<li>Run <code>npm install serverless -g</code> to interact with the Serverless Framework CLI</li>
+<li>Create a handler.js file at the root of your project and add the lines below to the file:</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F54bmitrsdejesb9jhatl.png"><img data-capture="" alt=" " height="461" loading="lazy" src="../_assets/8b378c6515993432fa89.png" width="800"/></a></p>
+<ul>
+<li>In your parameter store, create and store values for your app id, private key, and webhook secret</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5dn6zh3ovqmehgmi6vje.png"><img data-capture="" alt=" " height="204" loading="lazy" src="../_assets/8113faf2f85382c70f8d.png" width="800"/></a></p>
+<ul>
+<li>Create a serverless.yml file at the root of your project and add the following lines. Change the values for the service name and runtime to fit your use case. <em>Please note that the environment variables for the webhook secret, app id, and private key are referenced here</em>: </li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fidaaq88p6sn96q7juba1.png"><img data-capture="" alt=" " height="923" loading="lazy" src="../_assets/fcc0e897a0b440bbe4c7.png" width="800"/></a></p>
+<ul>
+<li>Create an IAM user. You will need to grant the right permissions to this user. Additionally, for the credential type, choose <strong>Access key - Programmatic access</strong>
+</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fy551r8piaug21l25hbmc.png"><img data-capture="" alt=" " height="425" loading="lazy" src="../_assets/cc3f71a9e2b93ff12c69.png" width="800"/></a></p>
+<ul>
+<li>Once you create the user, AWS will generate an access key ID and a secret access key. Store those credentials in a place you can remember. </li>
+<li>
+<p>Configure your AWS profile with the credentials you received by running this command in your terminal. This <a href="https://www.serverless.com/framework/docs/providers/aws/guide/credentials/" rel="noopener noreferrer" target="_blank">guide</a> provides alternate methods to use AWS credentials. </p>
+<pre class="highlight plaintext" tabindex="0"><code>serverless config credentials \
+  --provider aws \
+  --key YourAWSKeyIdHere \
+  --secret YourAWSSecretAccessKeyHere
+</code></pre>
+</li>
+<li>
+<p>Run <code>sls deploy</code>. This command deploys your entire service via CloudFormation. It will return a POST URL endpoint similar to this one:</p>
+<pre class="highlight plaintext" tabindex="0"><code>https://[random alphanumeric string].execute-api.us-east-1.amazonaws.com/dev/api/github/webhook
+</code></pre>
+</li>
+<li><p>Check that you successfully deployed your lambda</p></li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fzqmnkfriaikq8dqa6vvx.png"><img data-capture="" alt=" " height="200" loading="lazy" src="../_assets/44adec52d710c7b072cd.png" width="798"/></a></p>
+<ul>
+<li>Update your webhook URL and your homepage URL to the lambda’s endpoint URL</li>
+</ul>
+<p><a class="article-body-image-wrapper" href="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Foc8h6bvycokkos8pt7ba.png"><img data-capture="" alt=" " height="837" loading="lazy" src="../_assets/313e8c4055a525f27f7b.png" width="800"/></a></p>
+<p>After following these steps, your app should work without running it locally and you can read the logs for your application in AWS CloudWatch.</p>
+<p>Want to learn more about automating with GitHub? Follow GitHub and me (<a class="mentioned-user" href="https://dev.to/blackgirlbytes">@blackgirlbytes</a>) on DEV for more content. I'll try to post daily!</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep Entire Checkpoints Separate from Your Code · Rizèl Scarlett</title>
+<meta name="description" content="Storing a record of your agent sessions solves the biggest friction point for developers: limited context. On the surface, this may look like a dormant…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-keep-entire-checkpoints-separate-from-your-code/index.html">
+<meta property="og:title" content="How to Keep Entire Checkpoints Separate from Your Code">
+<meta property="og:description" content="Storing a record of your agent sessions solves the biggest friction point for developers: limited context. On the surface, this may look like a dormant…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-05-08">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-keep-entire-checkpoints-separate-from-your-code/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-keep-entire-checkpoints-separate-from-your-code/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="52"></script>
+</head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>How to Keep Entire Checkpoints Separate from Your Code</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/how-to-keep-entire-checkpoints-separate-from-your-code-50a1">dev.to</a> · <time datetime="2026-05-08">May 8, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Entire checkpoints"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/6081fd965cf3ef282cfd.png" alt="How to Keep Entire Checkpoints Separate from Your Code">
+
+<p>Storing a record of your agent sessions solves the biggest friction point for developers: limited context. On the surface, this may look like a dormant log, but Entire transforms those records into procedural memory. By default, the <a href="https://docs.entire.io/cli/overview" rel="noopener noreferrer" target="_blank">Entire CLI</a> stores your agent history right alongside your code. More specifically, it stores your <a href="https://docs.entire.io/cli/checkpoints" rel="noopener noreferrer" target="_blank">checkpoints</a>, snapshots of your prompts, agent transcripts, and the state of your work at each step, on a dedicated branch in the same repository called <a href="https://docs.entire.io/glossary#checkpoints-branch" rel="noopener noreferrer" target="_blank"><code>entire/checkpoints/v1</code></a>.</p>
+<p>But as valuable as that memory is, it raises a valid question: What if I don’t want anyone else to see the conversations I have with my agent?</p>
+<p>We’ve heard a few consistent reasons why developers want to keep their agent history private:</p>
+<ul>
+<li>The conversations are, frankly, a little embarrassing. (I’ve yelled at my agents before. I am not proud of it, but when tokens are few, so is my patience).
+</li>
+<li>It can start to feel like surveillance from their employer.
+</li>
+<li>It's a <a href="https://docs.entire.io/security" rel="noopener noreferrer" target="_blank">privacy concern</a>. Those conversations might include context their company doesn't want to share publicly or with external collaborators.
+</li>
+<li>They want to keep your main repo lean and focused on source code.</li>
+</ul>
+<p>If any of those reasons resonate, you have two main paths to a more private workflow.</p>
+<h2>
+<a href="#push-checkpoints-to-a-separate-private-repo" name="push-checkpoints-to-a-separate-private-repo">
+</a>
+  Push checkpoints to a separate private repo
+</h2>
+<p>This is the sweet spot if you’re working on a public or shared project but still want a history that you (and maybe your trusted teammates) can access.</p>
+<p><strong>1. Create a private repo for your checkpoints</strong></p>
+<p>On GitHub, create an empty private repo with any name you want. In this example, we’ll use <code>myorg/checkpoints-private</code>. This is where all your agent sessions will live. You don't need to add a README or initialize it. Entire will push the first checkpoint branch on its own.</p>
+<p><strong>2. Point Entire at the new repo.</strong></p>
+<p>From inside your project, run:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire configure <span class="nt">--checkpoint-remote</span> github:myorg/checkpoints-private
+</code></pre>
+</div>
+<p>The format is <code>provider:owner/repo</code>. Today, <code>github</code> is the supported provider. This writes the setting to <a href="https://docs.entire.io/cli/configuration#project-settings" rel="noopener noreferrer" target="_blank"><code>.entire/settings.json</code></a> under <code>strategy_options.checkpoint_remote</code>:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"strategy_options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"checkpoint_remote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"github"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"repo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myorg/checkpoints-private"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<p>Now, your code will be stored in your main repo, and your agent sessions will go to your new private repo. You can read more about this in the <a href="https://docs.entire.io/cli/checkpoints#checkpoint-remote" rel="noopener noreferrer" target="_blank">Checkpoint Remote docs</a>.</p>
+<h2>
+<a href="#keep-your-agent-sessions-local" name="keep-your-agent-sessions-local">
+</a>
+  Keep your agent sessions local
+</h2>
+<p>If you want the highest level of privacy, you can keep your agent sessions local and opt out of pushing them to remote using the following command:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire configure <span class="nt">--skip-push-sessions</span>
+</code></pre>
+</div>
+<p>This modifies <code>.entire/settings.json</code> with the following values:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight json" tabindex="0"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"strategy_options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"push_sessions"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+</div>
+<p>This setting still allows you to store your sessions locally. For example, you can still <a href="https://docs.entire.io/cli/checkpoints#benefits" rel="noopener noreferrer" target="_blank">rewind</a>, look back at what happened, and use all the local features. However, because the checkpoints never get pushed to GitHub or any remote provider, you cannot retrieve them if you switch devices. Also, your teammates won’t have access to your checkpoints.</p>
+<h2>
+<a href="#what-if-i-accidentally-paste-a-secret" name="what-if-i-accidentally-paste-a-secret">
+</a>
+  What if I accidentally paste a secret?
+</h2>
+<p>We know that mistakes happen, so we have guardrails in place. Whether you store your history alongside your code, in a private repo, or on your local machine, Entire runs every session through a <a href="https://docs.entire.io/security#secret-redaction-always-on" rel="noopener noreferrer" target="_blank">redaction pipeline</a> before it hits git.</p>
+<p>We use <a href="https://github.com/betterleaks/betterleaks" rel="noopener noreferrer" target="_blank">Betterleaks</a> to automatically scrub:</p>
+<ul>
+<li>Cloud credentials (AWS, GCP, Azure)
+</li>
+<li>Source control tokens (GitHub, GitLab, Bitbucket)
+</li>
+<li>Service keys (Stripe, Slack, Discord, Twilio)
+</li>
+<li>Private keys (RSA, SSH, PGP)
+</li>
+<li>Database connection strings with embedded passwords
+</li>
+<li>Bearer tokens, JWTs, and high-entropy strings that look secret-shaped even if they don't match a known pattern</li>
+</ul>
+<h2>
+<a href="#tldr-which-one-should-you-pick" name="tldr-which-one-should-you-pick">
+</a>
+  TLDR; Which one should you pick?
+</h2>
+<div class="table-wrapper-paragraph"><table tabindex="0">
+<thead>
+<tr>
+<th style="text-align: left">The Goal</th>
+<th style="text-align: left">The Command</th>
+<th style="text-align: left">Where data lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>Full Visibility</strong></td>
+<td style="text-align: left"><strong>Default</strong></td>
+<td style="text-align: left">Same repo as your code</td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Private Collaboration</strong></td>
+<td style="text-align: left"><a href="https://docs.entire.io/cli/checkpoints#checkpoint-remote" rel="noopener noreferrer" target="_blank"><code>--checkpoint-remote</code></a></td>
+<td style="text-align: left">A separate private repo</td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Total Isolation</strong></td>
+<td style="text-align: left"><a href="https://docs.entire.io/cli/commands#configure" rel="noopener noreferrer" target="_blank"><code>--skip-push-sessions</code></a></td>
+<td style="text-align: left">Your local machine only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: Redaction runs across all three. Whether your checkpoints live in your code repo, a private repo, or only on your laptop, <a href="https://docs.entire.io/security#secret-redaction-always-on" rel="noopener noreferrer" target="_blank">secrets get scrubbed</a> before they're written.</p>
+<h2>
+<a href="#conclusion" name="conclusion">
+</a>
+  Conclusion
+</h2>
+<p>We recognize that your agent workflow is going to look different based on who you are, the codebase you're in, and your team's unique security needs. Entire is built to adapt to those needs.</p>
+<p>Ready to dive deeper into configuring your setup? Check out our <a href="https://docs.entire.io/cli/checkpoints#checkpoint-remote" rel="noopener noreferrer" target="_blank"> documentation on checkpoint remote</a> and <a href="https://docs.entire.io/security" rel="noopener noreferrer" target="_blank">Security &amp; Privacy docs</a>.</p>
+<p>In the comments section, let me know: Do you even care if people see your agent history, or would you rather keep those transcripts private?</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

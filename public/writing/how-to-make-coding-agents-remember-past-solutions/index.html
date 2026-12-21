@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Make Coding Agents Remember Past Solutions · Rizèl Scarlett</title>
+<meta name="description" content="Some engineering problems are only painful because they happen so rarely.  Even with a coding agent, the frustration still feels the same. I’ll wrestle…">
+<meta name="author" content="Rizèl Scarlett">
+<link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/how-to-make-coding-agents-remember-past-solutions/index.html">
+<meta property="og:title" content="How to Make Coding Agents Remember Past Solutions">
+<meta property="og:description" content="Some engineering problems are only painful because they happen so rarely.  Even with a coding agent, the frustration still feels the same. I’ll wrestle…">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-06-10">
+<meta property="og:url" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-make-coding-agents-remember-past-solutions/index.html">
+<meta property="og:image" content="https://blackgirlbytes.github.io/portfolio/writing/how-to-make-coding-agents-remember-past-solutions/social.png">
+<link rel="stylesheet" href="../_assets/reader.css">
+<link rel="stylesheet" href="../_assets/projects.css">
+<link rel="stylesheet" href="../_assets/edition.css">
+<script defer src="../_assets/edition.js" data-edition="ledger" data-post="48"></script>
+</head>
+<body class="forge">
+<main>
+<header class="mast" id="top">
+<nav><a href="../../writing/">← Rizèl Scarlett</a><a href="#article">Read article ↓</a></nav>
+<div class="spread"><div>
+<div class="project">Entire</div><h1>How to Make Coding Agents Remember Past Solutions</h1>
+<p class="by">Rizèl Scarlett</p>
+<p class="origin">Originally published on <a href="https://dev.to/entire/how-to-make-coding-agents-remember-past-solutions-4a71">dev.to</a> · <time datetime="2026-06-10">June 10, 2026</time></p>
+</div><img class="project-image" src="project.png" alt="Session history"></div>
+</header>
+
+<article id="article" class="copy"><img class="original" src="../_assets/fd8fc49cf377ed93b5f0.png" alt="How to Make Coding Agents Remember Past Solutions">
+
+<p>Some engineering problems are only painful because they happen so rarely.  Even with a coding agent, the frustration still feels the same. I’ll wrestle with a tool that isn't my daily driver, hit a wall of errors, finally find a resolution, and then I neglect to note the solution because the problem is "fixed."</p>
+<p>This happened to me recently with a custom, internal GitHub Actions workflow I use for a post-release DevRel task. To make it work, I need to pass a specific authentication token to run Entire in a headless mode.</p>
+<p>A couple of months ago, I sat down with my AI agent to configure this for the first time. Because Entire is new and our setup is completely undocumented, it took a grueling trial-and-error process to figure out how to generate the token via a local device-flow login.</p>
+<p>Eventually, we found the answer. I pasted the token into my GitHub secrets, the workflow turned green, and I went about my day without writing anything down. I rarely take notes now that I use coding agents, but it’s not a sustainable practice. I need something to take note of the resolution (even if it’s my agent).</p>
+<p>Today, when the token expired, I was back at square one.</p>
+<hr/>
+<h2>
+<a href="#why-i-didnt-make-a-skill" name="why-i-didnt-make-a-skill">
+</a>
+  Why I Didn’t Make a Skill
+</h2>
+<p>Normally, my instinct is to automate repetitive tasks by building a reusable workflow, like an Agent skill or a goose recipe. But a dedicated skill didn't make sense here:</p>
+<ul>
+<li>
+<strong>Low Frequency:</strong> This happens once every few months. Writing and maintaining code for a skill I barely use is textbook over-engineering.
+</li>
+<li>
+<strong>Security &amp; Context:</strong> Generating an auth token involves sensitive device flows. I didn’t want a generic token-generation script floating around in my global automation suite.</li>
+</ul>
+<p>I wished my agent had a memory, so I could ask “<em>How did we get that GENERIC_ENTIRE_TOKEN last time?"</em> and have it recall the context.</p>
+<p>Instead, I spent an hour re-debugging a problem I had already solved. It was just my agent and me making guesses.  </p>
+<p>To break the loop before the next expiration, I decided to use Entire. (At the moment, I was literally working in Entire’s repos. I work for Entire, and I’m like okay this is the perfect use case).  </p>
+<h2>
+<a href="#what-is-entire" name="what-is-entire">
+</a>
+  What is Entire?
+</h2>
+<p><a href="https://entire.io/" rel="noopener noreferrer" target="_blank">Entire</a> is a tool for preserving the context behind software work.</p>
+<p>When you work with coding agents, a lot of important information lives outside the final diff: the prompt you gave, the dead ends the agent tried, the commands it ran, the reason a change was made, and the little debugging discoveries that never make it into code comments.</p>
+<p>Entire captures that session history and connects it to your git history. So instead of only seeing a generic commit message like:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>docs: note dispatch auth refresh process
+
+</code></pre>
+</div>
+<p>You can also recover the agent session that led to that commit and find the answer to questions like: </p>
+<ul>
+<li>what problem you and the agent solved,
+</li>
+<li>what files you and the agent touched inspected,
+</li>
+<li>what scenarios you and the agent ruled out,
+</li>
+<li>what was the final fix</li>
+</ul>
+<hr/>
+<h2>
+<a href="#using-my-session-history-as-an-artifact" name="using-my-session-history-as-an-artifact">
+</a>
+  Using my session history as an artifact
+</h2>
+<p>Unfortunately, my agent could remember the solution from two months ago because Entire connects agent sessions to commits.</p>
+<p>When I fixed the problem the first time, I hadn't changed any code. I just asked my agent a question and it responded with an answer. This meant I didn’ commit. Because there was no commit, there was no permanent record or session transcript for my agent to review. </p>
+<p>So today, after solving the problem a second time, I decided to leave a breadcrumb.</p>
+<p>I created a small markdown file in the repo. I didn't want to document the exact terminal commands step-by-step, nor did I want to risk exposing a security vulnerability by pasting sensitive outputs or token patterns into a file. I needed to document the <em>process</em>, not leak the <em>credential</em>.</p>
+<p>I checked in a minimalist note that looked like this:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight markdown" tabindex="0"><code><span class="gh"># Workflow Token Refresh</span>
+
+If this workflow fails because its token is missing, blank, or rejected, refresh the the token using the flow captured in the session history for this commit.
+
+</code></pre>
+</div>
+<hr/>
+<h2>
+<a href="#heres-how-my-agent-responded" name="heres-how-my-agent-responded">
+</a>
+  Here’s how my agent responded
+</h2>
+<p>Now, I wanted to test if this theory would actually work in the future. I asked my agent the following question:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>how do i get the GENERIC_ENTIRE_TOKEN?
+in my github action workflow it says that token is expired
+
+</code></pre>
+</div>
+<p>This triggered my agent to run a skill called <code>using-entire</code>. This skill is an orchestrator built for codebase exploration and tracking down "why did we do this?" questions. Its core instruction is simple: read the repository's recorded session history before guessing from raw code.</p>
+<p>Here is the exact step-by-step trace of what the agent did autonomously behind the scenes to find the answer:</p>
+<ol>
+<li>First, the agent ran a quick status check to see if Entire was active in the local project workspace.
+</li>
+</ol>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire status
+
+</code></pre>
+</div>
+<ol>
+<li>The agent scanned the codebase for the search keywords from my prompt and successfully located the markdown file I checked in earlier.
+</li>
+</ol>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>docs/runbooks/dispatch-workflow-auth-refresh.md
+
+</code></pre>
+</div>
+<ol>
+<li>Once it found the file, my agent checked the git commit history of that file to find the associated Entire Checkpoint.
+</li>
+</ol>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>git log <span class="nt">--format</span><span class="o">=</span><span class="s1">'%H %b'</span> <span class="nt">-5</span> <span class="nt">--</span> docs/runbooks/dispatch-workflow-auth-refresh.md | <span class="nb">grep</span> <span class="nt">-B1</span> <span class="s1">'Entire-Checkpoint:'</span>
+
+</code></pre>
+</div>
+<p>This command allows the agent to extract the unique session identifier tied directly to the commit:<br/>
+</p>
+<div class="highlight js-code-highlight">
+<pre class="highlight plaintext" tabindex="0"><code>Entire-Checkpoint: f3aaa4d4eafd
+
+</code></pre>
+</div>
+<p>This checkpoint hash acts as a permanent anchor, linking the codebase straight back to the exact historical session transcript where we originally solved the problem.</p>
+<ol>
+<li>With the checkpoint ID secured, the agent called Entire's explanation tools to pull the history.
+</li>
+</ol>
+<div class="highlight js-code-highlight">
+<pre class="highlight shell" tabindex="0"><code>entire explain <span class="nt">--checkpoint</span> f3aaa4d4eafd <span class="nt">--transcript</span>
+
+</code></pre>
+</div>
+<ol>
+<li>Once the transcript streamed in, the agent scanned the text for relevant authentication phrases like <code>oauth/device/code</code>, and <code>oauth/token</code>.
+</li>
+<li>Because the agent successfully dug up that historical context, it handed me the exact  commands I should run to retrieve the token and add it to my GitHub Actions secrets. </li>
+</ol>
+<p>By committing a file to the repo, I forced Entire to generate a permanent session history for that specific commit.</p>
+<h2>
+<a href="#a-new-approach-to-institutional-knowledge" name="a-new-approach-to-institutional-knowledge">
+</a>
+  A new approach to institutional knowledge
+</h2>
+<p>The first time I used an agent memory tool in mid-2025, it was essentially a manual knowledge graph. It remembered what I explicitly told it to remember, and retrieved it on command.</p>
+<p>But I don’t want to manually prompt an agent to remember a scenario. I often lack the hindsight to know what information I will need down the road. This is why Entire’s background recording is so valuable. By automatically saving session transcripts, it transforms raw developer activity into a retrievable artifact that your agent can tap into at any time.</p>
+<p>Just a few years ago, every company valued that one engineer who knew everything, holding the context that code alone couldn't capture: the background of architectural decisions, stakeholder trade-offs, and historical workarounds.</p>
+<p>We used to have to track that person down for answers. Now, we can query agents instead. But to do that effectively, we must equip them with the right context regarding troubleshooting steps and past failures.</p>
+<p>Capturing our agent sessions and version controlling them ensures this rich decision history becomes a live, permanent part of the project repository.</p>
+
+</article>
+</main>
+<footer><a href="../../writing/">← More technical articles</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
