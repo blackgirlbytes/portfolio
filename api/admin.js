@@ -1,5 +1,4 @@
 const {randomBytes, createHash} = require("node:crypto");
-const {getIronSession} = require("iron-session");
 const {moderate} = require("../lib/discussion.cjs");
 
 const origin = "https://www.blackgirlbytes.com";
@@ -15,6 +14,7 @@ module.exports = async function admin(req,res) {
   const {ADMIN_SESSION_SECRET:password, ADMIN_GITHUB_ID:client_id, ADMIN_GITHUB_SECRET:client_secret} = process.env;
   if (!password || password.length < 32 || !client_id || !client_secret) return res.status(503).end();
   try {
+    const {getIronSession} = await import("iron-session");
     const session = await getIronSession(req,res,{
       password, cookieName:"__Host-portfolio", ttl:30*86400,
       cookieOptions:{secure:true, httpOnly:true, sameSite:"lax", path:"/"}
