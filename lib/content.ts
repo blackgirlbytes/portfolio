@@ -945,6 +945,9 @@ export const workTabs: WorkTab[] = [
   {
     id: "devrel",
     label: "Essays",
-    groups: thoughtLeadership.map(nativeArticle).map((item) => ({ label: item.meta ?? "Essay", items: [{ ...item, meta: undefined }] })),
+    groups: [...thoughtLeadership]
+      .sort((a, b) => (nativeBySource.get(b.href)?.date ?? "").localeCompare(nativeBySource.get(a.href)?.date ?? ""))
+      .map(nativeArticle)
+      .map((item) => ({ label: item.meta ?? "Essay", items: [{ ...item, meta: undefined }] })),
   },
 ];

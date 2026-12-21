@@ -1,0 +1,101 @@
+/* The margins stay in view through the last paragraph. Keep the text on paper. */
+body:has(main > #article) {isolation:isolate}
+body::before,body::after {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none
+}
+body::before {background:var(--setting)}
+body::after {background:var(--detail,none)}
+main > #article.copy {
+  --gutter:clamp(18px,5.8vw,76px);
+  box-sizing:border-box;
+  width:min(94%,calc(694px + 2 * var(--gutter)));max-width:none;
+  padding:clamp(28px,5vw,68px) var(--gutter);
+  margin:clamp(22px,4vw,64px) auto;
+  background:var(--stock,var(--paper,#fffdfa));
+  border-radius:var(--corners,5px);
+  box-shadow:var(--binding,0 14px 54px #29152521,0 2px 6px #2915250d)
+}
+main > #article.copy > :first-child {margin-top:0}
+main > #article.copy > :last-child {margin-bottom:0}
+body[data-contents] #article.copy > h2:first-of-type,
+body[data-contents] #article.copy > h2:first-of-type + :is(ol,ul) {margin-inline:0}
+body:not([data-essay]) > :is(nav,footer) {
+  width:100%;padding-inline:max(5%,(100% - 1020px)/2);background:#fffdfa
+}
+body {--stars:radial-gradient(circle at 21px 36px,#fff9db 1px,transparent 1.6px) 0 0/143px 187px,
+  radial-gradient(circle at 95px 99px,#fff9dc99 1.2px,transparent 2px) 0 0/211px 137px;
+  --ruled:repeating-linear-gradient(transparent 0 31px,#80a8e44a 31px 32px);
+  --dots:radial-gradient(#17134626 1.3px,transparent 1.5px) 0 0/19px 19px
+}
+.morning {
+  --setting:var(--stars),radial-gradient(ellipse at 15% 105%,#ffc282 0,#db786b 16%,transparent 49%),linear-gradient(#291a44 20%,#743b64 75%,#ffac77);
+  --detail:radial-gradient(circle at 13% 90%,#ffefb7 0 4vw,#ffcb813d 4.1vw,transparent 13vw);
+  --stock:#fff9f4fa;--corners:22px
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll()) {
+    .morning::after {animation:sunrise linear both;animation-timeline:scroll()}
+    @keyframes sunrise {from{transform:translateY(12vh)}to{transform:translateY(-40vh)}}
+  }
+}
+.stageleft {
+  --setting:repeating-linear-gradient(90deg,#4f092e 0,#911445 3%,#b62a58 4%,#6d1037 7%,#4f092e 8%);
+  --detail:linear-gradient(112deg,transparent 12%,#ffe9bd40 12.2%,transparent 54%),linear-gradient(248deg,transparent 12%,#ffe9bd40 12.2%,transparent 54%);
+  --corners:42px 42px 3px 3px;--binding:0 0 85px #ffbf956b,0 20px 48px #3e001f80
+}
+.notebook {
+  --setting:var(--ruled),#fffefa;
+  --stock:linear-gradient(90deg,transparent 5%,#e29b9b 5% calc(5% + 1px),transparent calc(5% + 1px)),#fffefa;
+  --binding:-12px 0 #162747,1px 2px #ced8e1,3px 5px #fff,5px 7px #162747,0 10px 30px #15264321
+}
+.typewriter {
+  --setting:radial-gradient(circle,#f2c14a 0 4px,#83502144 4px 5px,transparent 6px) center/100% 32px,#f2c14a;
+  --stock:radial-gradient(circle at 50% 50%,#dfac36 4px,transparent 5px) left top/24px 32px repeat-y,
+    radial-gradient(circle at 50% 50%,#dfac36 4px,transparent 5px) right top/24px 32px repeat-y,#fffdf6;
+  --corners:0
+}
+.vanity {
+  --setting:linear-gradient(130deg,#12899f,#71d7da 52%,#1ea6bc);
+  --detail:radial-gradient(circle,#fffce7 0 7px,#ffdeb783 8px,transparent 21px) left 5vw top/56px 85px repeat-y,
+    radial-gradient(circle,#fffce7 0 7px,#ffdeb783 8px,transparent 21px) right 5vw top/56px 85px repeat-y;
+  --corners:36px;--binding:0 0 0 6px #f4cba3,0 0 0 9px #aa6740,0 14px 50px #00465a60
+}
+.tour {
+  --setting:repeating-radial-gradient(circle at 0 50%,#172944 0 3px,#223556 4px 6px);
+  --detail:radial-gradient(circle at 0 50%,#f8af8b 0 6vw,#fff8e2 6vw 8vw,transparent 8.1vw);
+  --binding:0 0 0 2px #23355b,0 0 0 10px #fefff9
+}
+.arena {--setting:linear-gradient(109deg,#143974 0 49.6%,#fff 49.7% 50.3%,#ae162f 50.4%);--detail:var(--dots);--corners:0}
+.crystal {--setting:var(--stars),conic-gradient(from 45deg at 12% 73%,#2f1648,#151526,#123350,#321b47,#211631,#2f1648);--binding:0 0 0 2px #ddb4fb,0 0 42px #a677fc5e}
+.album {--setting:linear-gradient(45deg,#ad62441a 25%,transparent 25% 75%,#ad62441a 75%) 0 0/32px 32px,#fce6ce;--binding:0 2px #d5bba4,0 6px #fffaf1,0 8px #d5bba4,0 12px #fffaf1,0 20px 30px #54213d24}
+.portrait {--setting:radial-gradient(ellipse at 100% 60%,#ed95ab,transparent 44%),radial-gradient(ellipse at 0 30%,#ffc785,transparent 54%),#f6dbcf;--corners:75px 75px 6px 6px}
+.key {--setting:var(--dots),linear-gradient(135deg,#fff4bf,#ffd969);--binding:7px 8px #502038;--corners:0}
+.crowd {--setting:radial-gradient(circle at 50% 25%,#8fa14236 7px,transparent 8px),radial-gradient(ellipse at 50% 100%,#8fa14236 16px,transparent 17px),#fff5c9}
+.crowd::before {background-size:56px 60px}
+.guide {--setting:repeating-linear-gradient(0deg,#8151af0c 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#8151af0c 0 1px,transparent 1px 40px),#ece5ff;--binding:-5px 0 #6d40ae,0 12px 28px #36186314}
+.route {--setting:radial-gradient(circle at 6vw 50%,#b6d6ff 4px,#142755 5px 8px,#789fdd 9px 10px,transparent 11px) 0 0/100% 160px,linear-gradient(to right,transparent calc(6vw - 1px),#789fdd calc(6vw - 1px) calc(6vw + 1px),transparent calc(6vw + 1px)),#142755}
+.pledge {--setting:linear-gradient(90deg,#ffffff16 1px,transparent 1px) 0 0/32px 32px,linear-gradient(#ffffff16 1px,transparent 1px) 0 0/32px 32px,#435adb;--binding:6px 6px #1b2e8a}
+.pass {--setting:linear-gradient(110deg,#18395c,#467ba5);--stock:linear-gradient(90deg,#468db6 50%,transparent 50%) 0 22px/18px 1px repeat-x,#f8fcff;--corners:18px}
+[data-essay="130"] {--setting:repeating-radial-gradient(circle at 50% 50%,transparent 0 89px,#ffffff45 90px 91px),#5ce1e6;--corners:32px}
+[data-essay="141"] {--setting:repeating-radial-gradient(ellipse at 0% 100%,#bde3ff 0 25px,#98ccfc 27px 50px);--corners:24px}
+[data-essay="138"] {--setting:radial-gradient(ellipse at 90% 25%,#ffcead,transparent 45%),linear-gradient(160deg,#60cbbe,#c9f3db);--corners:36px}
+[data-essay="147"] {--setting:linear-gradient(#f8f6eb,#d4e0ba);--detail:var(--leaves);--corners:28px}
+.growth {--setting:linear-gradient(#103324,#2f5937);--detail:var(--leaves)}
+body {--leaves:radial-gradient(ellipse at 0 100%,#68934360 35%,transparent 36%) left bottom/17vw 33vh repeat-y,radial-gradient(ellipse at 100% 0,#9dbc5940 35%,transparent 36%) right top/19vw 40vh repeat-y}
+.night {--setting:var(--stars),linear-gradient(#191930,#444374);--corners:18px}
+.table {--setting:repeating-linear-gradient(90deg,#bc352e23 0 24px,transparent 24px 48px),repeating-linear-gradient(#bc352e23 0 24px,transparent 24px 48px),#ffebc7}
+.arcade {--setting:linear-gradient(#232052 72%,#65336e);--detail:repeating-linear-gradient(transparent 0 3px,#0002 3px 5px),var(--stars);--binding:5px 5px #ff98b1,10px 10px #ffb96f;--corners:0}
+.garden {--setting:linear-gradient(#eaf0d8,#afc887);--detail:var(--leaves);--corners:45px 6px}
+.city {--setting:linear-gradient(#ffbc90,#ffe0cf 55%,#cd7b85);--detail:repeating-linear-gradient(90deg,#302544 0 4vw,transparent 4vw 5vw) bottom/100% 11vh no-repeat,repeating-linear-gradient(90deg,transparent 0 2vw,#823553 2vw 8vw) bottom/100% 7vh no-repeat}
+@media(max-width:700px) {
+  main > #article.copy {width:93%;padding-inline:5vw;border-radius:6px;box-shadow:0 5px 18px #1f1c3a30}
+  .typewriter,.notebook {--stock:var(--paper)}
+}
+@media(max-width:900px) {
+  .vanity {--binding:0 0 0 3px #f4cba3}
+  .notebook {--binding:-5px 0 #162747}
+}
+@media(max-width:600px) {
+  main > #article.copy {padding-block:32px}
+  main > #article.copy :is(pre,iframe,video,figure) {max-width:100%}
+}

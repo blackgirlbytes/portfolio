@@ -612,3 +612,22 @@ nav a[aria-current="page"] {color:var(--purple)}
 .essayIntro a,.essays .works .essayExcerpt a {display:inline-block;color:var(--purple);font-size:15px;font-weight:650;margin-top:10px}
 .essayExcerpt {margin-top:18px}
 .essayExcerpt blockquote {font:21px/1.5 Georgia,serif}
+
+/* Essay covers are illustrations. Give them the full width of each column. */
+.essays .works {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px}
+.essays .works li {grid-column:span 2;padding:0;border:0}
+.essays .works li:nth-child(-n+2) {grid-column:span 3}
+.essays .works li>a {grid-template-columns:1fr auto;align-items:start;gap:14px}
+.essays .works .workImage {grid-column:1/-1;border-radius:6px}
+.essays .workText h2 {font:400 clamp(24px,2.2vw,32px)/1.09 Display,Georgia,serif;text-wrap:pretty}
+.essays .works li:nth-child(-n+2) h2 {font-size:clamp(29px,3vw,43px)}
+.essays .works li>a:hover h2 {color:var(--purple)}
+.essays .works li>a>svg {color:var(--purple)}
+.essays .works:has(.essayExcerpt) li {grid-column:span 3}
+@media(max-width:920px){
+  .essays .works li {grid-column:span 3}
+  .essays .works li:nth-child(-n+2) h2 {font-size:24px}
+}
+@media(max-width:620px){
+  .essays .works {display:flex;flex-direction:column;gap:36px}
+}

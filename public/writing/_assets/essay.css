@@ -1,3 +1,4 @@
+@import url("./surrounds.css");
 /* Essay typography follows the publication art in each masthead. */
 .copy {
   --rule: color-mix(in srgb,var(--accent) 40%,transparent);

@@ -1,3 +1,4 @@
+@import url("./surrounds.css");
 *{box-sizing:border-box}
 body{margin:0;background:#fffdfa;color:#242238;font:19px/1.72 Georgia,serif;overflow-wrap:anywhere}
 a{color:#006876;text-underline-offset:4px}
