@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { join } from "node:path";
 import { parse } from "parse5";
 import sharp from "sharp";
+import { pagesUrl, siteUrl } from "../lib/site-url.mjs";
 
 const root = "out/writing";
 const width = 1200, height = 630;
@@ -35,7 +36,7 @@ for (const slug of readdirSync(root)) {
   const html = readFileSync(path, "utf8");
   const end = html.indexOf("</head>");
   if (end < 0) throw new Error(path + " needs a closing head tag");
-  let head = html.slice(0, end);
+  let head = html.slice(0, end).replaceAll(pagesUrl, siteUrl);
   const document = parse(head + "</head>", {sourceCodeLocationInfo: true});
   const nodes = document.childNodes.find(n => n.tagName === "html").childNodes.find(n => n.tagName === "head").childNodes;
   const meta = {};
@@ -51,7 +52,7 @@ for (const slug of readdirSync(root)) {
   const description = meta["og:description"] || meta.description;
   if (!title || !description) throw new Error(path + " needs a title and description");
   const [file, format] = await preview(dir);
-  const base = "https://blackgirlbytes.github.io/portfolio/writing/" + slug + "/";
+  const base = siteUrl + "writing/" + slug + "/";
   const image = base + file;
   const alt = meta["og:image:alt"] || title;
   const tags = {

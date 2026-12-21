@@ -1,0 +1,6 @@
+.claude
+.github
+.env*
+out
+*.tsbuildinfo
+ARTICLE_*.md

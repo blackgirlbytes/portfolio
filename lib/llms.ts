@@ -1,6 +1,8 @@
 import { contact, workTabs, type ContentItem, type WorkTab } from "@/lib/content";
 
-export const SITE_URL = "https://blackgirlbytes.github.io/portfolio/";
+import { siteUrl } from "./site-url.mjs";
+
+export const SITE_URL = siteUrl;
 
 const HIGHLIGHTS_PER_SECTION = 5;
 

@@ -4,7 +4,7 @@ import domino from "@mixmark-io/domino";
 import Turndown from "turndown";
 import plugins from "turndown-plugin-gfm";
 
-const site = "https://blackgirlbytes.github.io/portfolio/";
+import { siteUrl as site } from "../lib/site-url.mjs";
 const feed = site + "feed.xml";
 const xml = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const text = element => element?.textContent.replace(/\s+/g, " ").trim();

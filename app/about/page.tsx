@@ -60,7 +60,7 @@ export default function About() {
             <div>
               <div className="role">Developer Relations Leader · Voice AI at Deepgram</div>
               <h2><span className="screenOnly">My résumé</span><span className="printOnly">Rizèl Scarlett</span></h2>
-              <p className="printOnly"><a href={contact.githubHref}>@blackgirlbytes</a> · <a href={url}>blackgirlbytes.github.io/portfolio/about</a></p>
+              <p className="printOnly"><a href={contact.githubHref}>@blackgirlbytes</a> · <a href={url}>{url.replace("https://", "")}</a></p>
             </div>
             <div className="storyLinks">
               <a href="#experience">Experience <ArrowDown size={16}/></a>
