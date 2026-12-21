@@ -66,6 +66,7 @@ for (const slug of readdirSync("out/writing")) {
   ].filter(Boolean).join("\n\n") + "\n");
 
   const links = [
+    '<script defer src="../../counts.js" data-article="' + xml(slug) + '"></script>',
     '<link rel="alternate" type="text/markdown" href="' + markdown + '">',
     '<link rel="alternate" type="application/rss+xml" title="Rizèl Scarlett | Articles and essays" href="' + feed + '">',
   ].filter(tag => !html.includes(tag));

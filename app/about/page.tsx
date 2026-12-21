@@ -70,7 +70,7 @@ export default function About() {
           <Timeline />
           <Qualifications />
         </section>
-        <footer><a href="../">← Portfolio</a><a href={contact.githubHref}>GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+        <footer><span data-visitors hidden /><a href="../">← Portfolio</a><a href={contact.githubHref}>GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
       </main>
     </>
   );
