@@ -31,6 +31,12 @@ md.addRule("media", {
   },
 });
 
+// A failed social lookup must never block static publishing.
+if (process.env.VERCEL || process.env.GITHUB_ACTIONS) {
+  try { await import("./bluesky.mjs"); }
+  catch { console.warn("Bluesky unavailable, using saved threads."); }
+}
+const bluesky = JSON.parse(readFileSync("lib/bluesky.json", "utf8"));
 const posts = [];
 for (const slug of readdirSync("out/writing")) {
   const dir = join("out/writing", slug);
@@ -67,6 +73,7 @@ for (const slug of readdirSync("out/writing")) {
 
   const links = [
     '<script defer src="../../counts.js" data-article="' + xml(slug) + '"></script>',
+    '<script defer src="../../discussion.js" data-slug="' + xml(slug) + '" data-threads="' + (bluesky[slug] || []).join(",") + '"></script>',
     '<link rel="alternate" type="text/markdown" href="' + markdown + '">',
     '<link rel="alternate" type="application/rss+xml" title="Rizèl Scarlett | Articles and essays" href="' + feed + '">',
   ].filter(tag => !html.includes(tag));
