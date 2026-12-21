@@ -354,18 +354,6 @@ footer strong {
   }
 }
 @media (max-width: 780px) {
-  .topbar {
-    flex-wrap: wrap;
-    padding: 16px 0;
-    height: auto;
-    row-gap: 16px;
-  }
-  nav {
-    width: 100%;
-    order: 3;
-    justify-content: space-between;
-    gap: 0;
-  }
   .bio {
     width: 62%;
   }
@@ -513,7 +501,6 @@ nav a[aria-current="page"] {color:var(--purple)}
 @media (max-width:620px) {
   .bio .role {max-width: 65%}
   .intro .portrait {top: 74px}
-  .topbar nav {font-size:clamp(11px,3.2vw,14px)}
 }
 
 .topbar details {position:relative}
@@ -571,9 +558,35 @@ nav a[aria-current="page"] {color:var(--purple)}
 .open-source .workImage {aspect-ratio:1}
 .podcasts audio {margin:14px 0 0 calc(clamp(120px,21vw,250px) + clamp(14px,3vw,42px));width:min(100%,380px)}
 .essays .workText h2 {font:clamp(23px,2.5vw,36px)/1.1 Display,serif}
+.mobileMenu {display:none}
 @media(max-width:940px){
-  .topbar {flex-wrap:wrap;height:auto;padding:16px 0;row-gap:16px}
-  .topbar nav {order:3;width:100%;justify-content:space-between;gap:0}
+  .topbar {height:68px;position:relative;z-index:10}
+  .topbar > nav, .topbar > .contact {display:none}
+  .topbar .mobileMenu {display:block;position:static}
+  .mobileMenu summary {width:44px;height:44px;justify-content:center;margin-right:-9px}
+  .mobileMenu:not([open]) summary svg:last-child,
+  .mobileMenu[open] summary svg:first-child {display:none}
+  .mobileMenu nav {
+    position:absolute;
+    top:100%;
+    left:50%;
+    transform:translateX(-50%);
+    width:100vw;
+    max-height:calc(100dvh - 68px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:8px max(5.5vw, 20px) calc(24px + env(safe-area-inset-bottom));
+    background:#fcfbff;
+    border-block:1px solid var(--line);
+    box-shadow:0 18px 32px #28174416;
+    font-size:17px;
+  }
+  .mobileMenu nav a {display:flex;align-items:center;min-height:50px}
+  .mobileMenu nav a:not(.contact) {border-bottom:1px solid var(--line)}
+  .mobileMenu .contact {justify-content:center;margin-top:20px;background:var(--purple);gap:8px}
   .works {grid-template-columns:repeat(2,minmax(0,1fr))}
   .featured h3 {font-size:19px}
   .directory a {gap:12px}
@@ -585,7 +598,6 @@ nav a[aria-current="page"] {color:var(--purple)}
   .podcasts audio {margin-left:0}
 }
 @media(max-width:560px){
-  .topbar nav {font-size:clamp(11px,3.45vw,15px)}
   .works {grid-template-columns:1fr}
   :is(.essays,.podcasts) .works a {grid-template-columns:1fr auto}
   :is(.essays,.podcasts) .workImage {grid-column:1/-1}
