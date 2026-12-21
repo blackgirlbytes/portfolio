@@ -42,7 +42,7 @@ for (const slug of readdirSync("out/writing")) {
   const dir = join("out/writing", slug);
   const path = join(dir, "index.html");
   if (!existsSync(path)) continue;
-  const html = readFileSync(path, "utf8");
+  let html = readFileSync(path, "utf8");
   const doc = domino.createDocument(html);
   const url = site + "writing/" + slug + "/index.html";
   const markdown = new URL("index.md", url).href;
@@ -71,7 +71,25 @@ for (const slug of readdirSync("out/writing")) {
     "# " + md.escape(title).replaceAll("<", "&lt;"), by + " · " + date, "[Read on the website](" + url + ")", credit, content,
   ].filter(Boolean).join("\n\n") + "\n");
 
+  // Only complete local recordings get controls. Keep player copy out of Markdown and RSS.
+  const narrated = existsSync(join(dir, "narration.mp3")) && !html.includes('src="narration.mp3"');
+  if (narrated) {
+    const anchor = slug === "conversational-memory"
+      ? /<div class="byline">[\s\S]*?<\/div>/
+      : /<p class="origin">[\s\S]*?<\/p>/;
+    if (!anchor.test(html)) throw Error("Missing narration position in " + slug);
+    html = html.replace(anchor, match => match + `
+      <div class="article-narration">
+        <div id="listen-title">Listen to this article</div>
+        <div id="listen-note">AI narration using my voice clone</div>
+        <audio controls preload="none" src="narration.mp3"
+          aria-labelledby="listen-title" aria-describedby="listen-note">
+          <a href="narration.mp3">Download the narration</a>
+        </audio>
+      </div>`);
+  }
   const links = [
+    ...(narrated ? ['<link rel="stylesheet" href="../_assets/narration.css">'] : []),
     '<script defer src="../../counts.js" data-article="' + xml(slug) + '"></script>',
     '<script defer src="../../discussion.js" data-slug="' + xml(slug) + '" data-threads="' + (bluesky[slug] || []).join(",") + '"></script>',
     '<link rel="alternate" type="text/markdown" href="' + markdown + '">',

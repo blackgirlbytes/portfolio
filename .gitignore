@@ -13,3 +13,6 @@
 .env*
 !.env.example
 .vercel
+
+# Private, resumable ElevenLabs job receipts
+/.narration/

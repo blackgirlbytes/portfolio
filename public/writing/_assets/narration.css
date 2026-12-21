@@ -1,0 +1,18 @@
+.article-narration {
+  width: min(100%, 460px);
+  margin: 24px 0 0;
+  color: inherit;
+  font: 500 15px/1.5 Sans, Reader, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.article-narration #listen-title {
+  font: 700 21px/1.3 var(--face, Sans), system-ui, sans-serif;
+  text-wrap: balance;
+}
+.hero .article-narration #listen-title {
+  font: 400 25px/1.2 Lilita, system-ui, sans-serif;
+}
+.article-narration #listen-note { margin: 4px 0 12px; }
+.article-narration audio { display: block; width: 100%; min-width: 0; }
+.article-narration audio:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }

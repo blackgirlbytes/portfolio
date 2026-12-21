@@ -37,3 +37,17 @@ footer:before{position:absolute;inset:0 0 auto;height:10px;background-size:10px 
  body{background:linear-gradient(90deg,#e4f0e9, var(--linen) 29%,var(--linen) 71%,#e4f0e9)}
  nav:before{content:"";background:url(../conversational-memory/burger.svg) center/contain no-repeat;width:54px;height:54px;position:absolute;left:50%;transform:translate(-50%,-15px)}
 }
+
+.narration {
+  width: min(90%, 490px);
+  margin: 30px auto;
+  color: var(--linen);
+  font: 500 15px/1.5 Reader, system-ui, sans-serif;
+}
+#listen-title {
+  color: var(--honey);
+  font: 400 25px/1.2 Blitz, system-ui, sans-serif;
+}
+#listen-note { margin: 4px 0 12px; }
+.narration audio { display: block; width: 100%; }
+.narration audio:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
