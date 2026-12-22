@@ -5,7 +5,7 @@
   host.setAttribute("aria-label", "Discussion");
   const article = document.querySelector("article");
   if (article.closest(".pageset")) host.setAttribute("columns","");
-  article.after(host);
+  (document.getElementById("share-writing") || article).after(host);
   const root = host.attachShadow({mode:"open"});
   root.innerHTML = `
     <style>

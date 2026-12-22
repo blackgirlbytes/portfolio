@@ -31,6 +31,20 @@ md.addRule("media", {
   },
 });
 
+function shareLinks(title, by, url) {
+  const caption = `“${title}” by ${by}`;
+  const draft = encodeURIComponent(caption + "\n\n" + url);
+  const link = encodeURIComponent(url);
+  return [
+    ["X", `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${link}`],
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${link}`],
+    ["Bluesky", `https://bsky.app/intent/compose?text=${draft}`],
+    ["Threads", `https://www.threads.com/intent/post?text=${draft}`],
+  ].map(([name, href]) =>
+    `<a href="${xml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Share on ${name}">${name}</a>`
+  ).join("\n        ");
+}
+
 // A failed social lookup must never block static publishing.
 if (process.env.VERCEL || process.env.GITHUB_ACTIONS) {
   try { await import("./bluesky.mjs"); }
@@ -42,7 +56,8 @@ for (const slug of readdirSync("out/writing")) {
   const dir = join("out/writing", slug);
   const path = join(dir, "index.html");
   if (!existsSync(path)) continue;
-  let html = readFileSync(path, "utf8");
+  const original = readFileSync(path, "utf8");
+  let html = original;
   const doc = domino.createDocument(html);
   const url = site + "writing/" + slug + "/index.html";
   const markdown = new URL("index.md", url).href;
@@ -88,14 +103,27 @@ for (const slug of readdirSync("out/writing")) {
         </audio>
       </div>`);
   }
+  // Keep sharing links outside the article, including posts with nested GitHub embeds.
+  if (!html.includes('id="share-writing"')) {
+    const end = html.lastIndexOf("</article>");
+    if (end < 0) throw Error("Missing article end in " + slug);
+    const offset = end + "</article>".length;
+    html = html.slice(0, offset) + `
+      <section id="share-writing" aria-label="Share this post">
+        <strong>Share this post</strong>
+        ${shareLinks(title, by, url)}
+      </section>` + html.slice(offset);
+  }
   const links = [
+    '<link rel="stylesheet" href="../_assets/subscribe.css">',
     ...(narrated ? ['<link rel="stylesheet" href="../_assets/narration.css">'] : []),
     '<script defer src="../../counts.js" data-article="' + xml(slug) + '"></script>',
     '<script defer src="../../discussion.js" data-slug="' + xml(slug) + '" data-threads="' + (bluesky[slug] || []).join(",") + '"></script>',
     '<link rel="alternate" type="text/markdown" href="' + markdown + '">',
     '<link rel="alternate" type="application/rss+xml" title="Rizèl Scarlett | Articles and essays" href="' + feed + '">',
   ].filter(tag => !html.includes(tag));
-  if (links.length) writeFileSync(path, html.replace("</head>", links.join("\n") + "\n</head>"));
+  if (links.length) html = html.replace("</head>", links.join("\n") + "\n</head>");
+  if (html !== original) writeFileSync(path, html);
   posts.push({ title, url, by, date, description: meta("og:description") || text(body.querySelector("p")) || title });
 }
 

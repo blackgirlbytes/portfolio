@@ -99,3 +99,12 @@ body {--leaves:radial-gradient(ellipse at 0 100%,#68934360 35%,transparent 36%) 
   main > #article.copy {padding-block:32px}
   main > #article.copy :is(pre,iframe,video,figure) {max-width:100%}
 }
+
+/* Keep share and subscription links on the same paper as the essay. */
+main > :is(#share-writing, #follow-writing) {
+  width: min(94%, calc(694px + 2 * clamp(18px, 5.8vw, 76px)));
+  padding: 22px clamp(18px, 5.8vw, 76px);
+  background: var(--stock, var(--paper, #fffdfa));
+  color: #28262a;
+  border-radius: var(--corners, 5px);
+}

@@ -1,0 +1,38 @@
+:is(#share-writing, #follow-writing) {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  width: min(89%, 720px);
+  margin: 48px auto;
+  padding: 22px 0;
+  border-block: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+  font: 600 16px/1.5 system-ui, sans-serif;
+  text-align: left;
+}
+:is(#share-writing, #follow-writing) strong {
+  margin-right: auto;
+  font: 700 22px/1.3 var(--face, system-ui), system-ui, sans-serif;
+}
+:is(#share-writing, #follow-writing) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transform: none;
+  rotate: none;
+}
+:is(#share-writing, #follow-writing) a:hover { text-decoration-thickness: 2px; }
+:is(#share-writing, #follow-writing) a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+@media (max-width: 740px) {
+  #share-writing strong { flex-basis: 100%; }
+  #follow-writing { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+@media (min-width: 1120px) {
+  .pageset > :is(#share-writing, #follow-writing) { grid-column: 2; width: 100%; margin: 0; }
+}
