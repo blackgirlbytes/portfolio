@@ -1,0 +1,3 @@
+it should say talks/videos
+
+add this video https://www.youtube.com/watch?v=-l0axVoGh_w and this video https://www.youtube.com/watch?v=ehWDtXYFZ2Y
