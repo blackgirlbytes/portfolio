@@ -1,0 +1,1 @@
+You heard something from the TV with the voice transcription. What I want is for us to have a code section. Think that's worth it to have something that shows the code contribution I've done it open source.
