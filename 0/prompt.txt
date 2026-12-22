@@ -1,0 +1,1 @@
+Site-wide counter plus a counter for each of the articles.
