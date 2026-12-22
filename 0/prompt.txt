@@ -1,0 +1,45 @@
+I want to migrate all the blog posts linked on my portfolio at [https://blackgirlbytes.github.io/portfolio/](https://blackgirlbytes.github.io/portfolio/) into individually themed HTML experiences hosted natively on my website.
+
+
+
+Work directly in my existing local portfolio repository:
+
+
+
+`/Users/rizelscarlett/Documents/agent-experiments/portfolio/`
+
+
+
+Explore the existing architecture, particularly `public/writing/`, `lib/articles.ts`, and `lib/content.ts`. Use these two existing articles as references:
+
+- How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra
+- Managing Conversational Memory in My Voice-Powered Game
+
+You can also explore my local `~/Documents/agent-experiments/` directory for relevant projects, source code, illustrations, animations, and assets that could enhance each article.
+
+
+
+Each article should have its own visual identity inspired by its subject matter, including custom typography, colors, illustrations, animations, and interactive technical diagrams where appropriate. The designs don't need to match my portfolio or each other. Aim for sophisticated, intentional visual storytelling that reflects my experience as a developer advocate. Avoid generic AI-generated design patterns and unnecessary visual clutter.
+
+
+
+**Preserving my writing is non-negotiable.**
+
+- Do not paraphrase, summarize, embellish, or rewrite my articles.
+- Preserve my original wording, formatting, headings, links, code snippets, citations, screenshots, and embedded media.
+- Preserve publication dates and coauthor credits.
+- Never fabricate missing content. Flag anything inaccessible or requiring republication permission.
+
+Include an “Originally published on [publication]” attribution linking directly to the original article.
+
+
+
+Update my portfolio's writing archive to point to the native articles, each with a custom thumbnail. Maintain the existing architecture, GitHub Pages compatibility, accessibility, responsiveness, and SEO.
+
+
+
+Use parallel agents to handle multiple articles simultaneously. Maintain an `ARTICLE_MIGRATION.md` tracker documenting each article's source, theme, and migration status.
+
+
+
+Provide a local preview when complete. Do not push or publish without my approval.
