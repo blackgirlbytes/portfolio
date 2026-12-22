@@ -1,0 +1,1 @@
+okay i put the two variable in my zshrc file..are you able to copy the values and put it in vercel
