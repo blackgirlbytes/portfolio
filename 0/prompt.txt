@@ -1,0 +1,1 @@
+I thought you said this would be a GitHub action. It doesn't need to check every day. I think we could check thanks a lot.
