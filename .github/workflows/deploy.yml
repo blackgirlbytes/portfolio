@@ -27,6 +27,12 @@ jobs:
       - run: npm run build
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+      - run: node scripts/devto-export.mjs > devto.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devto
+          path: devto.json
+          retention-days: 3
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -41,3 +47,24 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  crosspost:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.repository == 'blackgirlbytes/portfolio'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: devto
+      - run: node scripts/devto-publish.mjs devto.json
+        env:
+          DEV_TO_API_KEY: ${{ secrets.DEV_TO_API_KEY }}
