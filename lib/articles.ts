@@ -3,6 +3,14 @@ import migrated from "./migrated.json";
 // Each entry points to a standalone HTML document with its own styles and media.
 export const articles = [
   {
+    slug: "voice-agents-in-persistent-sandboxes",
+    title: "Running Voice Agents in Persistent Sandboxes",
+    date: "2026-12-23",
+    topic: "Voice AI",
+    minutes: 8,
+    cover: "cover.png",
+  },
+  {
     slug: "voice-latency",
     title:
       "How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra",

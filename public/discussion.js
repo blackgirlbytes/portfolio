@@ -68,7 +68,7 @@
     </form>
     <p role="status"></p>
     <div id="local"></div><div class="sky"></div>`;
-  if (["voice-latency","conversational-memory"].includes(slug)) host.setAttribute("game","");
+  if (["voice-agents-in-persistent-sandboxes", "voice-latency","conversational-memory"].includes(slug)) host.setAttribute("game","");
   const $ = selector => root.querySelector(selector);
   const like = $("#like"), form = $("form"), status = $("[role=status]");
   const endpoint = (location.hostname === "blackgirlbytes.github.io" ? "https://www.blackgirlbytes.com" : "") + "/api/discussion/";

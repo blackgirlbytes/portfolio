@@ -12,7 +12,7 @@ function normalize(link) {
   if (host === "block.github.io" && path.startsWith("/goose/")) return "goose-docs.ai" + path.slice(6);
   return host + path;
 }
-for (const {slug, source} of [...posts,{slug:"voice-latency"},{slug:"conversational-memory"}]) {
+for (const {slug, source} of [...posts,{slug:"voice-agents-in-persistent-sandboxes"},{slug:"voice-latency"},{slug:"conversational-memory"}]) {
   if (source) urls.set(normalize(source), slug);
   urls.set("blackgirlbytes.com/writing/" + slug, slug);
   urls.set("blackgirlbytes.github.io/portfolio/writing/" + slug, slug);

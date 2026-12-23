@@ -1,6 +1,6 @@
 const { get, put, BlobPreconditionFailedError } = require("@vercel/blob");
 const posts = require("../lib/migrated.json");
-const articles = new Set(["voice-latency", "conversational-memory", ...posts.map(post => post.slug)]);
+const articles = new Set(["voice-agents-in-persistent-sandboxes", "voice-latency", "conversational-memory", ...posts.map(post => post.slug)]);
 const origins = new Set([
   "https://blackgirlbytes.com", "https://www.blackgirlbytes.com",
   "https://blackgirlbytes-portfolio.vercel.app", "https://blackgirlbytes.github.io",

@@ -80,6 +80,13 @@ for (const slug of readdirSync("out/writing")) {
   }
   const origin = doc.querySelector(".origin, small a[href*='linkedin.com'], header a[href*='linkedin.com']");
   const credit = origin ? md.turndown(origin.closest("small") || origin.parentElement.closest("p") || origin) : "";
+  // Provide static alternatives to interactive diagrams outside the website.
+  for (const figure of body.querySelectorAll("figure[data-markdown-image]")) {
+    const image = doc.createElement("img");
+    image.setAttribute("src", new URL(figure.getAttribute("data-markdown-image"), url).href);
+    image.setAttribute("alt", figure.getAttribute("data-markdown-alt") || "");
+    figure.parentNode.replaceChild(image, figure);
+  }
   const content = md.turndown(body);
   if (!content.trim()) throw Error("Empty Markdown in " + path);
   writeFileSync(join(dir, "index.md"), [

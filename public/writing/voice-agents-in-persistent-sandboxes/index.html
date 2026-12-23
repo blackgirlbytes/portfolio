@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Running Voice Agents in Persistent Sandboxes · Byte Sized Voice AI</title>
+    <meta
+      name="description"
+      content="How I used Fly.io Sprites, Pipecat, and Deepgram to let two friends yell at their own diners and pick up where they left off."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="burger.svg" />
+    <meta name="author" content="Rizèl Scarlett">
+    <meta name="keywords" content="Pipecat, Deepgram, Flyio, Python">
+    <meta property="article:published_time" content="2026-12-23">
+    <meta property="og:title" content="Running Voice Agents in Persistent Sandboxes">
+    <meta property="og:description" content="Why I gave each voice agent its own computer">
+    <meta property="og:image:alt" content="A shared lobby connects two Pipecat voice agents running on private Fly.io Sprites.">
+    <link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/voice-agents-in-persistent-sandboxes/index.html">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Running Voice Agents in Persistent Sandboxes",
+        "description": "Why I gave each voice agent its own computer",
+        "author": {"@type":"Person","name":"Rizèl Scarlett"},
+        "datePublished": "2026-12-23",
+        "url": "https://blackgirlbytes.github.io/portfolio/writing/voice-agents-in-persistent-sandboxes/index.html",
+        "image": "https://blackgirlbytes.github.io/portfolio/writing/voice-agents-in-persistent-sandboxes/cover.png"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <div class="brand"><img src="burger.svg" alt="">Byte Sized Voice AI</div>
+        <a href="../../writing/">← Portfolio</a>
+      </div>
+    </header>
+    <main>
+      <article>
+        <div class="hero">
+          <div class="wrap">
+            <div>
+              <h1>Running Voice Agents in <em>Persistent Sandboxes</em></h1>
+              <p class="dek">Why I gave each voice agent its own computer</p>
+              <div class="byline">By Rizèl Scarlett <span>✦</span> 8 min read</div>
+            </div>
+            <div class="network" role="img" aria-label="A shared game lobby on one public Sprite connects to two private Sprites, each running one player’s Pipecat voice agent.">
+              <svg viewBox="0 0 480 330" aria-hidden="true">
+                <defs>
+                  <pattern id="awning" width="48" height="27" patternUnits="userSpaceOnUse">
+                    <path fill="#be392f" d="M0 0h24v14a12 12 0 0 1-24 0Z"/>
+                    <path fill="#fff9e9" d="M24 0h24v14a12 12 0 0 1-24 0Z"/>
+                  </pattern>
+                  <g id="voice-node">
+                    <rect x="1" y="5" width="214" height="122" rx="15" fill="#422632"/>
+                    <rect x="1" y="1" width="214" height="122" rx="15" stroke="#422632" stroke-width="2.5" fill="#fffdf6"/>
+                    <rect x="16" y="16" width="184" height="39" rx="8" fill="#124947"/>
+                    <g fill="none" stroke="#fff4d7" stroke-width="2" stroke-linecap="round">
+                      <rect x="32" y="23" width="9" height="16" rx="4.5"/>
+                      <path d="M28 34a8.5 9 0 0 0 17 0M36.5 43v5M33 48h7"/>
+                    </g>
+                    <text x="108" y="108" font-size="18" font-weight="550">Private Sprite</text>
+                  </g>
+                </defs>
+                <path d="M240 129v29M108 202v-30q0-14 14-14h236q14 0 14 14v30" stroke="#124947" stroke-width="3" fill="none"/>
+                <g fill="#ffcd56" stroke="#124947" stroke-width="3">
+                  <circle cx="240" cy="158" r="6"/><circle cx="108" cy="195" r="5"/><circle cx="372" cy="195" r="5"/>
+                </g>
+                <rect x="101" y="15" width="278" height="115" rx="14" fill="#422632"/>
+                <rect x="101" y="10" width="278" height="115" rx="14" fill="#124947" stroke="#422632" stroke-width="2.5"/>
+                <image href="server.svg" x="110" y="31" width="82" height="94"/>
+                <text x="276" y="74" fill="#fff4d7" font-size="23">Shared lobby</text>
+                <text x="276" y="100" class="sub" fill="#ffda75">Public Sprite</text>
+                <rect x="95" y="2" width="290" height="25" rx="5" fill="url(#awning)" stroke="#422632" stroke-width="2.5"/>
+                <use href="#voice-node" x="0" y="196"/>
+                <use href="#voice-node" x="264" y="196"/>
+                <g stroke-width="3.5" stroke-linecap="round">
+                  <path stroke="#ffcd56" d="M63 231h8m7-3v6m7-9v12m7-15v18m7-20v22m7-17v12m7-9v6m7-8v10m7-13v16m7-19v22m7-15v8m7-6v4m7-8v12m7-9v6m7-3h10"/>
+                  <path stroke="#89e0cf" d="M327 231h8m7-5v10m7-14v18m7-12v6m7-5v4m7-8v12m7-14v16m7-20v24m7-19v14m7-10v6m7-5v4m7-9v14m7-16v18m7-12v6m7-3h10"/>
+                </g>
+                <text x="108" y="280">Player 1’s agent</text>
+                <text x="372" y="280">Player 2’s agent</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+<p>I needed to demo a project that used the Sprites connector for <a href="https://deepgram.com/">Deepgram</a>. Even though I already had a working demo, I did what any level-headed developer would do: I expanded the scope.</p>
+<p>Here’s some context you didn’t care about: I just joined Deepgram’s Developer Relations team, and I’ve been building a voice agent embedded inside a game. I’m calling it Bite Blitz, but it’s really a Temu Diner Dash. I started building it to help me learn everything about <a href="https://pipecat.ai/">Pipecat</a>, a project Deepgram recently acquired.</p>
+<p>Pipecat is an orchestration framework for building real-time AI. While the initial focus is voice, Pipecat also supports multimodal interactions involving audio, video, and text, even on <a href="https://github.com/pipecat-ai/pipecat-client-cxx/blob/main/README.md">physical devices</a> like robots and kiosks.</p>
+<p>In Bite Blitz, I use Pipecat to build a voice pipeline. When a player speaks into their microphone, Deepgram’s <a href="https://deepgram.com/blog/introducing-nova-3-speech-to-text-api">Nova-3</a> speech-to-text model transcribes their instructions. The game checks the transcript against a set of predefined commands. If there’s no match, <a href="https://typesafe.ai/blog/jev-1-16">Jev 1.16</a>, TypeSafe AI’s decision model, uses the transcript and the current state of the player’s diner to determine which actions the character should perform.</p>
+<figure class="pipeline" data-markdown-image="pipeline.png" data-markdown-alt="Pipecat processes microphone audio, detects speech, transcribes it and sends diner actions back to the browser.">
+  <figcaption>Inside Bite Blitz’s Pipecat pipeline</figcaption>
+  <p>Pipecat processors exchange audio, text, and events in <strong>frames</strong>.</p>
+  <div class="pipe-end">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
+    Player’s microphone
+  </div>
+  <div class="wire">Audio <code>InputAudioRawFrame</code></div>
+  <div class="processor">
+    <b>Detect speech</b><span>Silero VAD</span>
+  </div>
+  <div class="wire">Audio + speech boundaries</div>
+  <div class="processor transcription">
+    <b>Transcribe speech</b><span id="stt-model">Deepgram Nova-3</span>
+    <div aria-live="polite" id="stt-service"><code>RecordedSTT</code> uses the Sprites connector.</div>
+    <div class="model-picker" role="group" aria-label="Compare transcription processors in the diagram" hidden>
+      <button type="button" aria-pressed="true">Bite Blitz</button>
+      <button type="button" aria-pressed="false">Example swap</button>
+    </div>
+  </div>
+  <div class="wire">Final text <code>TranscriptionFrame</code></div>
+  <div class="processor">
+    <b>Choose game actions</b><span>Custom processor</span>
+    <div><code>Waiter</code> uses a shortcut or asks Jev 1.16 to interpret the command.</div>
+  </div>
+  <div class="wire">Game actions <code>JSON over WebSocket</code></div>
+  <div class="pipe-end">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1M10 6.5h1"/></svg>
+    Browser runs the actions
+  </div>
+</figure>
+<script>
+{
+  const picker = document.querySelector(".model-picker");
+  const model = document.getElementById("stt-model");
+  const service = document.getElementById("stt-service");
+  const original = service.innerHTML;
+  const buttons = picker.querySelectorAll("button");
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    model.textContent = i ? "Whisper · Example" : "Deepgram Nova-3";
+    service.innerHTML = i
+      ? "<code>WhisperSTTService</code> would run locally."
+      : original;
+  }));
+  picker.hidden = false;
+}
+</script>
+<p>I’m also collaborating with my friend <a href="https://www.linkedin.com/in/kjaymiller/">Jay Miller</a>, a Staff Developer Advocate at <a href="https://fly.io">Fly.io</a>, and he wanted me to demo a Deepgram project using Sprites, <a href="https://fly.io">Fly.io</a>’s computers for agents.</p>
+<p>Technically, I could’ve demoed my game on a single Sprite, but I wanted to show what Sprites could do beyond hosting an application. So I used three Sprites instead. In this blog post, I'll explain why I did that.</p>
+<h2>What is a Sprite?</h2>
+<p>Wait, before I go further. Let me explain what a <a href="https://docs.fly.io/sprites">Sprite</a> is. Fly.io is known for hosting applications, but they’re adapting to the agentic era by <a href="https://fly.io/blog/code-and-let-live/">introducing Sprites</a>, Linux computers in the cloud that you can give to your AI agents.</p>
+<p>An agent can install software, edit files, and run code on a Sprite without touching your laptop. Sprites are persistent, meaning that even when they go to sleep, the files, installed software, and data are still there when they wake up. They’re also isolated, which means each Sprite runs in its own virtual machine, so changes an agent makes on one Sprite don’t affect the files, software, or processes running on another.</p>
+<p>You know when you hear devs brag that they had their agent running all night AND they closed their laptop? Or that they’re running their agents in the cloud? This is one way to do it. You could run a coding agent on a Sprite. In my case, I wanted to see what would happen if I gave each player’s voice agent its own computer.</p>
+<h2>Adding Sprites</h2>
+<p>I was envisioning a competition mode, a split-screen experience where two players could run their own diners while keeping an eye on each other’s progress. Both players would compete against the same clock, using their voices to seat customers, serve food, and clear tables. Whoever earned the most money before time ran out would win.</p>
+<figure class="competition" data-markdown-image="competition.png" data-markdown-alt="A split-screen match showing both diners and their scores.">
+  <img src="split.png" width="1152" height="720" alt="Split-screen match with your diner on the left and Ann’s on the right.">
+  <figcaption>
+    <span>Your diner <b>$0</b></span>
+    <span>Ann’s diner <b>$25</b></span>
+    <strong>2:41 left for both players</strong>
+  </figcaption>
+</figure>
+<h3>A Sprite for each player</h3>
+<p>For the demo, I planned to play the game against Jay, but I foresaw two potential issues with this approach.</p>
+<ul>
+  <li><strong>Mixing up players’ game data</strong> – Each voice agent needs to know what’s happening in its player’s diner to interpret instructions. I needed to make sure my voice agent only had access to my customers, tables, and orders, and Jay’s voice agent only had access to his.</li>
+  <li><strong>Both players losing voice control</strong> – If Jay and I were running our voice agents on the same server and that server crashed, we’d both lose the ability to control our characters with our voices.</li>
+</ul>
+<p>So I gave each player a private Sprite running its own copy of the Pipecat voice agent. Instead of rewriting my voice agent to handle multiple players at once, I could simply run a copy of the voice agent I’d already built for single-player mode on each player’s Sprite.</p>
+<p>This setup addressed my concerns, allowing:</p>
+<ul>
+  <li><strong>Each player’s game data to stay separate</strong> – When I tell my character to seat a customer, serve an order, or clear a table, those instructions only apply to my diner. That’s because my browser sends my audio and information about my diner to my voice agent, while Jay’s browser does the same for his. Essentially, we’re not both yelling instructions at the same character.</li>
+  <li><strong>A crash to affect only one player</strong> – If my voice server crashes, I can restart it while Jay continues playing uninterrupted. This is called crash isolation.</li>
+</ul>
+<div class="cloud-note" role="note">
+  <strong>A quick note <span aria-hidden="true">💡</span></strong>
+  <p>I could’ve also used <a href="https://docs.pipecat.ai/pipecat-cloud/introduction">Pipecat Cloud</a> to run my voice agents. It automatically provisions a separate instance for each session and scales as more players join. But since the goal of this demo was to explore Sprites, I wanted to see how much of my game’s infrastructure I could build with them.</p>
+</div>
+<h3>One Shared Sprite</h3>
+<p>Before Jay and I could compete against each other, we needed a place to meet. In multiplayer games, this is called a lobby. It’s a virtual waiting room where players can invite friends, join a match, and indicate when they’re ready to play.</p>
+<p>I hosted the lobby on a public Sprite so Jay and I could access the game through the same URL. The lobby server is responsible for pairing us together, starting the countdown, keeping track of our scores, and determining who wins.</p>
+<p>Once we join a match, the lobby server assigns each of us a private Sprite to handle our voice instructions.</p>
+<figure class="architecture" data-markdown-image="diagram.png" data-markdown-alt="One shared lobby connects the two browsers to separate voice agents and saves match progress in SQLite." aria-label="One match with two independent voice agents">
+  <div class="end"><b><i>R</i>Browser</b>My diner</div>
+  <div class="end"><b><i>J</i>Browser</b>Jay’s diner</div>
+  <div class="link"><span>Game updates + voice</span></div>
+  <div class="lobby">
+    <b>Game server (lobby)</b>
+    Public Sprite · Clock, scores and voice routing
+    <div class="storage"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="9" cy="4" rx="7" ry="3"/><path d="M2 4v12c0 4 14 4 14 0V4M2 10c0 4 14 4 14 0"/></svg>SQLite · Match checkpoints</div>
+  </div>
+  <div class="link"><span>Audio + commands</span></div>
+  <div class="end"><b><i>R</i>Private Sprite</b>My Pipecat agent</div>
+  <div class="end"><b><i>J</i>Private Sprite</b>Jay’s Pipecat agent</div>
+</figure>
+<h3>Using Persistent Storage to Save Game Progress</h3>
+<p>If one of us closed our browser halfway through a level, I wanted us to be able to pick up where we left off the next time we played. Without a way to save our progress, we’d have to start the level all over again.</p>
+<p>Fly.io has a built-in feature called <a href="https://docs.fly.io/sprites/api/2026-12-01/checkpoints/restore-a-checkpoint">checkpoints</a>, which lets you save a Sprite’s filesystem at a particular point in time and revert to it later. However, since multiple players share the lobby Sprite, reverting it to an earlier state could also undo other players’ progress.</p>
+<p>So I implemented checkpoints at the game level. The game server automatically saves our progress in SQLite as we play. When we pause, it stops the clock and saves our progress again, including our scores, how much time we have left, who’s seated where, and what they’ve ordered.</p>
+<p>Because Sprites have persistent storage, I could keep the SQLite database directly on the lobby Sprite without setting up a separate database server. Even if the Sprite goes to sleep (<a href="https://docs.fly.io/sprites/sprites-2/troubleshooting">Sprites sleep after 30 seconds of inactivity by default</a>), our saved progress is still there when it wakes up.</p>
+<h2>Confessions of an MCP user</h2>
+<p>To be honest, the Sprites MCP server did a lot of the heavy lifting while I just orchestrated it aka I prompted my agent with voice dictation.</p>
+<div class="prompt">
+  <div class="prompt-label" id="prompt-1"><strong>Prompt 1</strong> Setting up the Sprites MCP server</div>
+  <blockquote aria-labelledby="prompt-1">“I want to set up the Sprites MCP server. I'm hoping that it supports sprites two.  <a href="https://mcp.fly.io">https://mcp.fly.io</a> And then I want to use the Deepgram connector.”</blockquote>
+</div>
+<div class="prompt">
+  <div class="prompt-label" id="prompt-2"><strong>Prompt 2</strong> Adding competition mode</div>
+  <blockquote aria-labelledby="prompt-2">“I wanted to put anybody who's playing the game will get their own sprite. And then they would be able to have the option of multiplayer mode, or I'm sorry, actually more like a competitive mode, right? So Maybe it would show half a screen each, or you could see what somebody's doing on the other side. Maybe if you click something, but they would be playing against each other and have their own sprite so they can kind of play separately, but together, and whoever gets the most points or whatever would say, this person won this round. I'm wondering. What do I need to do to make this possible? Do I actually need to deploy Byte? Split first on someplace like Vercel to be able to have each person get their own sprite or should this be running locally?”</blockquote>
+</div>
+<p>The Sprites MCP server gave my coding agent the tools to create Sprites, copy over my code, and start the services. The Deepgram connector is what my voice agent uses when I’m playing.</p>
+<h2>When to Use the Deepgram Connector</h2>
+<p>If I were building an application that ran on a single server that I controlled, I’d probably just use my Deepgram API key. But things get a little more complicated when you’re giving AI agents their own computers.</p>
+<p>Imagine giving an AI coding agent access to your API key. It could accidentally commit that key to GitHub or print it in a log.</p>
+<p>With the Deepgram connector, I still needed an API key, but I provided it to Fly.io when I set up the connector. From there, I could:</p>
+<ul>
+  <li><strong>Grant access</strong> – Choose which Sprites can use Deepgram without exposing my API key to them.</li>
+  <li><strong>Limit access</strong> – Control which parts of the Deepgram API each Sprite can use.</li>
+  <li><strong>Revoke access</strong> – Remove a Sprite’s permission to use Deepgram without changing my API key.</li>
+</ul>
+<p>For Bite Blitz, I set up a rule that gives any Sprite whose name starts with <code>mcp-bite-blitz</code> access to Deepgram. So if I decide to support more players in the future, I can spin up additional Sprites that automatically have permission to use Deepgram.</p>
+<aside>
+<h2>Join the holiday hackathon</h2>
+<p>If you want to give Sprites a try, join <a href="https://fly.io/hackmas/"><strong>Fly.io’s Hack-mas</strong></a> from December 26, 2026, to January 1, 2027. Build a personal agent that runs on a Sprite and uses the Deepgram connector.</p>
+</aside>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Made with <img src="heart.svg" alt="love"> by @blackgirlbytes</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
