@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "postbuild": "node scripts/social-cards.mjs && node scripts/article-exports.mjs"
+    "postbuild": "node scripts/social-cards.mjs && node scripts/article-exports.mjs && node scripts/check-markdown.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1",
     "iron-session": "^9.1.1",
     "lucide-react": "latest",
-    "next": "^16.3.5",
+    "next": "^16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

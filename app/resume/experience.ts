@@ -153,3 +153,22 @@ export const earlierRoles = [
   ["HubSpot", "Help Desk Technician", "May – Dec 2017", "Engineering"],
   ["Hack.Diversity", "IT Fellow", "Jan – Aug 2017", "Engineering"],
 ] as const;
+
+export const qualifications = [
+  {
+    "title": "Technical skills",
+    "items": [
+      "JavaScript, TypeScript, React, Node.js, SQL, MongoDB, AWS, Git, CI/CD",
+      "Voice AI, MCP, Claude Code, Codex, goose, agent workflows"
+    ]
+  },
+  {
+    "title": "Education & recognition",
+    "items": [
+      "BS in Computer Science · Boston University, Metropolitan College",
+      "Associate’s degree in Computer and Information Systems · Bunker Hill Community College",
+      "Level Up From Software Engineer to AI Engineer · Maven, 2025",
+      "BostonInno’s 25 Under 25"
+    ]
+  }
+];

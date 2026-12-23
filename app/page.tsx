@@ -1,3 +1,4 @@
+import { Recommendations } from "@/components/Recommendations";
 import { Heard } from "@/components/Heard";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
@@ -43,6 +44,7 @@ export default function Home() {
           </div>
           <Keynote />
         </section>
+        <Recommendations />
         <section id="explore">
           <div className="sectionTitle"><h2>Explore my work</h2></div>
           <div className="directory">

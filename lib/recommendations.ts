@@ -1,0 +1,59 @@
+const angieExcerpt = "She is also the most creative person I've ever worked with. But what I love most is that she doesn't just toss good ideas on the table, she executes with precision.";
+
+type Recommendation = {
+  photo: string;
+  name: string;
+  role: string;
+  excerpt: string;
+  paragraphs?: string[];
+  post?: string;
+};
+
+export const recommendations: Recommendation[] = [
+  {
+    photo: "angie.png",
+    name: "Angie Jones",
+    role: "VP, Agentic AI Foundation · Former manager",
+    excerpt: angieExcerpt,
+    paragraphs: [
+      "I've worked with a lot of talented people, but every so often you come across someone who raises the bar for everyone around them. Rizèl is one of those people.",
+      `She is a brilliant engineer who consistently delivers high impact work with both speed and thoughtfulness. ${angieExcerpt} In fact, most times, the results are way better than you could have imagined.`,
+      "Rizèl is a natural leader. She sees gaps, steps in, takes ownership, and drives initiatives forward. She's someone others look up to, both inside and outside of her immediate workplace. Her work earns respect, and her approach sets a standard.",
+      "All of this makes Rizèl an exceptional Developer Relations Engineer, in fact she's one of the best in the industry!",
+      "Managing Rizèl has been one of the highlights of my career, and I hope to get a chance to work with her again in the future.",
+    ],
+  },
+  {
+    photo: "mark.png",
+    name: "Mark Littlewood",
+    role: "Business of Software Conference",
+    excerpt: "Rizel is a force of nature - a wonderful combination of smart, driven, thoughtful, friendly, committed, helpful and committed to ideas and causes she believes in. She gets things done and seems to be able to manage to juggle multiple projects with ease.",
+  },
+  {
+    photo: "ludmyla.png",
+    name: "Ludmyla Almeida Greer",
+    role: "Sr. Product Designer, Salesforce",
+    excerpt: "Rizel is a true leader, I had the pleasure to work with Rizel on a project for the Hack.Alumni website. Rizel's demonstrated a high ability to manage different teams and motivate everyone to get the job done. She is empathetic and assertive when needed. Any employer would be lucky to have her on their team.",
+  },
+  {
+    photo: "tejas.jpg",
+    name: "Tejas Kumar",
+    role: "@TejasKumar_",
+    excerpt: "@blackgirlbytes’ talk about @github copilot is so extremely engaging! Rizèl is drawing some great parallels… Very very insightful and useful content!",
+    post: "https://x.com/TejasKumar_/status/1804276483260854779",
+  },
+  {
+    photo: "nabors.jpg",
+    name: 'R "Nearest" Nabors',
+    role: "@rachelnabors",
+    excerpt: "Goose is my favorite opensource agent harness, and Rizel is one of my fave builders!",
+    post: "https://x.com/rachelnabors/status/2040090548552262140",
+  },
+  {
+    photo: "nick.png",
+    name: "Nick DeJesus",
+    role: "@Dayhaysoos",
+    excerpt: "Watching Rizel's career run from day 1 is one of the most inspiring things I've ever seen.",
+    post: "https://x.com/Dayhaysoos/status/2031400612282138659",
+  },
+];

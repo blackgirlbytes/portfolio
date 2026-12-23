@@ -103,8 +103,18 @@ for (const slug of readdirSync("out/writing")) {
         </audio>
       </div>`);
   }
-  // Keep sharing links outside the article, including posts with nested GitHub embeds.
+  // Keep both rows outside the article, including posts with nested GitHub embeds.
   if (!html.includes('id="share-writing"')) {
+    const follow = html.includes('id="follow-writing"') ? "" : `
+      <section id="follow-writing" aria-label="Follow my writing">
+        <strong>Follow my writing</strong>
+        <a href="../../feed.xml">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+          </svg>Subscribe via RSS
+        </a>
+        <a href="https://www.linkedin.com/newsletters/the-agent-whisperer-7456853816626483200/">My LinkedIn newsletter</a>
+      </section>`;
     const end = html.lastIndexOf("</article>");
     if (end < 0) throw Error("Missing article end in " + slug);
     const offset = end + "</article>".length;
@@ -112,7 +122,7 @@ for (const slug of readdirSync("out/writing")) {
       <section id="share-writing" aria-label="Share this post">
         <strong>Share this post</strong>
         ${shareLinks(title, by, url)}
-      </section>` + html.slice(offset);
+      </section>` + follow + html.slice(offset);
   }
   const links = [
     '<link rel="stylesheet" href="../_assets/subscribe.css">',

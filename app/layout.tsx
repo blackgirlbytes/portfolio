@@ -2,7 +2,7 @@ import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 
 import { contact } from "@/lib/content";
-import { profile, SITE_URL } from "@/lib/llms";
+import { pageAlternates, profile, SITE_URL } from "@/lib/llms";
 import "./globals.css";
 
 const title = "Rizèl Scarlett — Developer Relations Leader & Voice AI";
@@ -34,12 +34,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: contact.githubHref }],
   creator: profile.name,
   publisher: profile.name,
-  alternates: {
-    canonical: SITE_URL,
-    types: {
-      "text/markdown": [{ url: `${SITE_URL}llms.txt`, title: "LLM-readable profile and work index" }],
-    },
-  },
+  alternates: pageAlternates(SITE_URL),
   openGraph: {
     title,
     description: profile.tagline,
@@ -72,7 +67,7 @@ const personId = `${SITE_URL}#person`;
 const websiteId = `${SITE_URL}#website`;
 const profilePageId = `${SITE_URL}#profile-page`;
 
-const sameAs = profile.profiles.filter(([label]) => label !== "Portfolio").map(([, href]) => href);
+const sameAs = profile.profiles.map(([, href]) => href);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -152,6 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <link rel="alternate" type="text/plain" title="LLM-readable profile and work index" href={SITE_URL + "llms.txt"} />
         <link rel="alternate" type="application/rss+xml" title="Rizèl Scarlett | Articles and essays" href={SITE_URL + "feed.xml"} />
       </head>
       <body id="top">

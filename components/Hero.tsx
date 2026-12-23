@@ -1,6 +1,6 @@
 import { SiteHeader } from "./SiteHeader";
 import { bio } from "@/lib/bio";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Rss } from "lucide-react";
 import { contact } from "@/lib/content";
 import { GithubIcon, ThreadsIcon, LinkedInIcon, BlueskyIcon } from "./icons";
 
@@ -53,6 +53,9 @@ export function Hero() {
             </a>
             <a href={contact.bluesky} aria-label="Bluesky">
               <BlueskyIcon />
+            </a>
+            <a href="./feed.xml" aria-label="Subscribe via RSS" title="Subscribe via RSS">
+              <Rss size={23} aria-hidden="true" />
             </a>
             <a
               className="newsletter"

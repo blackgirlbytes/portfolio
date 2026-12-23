@@ -1,7 +1,8 @@
+import { Recommendations } from "@/components/Recommendations";
 import { ArrowDown, ArrowUpRight, Download, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { contact } from "@/lib/content";
-import { SITE_URL } from "@/lib/llms";
+import { pageAlternates, SITE_URL } from "@/lib/llms";
 import { bio } from "@/lib/bio";
 import { Timeline } from "../resume/Timeline";
 import { Qualifications } from "./Qualifications";
@@ -14,7 +15,7 @@ const title = "Rizèl Scarlett — About & résumé";
 const url = SITE_URL + "about/";
 export const metadata = {
   title,
-  alternates: { canonical: url },
+  alternates: pageAlternates(url),
   openGraph: { title, url, type: "profile", images: [SITE_URL + "rizel.png"] },
 };
 
@@ -55,6 +56,7 @@ export default function About() {
             <BioDownload />
           </div>
         </section>
+        <Recommendations expanded />
         <section id="resume" aria-label="Interactive résumé">
           <div className="cvTitle">
             <div>

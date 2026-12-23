@@ -1,3 +1,9 @@
+import { existsSync } from "node:fs";
+import { recommendations } from "./recommendations";
+import { bio } from "./bio";
+import { collections } from "./collections";
+import bluesky from "./bluesky.json";
+import recordings from "./recordings.json";
 import { contact, workTabs, type ContentItem, type WorkTab } from "@/lib/content";
 
 import { siteUrl } from "./site-url.mjs";
@@ -5,6 +11,8 @@ import { siteUrl } from "./site-url.mjs";
 export const SITE_URL = siteUrl;
 
 const HIGHLIGHTS_PER_SECTION = 5;
+const media: Record<string, { image?: string; audio?: string }> = recordings;
+const threads: Record<string, string[]> = bluesky;
 
 export const profile = {
   name: "Rizèl Scarlett",
@@ -21,10 +29,16 @@ export const profile = {
     "Open source contribution and maintenance",
     "Technical writing and conference speaking",
   ],
-  profiles: [
+  resources: [
     ["Portfolio", SITE_URL],
     ["About", SITE_URL + "about/"],
+    ["Recommendations", SITE_URL + "about/#recommendations"],
+    ["Speaker kit and bios", SITE_URL + "about/#speaker"],
+    ["Headshot", SITE_URL + "rizel.png"],
+    ["Résumé PDF", SITE_URL + "Rizel-Scarlett-Resume.pdf"],
     ["Interactive résumé", SITE_URL + "about/#resume"],
+  ],
+  profiles: [
     ["GitHub", contact.githubHref],
     ["LinkedIn", contact.linkedin],
     ["Threads", contact.threads],
@@ -46,11 +60,58 @@ function entries(tab: WorkTab): Entry[] {
 function line(entry: Entry): string {
   const details = [entry.source, entry.meta, entry.year].filter(Boolean).join(", ");
   const description = entry.description ? ` ${entry.description}` : "";
-  const markdown = entry.href.startsWith("./writing/") && entry.href.endsWith("/index.html")
-    ? ` ([Markdown](${new URL(entry.href, SITE_URL).href.replace(/index\.html$/, "index.md")}))`
-    : "";
-  return `- [${entry.title}](${new URL(entry.href,SITE_URL).href})${markdown}: ${details}.${description}`;
+  const url = new URL(entry.href, SITE_URL);
+  const links = [];
+  const slug = entry.href.match(/^\.\/writing\/([^/]+)\/index\.html$/)?.[1];
+  if (slug) {
+    links.push(`[Markdown](${new URL("index.md", url)})`);
+    if (existsSync(`public/writing/${slug}/narration.mp3`)) {
+      links.push(`[AI narration](${new URL("narration.mp3", url)})`);
+    }
+    for (const id of threads[slug] ?? []) {
+      links.push(`[Bluesky discussion](${contact.bluesky}/post/${id})`);
+    }
+  }
+  const audio = media[entry.href]?.audio;
+  if (audio) links.push(`[Podcast audio](${audio})`);
+  const extras = links.length ? ` (${links.join(" · ")})` : "";
+  return `- [${entry.title}](${url})${extras}: ${details}.${description}`;
 }
+
+export function endorsements(preview = false): string[] {
+  return recommendations.flatMap(({ name, role, paragraphs, excerpt, post }) => [
+    "",
+    `### ${name} — ${role}`,
+    "",
+    `[Source on ${post ? "X" : "LinkedIn"}](${post ?? contact.linkedin + "details/recommendations/"})`,
+    "",
+    (preview ? [excerpt] : paragraphs ?? [excerpt]).map(text => `> ${text}`).join("\n>\n"),
+  ]);
+}
+
+export function markdownPage(path: string, title: string, ...sections: string[]) {
+  const body = [`# ${title}`, `[Read on the website](${SITE_URL}${path})`, ...sections];
+  return new Response(body.filter(Boolean).join("\n\n") + "\n", {
+    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+  });
+}
+
+export function pageAlternates(url: string) {
+  return { canonical: url, types: { "text/markdown": url + "index.md" } };
+}
+
+export function workList(id: string, limit?: number) {
+  const tab = workTabs.find(tab => tab.id === (id === "essays" ? "devrel" : id));
+  if (!tab) throw new Error("Unknown collection " + id);
+  return entries(tab).slice(0, limit).map(line).join("\n");
+}
+
+export const pageDirectory = [
+  ["Portfolio", ""], ["About and résumé", "about/"], ["Products", "products/"],
+  ...Object.entries(collections).map(([path, [label]]) => [label, path + "/"]),
+].map(([label, path]) => `- [${label}](${SITE_URL}${path}) ([Markdown](${SITE_URL}${path}index.md))`).join("\n");
+
+export const heard = `[Heard](${SITE_URL}products/) provides live captions, searchable transcripts, and real-time dubbing. Use the [web app](https://live-captions-zeta.vercel.app/) or [Chrome extension](https://chromewebstore.google.com/detail/bhjajpmmbgcnjpcdffhjnaidldoideia) with a Deepgram API key. [Source code](https://github.com/blackgirlbytes/live-captions)`;
 
 function header(): string[] {
   const counts = workTabs.map((tab) => `${entries(tab).length} ${tab.label.toLowerCase()}`).join(", ");
@@ -65,9 +126,21 @@ function header(): string[] {
     "",
     `[Articles and essays RSS feed](${SITE_URL}feed.xml)`,
     "",
+    "Selected posts include AI narration using Rizèl’s cloned voice. Article pages support comments, likes, view counts, and sharing to X, LinkedIn, Bluesky, and Threads. Related Bluesky conversations appear when available.",
+    "",
+    "## Portfolio",
+    "",
+    heard,
+    "",
+    pageDirectory,
+    "",
     "## Topics",
     "",
     ...profile.topics.map((topic) => `- ${topic}`),
+    "",
+    "## About and resources",
+    "",
+    ...profile.resources.map(([label, href]) => `- [${label}](${href})`),
     "",
     "## Profiles",
     "",
@@ -88,7 +161,7 @@ export function llmsTxt(): string {
     "",
     "## Optional",
     "",
-    `- [Full list of all work](${SITE_URL}llms-full.txt): every article, talk, video, podcast, live stream, and open source contribution.`,
+    `- [Full portfolio and recommendations](${SITE_URL}llms-full.txt): biography, recommendations, articles, audio, talks, videos, podcasts, live streams, and open source contributions.`,
     "",
   ].join("\n");
 }
@@ -98,5 +171,16 @@ export function llmsFullTxt(): string {
     const all = entries(tab);
     return ["", `## ${tab.label} (${all.length})`, "", ...all.map(line)];
   });
-  return [...header(), ...sections, ""].join("\n");
+  return [
+    ...header(),
+    "",
+    "## Biography",
+    "",
+    bio.join("\n\n"),
+    "",
+    "## Recommendations",
+    ...endorsements(),
+    ...sections,
+    "",
+  ].join("\n");
 }
