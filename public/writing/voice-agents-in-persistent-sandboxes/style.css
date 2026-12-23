@@ -419,3 +419,14 @@ aside p { margin: 0; }
   .model-picker button {padding:7px 9px;font-size:13px;}
 }
 @media print {.pipeline .model-picker {display:none;}}
+
+.livestream {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 14px;
+  background: var(--teal);
+  margin: 20px 0 12px;
+}
+.livestream + p { font-size: .9em; }

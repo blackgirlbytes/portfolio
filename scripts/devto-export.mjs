@@ -20,7 +20,10 @@ for (const anchor of index.querySelectorAll("a[href]")) {
   const main_image = doc.querySelector('meta[property="og:image"]').getAttribute("content");
   const markdown = read(dir + "/index.md");
   const header = "[Read on the website](" + url.href + ")\n\n";
-  const body = markdown.slice(markdown.indexOf(header) + header.length).trim();
+  const body = markdown.slice(markdown.indexOf(header) + header.length).trim()
+    // Convert the Markdown export's YouTube player links to native DEV embeds.
+    .replace(/^\[[^\n]*?\]\(<(https:\/\/www\.youtube\.com\/embed\/[\w-]{11}\?start=\d+)>\)$/gm,
+      "{% embed $1 %}");
   if (!markdown.includes(header) || !body || !main_image.startsWith(pagesUrl)) {
     throw Error("Invalid DEV export for " + slug);
   }
