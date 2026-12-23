@@ -85,7 +85,7 @@ export function endorsements(preview = false): string[] {
     "",
     `[Source on ${post ? "X" : "LinkedIn"}](${post ?? contact.linkedin + "details/recommendations/"})`,
     "",
-    (preview ? [excerpt] : paragraphs ?? [excerpt]).map(text => `> ${text}`).join("\n>\n"),
+    (preview ? excerpt.split("\n\n") : paragraphs ?? [excerpt]).map(text => `> ${text}`).join("\n>\n"),
   ]);
 }
 

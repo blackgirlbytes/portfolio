@@ -1,17 +1,17 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 import styles from "./Recommendations.module.css";
 
-export function RecommendationCarousel({ slides }: { slides: ReactNode[] }) {
+export function RecommendationCarousel({ slides, label = "More recommendations" }: { slides: ReactNode[]; label?: string }) {
   const [index, setIndex] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const move = (step: number) => setIndex(current => (current + step + slides.length) % slides.length);
 
   return (
     <div className={styles.carousel} role="group" aria-roledescription="carousel"
-      aria-label="More recommendations"
+      aria-label={label}
       onKeyDown={event => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -42,23 +42,5 @@ export function RecommendationCarousel({ slides }: { slides: ReactNode[] }) {
         <button aria-label="Next recommendation" onClick={() => move(1)}><ArrowRight size={20} /></button>
       </div>
     </div>
-  );
-}
-
-export function RecommendationDetails({ children, count }: { children: ReactNode; count: number }) {
-  const details = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    function reveal() {
-      if (location.hash === "#recommendations" && details.current) details.current.open = true;
-    }
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
-  }, []);
-  return (
-    <details ref={details} id="recommendations" className={`${styles.details} screenOnly`}>
-      <summary>Recommendations ({count}) <ChevronDown aria-hidden="true" /></summary>
-      {children}
-    </details>
   );
 }

@@ -13,7 +13,6 @@ export function GET() {
     ...bio,
     "## Speaker kit",
     `[Invite me to speak](${contact.linkedin}) about voice AI, agentic engineering, MCP, and open source. [Headshot](${SITE_URL}rizel.png) · [Talks](${SITE_URL}speaking/index.md)`,
-    "## Recommendations", endorsements().join("\n").trim(),
     "## Résumé", `[Download PDF](${SITE_URL}Rizel-Scarlett-Resume.pdf) · [Interactive résumé](${SITE_URL}about/#resume)`,
     "## Selected work",
     ...features.flatMap(item => [
@@ -31,6 +30,7 @@ export function GET() {
     ]),
     "## Earlier roles & community leadership",
     earlierRoles.map(([company, title, period]) => `- ${company} · ${title} · ${period}`).join("\n"),
+    "## Recommendations", endorsements().join("\n").trim(),
     ...qualifications.flatMap(({ title, items }) => [
       "## " + title, items.map(item => "- " + item).join("\n"),
     ]),

@@ -1,37 +1,43 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { contact } from "@/lib/content";
 import { recommendations } from "@/lib/recommendations";
-import { RecommendationCarousel, RecommendationDetails } from "./RecommendationControls";
+import { RecommendationCarousel } from "./RecommendationControls";
 import styles from "./Recommendations.module.css";
 
-export function Recommendations({ expanded = false }) {
-  const cards = recommendations.map(item => (
-    <figure key={item.name}>
-      <blockquote cite={item.post}>
-        {expanded ? (item.paragraphs ?? [item.excerpt]).map(text => <p key={text}>{text}</p>) : <>“{item.excerpt}”</>}
-      </blockquote>
-      <figcaption>
-        <img src={`${expanded ? ".." : "."}/recommendations/${item.photo}`} width="48" height="48" alt="" />
-        <div>
-          <strong>{item.name}</strong>
-          {item.post ? (
-            <a href={item.post} aria-label={`Read ${item.name}’s post on X`}>
-              {item.role} <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          ) : item.role}
-        </div>
-      </figcaption>
-      {item === recommendations[0] && !expanded && (
-        <a href="./about/#recommendations">Read full recommendation <ArrowRight size={17} /></a>
-      )}
-    </figure>
-  ));
+export function Recommendations({ resume = false }) {
+  const cards = recommendations.map(item => {
+    const hasHandle = item.role.startsWith("@");
+    const postLink = item.post && (
+      <a href={item.post} aria-label={`Read ${item.name}’s post on X`}>
+        {hasHandle ? item.role : item.name} <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    );
 
-  if (expanded) return (
-    <RecommendationDetails count={cards.length}>
-      <div className={styles.full}>{cards}</div>
-      <a href={contact.linkedin + "details/recommendations/"}>LinkedIn recommendations <ArrowUpRight size={18} /></a>
-    </RecommendationDetails>
+    return (
+      <figure key={item.name}>
+        <blockquote cite={item.post}>
+          {resume && item.paragraphs
+            ? item.paragraphs.map(text => <p key={text}>{text}</p>)
+            : <>“{item.excerpt}”</>}
+        </blockquote>
+        <figcaption>
+          <img src={`${resume ? ".." : "."}/recommendations/${item.photo}`} width="48" height="48" alt="" />
+          <div>
+            <strong>{postLink && !hasHandle ? postLink : item.name}</strong>
+            {postLink && hasHandle ? postLink : item.role}
+          </div>
+        </figcaption>
+        {item === recommendations[0] && !resume && (
+          <a href="./about/#recommendations">Read full recommendation <ArrowRight size={17} /></a>
+        )}
+      </figure>
+    );
+  });
+
+  if (resume) return (
+    <section id="recommendations" className={`${styles.resume} screenOnly`} aria-labelledby="recommendations-title">
+      <h3 id="recommendations-title">What people say about me</h3>
+      <RecommendationCarousel slides={cards} label="Recommendations" />
+    </section>
   );
 
   return (

@@ -56,7 +56,6 @@ export default function About() {
             <BioDownload />
           </div>
         </section>
-        <Recommendations expanded />
         <section id="resume" aria-label="Interactive résumé">
           <div className="cvTitle">
             <div>
@@ -70,6 +69,7 @@ export default function About() {
           </div>
           <Showcase />
           <Timeline />
+          <Recommendations resume />
           <Qualifications />
         </section>
         <footer><span data-visitors hidden /><a href="../">← Portfolio</a><a href={contact.githubHref}>GitHub ↗</a><a href="#top">Back to top ↑</a></footer>

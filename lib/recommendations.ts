@@ -1,4 +1,5 @@
-const angieExcerpt = "She is also the most creative person I've ever worked with. But what I love most is that she doesn't just toss good ideas on the table, she executes with precision.";
+const angieOpening = "I've worked with a lot of talented people, but every so often you come across someone who raises the bar for everyone around them. Rizèl is one of those people.";
+const angieEngineering = "She is a brilliant engineer who consistently delivers high impact work with both speed and thoughtfulness. She is also the most creative person I've ever worked with. But what I love most is that she doesn't just toss good ideas on the table, she executes with precision.";
 
 type Recommendation = {
   photo: string;
@@ -14,10 +15,10 @@ export const recommendations: Recommendation[] = [
     photo: "angie.png",
     name: "Angie Jones",
     role: "VP, Agentic AI Foundation · Former manager",
-    excerpt: angieExcerpt,
+    excerpt: `${angieOpening}\n\n${angieEngineering}`,
     paragraphs: [
-      "I've worked with a lot of talented people, but every so often you come across someone who raises the bar for everyone around them. Rizèl is one of those people.",
-      `She is a brilliant engineer who consistently delivers high impact work with both speed and thoughtfulness. ${angieExcerpt} In fact, most times, the results are way better than you could have imagined.`,
+      angieOpening,
+      `${angieEngineering} In fact, most times, the results are way better than you could have imagined.`,
       "Rizèl is a natural leader. She sees gaps, steps in, takes ownership, and drives initiatives forward. She's someone others look up to, both inside and outside of her immediate workplace. Her work earns respect, and her approach sets a standard.",
       "All of this makes Rizèl an exceptional Developer Relations Engineer, in fact she's one of the best in the industry!",
       "Managing Rizèl has been one of the highlights of my career, and I hope to get a chance to work with her again in the future.",
@@ -52,7 +53,7 @@ export const recommendations: Recommendation[] = [
   {
     photo: "nick.png",
     name: "Nick DeJesus",
-    role: "@Dayhaysoos",
+    role: "My mentor at Resilient Coders and teammate at Block & Deepgram",
     excerpt: "Watching Rizel's career run from day 1 is one of the most inspiring things I've ever seen.",
     post: "https://x.com/Dayhaysoos/status/2031400612282138659",
   },
