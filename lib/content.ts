@@ -26,8 +26,7 @@ export const contact = {
 const GOOSE_BLOG = "Block · goose blog";
 const NEWSLETTER = "The Agent Whisperer";
 
-// Display order is intentional, so posts are not grouped by publication.
-const writingInOrder: (ContentItem & { source: string })[] = [
+const selectedWriting: (ContentItem & { source: string })[] = [
   {
     source: NEWSLETTER,
     title: "Voice AI Beyond Conversations: Building a Real-Time Dubber",
@@ -249,7 +248,7 @@ const moreDevtoPosts: [title: string, path: string, year: string][] = [
 ];
 
 const allWriting: (ContentItem & { source: string })[] = [
-  ...writingInOrder,
+  ...selectedWriting,
   ...moreNewsletterPosts.map(([title, slug]) => ({
     source: NEWSLETTER,
     title,
@@ -274,15 +273,21 @@ function nativeArticle(item: ContentItem): ContentItem {
     : item;
 }
 
+// Sort across publishers before building the archive and homepage preview.
 export const writing: ContentGroup[] = [
-  {
+  ...articles.map(({ title, href, slug, cover, date }) => ({
     label: "Blackgirlbytes",
-    items: articles.map(({ title, href, slug, cover, year }) => ({
-      title, href, year, image: `./writing/${slug}/${cover}`,
-    })),
-  },
-  ...allWriting.map(({ source, ...item }) => ({ label: source, items: [nativeArticle(item)] })),
-];
+    date,
+    item: { title, href, year: date.slice(0, 4), image: `./writing/${slug}/${cover}` },
+  })),
+  ...allWriting.map(({ source, ...item }) => ({
+    label: source,
+    date: nativeBySource.get(item.href)?.date ?? item.year ?? "",
+    item: nativeArticle(item),
+  })),
+]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map(({ label, item }) => ({ label, items: [item] }));
 
 export const speaking: ContentGroup[] = [
   {

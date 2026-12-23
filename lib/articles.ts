@@ -6,7 +6,7 @@ export const articles = [
     slug: "voice-latency",
     title:
       "How I Made My Voice Agent Respond Faster with Jev and GPT-6.3 Astra",
-    year: "2026",
+    date: "2026-12-18",
     topic: "Voice AI",
     minutes: 4,
     cover: "cover.png",
@@ -14,7 +14,7 @@ export const articles = [
   {
     slug: "conversational-memory",
     title: "Managing Conversational Memory in My Voice-Powered Game",
-    year: "2026",
+    date: "2026-12-16",
     topic: "Pipecat",
     minutes: 4,
     cover: "cover.png",
