@@ -26,6 +26,7 @@ export const recommendations: Recommendation[] = [
     ],
   },
   {
+    photo: "evelyn.png",
     name: "Evelyn Maguire",
     role: "Worked with me on Goose at Block",
     excerpt: "Rizel is a high energy master technician who creates great developer content, and is an absolute joy to work with.",
@@ -34,8 +35,9 @@ export const recommendations: Recommendation[] = [
     ],
   },
   {
+    photo: "amanda.jpg",
     name: "Amanda Tan",
-    role: "Senior Solutions Engineer",
+    role: "Staff Solutions Engineer at Entire",
     personalMessage: true,
     excerpt: "I have so much respect for how Rizèl works and advocates for others! I saw her laying down the ladder for others to be able to thrive and get access to opportunities/get their flowers!! Any company is SO lucky to have her.",
   },
