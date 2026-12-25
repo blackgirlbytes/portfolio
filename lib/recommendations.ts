@@ -2,7 +2,8 @@ const angieOpening = "I've worked with a lot of talented people, but every so of
 const angieEngineering = "She is a brilliant engineer who consistently delivers high impact work with both speed and thoughtfulness. She is also the most creative person I've ever worked with. But what I love most is that she doesn't just toss good ideas on the table, she executes with precision.";
 
 type Recommendation = {
-  photo: string;
+  photo?: string;
+  personalMessage?: boolean;
   name: string;
   role: string;
   excerpt: string;
@@ -23,6 +24,20 @@ export const recommendations: Recommendation[] = [
       "All of this makes Rizèl an exceptional Developer Relations Engineer, in fact she's one of the best in the industry!",
       "Managing Rizèl has been one of the highlights of my career, and I hope to get a chance to work with her again in the future.",
     ],
+  },
+  {
+    name: "Evelyn Maguire",
+    role: "Worked with me on Goose at Block",
+    excerpt: "Rizel is a high energy master technician who creates great developer content, and is an absolute joy to work with.",
+    paragraphs: [
+      "I worked closely with Rizel while open sourcing a project of mine at Block and while working briefly on the Goose project. Rizel is a high energy master technician who creates great developer content, and is an absolute joy to work with. She was always finding new and exciting ways to get our little Salesforce team involved in DevRel content, which gave us an opportunity to showcase ourselves as a best in class Salesforce development team and was also a ton of fun.",
+    ],
+  },
+  {
+    name: "Amanda Tan",
+    role: "Senior Solutions Engineer",
+    personalMessage: true,
+    excerpt: "I have so much respect for how Rizèl works and advocates for others! I saw her laying down the ladder for others to be able to thrive and get access to opportunities/get their flowers!! Any company is SO lucky to have her.",
   },
   {
     photo: "mark.png",

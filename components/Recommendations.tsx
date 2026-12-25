@@ -20,7 +20,13 @@ export function Recommendations({ resume = false }) {
             : <>“{item.excerpt}”</>}
         </blockquote>
         <figcaption>
-          <img src={`${resume ? ".." : "."}/recommendations/${item.photo}`} width="48" height="48" alt="" />
+          {item.photo ? (
+            <img src={`${resume ? ".." : "."}/recommendations/${item.photo}`} width="48" height="48" alt="" />
+          ) : (
+            <span className={styles.initials} aria-hidden="true">
+              {item.name.split(" ").map(part => part[0]).join("")}
+            </span>
+          )}
           <div>
             <strong>{postLink && !hasHandle ? postLink : item.name}</strong>
             {postLink && hasHandle ? postLink : item.role}

@@ -79,11 +79,12 @@ function line(entry: Entry): string {
 }
 
 export function endorsements(preview = false): string[] {
-  return recommendations.flatMap(({ name, role, paragraphs, excerpt, post }) => [
+  return recommendations.flatMap(({ name, role, paragraphs, excerpt, post, personalMessage }) => [
     "",
     `### ${name} — ${role}`,
     "",
-    `[Source on ${post ? "X" : "LinkedIn"}](${post ?? contact.linkedin + "details/recommendations/"})`,
+    personalMessage ? "Adapted from a personal message with permission." :
+      `[Source on ${post ? "X" : "LinkedIn"}](${post ?? contact.linkedin + "details/recommendations/"})`,
     "",
     (preview ? excerpt.split("\n\n") : paragraphs ?? [excerpt]).map(text => `> ${text}`).join("\n>\n"),
   ]);
