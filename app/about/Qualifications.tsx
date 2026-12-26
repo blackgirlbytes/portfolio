@@ -9,9 +9,9 @@ export function Qualifications() {
         {experience.map((role) => (
           <section key={role.company} className={role.company === "GitHub" ? "pageTwo" : undefined}>
             <h3><span>{role.period}</span>{role.company}</h3>
-            {role.metrics && <p>{role.metrics.map(([value, label]) => value + " " + label).join(" · ")}</p>}
+            {role.metrics && <p>{role.metrics.map(([value, label]) => value + " " + label).join(", ")}</p>}
             {role.positions.map(position => <div key={position.title}>
-            <h4>{position.title}{position.period && " · " + position.period}</h4>
+            <h4>{position.title}{position.period && ", " + position.period}</h4>
             <ul>{position.highlights.map(([text]) => <li key={text}>{text}</li>)}</ul>
             </div>)}
             {role.work && <p className="printWork">
@@ -22,7 +22,7 @@ export function Qualifications() {
           </section>
         ))}
         <h2>Earlier roles & community leadership</h2>
-        {earlierRoles.map(([company, title, period]) => <p key={title}><b>{company}</b> · {title} · {period}</p>)}
+        {earlierRoles.map(([company, title, period]) => <p key={title}><b>{company}</b>, {title}, {period}</p>)}
       </div>
       <section className="cvEnd">
         {qualifications.map(({ title, items }) => (

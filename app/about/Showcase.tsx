@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useUrlParam } from "@/lib/useUrlParam";
 import { ArrowUpRight, ArrowRight, Play, RotateCcw, ClipboardList, Code2, BookOpen, ScanEye, MonitorPlay, GitMerge } from "lucide-react";
 
 import { features, glassTown } from "./features";
@@ -20,7 +21,6 @@ function FactoryTour() {
     <div className="factoryTour" role="group" aria-label="Glass Town worker walkthrough">
       <img src={glassTown + "town.svg"} alt="" />
       <div className="factorySky">
-        <span>Factory tour</span>
         <strong>Glass Town</strong>
       </div>
       <div className="factoryPath">
@@ -31,7 +31,7 @@ function FactoryTour() {
         ))}
       </div>
       <div className="workerInfo" aria-live="polite" aria-atomic="true">
-        <strong>{step + 1} / {workers.length}　{workers[step].name}</strong>
+        <strong>{workers[step].name}</strong>
         <p>{workers[step].detail}</p>
       </div>
       <button className="workerNext" onClick={() => setStep(last ? 0 : step + 1)}>
@@ -50,7 +50,7 @@ function GooseContribution() {
   const [selected, select] = useState(0);
   return (
     <div className="gooseCode">
-      <div className="prMeta"><GitMerge size={17}/> Merged · #39 <span>Go · 21 files changed</span></div>
+      <div className="prMeta"><GitMerge size={17}/> Merged pull request #39</div>
       <div className="fileSwitch" role="group" aria-label="Choose a Go source file">
         {gooseFiles.map(({file}, i) => (
           <button key={file} aria-pressed={i === selected} onClick={() => select(i)}>{file}</button>
@@ -92,19 +92,19 @@ function Replay() {
 }
 
 export function Showcase() {
-  const [index, setIndex] = useState(0);
+  const [sample, setSample] = useUrlParam("sample", features[0].label);
+  const index = Math.max(0, features.findIndex(({label}) => label === sample));
   const item = features[index];
   const target = item.external ? "_blank" : undefined;
   return (
     <div className="portfolioShow">
       <div className="featureNav" role="group" aria-label="Choose a work sample">
         {features.map(({label}, i) => (
-          <button key={label} aria-pressed={index === i} onClick={() => setIndex(i)}>{label}</button>
+          <button key={label} aria-pressed={index === i} onClick={() => setSample(label)}>{label}</button>
         ))}
       </div>
       <div key={item.label} className={`feature feature${index}`}>
         <div className="storyCard" aria-live="polite">
-          <small>{item.project}</small>
           <h3>{item.title}</h3>
           <p>{item.body}</p>
           <a href={item.link} target={target} rel="noopener">{item.action} <ArrowUpRight size={18}/></a>
@@ -115,10 +115,6 @@ export function Showcase() {
           <img src={item.image} alt={item.alt} />
         </a>}
         {index === 2 && <GooseContribution />}
-        {index === 4 && <a className="stageTalk" href={item.link}>
-          <img src="../github-universe.jpg" alt="Rizèl at GitHub Universe"/>
-          <span>▶  Watch on YouTube</span>
-        </a>}
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ export default function ResumePage() {
   return (
     <main className="wrap">
       <meta httpEquiv="refresh" content="0; url=../about/#resume" />
-      <a href="../about/#resume">View Rizèl Scarlett’s interactive résumé →</a>
+      <a href="../about/#resume">View Rizèl Scarlett’s interactive résumé</a>
     </main>
   );
 }

@@ -3,10 +3,9 @@
   @page {size:letter;margin:.4in .49in}
   body:has(.cv) {background:white}
   .cv.wrap {width:100%;font:10.5pt/1.3 DM,Arial,sans-serif}
-  .cv header,.cv footer,.career,.cv .role:before {display:none}
+  .cv header,.cv footer,.career {display:none}
   .cvTitle,.cvEnd {padding:0;border:0}
-  .cvTitle .role {font-size:9pt}
-  
+  .printContact a {margin-right:14pt}
   .cvTitle p {font-size:10pt}
   .printExperience {display:block}
   .cv h2 {font-size:15pt;border-bottom:1px solid #bbb;margin:10pt 0 5pt;padding-bottom:3pt}

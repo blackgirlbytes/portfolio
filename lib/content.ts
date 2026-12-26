@@ -23,7 +23,7 @@ export const contact = {
   githubHref: "https://github.com/blackgirlbytes",
 };
 
-const GOOSE_BLOG = "Block · goose blog";
+const GOOSE_BLOG = "Block’s goose blog";
 const NEWSLETTER = "The Agent Whisperer";
 
 const selectedWriting: (ContentItem & { source: string })[] = [
@@ -458,48 +458,48 @@ export const openSource: ContentItem[] = [
   {
     title: "Fix MCP elicitation deadlock and improve UX",
     href: "https://github.com/block/goose/pull/6650",
-    meta: "block/goose · PR #6650",
+    meta: "PR #6650",
     description:
       "Debugged and resolved a deadlock in MCP elicitation handling, improving reliability for agent–user interactions.",
   },
   {
     title: "Add MessageContent::Image support for Google provider",
     href: "https://github.com/block/goose/pull/6986",
-    meta: "block/goose · PR #6986",
+    meta: "PR #6986",
     description:
       "Extended the Google provider to handle image content in user messages, enabling multimodal workflows.",
   },
   {
     title: "Enable MCP UI to send prompt messages on element click",
     href: "https://github.com/block/goose/pull/6207",
-    meta: "block/goose · PR #6207",
+    meta: "PR #6207",
     description:
       "Added interactive prompt triggering from MCP UI elements, improving the developer experience of MCP apps.",
   },
   {
     title: "Fix tool filtering in Ollama streaming for chat mode",
     href: "https://github.com/block/goose/pull/6118",
-    meta: "block/goose · PR #6118",
+    meta: "PR #6118",
     description:
       "Resolved a tool-filtering bug when Ollama chat mode is enabled, ensuring correct tool availability.",
   },
   {
     title: "Add task completion notification for desktop app",
     href: "https://github.com/block/goose/pull/6340",
-    meta: "block/goose · PR #6340",
+    meta: "PR #6340",
     description: "Implemented user-facing notifications for task completion in the Goose Desktop UI.",
   },
   {
     title: "Add copy as markdown button to documentation",
     href: "https://github.com/block/goose/pull/5158",
-    meta: "block/goose · PR #5158",
+    meta: "PR #5158",
     description:
       "Built custom markdown conversion handling for Card components and video embeds, improving the docs experience.",
   },
   {
     title: "Maintainers App",
     href: "http://maintainers.github.com",
-    meta: "github/devrel · Internal tool",
+    meta: "Internal tool",
     description:
       "Built an internal tool for GitHub's DevRel team that automated the end-to-end workflow for developers applying to join the Maintainers Community, replacing manual review processes.",
   },
@@ -540,7 +540,7 @@ export const podcasts: ContentItem[] = [
   {
     title: "Redesigning the SDLC for the Agentic Era",
     href: "https://www.youtube.com/watch?v=7TYVmr5qLew",
-    meta: "Cloudflare · The Clanker Chronicles",
+    meta: "The Clanker Chronicles by Cloudflare",
   },
   {
     title: "She Ships, Episode 11",
@@ -925,8 +925,7 @@ export const workTabs: WorkTab[] = [
       {
         label: "block/goose",
         items: openSource
-          .filter((item) => item.href.includes("block/goose"))
-          .map((item) => ({ ...item, meta: item.meta?.replace("block/goose · ", "") })),
+          .filter((item) => item.href.includes("block/goose")),
       },
       { label: "entireio/cli", items: entireContributions },
       {

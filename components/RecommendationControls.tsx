@@ -37,7 +37,7 @@ export function RecommendationCarousel({ slides, label = "More recommendations" 
         ))}
       </div>
       <div className={styles.controls}>
-        <span>{index + 1} / {slides.length}</span>
+        <span>{index + 1} of {slides.length}</span>
         <button aria-label="Previous recommendation" onClick={() => move(-1)}><ArrowLeft size={20} /></button>
         <button aria-label="Next recommendation" onClick={() => move(1)}><ArrowRight size={20} /></button>
       </div>

@@ -21,7 +21,7 @@ const article = (slug: string) => "../writing/" + slug + "/index.html";
 export const experience: Employer[] = [
   {
     company: "Deepgram", period: "Dec 2026 – Present",
-    photo: ["../resume/bite-blitz.webp", "Four customers waiting at booths in a voice-controlled diner game", "Bite Blitz · Personal project", article("voice-latency")],
+    photo: ["../resume/bite-blitz.webp", "Four customers waiting at booths in a voice-controlled diner game", "Bite Blitz, a personal project", article("voice-latency")],
     positions: [{
       title: "Staff Developer Advocate",
       highlights: [
@@ -36,8 +36,8 @@ export const experience: Employer[] = [
   },
   {
     company: "Entire", period: "Mar – Dec 2026",
-    photo: ["../resume/entire-101.webp", "Rizèl presenting Your First Checkpoint in Entire 101", "Entire 101 · Episode 2", "https://www.youtube.com/watch?v=ehWDtXYFZ2Y"],
-    metrics: [["450 → 2,000+", "Discord members in four months"], ["3", "DevRel team members"]],
+    photo: ["../resume/entire-101.webp", "Rizèl presenting Your First Checkpoint in Entire 101", "Entire 101, episode 2", "https://www.youtube.com/watch?v=ehWDtXYFZ2Y"],
+    metrics: [["450 → 2,000+", "Discord members in four months"]],
     positions: [{
       title: "Head of Developer Relations",
       highlights: [
@@ -53,15 +53,15 @@ export const experience: Employer[] = [
       ],
     }],
     work: [
-      ["Entire 101 · Create a checkpoint", "https://www.youtube.com/watch?v=ehWDtXYFZ2Y"],
-      ["Merged PR · Goose integration", "https://github.com/entireio/external-agents/pull/39"],
-      ["Merged PR · External agent transcripts", "https://github.com/entireio/cli/pull/1421"],
+      ["Entire 101: Create a checkpoint", "https://www.youtube.com/watch?v=ehWDtXYFZ2Y"],
+      ["Goose integration pull request", "https://github.com/entireio/external-agents/pull/39"],
+      ["External agent transcripts pull request", "https://github.com/entireio/cli/pull/1421"],
       ["Automating release notes in CI", article("how-i-put-my-agent-in-ci-to-automate-release-notes")],
     ],
   },
   {
     company: "Block", period: "Sep 2023 – Mar 2026",
-    photo: ["../resume/goose-boston.webp", "The goose team at the Boston meetup", "Boston · First goose meetup, 2025", "https://goose-docs.ai/blog/2025/03/21/goose-boston-meetup/"],
+    photo: ["../resume/goose-boston.webp", "The goose team at the Boston meetup", "First goose meetup in Boston, 2025", "https://goose-docs.ai/blog/2025/03/21/goose-boston-meetup/"],
     metrics: [["50K+", "goose stars"], ["5K+", "forks"], ["500+", "contributors"]],
     positions: [{
       title: "Developer Relations Lead, Open Source", period: "Mar 2025 – Mar 2026",
@@ -84,7 +84,7 @@ export const experience: Employer[] = [
       ],
     }],
     work: [
-      ["Merged PR · Fixing an MCP deadlock", "https://github.com/aaif-goose/goose/pull/6650"],
+      ["MCP deadlock fix pull request", "https://github.com/aaif-goose/goose/pull/6650"],
       ["Advent of AI", article("announcing-advent-of-ai")],
       ["Codename Goose Goes to Boston", "https://goose-docs.ai/blog/2025/03/21/goose-boston-meetup/"],
       ["Illustrated guide to verifiable credentials", article("a-beginner-friendly-illustrated-guide-to-verifiable-credentials")],
@@ -92,7 +92,7 @@ export const experience: Employer[] = [
   },
   {
     company: "GitHub", period: "Sep 2021 – Sep 2023",
-    photo: ["../github-universe.jpg", "Rizèl on stage introducing Hey, GitHub", "GitHub Universe · 2022", "https://youtu.be/rJdlmpJ51ik"],
+    photo: ["../github-universe.jpg", "Rizèl on stage introducing Hey, GitHub", "GitHub Universe, 2022", "https://youtu.be/rJdlmpJ51ik"],
     positions: [{
       title: "Developer Advocate", period: "Mar – Sep 2023",
       highlights: [
@@ -109,13 +109,13 @@ export const experience: Employer[] = [
     }],
     work: [
       ["Watch the Universe keynote", "https://youtu.be/rJdlmpJ51ik"],
-      ["Open Source Friday · Slinkity and TinaCMS", article("open-source-friday-recap-slinkity-and-tinacms")],
+      ["Open Source Friday: Slinkity and TinaCMS", article("open-source-friday-recap-slinkity-and-tinacms")],
       ["Writing better Copilot prompts", article("how-to-write-better-prompts-for-github-copilot")],
     ],
   },
   {
-    company: "G{Code} House", period: "Nov 2018 – Nov 2024 · Part-time",
-    photo: ["../resume/gcode-classroom.png", "Students at desktop computers during a G{Code} class in a glass-walled computer lab", "G{Code} House · In the classroom", "../resume/gcode-classroom.png"],
+    company: "G{Code} House", period: "Nov 2018 – Nov 2024 (part-time)",
+    photo: ["../resume/gcode-classroom.png", "Students at desktop computers during a G{Code} class in a glass-walled computer lab", "A G{Code} House classroom", "../resume/gcode-classroom.png"],
     work: [["Automating GitHub organization invitations with Probot", article("automating-github-org-invitations")]],
     positions: [{
       title: "Advisor and Board Member", period: "Apr 2022 – Nov 2024",
@@ -135,7 +135,7 @@ export const experience: Employer[] = [
   },
   {
     company: "Hi Marley", period: "Feb 2019 – Jan 2021",
-    photo: ["../resume/translation.svg", "An example message about receiving photos translated from English to Spanish", "AutoTranslate · Illustrated example", "https://assets.himarley.com/wp-content/uploads/2022/11/Translation-Data-Sheet.pdf#page=2"],
+    photo: ["../resume/translation.svg", "An example message about receiving photos translated from English to Spanish", "AutoTranslate, illustrated example", "https://assets.himarley.com/wp-content/uploads/2022/11/Translation-Data-Sheet.pdf#page=2"],
     positions: [{title: "Software Engineer", highlights: [
       ["Led engineering for AutoTranslate, using AWS Translate to help insurance professionals and policyholders communicate across languages.", "Engineering", "Leadership"],
       ["Built the SideChat beta backend with Node.js and AWS Lambda. Introduced database migration standards and automated UI tests.", "Engineering"],
@@ -147,7 +147,7 @@ export const earlierRoles = [
   ["Madison Park Technical Vocational High School", "Board Chair, Computer Science Program", "Oct 2019 – Jan 2023", "Leadership"],
   ["Hack.Diversity", "Product and Technical Lead, Alumni Leadership Council", "Jan 2020 – Jun 2021", "Leadership"],
   ["Skillist", "Content Marketing Intern", "Feb 2018 – Aug 2019", "Technical writing"],
-  ["Veson Nautical", "Software Engineer Intern → Associate Software Developer", "Jul 2018 – Feb 2019", "Engineering"],
+  ["Veson Nautical", "Software Engineer Intern, then Associate Software Developer", "Jul 2018 – Feb 2019", "Engineering"],
   ["Formlabs", "Business Systems Analyst Intern", "Apr – Jul 2018", "Engineering"],
   ["Resilient Coders", "Full Stack Web Development Bootcamp", "Jan – Apr 2018", "Engineering"],
   ["HubSpot", "Help Desk Technician", "May – Dec 2017", "Engineering"],
@@ -165,9 +165,9 @@ export const qualifications = [
   {
     "title": "Education & recognition",
     "items": [
-      "BS in Computer Science · Boston University, Metropolitan College",
-      "Associate’s degree in Computer and Information Systems · Bunker Hill Community College",
-      "Level Up From Software Engineer to AI Engineer · Maven, 2025",
+      "BS in Computer Science, Boston University, Metropolitan College",
+      "Associate’s degree in Computer and Information Systems, Bunker Hill Community College",
+      "Level Up From Software Engineer to AI Engineer, Maven, 2025",
       "BostonInno’s 25 Under 25"
     ]
   }

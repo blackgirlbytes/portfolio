@@ -12,8 +12,7 @@
 }
 .preview > figure { background: #eae1ff; }
 .carousel {
-  background: white;
-  border: 1px solid var(--line);
+  background: #f4f0fc;
 }
 .slides {
   display: grid;
@@ -42,7 +41,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  background: white;
   color: var(--purple);
 }
 .controls button:hover { background: #eae1ff; }
@@ -110,9 +109,8 @@ section.resume[id] {
   display: flex;
   align-items: center;
 }
-.resume .carousel { background: transparent; padding: 0; border: 0; margin-top: 12px; }
+.resume .carousel { background: transparent; padding: 0; margin-top: 12px; }
 .resume .controls { position: absolute; top: 20px; right: 28px; }
-.resume .controls button { background: white; }
 .resume .controls button:hover { background: #f4efff; }
 .resume figure { gap: 14px; justify-content: center; }
 .resume .slides > div[aria-hidden="true"] { display: none; }
