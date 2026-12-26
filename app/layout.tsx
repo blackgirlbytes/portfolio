@@ -150,7 +150,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" type="text/plain" title="LLM-readable profile and work index" href={SITE_URL + "llms.txt"} />
         <link rel="alternate" type="application/rss+xml" title="Rizèl Scarlett | Articles and essays" href={SITE_URL + "feed.xml"} />
       </head>
-      <body id="top">
+      {/* Browser extensions such as ColorZilla add attributes to <body> before hydration. */}
+      <body id="top" suppressHydrationWarning>
         {children}
         <Script src={`${process.env.PAGES_BASE_PATH ?? ""}/counts.js`} strategy="afterInteractive" />
         <script
