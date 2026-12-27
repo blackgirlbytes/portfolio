@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useUrlParam } from "@/lib/useUrlParam";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { earlierRoles, experience, skills, type Skill } from "./experience";
 
 const focusAreas = ["All", ...skills] as const;
 
 export function Timeline() {
-  const [focus, setFocus] = useState<Skill | "All">("All");
+  const [skillParam, setFocus] = useUrlParam("skill", "All");
+  const focus: Skill | "All" = skills.find(skill => skill === skillParam) ?? "All";
   const [selected, setSelected] = useState(0);
   const [list, setList] = useState(true);
   const roles = experience.map(role => ({

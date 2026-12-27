@@ -18,8 +18,8 @@ export function Heard({ full = false }: { full?: boolean }) {
       </div>
       <HeardMedia full={full} />
       {full && <div className="heardMore">
-        <a href="../writing/real-time-dubber/index.html">How I built a real-time dubber →</a>
-        <a href="https://github.com/blackgirlbytes/live-captions">View source on GitHub ↗</a>
+        <a href="../writing/real-time-dubber/index.html">How I built a real-time dubber</a>
+        <a href="https://github.com/blackgirlbytes/live-captions">View source on GitHub</a>
       </div>}
     </article>
   );

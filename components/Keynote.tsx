@@ -13,7 +13,7 @@ export function Keynote({ home = "./" }) {
           <Play fill="currentColor" />
         </button>}
       <div>
-        <p>GitHub Universe · 2022</p>
+        <p>GitHub Universe, 2022</p>
         <h2>Introducing Hey, GitHub</h2>
         <a href="https://youtu.be/rJdlmpJ51ik">Watch on YouTube <ArrowUpRight size={17}/></a>
       </div>

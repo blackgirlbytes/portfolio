@@ -50,7 +50,7 @@ export default async function Page({params}: Props) {
         </div>
       ) : <h1>{label}</h1>}
       {collection === "speaking" && <Keynote home="../"/>}
-      {collection === "writing" && <p>Tutorials and experiments with voice AI, developer tools, and open source. Looking for my personal writing? <a href="../essays/">Read my essays →</a></p>}
+      {collection === "writing" && <p>Tutorials and experiments with voice AI, developer tools, and open source. Looking for my personal writing? <a href="../essays/">Read my essays</a></p>}
       <Library label={label} entries={entries}/>
     </main>
     <Footer/>

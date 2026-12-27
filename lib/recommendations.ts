@@ -15,7 +15,7 @@ export const recommendations: Recommendation[] = [
   {
     photo: "angie.png",
     name: "Angie Jones",
-    role: "VP, Agentic AI Foundation · Former manager",
+    role: "VP, Agentic AI Foundation, and my former manager",
     excerpt: `${angieOpening}\n\n${angieEngineering}`,
     paragraphs: [
       angieOpening,

@@ -42,7 +42,7 @@ export function Photos() {
       </div>
       <div className="photoControls">
         <button onClick={() => change(-1)} aria-label="Previous photo"><ArrowLeft size={17}/></button>
-        <span>{index + 1} / {photos.length}</span>
+        <span>{index + 1} of {photos.length}</span>
         <button onClick={() => change(1)} aria-label="Next photo"><ArrowRight size={17}/></button>
       </div>
     </figure>

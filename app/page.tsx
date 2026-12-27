@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Keynote } from "@/components/Keynote";
 import { LegacyLinks } from "@/components/LegacyLinks";
-import { contact, writing } from "@/lib/content";
+import { writing } from "@/lib/content";
 import { collections, directory } from "@/lib/collections";
 
 export default function Home() {
@@ -60,9 +60,6 @@ export default function Home() {
               Résumé<ArrowRight size={20}/>
             </a>
           </div>
-        </section>
-        <section id="connect">
-          <h2><a href={contact.linkedin}>Get in touch <ArrowUpRight/></a></h2>
         </section>
       </main>
       <Footer />

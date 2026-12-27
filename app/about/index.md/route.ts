@@ -16,7 +16,7 @@ export function GET() {
     "## Résumé", `[Download PDF](${SITE_URL}Rizel-Scarlett-Resume.pdf) · [Interactive résumé](${SITE_URL}about/#resume)`,
     "## Selected work",
     ...features.flatMap(item => [
-      `### ${item.project} — ${item.title}`, item.body, `[${item.action}](${absolute(item.link)})`,
+      `### ${item.title}`, item.body, `[${item.action}](${absolute(item.link)})`,
     ]),
     "## Experience",
     ...experience.flatMap(role => [
