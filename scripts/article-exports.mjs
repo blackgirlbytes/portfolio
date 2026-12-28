@@ -87,10 +87,12 @@ for (const slug of readdirSync("out/writing")) {
     image.setAttribute("alt", figure.getAttribute("data-markdown-alt") || "");
     figure.parentNode.replaceChild(image, figure);
   }
+  const subtitle = article?.querySelector("[data-article-subtitle]");
   const content = md.turndown(body);
   if (!content.trim()) throw Error("Empty Markdown in " + path);
   writeFileSync(join(dir, "index.md"), [
-    "# " + md.escape(title).replaceAll("<", "&lt;"), by + " · " + date, "[Read on the website](" + url + ")", credit, content,
+    "# " + md.escape(title).replaceAll("<", "&lt;"), by + " · " + date, "[Read on the website](" + url + ")", credit,
+    subtitle && !body.contains(subtitle) ? md.turndown(subtitle) : "", content,
   ].filter(Boolean).join("\n\n") + "\n");
 
   // Only complete local recordings get controls. Keep player copy out of Markdown and RSS.

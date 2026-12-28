@@ -1,0 +1,108 @@
+@font-face { font-family: Fraunces; src: url(fraunces.woff2); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Fraunces; src: url(fraunces-italic.woff2); font-style: italic; font-weight: 100 900; font-display: swap }
+@font-face { font-family: Nunito; src: url(nunito.woff2); font-weight: 200 1000; font-display: swap }
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --face: Fraunces, Georgia, serif;
+  --lamp: #ffd27a;
+  --line: #343f70;
+  --muted: #c3c2de;
+}
+body {
+  margin: 0;
+  background: #10152e;
+  isolation: isolate;
+  color: #f3ead8;
+  font: 19px/1.7 Nunito, system-ui, sans-serif;
+}
+.wrap { width: min(89%,1120px); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 18px }
+header .wrap,footer { padding: 24px 0; font-size: 16px }
+header .wrap { border-bottom: 1px solid #ffda902e }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 5px }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url(stars.svg);
+  mask-image: linear-gradient(to right, #0009, transparent calc(50% - 365px), transparent calc(50% + 365px), #0009);
+}
+.hero { position: relative }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -100px 0 0;
+  z-index: -1;
+  background: url(forest.svg) bottom center / 100% clamp(120px,14vw,240px) no-repeat,
+    radial-gradient(ellipse 32% 36% at 29% 50%, #182853ed 30%, transparent 100%),
+    url(stars.svg) center top,
+    radial-gradient(ellipse at 74% 78%, #817499 0%, #354e89 26%, transparent 58%),
+    linear-gradient(165deg, #111837, #213466 72%, #456297);
+}
+header strong { font: 500 clamp(18px,3vw,26px) var(--face); color: var(--lamp) }
+a { color: var(--lamp); text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: #fff2d2 }
+.hero .wrap { padding: clamp(56px,6vw,90px) 0 clamp(108px,11vw,174px); gap: 6% }
+h1,h2,h3 { font: 500 1em/1.14 var(--face); letter-spacing: -.02em; text-wrap: balance }
+h1 { font-size: clamp(36px,4.72vw,60px); margin: 0; text-shadow: 0 3px 20px #08133299 }
+h1 em { color: var(--lamp) }
+.hero p { font-size: clamp(21px,2vw,26px); line-height: 1.38; text-wrap: balance; margin: 22px 0 }
+.byline,figcaption { font-size: 16px; color: var(--muted) }
+.hero img {
+  width: 43%;
+  height: auto;
+  margin-right: 1.5%;
+  transform: rotate(-3deg);
+  border-radius: 24% 24% 3% 3% / 32% 32% 4% 4%;
+  border: 5px solid #ffe4ab;
+  outline: 1px solid #ffe6aeb5;
+  outline-offset: 7px;
+  box-shadow: 0 3px #986039, 3px 7px #fff0ca, 4px 9px #bb8455, 6px 13px #ffe3a5,
+    8px 18px #192145, 12px 32px 42px #081332a8, 0 0 75px #ffcc702b;
+}
+.hero .byline { color: #ebebff }
+.copy { width: min(89%,720px); margin: 14px auto 48px; overflow-wrap: anywhere }
+.copy > p:first-child::first-letter {
+  float: left;
+  font: 500 4.1em/.86 var(--face);
+  color: var(--lamp);
+  margin: .07em .1em 0 0;
+}
+h2 { margin: 1.2em 0 .75em; font-size: clamp(32px,4vw,43px); color: var(--lamp); text-align: center }
+h2::before { content: ""; display: block; height: 32px; background: url(ornament.svg) center / contain no-repeat; margin-bottom: 20px }
+h3 { font-size: 1.56em; margin-top: 1.6em }
+code { font-size: .86em; background: #252d57; padding: .08em .23em; border-radius: 4px }
+pre { background: #171d3d; padding: 18px; border: 1px solid var(--line); border-radius: 12px; white-space: pre-wrap; font-size: 17px }
+pre code { color: var(--lamp); background: none; padding: 0 }
+li { margin: .7em 0 }
+ul,ol { padding-left: 1.3em }
+li::marker { color: var(--lamp); font-weight: bold }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; background: #171d3d; font-size: .94em }
+td,th { padding: .75em; border-bottom: 1px solid var(--line); text-align: center }
+th:first-child { text-align: left }
+thead { background: #252d57 }
+td:last-child { color: var(--lamp); font-weight: bold }
+blockquote { margin: 28px 0; padding: 4px 24px; background: #1d2448; border-left: 3px solid var(--lamp); border-radius: 0 14px 14px 0 }
+blockquote strong { color: var(--lamp) }
+figure { margin: 2em 0 }
+video { display: block; width: 100%; height: auto; border-radius: 14px }
+figcaption { line-height: 1.5; margin-top: 12px }
+@media (max-width: 760px) {
+  .hero .wrap { flex-direction: column; gap: 26px; text-align: center }
+  .hero img { width: min(87%,405px); margin: 12px 0 0 }
+  .hero .wrap { padding: 38px 0 100px }
+  h1 { font-size: clamp(36px,9.8vw,52px) }
+  h1 em { white-space: nowrap }
+  .hero::before {
+    background-size: 110% 102px, 180% 76%, 420px auto, auto, auto;
+    background-position: bottom center, center 0, center top, center, center;
+    background-repeat: no-repeat, no-repeat, repeat, no-repeat, no-repeat;
+  }
+  body::before { display: none }
+  .hero p { margin: 16px 0 }
+  body { font-size: 18px }
+  header .wrap,footer { font-size: 14px }
+  th,td { padding: .5em }
+  .copy { margin-top: 0 }
+}

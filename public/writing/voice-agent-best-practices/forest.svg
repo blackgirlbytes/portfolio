@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+  <defs>
+    <path id="pine" d="M0 0l-9 33 5-2-12 26 8-3-14 28 11-4-17 30 26-5v14h4v-14l26 5-17-30 11 4-14-28 8 3L4 31l5 2z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 22) scale(.85)"/>
+      <use href="#pine" transform="translate(22 52) scale(.58)"/>
+      <use href="#pine" x="51"/>
+      <use href="#pine" transform="translate(82 44) scale(.69)"/>
+      <use href="#pine" transform="translate(102 68) scale(.46)"/>
+      <use href="#pine" transform="translate(127 29) scale(.87)"/>
+      <use href="#pine" transform="translate(159 59) scale(.56)"/>
+    </g>
+  </defs>
+  <g fill="#283969">
+    <path d="M0 70Q240 160 480 143T920 158Q1130 184 1440 57V200H0Z"/>
+    <use href="#grove" transform="translate(200 75) scale(.55)"/>
+    <use href="#grove" transform="translate(290 110) scale(.32)"/>
+    <use href="#grove" transform="translate(1150 85) scale(.48)"/>
+    <use href="#grove" transform="translate(1230 32) scale(.75)"/>
+  </g>
+  <g fill="#192651">
+    <path d="M0 95Q370 208 748 158T1440 98V200H0Z"/>
+    <use href="#grove" transform="translate(0 13) scale(1.08)"/>
+    <use href="#grove" transform="translate(173 84) scale(.62)"/>
+    <use href="#grove" transform="translate(308 128) scale(.38)"/>
+    <use href="#grove" transform="translate(1050 102) scale(.38)"/>
+    <use href="#grove" transform="translate(1280 52) scale(.65)"/>
+  </g>
+  <g fill="#10152e">
+    <path d="M0 124Q290 176 670 180T1440 112V200H0Z"/>
+    <use href="#grove" transform="translate(84 40) scale(.98)"/>
+    <use href="#grove" transform="translate(243 122) scale(.42)"/>
+    <use href="#grove" transform="translate(1440 4) scale(-1.23 1.23)"/>
+    <use href="#grove" transform="translate(1160 98) scale(.59)"/>
+  </g>
+</svg>

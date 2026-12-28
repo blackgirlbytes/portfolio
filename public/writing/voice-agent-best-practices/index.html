@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Voice Agent Best Practices Skill · Byte Sized Voice AI</title>
+  <meta name="author" content="Rizèl Scarlett">
+  <meta name="description" content="How to create a voice agent with fewer bugs. I tested my skill on three coding tasks and used it to find out why my interactive storybook ignored a child’s answer.">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="og:title" content="The Voice Agent Best Practices Skill">
+  <meta property="og:description" content="How to create a voice agent with fewer bugs. I tested my skill on three coding tasks and used it to find out why my interactive storybook ignored a child’s answer.">
+  <meta property="og:image:alt" content="An owl starts the race between the tortoise and the hare in a moonlit forest.">
+  <link rel="canonical" href="https://blackgirlbytes.github.io/portfolio/writing/voice-agent-best-practices/index.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BlogPosting",
+    "headline":"The Voice Agent Best Practices Skill",
+    "description":"How to create a voice agent with fewer bugs. I tested my skill on three coding tasks and used it to find out why my interactive storybook ignored a child’s answer.",
+    "author":{"@type":"Person","name":"Rizèl Scarlett"},
+    "datePublished":"2026-12-28",
+    "url":"https://blackgirlbytes.github.io/portfolio/writing/voice-agent-best-practices/index.html",
+    "image":"https://blackgirlbytes.github.io/portfolio/writing/voice-agent-best-practices/cover.jpg"
+  }
+  </script>
+</head>
+<body id="top">
+<header><div class="wrap"><strong>✦ Byte Sized Voice AI</strong><a href="../../writing/">← Portfolio</a></div></header>
+<main>
+  <article>
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>The Voice Agent <em>Best Practices</em> Skill</h1>
+        <p data-article-subtitle>How to create a voice agent with fewer bugs</p>
+        <div class="byline">By Rizèl Scarlett &nbsp; ✦ &nbsp; 3 min read</div>
+      </div>
+      <img src="cover.jpg" width="1024" height="768" alt="An owl starts the race between the tortoise and the hare in a moonlit forest.">
+    </div></div>
+    <div class="copy">
+      <p>My coworker, Kwindla Hultman Kramer, wrote <a href="https://voiceaiandvoiceagents.com/">Voice AI &amp; Voice Agents: An Illustrated Primer</a> with contributions from the Pipecat community. Kwindla co-founded Daily, the company that created <a href="https://pipecat.ai/">Pipecat</a>, an open source framework for building real-time AI applications. <a href="https://deepgram.com/blog/daily-pipecat-deepgram">Deepgram acquired Daily</a>, and I work at Deepgram.</p>
+
+      <p>I’m pretty new to the world of voice agents, and Kwindla’s primer helped me understand how to build one. I thought it was a valuable read. It’s pretty dense, so people may not read through all of it or be able to digest all of it.</p>
+
+      <p>Voice AI is still new and evolving. I wanted coding agents to be able to use that guidance, too, so I packaged the best practices from the primer as an <a href="https://agentskills.io/">agent skill</a>. A skill is a set of instructions and resources an agent can use for a specific task.</p>
+
+      <h2>Applying the Voice Agent Skill to My Project</h2>
+      <p>I created a project called OnceUpon, an interactive storybook.</p>
+
+      <p>When I tried OnceUpon with my two-year-old, I was getting frustrated because it wouldn’t always pause or acknowledge what she said. I used the Voice Agent Best Practices Skill to help me find and fix the bug.</p>
+
+      <p>My coding agent found a problem with the echo filter. The filter keeps OnceUpon from responding to its own voice when the microphone picks up the narration. But it was also filtering out answers that used words from the question.</p>
+
+      <p>Here’s an example from the demo.</p>
+      <blockquote>
+        <p><strong>OnceUpon</strong> “Who will win the race, the tortoise or the hare?”</p>
+        <p><strong>Child</strong> “The tortoise!”</p>
+      </blockquote>
+      <p>Both words in “The tortoise!” were in the question, so OnceUpon treated the answer as an echo and ignored it.</p>
+
+      <p>The filter now checks when the child started speaking. It can still filter out narration while it’s playing and accept a short answer like “The tortoise!” right after the question ends.</p>
+
+      <figure>
+        <video controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080" src="OnceUpon-demo.mp4" aria-label="OnceUpon before and after the echo filter fix">
+          <track kind="captions" src="captions.vtt" srclang="en" label="English">
+        </video>
+        <figcaption>The room is illustrated. The app recording is real, with simulated voices, Deepgram and <a href="https://fal.ai/">fal</a>. The Claude scene is staged and sped up. The test results are real.</figcaption>
+      </figure>
+
+      <p>The <strong>31/31</strong> in the video refers to OnceUpon’s session tests. In the full suite, <strong>89 of 90</strong> tests passed. The one pre-existing failure was a test that expected five stories when the app had six.</p>
+
+      <p>I used the Entire CLI while working on OnceUpon. You can browse <a href="https://entire.io/gh/blackgirlbytes/interactive-storybook">the storybook’s code on Entire</a>.</p>
+
+      <h2>Evals and Benchmarks</h2>
+      <p>Here's how I evaluated it.</p>
+      <p>I had Claude run three tasks with and without the skill.</p>
+      <ol>
+        <li><strong>Debugging.</strong> Figure out why a voice agent kept talking after an interruption and referred to things the user never heard.</li>
+        <li><strong>Clinic design.</strong> Design a phone agent that lets patients reschedule or cancel dental appointments.</li>
+        <li><strong>Twilio review.</strong> Review the code for a pizza shop’s phone agent and prioritize the bugs to fix before launch.</li>
+      </ol>
+      <p>Claude ran each task three times with the skill and three times without it, for a total of 18 runs. An LLM graded each run against a checklist. The table shows the average percentage of checks passed.</p>
+      <table>
+        <thead><tr><th scope="col">Eval</th><th scope="col">Without skill</th><th scope="col">With skill</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Debugging</th><td>100%</td><td>100%</td></tr>
+          <tr><th scope="row">Clinic design</th><td>76%</td><td>100%</td></tr>
+          <tr><th scope="row">Twilio review</th><td>83%</td><td>100%</td></tr>
+        </tbody>
+      </table>
+
+      <p>Claude scored 100% on the debugging task either way. With the skill, its score went from 76% to 100% on the clinic design task and from 83% to 100% on the Twilio review.</p>
+
+      <h2>Install the Skill</h2>
+      <p>You can find the Voice Agent Best Practices Skill in the <a href="https://github.com/blackgirlbytes/voice-agent-best-practices-skill-public">public GitHub repository</a>. From your project directory, run this command and select your coding agent when prompted.</p>
+      <pre><code class="language-sh">npx skills add blackgirlbytes/voice-agent-best-practices-skill-public</code></pre>
+      <p>You can also get the files from <a href="https://www.npmjs.com/package/voice-agent-best-practices-skill">npm</a>.</p>
+      <pre><code class="language-sh">npm install voice-agent-best-practices-skill</code></pre>
+      <p>If you go the npm route, there’s one more step. Copy the <code>node_modules/voice-agent-best-practices-skill</code> folder into your coding agent’s skills directory and name it <code>voice-agent-best-practices</code>. For Claude Code, the folder should end up at <code>~/.claude/skills/voice-agent-best-practices</code>.</p>
+      <p>Then try asking your coding agent something like this.</p>
+      <blockquote><p>Use voice-agent-best-practices to review my app. What happens if I interrupt my voice agent halfway through a sentence? Show me where in the code you found your answer.</p></blockquote>
+    </div>
+  </article>
+</main>
+<footer class="wrap"><span>Made with ♥ by @blackgirlbytes</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
