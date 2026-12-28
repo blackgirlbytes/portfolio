@@ -3,6 +3,7 @@ import { recommendations } from "./recommendations";
 import { bio } from "./bio";
 import { collections } from "./collections";
 import bluesky from "./bluesky.json";
+import { skillInstall, skillRepo } from "./skill";
 import recordings from "./recordings.json";
 import { contact, workTabs, type ContentItem, type WorkTab } from "@/lib/content";
 
@@ -17,7 +18,7 @@ const threads: Record<string, string[]> = bluesky;
 export const profile = {
   name: "Rizèl Scarlett",
   tagline: "Developer relations leader and Staff Developer Advocate at Deepgram, specializing in voice AI, agentic engineering, and MCP.",
-  summary: "Rizèl Scarlett is a Staff Developer Advocate at Deepgram. She previously led Developer Relations at Entire and Open Source Developer Relations at Block, and worked on developer advocacy at GitHub. She founded BlackRel, a community for Black Developer Relations professionals.",
+  summary: "Rizèl Scarlett is a Staff Developer Advocate at Deepgram. She previously led Developer Relations at Entire and Open Source Developer Relations at Block, and worked on developer advocacy at GitHub. She founded Voice AI Club, a Discord community for voice AI builders, and BlackRel, a community for Black Developer Relations professionals. She also created the Voice Agent Best Practices skill for coding agents.",
   topics: [
     "Voice AI and conversational agents",
     "Developer Relations and developer advocacy",
@@ -114,6 +115,14 @@ export const pageDirectory = [
 
 export const heard = `[Heard](${SITE_URL}products/) provides live captions, searchable transcripts, and real-time dubbing. Use the [web app](https://live-captions-zeta.vercel.app/) or [Chrome extension](https://chromewebstore.google.com/detail/bhjajpmmbgcnjpcdffhjnaidldoideia) with a Deepgram API key. [Source code](https://github.com/blackgirlbytes/live-captions)`;
 
+export const skill = {
+  intro: `[Voice Agent Best Practices](${skillRepo}) is an agent skill created by Rizèl Scarlett that helps coding agents design, review, and debug voice agents. It packages the guidance in [Kwindla Hultman Kramer’s voice AI primer](https://voiceaiandvoiceagents.com/).`,
+  install: "```bash\n" + skillInstall + "\n```",
+  links: `[How I built and tested it](${SITE_URL}writing/voice-agent-best-practices/index.md)`,
+};
+
+export const voiceClub = `[Voice AI Club](${contact.discord}) is a Discord community, founded by Rizèl Scarlett, for voice AI builders and the curious. Members talk shop and share what they’re building. It is open to any stack and any company.`;
+
 function header(): string[] {
   const counts = workTabs.map((tab) => `${entries(tab).length} ${tab.label.toLowerCase()}`).join(", ");
   return [
@@ -132,6 +141,12 @@ function header(): string[] {
     "## Portfolio",
     "",
     heard,
+    "",
+    skill.intro + " " + skill.links,
+    "",
+    skill.install,
+    "",
+    voiceClub,
     "",
     pageDirectory,
     "",

@@ -2,6 +2,7 @@ import { Recommendations } from "@/components/Recommendations";
 import { Heard } from "@/components/Heard";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { Builders } from "@/components/Builders";
 import { Hero } from "@/components/Hero";
 import { Keynote } from "@/components/Keynote";
 import { LegacyLinks } from "@/components/LegacyLinks";
@@ -37,6 +38,7 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <Builders />
         <section id="stage">
           <div className="sectionTitle">
             <h2>On stage</h2>

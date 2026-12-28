@@ -1,0 +1,33 @@
+.builders {grid-template-columns:1fr 1fr}
+.builders .cover {display:block; aspect-ratio:2}
+.builders .cover img {aspect-ratio:2}
+.builders p,.skillProduct p {margin:8px 0 12px; color:var(--soft); text-wrap:pretty}
+.builders p a,.skillProduct p a {text-decoration:underline; text-underline-offset:3px}
+.builderLinks {display:flex; flex-wrap:wrap; gap:8px 24px; color:var(--purple); font-size:15px; font-weight:650}
+.builderLinks a:hover {text-decoration:underline; text-underline-offset:4px}
+.cover.skillCommand {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  padding:clamp(20px,2.6vw,32px);
+}
+.skillCommand code {font-size:clamp(15px,1.7vw,22px); line-height:1.6; overflow-wrap:anywhere}
+.skillCommand span {display:block}
+.skillCommand button {display:flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:650; color:#6236b0}
+.skillCommand button:hover {color:var(--ink)}
+.skillProduct {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(24px,4vw,48px);
+  align-items:center;
+  margin-top:48px;
+  scroll-margin-top:24px;
+}
+.skillProduct .cover {aspect-ratio:2}
+.skillProduct h2 {font:700 clamp(24px,2.6vw,32px)/1.2 DM,sans-serif; letter-spacing:-.03em; text-wrap:balance}
+@media(max-width:720px) {
+  .builders,.skillProduct {grid-template-columns:1fr}
+  .skillProduct {gap:16px; margin-top:36px}
+}

@@ -123,6 +123,14 @@ const jsonLd = {
       founder: { "@id": personId },
     },
     {
+      "@type": "Organization",
+      "@id": `${SITE_URL}#voice-ai-club`,
+      name: "Voice AI Club",
+      description: "A Discord community for voice AI builders and the curious, founded by Rizèl Scarlett.",
+      url: contact.discord,
+      founder: { "@id": personId },
+    },
+    {
       "@type": "WebSite",
       "@id": websiteId,
       url: SITE_URL,

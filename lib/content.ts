@@ -17,6 +17,7 @@ export const contact = {
   threads: "https://www.threads.com/@blackgirlbytes",
   bluesky: "https://bsky.app/profile/blackgirlbytes.bsky.social",
   linkedin: "https://www.linkedin.com/in/rizel-bobb-semple/",
+  discord: "https://discord.gg/VTZzfzTuBU",
   siteLabel: "blackgirlbytes.dev",
   siteHref: "https://www.blackgirlbytes.dev",
   githubLabel: "github.com/blackgirlbytes",
