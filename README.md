@@ -6,7 +6,7 @@ Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Use `npm run t
 
 1. Put the standalone page at `public/writing/<slug>/index.html`. Keep its styles, scripts, and images in that folder. Use relative links for assets and `../../#latest` for the return link so the page works under the GitHub Pages subpath.
 2. Include a landscape cover (roughly 2.35:1). Set the document title, description, and social preview metadata in the HTML.
-3. Add the article at the beginning of `lib/articles.ts`. The two newest entries are featured. The archive, sitemap, and machine-readable indexes use the same list.
+3. Add the article at the beginning of `lib/recent-articles.json`. Set `"essay": true` to list it under Essays, which also keeps it out of DEV cross-posting and narration. The two newest entries are featured. The archive, sitemap, and machine-readable indexes use the same list.
 
 Edit `lib/content.ts` for external writing, speaking, open source work, podcasts, streams, and essays.
 

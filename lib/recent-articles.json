@@ -1,5 +1,14 @@
 [
   {
+    "slug": "on-personal-software-and-the-death-of-saas",
+    "title": "On Personal Software and the Death of SaaS",
+    "date": "2026-12-29",
+    "topic": "Personal software",
+    "minutes": 5,
+    "cover": "cover.png",
+    "essay": true
+  },
+  {
     "slug": "voice-agent-best-practices",
     "title": "The Voice Agent Best Practices Skill",
     "date": "2026-12-28",

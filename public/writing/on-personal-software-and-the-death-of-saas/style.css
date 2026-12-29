@@ -1,0 +1,121 @@
+/* Colors, type and the Overprint background come from Pasteup. */
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --face: Caprasimo, Georgia, serif;
+  --ink: #1B2440;
+  --ruby: #E3203B;
+  --cobalt: #2447D8;
+  --wax: #FFC933;
+  --mat: #141618;
+  --bar: #202225;
+}
+body {
+  margin: 0;
+  color: #F4F5F5;
+  font-synthesis: none;
+  font: 19px/1.7 Figtree, system-ui, sans-serif;
+  background: var(--mat);
+  background-image:
+    linear-gradient(#ffffff1f 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff1f 1px, transparent 1px),
+    linear-gradient(#ffffff0b 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+:focus-visible { outline: 3px solid var(--wax); outline-offset: 4px }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(18px, 3vw, 32px);
+  background: var(--bar);
+  font-size: 16px;
+}
+.bar a { color: inherit }
+.brand { display: flex; align-items: center; gap: 10px; font: 400 21px/1.2 var(--face); text-decoration: none }
+.brand img { width: 28px }
+.hero {
+  padding: clamp(64px, 9vw, 128px) 24px;
+  background: var(--cobalt) url(overprint.svg) center bottom / cover;
+  text-align: center;
+}
+.strip {
+  position: relative;
+  width: fit-content;
+  max-width: 940px;
+  margin: auto;
+  padding: clamp(24px, 3.4vw, 44px) clamp(20px, 4vw, 56px);
+  background: #fff;
+  color: var(--ink);
+}
+.strip::before, .strip::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: clamp(60px, 7vw, 92px);
+  height: 24px;
+  background: #FFC933d9;
+}
+.strip::before { left: -30px; rotate: -45deg }
+.strip::after { right: -30px; rotate: 45deg }
+h1 { margin: 0; font: 400 clamp(33px, 5.7vw, 68px)/1.08 var(--face); text-wrap: balance }
+.byline {
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 9px 18px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+.copy {
+  width: min(100% - 32px, 820px);
+  margin: clamp(32px, 5vw, 64px) auto;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 72px);
+  background: #fff;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.copy p { margin: 0 0 1.35em }
+.copy > :last-child { margin-bottom: 0 }
+.copy a { color: var(--cobalt); text-underline-offset: 3px }
+.copy a:hover { color: #B5152D }
+.copy :focus-visible { outline-color: var(--cobalt) }
+.tweet { display: block; width: 100%; max-width: 550px; margin: 0 auto 1.35em; border: 0; color-scheme: light }
+/* The editor needs more room than the text, so it runs wider than the sheet. */
+.app {
+  width: min(100vw - 48px, 1240px);
+  margin: 2.4em 0 2.6em 50%;
+  translate: -50%;
+}
+.app iframe {
+  display: block;
+  width: 100%;
+  height: min(760px, 88vh);
+  min-height: 560px;
+  border: 0;
+  background: var(--mat);
+  box-shadow: 0 0 0 1px #ffffff3d, 0 18px 50px #0008;
+}
+.app figcaption {
+  padding: 12px 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.app figcaption a { color: var(--wax) }
+.app figcaption a:hover { color: #fff }
+.app figcaption :focus-visible { outline-color: var(--wax) }
+@media (max-width: 760px) {
+  body { font-size: 18px }
+  .hero { padding-inline: 30px }
+  .strip::before { left: -22px }
+  .strip::after { right: -22px }
+  .copy { width: 100% }
+  .app { width: 100vw }
+  .app iframe { height: 600px }
+}

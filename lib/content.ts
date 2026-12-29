@@ -274,13 +274,16 @@ function nativeArticle(item: ContentItem): ContentItem {
     : item;
 }
 
+const ownPosts = articles.map(({ title, href, slug, cover, date, essay }) => ({
+  label: "Blackgirlbytes",
+  date,
+  essay,
+  item: { title, href, year: date.slice(0, 4), image: `./writing/${slug}/${cover}` },
+}));
+
 // Sort across publishers before building the archive and homepage preview.
 export const writing: ContentGroup[] = [
-  ...articles.map(({ title, href, slug, cover, date }) => ({
-    label: "Blackgirlbytes",
-    date,
-    item: { title, href, year: date.slice(0, 4), image: `./writing/${slug}/${cover}` },
-  })),
+  ...ownPosts.filter((post) => !post.essay),
   ...allWriting.map(({ source, ...item }) => ({
     label: source,
     date: nativeBySource.get(item.href)?.date ?? item.year ?? "",
@@ -950,9 +953,15 @@ export const workTabs: WorkTab[] = [
   {
     id: "devrel",
     label: "Essays",
-    groups: [...thoughtLeadership]
-      .sort((a, b) => (nativeBySource.get(b.href)?.date ?? "").localeCompare(nativeBySource.get(a.href)?.date ?? ""))
-      .map(nativeArticle)
-      .map((item) => ({ label: item.meta ?? "Essay", items: [{ ...item, meta: undefined }] })),
+    groups: [
+      ...ownPosts.filter((post) => post.essay),
+      ...thoughtLeadership.map((item) => ({
+        label: item.meta ?? "Essay",
+        date: nativeBySource.get(item.href)?.date ?? "",
+        item: { ...nativeArticle(item), meta: undefined },
+      })),
+    ]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map(({ label, item }) => ({ label, items: [item] })),
   },
 ];

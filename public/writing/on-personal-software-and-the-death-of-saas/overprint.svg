@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<clipPath id="a"><circle cx="32" cy="828" r="450"/></clipPath><clipPath id="d"><circle cx="1568" cy="450" r="414"/></clipPath>
+<rect width="1600" height="900" fill="#2447D8"/>
+<circle cx="32" cy="828" r="450" fill="#E3203B"/><circle cx="500" cy="918" r="324" fill="#3D8FE6"/><circle cx="500" cy="918" r="324" fill="#1B2440" clip-path="url(#a)"/>
+<circle cx="1568" cy="450" r="414" fill="#3D8FE6"/><circle cx="1600" cy="846" r="324" fill="#E3203B"/><circle cx="1600" cy="846" r="324" fill="#1B2440" clip-path="url(#d)"/>
+</svg>
