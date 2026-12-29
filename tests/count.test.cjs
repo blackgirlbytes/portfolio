@@ -6,7 +6,13 @@ let value, version = 0;
 sdk.exports = {
   ...blob,
   async get() {
-    return value ? { stream: value, blob: { etag: String(version) } } : null;
+    // Vercel compresses larger responses, which turns their ETags weak.
+    const weak = value?.length > 1024 ? "W/" : "";
+    return value ? { stream: value, blob: { etag: weak + version } } : null;
+  },
+  async head() {
+    if (!value) throw new blob.BlobNotFoundError();
+    return { etag: String(version) };
   },
   async put(key, next, options) {
     assert.equal(options.access, "private");
@@ -43,4 +49,12 @@ test("concurrent visits, repeat reads and separate article totals", async () => 
   assert.deepEqual(await request(false, false, slug), {visitors: 3, views: 3});
   assert.deepEqual(await request(false, false, "conversational-memory"), {visitors: 3, views: 1});
   assert.equal(version, 4);
+});
+
+test("totals keep counting once the file is big enough to be compressed", async () => {
+  const data = JSON.parse(value);
+  for (let i = 0; i < 60; i++) data.views["older-article-" + i] = 1;
+  value = JSON.stringify(data);
+  assert.ok(value.length > 1024);
+  assert.deepEqual(await request(true, true, "voice-latency"), {visitors: 4, views: 4});
 });

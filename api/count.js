@@ -1,4 +1,5 @@
-const { get, put, BlobPreconditionFailedError } = require("@vercel/blob");
+const { put, BlobPreconditionFailedError } = require("@vercel/blob");
+const { readJson } = require("../lib/blob.cjs");
 const posts = require("../lib/migrated.json");
 const articles = new Set([...require("../lib/recent-articles.json").map(post => post.slug), ...posts.map(post => post.slug)]);
 const origins = new Set([
@@ -10,18 +11,17 @@ const key = "portfolio-counts.json";
 async function totals(slug, visitor, view) {
   // Update both totals together. If another reader won the race, reread and retry.
   for (let attempt = 0; attempt < 6; attempt++) {
-    const current = await get(key, { access: "private", useCache: false });
-    const data = current ? await new Response(current.stream).json() : { visitors: 0, views: {} };
+    const { data = { visitors: 0, views: {} }, etag } = await readJson(key);
     if (visitor) data.visitors++;
     if (view) data.views[slug] = (data.views[slug] || 0) + 1;
     if (visitor || view) {
       try {
         await put(key, JSON.stringify(data), {
           access: "private", addRandomSuffix: false, contentType: "application/json",
-          ...(current ? { allowOverwrite: true, ifMatch: current.blob.etag } : { allowOverwrite: false }),
+          ...(etag ? { allowOverwrite: true, ifMatch: etag } : { allowOverwrite: false }),
         });
       } catch (error) {
-        if (current && !(error instanceof BlobPreconditionFailedError)) throw error;
+        if (etag && !(error instanceof BlobPreconditionFailedError)) throw error;
         await new Promise(resolve => setTimeout(resolve, 50 + Math.random() * 100 * (attempt + 1)));
         continue;
       }
@@ -52,7 +52,8 @@ module.exports = async function count(req, res) {
       typeof visitor !== "boolean" || typeof view !== "boolean") return res.status(400).end();
   try {
     return res.status(200).json(await totals(slug, visitor, view));
-  } catch {
+  } catch (error) {
+    console.error(error);
     return res.status(503).end();
   }
 };
