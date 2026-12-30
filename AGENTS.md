@@ -3,6 +3,10 @@ Read .entire/agent-guide.md for this repository's workflow, source inspection, a
 @.entire/agent-guide.md
 <!-- entire-agent:end -->
 
+## Interactive posts and visual essays
+
+When planning, building, editing, or reviewing interactive posts, visual essays, or their embedded demos, read and apply [the interactive-posts skill](.agents/skills/interactive-posts/SKILL.md) automatically. Use this repository’s version even if a personal copy is installed. For implementation changes, report which interaction, accessibility, and rendering checks you ran and what remains untested.
+
 ## Keep machine-readable content in sync
 
 A website change is complete only when every affected machine-readable version is up to date. Handle this in the same task without waiting for a separate request.
